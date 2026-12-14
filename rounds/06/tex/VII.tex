@@ -1,0 +1,146 @@
+\startstudy{VII}{Inferred geometry}{Arithmetic Precision and Distance Recovery on a Calibrated Three-Arm Network}{
+Three ordered leaves receive independent transmissions from a hidden uniform ternary center. Each link attenuates the nontrivial characters by $1/7$. We combine noisy real correlations with exact probability residues modulo $2^k$. The full residue table determines each arm length modulo the order of seven. Three marginal entries carry less information about individual trees, yet give the same sharp worst-case recovery threshold. We derive the threshold, give a decoder, and show how exchanging two arms produces an indistinguishable pair at equality. Changing the calibration can leave the entire boundary law fixed while changing every inferred distance.}
+\terms{latent trees, distance reconstruction, correlation functions, arithmetic precision, identifiability}
+
+\section{Introduction}
+If two detectors are connected by a known attenuation mechanism, their correlation can be used to infer a distance. The smallest measurable difference between two long paths can be much smaller than that between two short paths. An additional record of exact coefficients can remove some of these alternatives before a real measurement is compared with the model.
+
+Additive distances in latent tree models are classical \cite{ChoiLatent}. The character coordinates used below are a special case of group-based models \cite{Banos}. The question here is about the combination of two kinds of imperfect information. One observation has a bounded numerical error. The other is exact in a finite quotient, and therefore has a periodic ambiguity. We ask for recovery on every admissible tree and for every allowed error, including an adversarial error at a midpoint.
+
+We distinguish two geometric inputs. A placement used to price a tensor network in Euclidean tensor geometry \cite{OAIeuclidean} is supplied by the designer. Here an integer path length is inferred from a response function. Even a correct inference of that length does not supply a physical unit or an embedding.
+
+\section{A calibrated experiment}
+A center $S$ is uniform in $G=\Z/3\Z$. For $i=1,2,3$ an independent arm conditional on $S$ transmits to $X_i$ through $\ell_i\ge1$ integer steps. One step retains the input with probability $3/7$ and sends it to either other label with probability $2/7$. Leaves are ordered. Fix an integer $D\ge2$ and require
+\begin{equation}
+ d_{ij}=\ell_i+\ell_j\le D,\qquad s=\ell_1+\ell_2+\ell_3.
+\end{equation}
+Write $P_\ell$ for the joint boundary law. Two arms meet only at $S$. We infer lengths within this family, leaving the star topology fixed.
+
+\begin{plate}
+\begin{tikzpicture}
+\node[port,fill=black!8] (s) at (0,0){$S$};
+\node[port] (x) at (-2.2,1.45){$X_1$};
+\node[port] (y) at (2.2,1.45){$X_2$};
+\node[port] (z) at (0,-1.55){$X_3$};
+\draw[flow] (s)--node[above,sloped]{$\ell_1$}(x);
+\draw[flow] (s)--node[above,sloped]{$\ell_2$}(y);
+\draw[flow] (s)--node[left]{$\ell_3$}(z);
+\draw[guide] (x) to[bend left=22] node[above]{$d_{12}$}(y);
+\node[box,text width=59mm] at (6.45,.9){Real record\\$y_{ij}$ within $\varepsilon$ of $7^{-d_{ij}}$};
+\node[box,text width=59mm] at (6.45,-.85){Arithmetic record\\$P_{ij}(0,1)$ modulo $2^k$};
+\end{tikzpicture}
+\legend{Three marginal entries can be supplied by a certified preparation description. The correlations may be estimated on independent repetitions of the same preparation. These two errors have different meanings.}
+\end{plate}
+
+Let $\chi(x)=\exp(2\pi i x/3)$. The conditional mean of $\chi$ after one step is $\chi$ of the input times $1/7$. Hence
+\begin{equation}
+ \E[\chi(X_i)\overline{\chi(X_j)}]=7^{-d_{ij}} .
+\end{equation}
+In the ordinary observation we receive three real values $y_{ij}$ with $|y_{ij}-7^{-d_{ij}}|\le\varepsilon$, $\varepsilon\ge0$. Every vector of errors within that box is admitted. The arithmetic observation is either the entire table $P_\ell$ reduced entrywise modulo $2^k$, $k\ge1$, or the three reduced marginal entries $P_{ij}(0,1)$. These are rational probabilities with odd denominators. Exact residues must come from a specified source, for example an audited listing of the equal-weight paths of the local channels.
+
+\section{The fibers of the arithmetic observation}
+Put $h(x)=3\one_{x=0}-1$ on $G$ and let $p_k$ denote the multiplicative order of seven modulo $2^k$.
+\begin{proposition}[Classification]
+The full residue tables agree if and only if the three lengths agree coordinatewise modulo $p_k$. The three marginal entries agree if and only if the three pair distances agree coordinatewise modulo $p_k$, where
+\begin{equation}
+ p_1=1,\qquad p_k=2^{\max(1,k-3)}\quad(k\ge2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Conditional on $S=u$ the arm law is $(1+7^{-\ell_i}h(x_i-u))/3$. Multiply the three terms and average over $u$. A single nonconstant character averages to zero, a pair survives at opposite frequencies, and three nonzero frequencies survive when they are all equal. Combining conjugates gives the rational formula
+\begin{equation}
+ 27P_\ell(x)=1+\sum_{i<j}h(x_i-x_j)7^{-d_{ij}}+
+                         h(x_1+x_2+x_3)7^{-s}. \label{VII-law}
+\end{equation}
+The marginal entries are
+\begin{equation}
+ P_{ij}(0,1)=(1-7^{-d_{ij}})/9. \label{VII-one}
+\end{equation}
+They recover the three inverse powers using only units. In \eqref{VII-law} at $(0,0,1)$, subtract the constant and three pair terms. The remaining coefficient of $7^{-s}$ is $-1$. This obtains the total power. Conversely those four powers determine the table.
+
+Modulo four every returning exponent must be even. The valuation of $7^2-1$ is four and each further squaring raises it by one. Taking an odd power has no effect on the valuation of the difference from one. This proves the order formula. Finally $\ell_1=s-d_{23}$ and cyclic permutations recover the length classes without dividing by two. Each choice of arm classes determines those of all the distances and of $s$.
+\end{proof}
+
+At $k=2$ the trees $(1,1,1)$ and $(2,2,2)$ have even pair distances and therefore identical marginal residues. Their totals have different parity. The full residue distinguishes them. When $p_k$ is even, the source of this ambiguity can be seen directly. The kernel of the linear map from three arm classes to the pair sums consists of the zero triple and the triple with all components $p_k/2$. Indeed the pair equations force each entry to equal its own negative and all entries to agree. The total distinguishes the two kernel elements.
+
+\section{Uniform recovery}
+Call a protocol identifying if two different admissible ordered triples cannot produce the same observations. This is a worst-case property of the whole family. A single successful reconstruction does not establish it.
+
+\begin{theorem}[Sharp threshold]
+With either arithmetic observation the combined protocol identifies all triples exactly if and only if
+\begin{equation}
+ D<p_k+2 \quad\text{or}\quad
+ 2\varepsilon < 7^{-(D-p_k)}-7^{-D}. \label{VII-threshold}
+\end{equation}
+The second branch is needed only for $D\ge p_k+2$.
+\end{theorem}
+\begin{proof}
+Write $p=p_k$. Every distance lies in $\{2,\ldots,D\}$. If $D<p+2$, each class admits at most one distance. Otherwise two distinct distances $x<y$ in one class satisfy $y-x\ge p$. Their correlations differ by
+\begin{equation}
+ 7^{-x}-7^{-y}=7^{-y}(7^{y-x}-1)\ge7^{-D}(7^p-1).
+\end{equation}
+Under the strict inequality the uncertainty intervals cannot meet. Thus the marginal observations determine all three distances, and over the integers
+\begin{equation}
+ \ell_1=(d_{12}+d_{13}-d_{23})/2
+\end{equation}
+with analogous formulas for the other leaves. These halvings are applied only after the exact integer distances have been selected.
+
+For the converse, suppose $2\le x<y\le D$ share a class and can have the same real reading. Set
+\begin{equation}
+ b=\lfloor x/2\rfloor,\qquad a=x-b,\qquad c=b+y-x.
+\end{equation}
+Then $a+b=x$, $a+c=y$, $b+c\le y$, and all arms are positive. The triples $(a,b,c)$ and $(a,c,b)$ exchange the first two distances while preserving the third. Their totals are equal, so the full residues coincide. Give both exchanged pairs the common real reading and use the exact third reading. For $x=D-p$, $y=D$ the midpoint is allowed exactly at or above the stated half-gap. This proves necessity even for the full table.
+\end{proof}
+
+This construction explains the apparent paradox. The extra total separates some individual cases. A transposition creates an obstruction that lies within a single total, where the full record can give no further separation.
+
+\section{Decoding and error control}
+For a known $D,k$ tabulate $7^{-d}\bmod 2^k$ on one period, or on the shorter distance range if it does not span a period. Use \eqref{VII-one} to identify the class at each pair. In the identified progression, $7^{-d}$ decreases strictly. Interval comparison isolates a contiguous list of candidates and can be performed by binary search. Under \eqref{VII-threshold} each nonempty list has a single element. The consistency checks are an even perimeter, strict triangle inequalities and, if available, agreement of the reconstructed total with the fourth power. Failure of one of these tests rules out the declared model and tolerance together.
+
+\subsection{A six-bit example}
+For $D=10$ the three distances of $(1,2,4)$ are $3,5,6$. At $k=6$ the modulus is 64 and the period is eight.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Pair & $d_{ij}$ & $7^{-d_{ij}}\bmod64$ & $P_{ij}(0,1)\bmod64$\\
+\midrule
+$12$ & 3 & 39 & 10\\
+$13$ & 5 & 23 & 26\\
+$23$ & 6 & 49 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each class here is unique in the prescribed range. In the same family the lengths $(1,1,9)$ and $(1,9,1)$ attain the worst-case gap $7^{-2}-7^{-10}$. The distance classes of 2 and 10 coincide. At $k=7$ the period is 16 and every distance class is unique. At parity the period is one and the arithmetic observation alone supplies no information about length.
+
+\subsection{From an error budget to a sampling protocol}
+For an explicit sufficient condition, average the real parts of $\chi(X_i)\overline{\chi(X_j)}$ over $m$ independent triples. Each variable takes values $1$ and $-1/2$ and has variance at most $9/16$. Chebyshev's inequality and a union bound yield
+\begin{equation}
+ \Pr\{\max_{i<j}|y_{ij}-7^{-d_{ij}}|>\varepsilon\}
+ \le \frac{27}{16m\varepsilon^2}\qquad(\varepsilon>0).
+\end{equation}
+Independence between the three pairs within a triple is unnecessary. Combining this inequality with the strict threshold gives a conservative success guarantee conditional on a correct residue record. This estimate is not a minimax sampling theorem. In particular the cost of certifying the arithmetic record has been left separate.
+
+\subsection{Precision and the number of observations}
+At $D=10$ let $\Delta_k=(7^{p_k}-1)/7^{10}$ for $p_k\le8$. Choose $\varepsilon=\Delta_k/3$ to stay strictly inside the identification region. For an upper bound of one tenth on failure probability it suffices to use
+\begin{equation}
+ m_k=\left\lceil\frac{2430}{16\Delta_k^2}\right\rceil .
+\end{equation}
+The following are sufficient sample counts under the same guarantee, rounded upward where scientific notation is used.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Precision $k$ & 1 & 4 & 5 & 6 & 7\\
+\midrule
+Period & 1 & 2 & 4 & 8 & 16\\
+Samples & $3.37\cdot10^{17}$ & $5.26\cdot10^{15}$ & $2.11\cdot10^{12}$ & $364\,653$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero in the last column is conditional on receiving the three exact marginal residues. Each distance is then unique, so a single real correlation estimate is unnecessary. With an unreliable record the guarantee changes. If the whole record has probability of error at most $\gamma$, adding $\gamma$ to the unconditional probability bound for large correlation errors bounds the total failure probability by a union bound. This argument requires no independence between calibration and observation.
+
+\section{Discussion}
+The mathematical recovery relies on a known attenuation per unit. If all lengths are even, replace a step by a step with attenuation $1/49$ and halve the three lengths. All three arm channels and the entire boundary law remain unchanged, including every residue. Even the full arithmetic record cannot calibrate the length unit in that larger family.
+
+The inference also presupposes ordered detectors. If the detector labels are discarded, permuted trees describe the same unlabeled observation and the target of recovery must be quotiented accordingly. If the topology can vary, other test families are needed. A more general inverse theory should state which interior modifications are unobservable before attempting to reconstruct an interior. The present example identifies a precise amount of ordinary precision that an exact record can replace within a calibrated family.
+
+\checks{VII-A}{Lean verifies the residue relations, correlation threshold and equivalence of uniform identification with and without the total power. The measurement interpretation, decoder and sampling estimate are supplied here. Independent enumeration compares both gaps for 99 range and precision settings.}

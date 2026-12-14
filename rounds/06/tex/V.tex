@@ -1,0 +1,172 @@
+\startstudy{V}{Connected amplitudes}{Arithmetic Structure of Connected Two-Point Coefficients in a Finite Colored Group Field Theory}{
+Consider four complex fields on triples of ternary group elements with a diagonal translation constraint and a tetrahedral interaction. We show that each connected marked two-point diagram equals a power of three times the bare covariance modulo sixteen. The exponent counts free closed-strand momenta. In the full connected coefficient the number of marked graph types is odd at every perturbative order. The reduced matrix therefore has rank nine modulo two, and normalization at each fixed order recovers the bare covariance through four binary digits. A restriction to melonic diagrams already changes the result at order two. We derive the cancellation of factorials before reduction and give a second calculation by Gaussian occupation numbers.}
+\terms{group field theory, colored diagrams, arithmetic reduction, perturbative coefficients, spin foams}
+
+\section{Introduction}
+A group field propagator carries several arguments. A vertex pairs those arguments according to the combinatorics of a cell. The resulting diagrams carry more information than an ordinary graph with a scalar on each edge. In the gravity applications that motivated this construction, complexes can arise as Feynman diagrams and their boundary data are related to spin networks \cite{ReisenbergerDiagram,OritiRyanThurigen}. We ask a more limited question about the sum over diagrams. Which features of a boundary operator can survive both the internal group sums and the summation over graphs at a fixed order?
+
+We use a finite abelian group so that the representation labels are explicit. Finite groups have been used to isolate aspects of spin foam dynamics \cite{BahrDittrichRyan}. The interaction below draws on the colored tetrahedral pattern and gauge average of \cite{BaratinMelonic}. We fix our own covariance, counting convention and marked observable. They determine the arithmetic result.
+
+There are two independent mechanisms. Closed strands give an affine counting problem over the label field. The orbit sizes of marked contractions give an integer graph weight after the expansion factorials are canceled. The first mechanism relates every graph to the same matrix. The second decides whether those matrices cancel in the sum. We work coefficient by coefficient in a formal series.
+
+\section{The field and the observable}
+Let $G=\Z/3\Z$, $X=G^3$ and $R=\Ro$. In the raw label basis write $J$ for the three-by-three all-ones matrix. Define
+\begin{align}
+ K&=(I+2J)/7,\qquad
+ P[y,x]=\frac13\sum_{h\in G}\prod_{j=1}^3\one_{y_j=x_j+h},\\
+ C&=P K^{\otimes3} . \label{V-cov}
+\end{align}
+$P$ is the orthogonal projection onto simultaneous translation invariants. There are nine orbits of size three. The projection commutes with the product kernel. The eigenvalues of $K$ are $1,1/7,1/7$. Thus $C$ is positive definite on the invariant subspace and vanishes on its complement. It also has nonnegative entries and column sums one.
+
+For $i=0,1,2,3$ take independent centered circular complex Gaussian fields $\phi_i$ supported on this subspace. The nonzero contractions are
+\begin{equation}
+ \E[\phi_i(y)\overline{\phi_j(x)}]=\one_{i=j}C[y,x].
+\end{equation}
+One can construct the measure from independent complex Gaussian coordinates in the nine-dimensional eigenbasis with variances given by \eqref{V-cov}. The singularity of the covariance on the raw space therefore causes no inverse ambiguity. All index contractions use counting measure.
+
+\begin{plate}
+\begin{tikzpicture}
+\begin{scope}
+\node[port] (a) at (0,0){0};\node[port] (b) at (3.6,0){1};
+\node[port] (c) at (1.8,2.9){2};\node[port] (d) at (1.8,1){3};
+\draw (a)--node[below]{$g_{01}$}(b)--node[right]{$g_{12}$}(c)--node[left]{$g_{02}$}(a);
+\draw (a)--node[above,sloped]{\footnotesize$g_{03}$}(d)--node[below,sloped]{\footnotesize$g_{13}$}(b);
+\draw (d)--node[right]{$g_{23}$}(c);
+\end{scope}
+\begin{scope}[shift={(6.5,1.25)}]
+\node[pointnode] (a1) at (1.4,0){};\node[port,minimum size=2mm,inner sep=2pt] (a2) at (4.3,0){};
+\draw[semithick] (a1) to[bend left=48] node[above]{$1$} (a2);
+\draw[semithick] (a1) --node[above]{$2$} (a2);
+\draw[semithick] (a1) to[bend right=48] node[below]{$3$} (a2);
+\draw[flow] (0,0) node[left]{$x$}--node[above]{$0$}(a1);
+\draw[flow] (a2)--node[above]{$0$}(5.7,0) node[right]{$y$};
+\node at (1.4,-1.45){$V$};\node at (4.3,-1.45){$\overline V$};
+\end{scope}
+\end{tikzpicture}
+\legend{Left, the six shared labels of one interaction. Each numbered field meets three others. Right, the connected first-order contraction, with two external marks of color zero. A strand of type $(0,1)$ traverses three propagators, while the closed $(1,2)$ strand traverses two.}
+\end{plate}
+
+Let $g_{ji}=g_{ij}$ and list the other colors in increasing order in every tuple. Use the holomorphic interaction
+\begin{equation}
+ V=\sum_{(g_{ij})_{i<j}\in G^6}
+     \prod_{i=0}^{3}\phi_i((g_{ij})_{j\ne i}).
+\end{equation}
+For independent formal parameters $u,v$ define the marked function
+\begin{equation}
+ \frac{\E[\phi_0(y)\overline{\phi_0(x)}\exp(uV+v\overline V)]}
+      {\E[\exp(uV+v\overline V)]}
+ =\sum_{n\ge0}(uv)^n A_n[y,x]. \label{V-series}
+\end{equation}
+Color balance forces equal numbers of vertices of each kind. The vacuum series has constant term one. Equation \eqref{V-series} is defined by finite Gaussian moments at each order. The external propagators are retained, and $A_0=C$. A claim about an interacting probability measure at nonzero coupling would require additional analytic work.
+
+\section{Marked components and combinatorial weights}
+A pairing at order $n$ joins $n$ labeled holomorphic vertices to $n$ labeled conjugate vertices, together with the two ordered external marks of color zero. Each internal vertex has one half-line of each color. The component meeting a mark has the same number of both types of internal vertex, by counting color one. Color zero balance then places the other mark in that component. This remains true if the external marks contract directly.
+
+\begin{lemma}[Cancellation before reduction]
+In \eqref{V-series}, $A_n$ is the sum over connected marked graph types with coefficient one per type before evaluating the stranded amplitudes. In particular, its entries belong to $R$.
+\end{lemma}
+\begin{proof}
+First work over characteristic zero. Choosing $j$ vertices of each type in the marked component gives $\binom nj^2$ choices. With the expansion weight $1/(n!)^2$ this is $1/((j!)^2((n-j)!)^2)$. Independent sums over the two components multiply. Summing over $j$ therefore factors the numerator into the marked connected series and the vacuum series. This proves the cancellation by formal multiplication.
+
+A color-preserving automorphism fixing an ordered mark fixes its neighbor. The unique line of each color then fixes all neighboring vertices and propagators. By connectivity the automorphism is trivial. The orbit of a connected marked type under the two label permutations has size $(n!)^2$, canceling the remaining expansion factor. Finally the raw label sums multiply and add entries of $C$ in $R$.
+\end{proof}
+
+The order of these operations is essential. At $n=2$ the factor $1/4$ alone has no reduction at two. Reducing an uncollected exponential expansion would lose the very cancellation on which the next result relies.
+
+\section{The arithmetic of strands}
+Use unitary ternary characters $3^{-1/2}\exp(2\pi i kx/3)$. Write $s(k)$ for the number of nonzero components of a triple. The allowed triples satisfy $k_1+k_2+k_3=0$ in $G$. On these modes the eigenvalue of $C$ is $7^{-s(k)}$.
+
+For a connected diagram $\Gamma$, a strand follows a fixed pair of colors through successive propagators. Choose one sign convention on each closed strand. Let $f$ count closed strands and let $r$ be the rank over $\F_3$ of the map taking their momentum variables to the three-momentum sums on the propagators, with open momenta set to zero. This use of an incidence rank is related to face counting in linearized group field power counting \cite{Strands}. Here the field and the finite assignment count are part of the definition.
+
+\begin{theorem}[Common matrix factor]
+For any such diagram, with the stated ordering and measure, its two-point amplitude satisfies
+\begin{equation}
+ A_\Gamma\equiv3^{f-r}C\pmod{16R}. \label{V-common}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Summation over a shared vertex variable imposes opposite momenta on its two incident slots. Conjugating the vertex reverses both signs and preserves the equation. Twelve factors $3^{-1/2}$ cancel the six factors of three from the character sums. A propagator equates the two momenta at its ends in each slot.
+
+The two-color graph has degree two at its internal vertices. Every closed strand alternates between colors and has even length. Each pair $(0,j)$ has one open path between the two marks. It begins and ends with color zero, has odd length including the external propagators and has an even number of sign changes. Thus the external momenta agree and the operator is diagonal.
+
+For every allowed boundary triple $k$ an extension exists. Assign the same row of an antisymmetric matrix $q$ to each line of its color. Set
+\begin{equation}
+ q_{0j}=k_j,\qquad q_{12}=0,\qquad q_{13}=k_1,\qquad q_{23}=k_2.
+\end{equation}
+The other entries follow by antisymmetry. Every row sums to zero and both vertex and line constraints hold. The extensions form a nonempty affine fiber of size $3^{f-r}$.
+
+For an extension $a$, let $L(a)$ be the sum of the lengths of all strands with nonzero momentum. The eigenvalue is $\sum_a 7^{-L(a)}$. The strand parities imply $L(a)\equiv s(k)\bmod2$, and $7^2\equiv1\bmod16$. Every summand therefore agrees with $7^{-s(k)}$ at that precision.
+
+Finally pair the inverse Fourier terms for $k$ and $-k$. Negating all momenta preserves the eigenvalue. The two phases add to 2 or $-1$, and the zero mode contributes once. The only inverse normalization is $1/27$, a unit in $R$. This establishes the entrywise result in the raw basis without reducing complex phases.
+\end{proof}
+
+\section{The full connected coefficient}
+\begin{theorem}[Residue rank]
+Let $b_n=\sum_{\Gamma}3^{f(\Gamma)-r(\Gamma)}$ over all connected types at order $n$. Then $b_n$ is odd,
+\begin{equation}
+ A_n\equiv b_n C\pmod{16R},\qquad
+ \rank_{\F_2}\rho_1(A_n)=9.
+\end{equation}
+The common column sum $\lambda_n(0)$ is a unit at two and the normalized matrix $B_n=A_n/\lambda_n(0)$ agrees with $C$ modulo sixteen.
+\end{theorem}
+\begin{proof}
+Replace each contraction by unit weight for counting and let $a_n$ be the number of marked connected graph types, $a_0=1$. Vacuum pairings number $(n!)^4$, while the marks give $(n+1)!(n!)^3$ pairings. The marked-component argument gives
+\begin{equation}
+ \left(\sum_{n\ge0}a_n t^n\right)
+ \left(\sum_{n\ge0}(n!)^2t^n\right)
+ =\sum_{n\ge0}(n+1)(n!)^2t^n .
+\end{equation}
+Modulo two the second factor is $1+t$ and the right side is 1. Every $a_n$ is odd. Each type contributes an odd scalar in \eqref{V-common}, so $b_n$ is odd. Since $K\equiv I\bmod2$, the reduction of $C$ is the reduction of $P$. Its nine disjoint three-by-three all-ones blocks have rank one each. The column sum equals the zero-mode eigenvalue and is congruent to $b_n$ modulo sixteen, so division is legitimate.
+\end{proof}
+
+The matrices $A_n$ are nonnegative by the connected expansion in the raw basis. Their real ranks are also nine, since all allowed eigenvalues are positive. The arithmetic content lies in preservation of the same matrix factor through four digits, and in the survival of these nine directions after summing a full order.
+
+\section{Low orders and a change of ensemble}
+Put $z=1/7$. At order one write $a=q_{12}$. The other two internal pair momenta are $k_1-a,k_2+a$. Each nonzero internal momentum contributes two powers of $z$ and each nonzero external momentum contributes three. Summation over $a\in\F_3$ gives the first column of eigenvalues. The second is obtained by enumerating the seven connected types.
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Mode & $\lambda_1$ & $\lambda_2$\\
+\midrule
+$000$ & $1+2z^6$ & $7+10z^6+16z^{12}+6z^{14}+6z^{16}$\\
+$012$ & $z^8+z^{10}+z^{12}$ & $z^8+8z^{14}+7z^{16}+12z^{18}+6z^{20}+11z^{22}$\\
+$111$ & $3z^{13}$ & $6z^{19}+6z^{21}+33z^{23}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their multiplicities under permutations and simultaneous negation are 1, 6 and 2. At order two fix the vertex at each external mark. Color zero pairs the remaining two vertices. Each other color either swaps the partner labels or preserves them. At least one swap is necessary for connectivity. One or three swaps give the four diagrams with a three-line elementary melon. Two swaps give the other three. At zero momentum these classes admit nine and three assignments per graph respectively, giving
+\begin{equation}
+ b_2=4\cdot9+3\cdot3=45 .
+\end{equation}
+The full coefficient agrees with $13C$ modulo sixteen. Its melonic subsum agrees with $36C$ and vanishes modulo two. This is a finite comparison. It imposes no large-size dominance assumption.
+
+The rooted colored tree decomposition \cite{BonzomCritical} gives $F=1+tF^4$ for the melonic count series. In characteristic two this becomes $F=1+tF(t^4)$. The odd coefficients occur exactly at $n=(4^j-1)/3$, $j\ge0$. Since the factor for each graph is odd, the restricted coefficient vanishes modulo two at all other orders. Mixing orders can have a similar effect. The sum $A_0+A_1$ vanishes modulo two even though both individual orders have rank nine.
+
+\subsection{An independent coefficient calculation}
+With Fourier constraints imposed, the vertex is a sum of 27 allowed monomials. Indeed the six antisymmetric edge entries obey three independent row equations. Expand $V^n$ by occupation vectors $a$ of the color-mode slots with multiplicities $c_a$. Let $d(a)=\sum_{i,k}a_{ik}s(k)$. The vacuum moment before division by $(n!)^2$ is
+\begin{equation}
+ \sum_a c_a^2\left(\prod_{i,k}a_{ik}!\right)z^{d(a)} .
+\end{equation}
+For a marked diagonal insertion at $k$ multiply the summand by $(1+a_{0k})z^{s(k)}$ by the complex Gaussian moment formula. Balance of the other colors fixes the total color-zero momentum in each slot, excluding different external momenta. Divide the two resulting series formally after including the factorials. This independent route gives the displayed spectra and, upon setting $z=1$ at zero momentum, the sequence $1,3,45,1035,30741$ through order four.
+
+\subsection{A boundary measurement for a truncation}
+There is a direct check of the change of ensemble at order two. On the raw labels take a delta input at $000$ and sum the outputs on its translation orbit $O=\{000,111,222\}$. Denote this linear functional by
+\begin{equation}
+ L_O(A)=\sum_{y\in O} A[y,000].
+\end{equation}
+Modulo two, $L_O(C)=1$ because the column of $P$ is uniform on $O$ and three is a unit. The full coefficient has $L_O(A_2)\equiv1$, while the four melonic terms together give zero. This calculation concerns the unnormalized coefficient. The restricted zero-mode eigenvalue is even, so dividing the restricted operator by that eigenvalue before reduction would require a separate divisibility analysis.
+
+For a check through four digits, $K$ has column $(3,2,2)^\top/7$ at input zero. Hence $L_O(C)=(3^3+2^3+2^3)/7^3=43/343$. The orbit sum commutes with the translation average. Its residue modulo sixteen is 13. Multiplying by 45 or by 36 gives, respectively, 9 or 4 modulo sixteen. All these tests can be implemented with sums of rational coefficients in the original basis, without adjoining any roots of unity.
+
+\Needspace{23\baselineskip}
+\section{Discussion}
+A normalized comparison can instead be run on the full first order. Send in a small real modulation of the uniform distribution by the character pair $111,222$. Their sum takes the value two when the three labels add to zero and minus one otherwise. A positive input results by multiplying the uniform density by one plus this sum times a number in $(0,1)$. The output modulation is multiplied by $z^3$ for the bare line and by $3z^{13}/(1+2z^6)$ for the first connected order after division by its column sum. The ratio
+\begin{equation}
+ \frac{3z^{10}}{1+2z^6}=\frac{3}{7^{10}+2\cdot7^4}
+\end{equation}
+is less than $1.1\cdot10^{-8}$ in ordinary magnitude. In $\Ro$ it agrees with one modulo sixteen. The two calibrated tests can thus give very different assessments of how much of a given correlation survives. This calculation uses a stochastic normalization of a nonnegative matrix derived from the field integral. It leaves the choice of a physical preparation open.
+This field theory generates a collection of colored histories and assigns a boundary operator to their sum. In the abelian representation description, strands carry labels and line constraints select allowed triples. This supplies a finite comparison with a spin foam state sum. We have specified neither gravitational simplicity constraints nor metric reconstruction. The rank nine comes from the orbit structure of this group action. It is not a dimension of physical space.
+
+One practical use of the result is to test a proposed truncation of graph space. The order-two example detects a discrepancy in one residue bit even before any continuum estimate. A second test is to insert the individually normalized coefficients into longer propagations. The common congruence makes that question tractable, but summing all orders before normalization would require a new argument about the total.
+
+\checks{V-A, V-B}{Lean checks the strand congruence given the extension count and parity data, the counting recurrence and the rank implication. The vertex derivation, graph orbit argument and conversion back to raw labels are written proofs. The two finite coefficient calculations serve as cross-checks.}

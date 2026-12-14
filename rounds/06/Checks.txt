@@ -1,0 +1,7 @@
+Manuscripts: 9 studies, 10 PDFs, 39 distinct references, 26 claim links.
+II: all 729 cells, both endpoint constructions pass with exactly two discrepancies.
+III-IV: three-state root, four denominator optima and two distinct contrast multipliers.
+V-VI: orbit residues 13, 9, 4. Conditioning changes four matching bits to three.
+VII-VIII: six-bit marginals, sampling guarantees and all 16 binary codes.
+IX: 81 histories and four rational lifts. All 4096 cells pass each residue test.
+IX: squared error above 113 at five terms, below 113 at six terms for k=1,2.

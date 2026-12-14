@@ -1,0 +1,144 @@
+\startstudy{I}{Typed diagrams and boundary cost}{Arithmetic Tensor Fields on Finite Diagrams and the Cost of Partial Boundary Data}{
+A finite gauge model may expose fewer labels to a detector than it needs for subsequent gluing. We define arithmetic tensor fields on typed diagrams and derive a boundary code from a ternary gauge weight by reduction modulo two. For a nonempty set of complete output rows, a covering argument transfers an ordinary spectral lower bound for the full code to the tested part. The cost depends on the fraction of retained rows and on which sites can implement a translation. A four-loop example separates the resulting constraint from the original cut capacities. A second test by contraction explains why those capacities can be misleading even without spectral theory.}
+\terms{arithmetic tensor fields, gauge models, boundary codes, spectral functionals, local restrictions}
+
+\section{Introduction}
+Suppose a laboratory checks eight of the nine settings of one boundary port and records every outcome at the other ports. A model builder can choose the answers at the missing setting. How much can that freedom reduce the cost of representing the observed table? The answer depends on the shape of the missing set. An equally large collection of individual entries could lie entirely among the zeros.
+
+In a finite gauge problem, compatibility of local choices can force the observed table to be the indicator of a linear code after arithmetic reduction. The fibers that produce a given boundary value then have a common multiplicity. This is a familiar feature of graphical code realizations \cite{ForneyGraphs,KashyapTree}. The further problem here is to recover a representation bound for a full subgroup from incomplete data which need no longer form a subgroup.
+
+We give a common calculus for the finite comparisons, derive the code from the gauge sum, and prove a restriction theorem for partially checked rows. The geometric part invokes the Euclidean spectral framework and the abelian code formula of arithmetic tensor geometry \cite{OAIeuclidean,OAIarithmetic}. We use the exact formula on the full code, after giving a local construction that accounts for the missing rows. This also identifies which part of the argument depends on the placement.
+
+\section{Local fields and two evaluations}
+\begin{definition}[Arithmetic tensor field]
+A boundary is an ordered, bracketed list of typed finite ports. The label set of a port is nonempty and comes with its basis and reversal convention. Write $\Omega(a)$ for all assignments to boundary $a$, with $\Omega(\varnothing)=\{*\}$. On an allowed family of finite open diagrams, an arithmetic tensor field assigns to each local occurrence a coefficient array on its incident labels. The data specify integral coefficient modules in chosen bases, an ordinary evaluation and one or more reductions compatible with contraction. Renaming an internal label transports the array. A reused local piece carries the same rule unless a change of scale or a new field value is specified.
+\end{definition}
+
+A model also specifies configurations to sum over, their weights, the admissible replacements, observations and a charge. These are project-local definitions. The word field records the compatible family of local tensors. An integration over field configurations is additional data. For example, a fixed edge weight and a fluctuating assignment of edge labels play different roles in the gauge model below.
+
+\subsection{Composition}
+A table from $a$ to $b$ is an array $A_{yx}$ over a commutative semiring $S$. Columns carry inputs. For each legal boundary assignment a presentation gives a finite list of histories, each a finite list of local factors. Evaluation is the sum of the products. An empty list of histories gives zero and a history without factors gives one. In particular, closed diagrams evaluate to scalars. For compatible tables,
+\begin{equation}
+ (BA)_{zx}=\sum_{y\in\Omega(b)}B_{zy}A_{yx},
+ \qquad (A\otimes D)_{(y,v),(x,u)}=A_{yx}D_{vu}.
+\end{equation}
+The pairing here uses counting measure. A different measure needs an explicit factor at the interface. If two lists have independent alternatives conditional on $y$, the histories of their join are a Cartesian product at that $y$. Distributivity gives precisely the first formula. A constraint between choices on opposite sides must first be exposed or implemented by an additional factor.
+
+\begin{proposition}[Finite transport]
+The diagonal equality table is an identity. Gluing is associative and satisfies interchange with parallel composition. An entrywise coefficient map preserves constants zero and one, alternatives and arbitrary gluings exactly when it is a unital semiring homomorphism, provided all scalar tables are admitted.
+\end{proposition}
+\begin{proof}
+An equality table retains one term in the matched sum. For three tables both bracketings enumerate the same pairs of intermediate assignments with the same product. For interchange, enumerate the two matched interfaces independently and commute the scalar factors. A homomorphism passes through every product and finite sum, hence through a program built by these operations and relabelings. Conversely, on the empty boundary gluing arbitrary scalars tests multiplication, and binary alternatives test addition. The constant tests fix the identities.
+\end{proof}
+
+This argument makes multiplicity observable. Two unit histories produce the count two, reduce to zero at parity, and give acceptance under the nonzero map from natural counts to Booleans. A Boolean observation therefore cannot be inverted to determine the parity.
+
+\subsection{Integral information}
+For prime $p$ take $\Rp=\{a/b\in\Q:p\nmid b\}$ and
+\begin{equation}
+ \sigma(a/b)=a/b\in\R,\qquad
+ \rho_k(a/b)=[a][b]^{-1}\in\Z/p^k\Z,\qquad k\ge1 .
+\end{equation}
+Cross multiplication proves independence of the representative. Both maps preserve the finite calculus and projection from a higher precision agrees with direct reduction. The prime of the coefficient ring and the alphabet size are independent.
+
+If a total $Z=p^\alpha u$ has unit part $u$ and $A/Z$ is integral at $p$, then residues of $A,Z$ to $k+\alpha$ digits determine the quotient to $k$ digits. Cancel the common power before inverting the unit. One less digit can fail, since $Z=p^\alpha$ and the alternatives $A=0,p^{k+\alpha-1}$ give different output residues. This is a statement about the supplied numerator and total. Prior simplification can remove the cost. A physical observation may also involve a squared modulus or a conditional probability. Its reduction requires a separate argument about that operation.
+
+\section{A ternary gauge boundary}
+Choose orientations on a finite two-complex. Let $x\in\F_3^{E}$ be the edge values, $D$ the face incidence map and $B$ the evaluation on marked cycles. Reversing an orientation changes the corresponding sign. Sum over all edge assignments once, before any gauge quotient. Use the local weight $w(0)=3/7$, $w(\pm1)=2/7$ and define
+\begin{equation}
+ A(y)=\sum_{Bx=y}\prod_f w((Dx)_f),\qquad C=B(\ker D).
+\end{equation}
+Vertex shifts by a coboundary leave both the face and marked cycle evaluations unchanged. This elementary abelian example fixes the measure explicitly. Other finite-group spin foam measures can encode additional constraints \cite{BahrDittrichRyan}.
+
+\begin{proposition}[Flat boundary]
+The reductions of $A$ and $A/\sum_y A(y)$ modulo two equal $\one_C$. Gluing along all common edge labels gives the image of the compatible flat assignments, provided each shared weight is counted once.
+\end{proposition}
+\begin{proof}
+The factors kill every nonflat assignment modulo two. A nonempty fiber on the flat space is a translate of $\ker D\cap\ker B$, hence has odd size. The total is odd after reduction since $|C|$ is a power of three. For the join, take the kernel of the difference of the two interface maps on the product of flat spaces. Projecting this kernel to the remaining markings repeats the same argument.
+\end{proof}
+
+The result fails for an incomplete interface. Impose $x=u$ and $z=0$ on the left, and $y=u+z$ on the right. Matching $u,z$ gives $y=x$. If the right side has a fresh $z$, every $x,y$ extends. The number of surviving entries changes from three to nine. This is a reason to keep the gluing labels separate from measured labels when composing physical regions.
+
+\section{The price of partially observed rows}
+Let $C\le\prod_{i\in S} A_i$ be a subgroup of finite abelian groups, with indicator $T_C$ over a field. At a tested site $s$, let $A=\pi_s C$, $N=|A|$. Keep the entire rows indexed by $D_0\subseteq A$ of size $K>0$ and set the other rows to zero, obtaining $U$. Select $I\subseteq S$ containing $s$ with
+\begin{equation}
+ \pi_s\{c\in C:c_i=0\text{ for }i\notin I\}=A.
+\end{equation}
+One can always take all sites. A smaller support can give a better bound.
+
+\begin{lemma}[Translated rows]
+For $m\ge1$, local linear maps recover $T_C^{\otimes m}$ from $U^{\otimes m}$ and one common equality index on $I$ of size at most
+\begin{equation}
+ L_m=\left\lceil(N/K)^m(1+m\ln N)\right\rceil .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $L_m$ independent uniform translates of $D_0^m$ in $A^m$. The expected number of uncovered rows is at most $N^m\exp(-L_m(K/N)^m)\le e^{-1}$. Fix a cover, an instance of the translate method in \cite{Cover}. Lift each translating vector to $C^m$ with support on $I$. Conditional on the common index, each participating site adds its part of that lift. This preserves the code and translates the supported rows. At $s$ keep each output row only on its first occurrence in the ordered cover. The mask uses only that site's output and the common index. It avoids division by a multiplicity that might vanish in the coefficient field.
+\end{proof}
+
+\subsection{External geometric input}
+Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half the perimeter of their convex hull on $J$, equal to segment length on two sites and zero on one. Set $d=\Delta(S)>0$ and $\theta=\Delta(I)/d$. Assume an ordinary spectral system on the whole flat over the coefficient field, in the normalization of \cite{OAIeuclidean,OAIarithmetic}. The functional $\phi=2^{H/d}$ is multiplicative, additive on separate direct-sum blocks and monotone under local restrictions. It is one on a nonzero simple tensor and assigns $L^{\Delta(J)/d}$ to a size-$L$ equality index shared on $J$. For subgroup indicators Appendix A of \cite{OAIarithmetic} gives
+\begin{equation}
+ H(T_C)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\bits r_C(\{i:g\cdot x_i>t\})\,\dd t,\quad
+ r_C(J)=\frac{|\pi_J C|\,|\pi_{S\setminus J}C|}{|C|},
+\end{equation}
+where $g$ is a standard normal vector in the plane. We need the formula for $T_C$ alone.
+
+\begin{theorem}[Conditional row bound]
+Suppose a candidate over the field is a sum of $M$ local restrictions of products of equality indices. In term $j$ let $W_j=\sum_e\Delta(e)\bits d_e$ charge the sites and size $d_e$ of each index. If at most $e_0$ entries disagree in the tested rows, then
+\begin{equation}
+ \sum_{j=1}^M 2^{W_j/d}+e_0
+ \ \ge\ (K/N)^\theta\,2^{H(T_C)/d}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lemma gives $\phi(T_C)^m\le L_m^\theta\phi(U)^m$. Take $m$th roots and use $L_m^{1/m}\to N/K$. Project the candidate onto the tested rows and correct the erroneous cells by at most $e_0$ simple tensors. A sum is a local folding of a block direct sum. Monotonicity and additivity bound $\phi(U)$ above by the left side. A single equality label on $I$, with trivial remaining factors, attains the fraction exponent.
+\end{proof}
+
+If the starting representation uses local maps over $\Ro$, termwise reduction is available. Integrality of its output alone need not justify that step. For instance, the presentation $\tfrac12 T+\tfrac12 T$ has output $T$ but both coefficients are undefined modulo two. The theorem concerns a decomposition that exists over the field at the stated cost.
+
+\section{Four marked loops}
+\begin{plate}
+\begin{tikzpicture}
+\foreach \dx/\name in {0/Horizontal,4.6/Vertical,9.2/Contracted}{
+\begin{scope}[shift={(\dx,0)}]
+\draw[guide] (0,0) rectangle (2.4,1.65);
+\node at (1.2,-.76) {\sffamily\small\name};
+\end{scope}}
+\draw[line width=1.5pt] (0,0)--(2.4,0) (0,1.65)--(2.4,1.65) (4.6,0)--(4.6,1.65) (7,0)--(7,1.65);
+\foreach \dx in {0,4.6}{
+\foreach \x/\y/\lab in {0/1.65/x,2.4/1.65/y,0/0/{x-y},2.4/0/{x+y}}{
+\node[port,inner sep=2pt] at (\x+\dx,\y){$\lab$};}}
+\node[box,fill=black!8] at (9.2,1.65){fix $x$};
+\node[box,fill=black!8] at (11.6,0){sum};
+\draw[flow] (11.45,1.55)--(9.35,.1);
+\node[port] at (11.6,1.65){$y$};
+\node[port] at (9.2,0){$x-y$};
+\end{tikzpicture}
+\legend{Two possible matchings of a square. Fix one corner and sum over its opposite. On the code the remaining relation is a permutation. Each of the two matchings separately becomes a product of vectors.}
+\end{plate}
+Take one vertex and loops $a,b,c,d'$ with faces $ca^{-1}b^{-1}$ and $d'a^{-1}b$. The code is $(x,y,x+y,x-y)$, the four-qutrit arrangement of \cite{GoyenecheAME}. Group $n$ copies at a unit square, so $N=3^n$. Any two labels determine the codeword. Singleton cuts have rank $N$ and balanced cuts have rank $N^2$.
+
+For direction $g=(g_1,g_2)$, order the four projected values. The gaps have rank weights $1,2,1$ in units of $\bits N$, so their weighted sum is $2\max(|g_1|,|g_2|)$. Using $2\max(|u|,|v|)=|u+v|+|u-v|$ gives expected maximum $2/\sqrt\pi$. We get $H=2\sqrt2\bits N$. Any three corners including $s$ permit a lift by fixing the fourth label to zero. Consequently
+\begin{equation}
+ M2^{\max_j W_j/2}+e_0\ \ge\
+ (K/N)^{(2+\sqrt2)/4}N^{\sqrt2}.
+\end{equation}
+
+Offer the horizontal and vertical matchings, each with two wires of dimension nine. With $N=9$, $K=8$ and $e_0=1$, the left side is 19 while the right side exceeds 20. For every balanced cut at least one matching offers capacity 81, and each offers capacity nine for each singleton. These separate capacities miss the obstruction.
+
+\begin{proposition}[Matching test]
+For a sum consisting only of horizontal or vertical matching terms, regardless of their wire dimensions, $M\ge N-\lfloor e_0/K\rfloor$.
+\end{proposition}
+\begin{proof}
+Fix a least-damaged tested row and sum the opposite corner. Each term factors on the remaining corners. The target is a permutation matrix and each erroneous cell changes its rank by at most one.
+\end{proof}
+
+Here nine terms are necessary. This stronger elementary test limits the interpretation of the example. The geometric theorem applies to more general index patterns. In the other direction, ordinary cut bounds can be stronger for a single product of pairwise wires. With side and diagonal log dimensions totaling $P,Q$ respectively, put $b=\bits(KN-e_0)$ when $e_0<KN$. The two axial cuts give $P+2Q\ge2b$ and the opposite-corner cut gives $P\ge b$. Hence $P+\sqrt2 Q\ge(1+1/\sqrt2)b$.
+
+\section{Discussion}
+A port projection and a gluing interface play different roles. The row theorem relies on a local projection available to the observer, while the gauge join requires all common constraints. The placement supplies a laboratory price for distributing a label. Moving a site can change that price even though all probabilities stay fixed. The inverse problem of inferring lengths from probabilities needs a calibration and a different observation map.
+
+A natural further experiment is to prescribe several masks on different sites and to charge the communication required to select a common translate. The proof above works because a single site can remove overlaps without consulting the others. Establishing comparable bounds for distributed masks requires a replacement for that local decision.
+
+\checks{F01--F04, I-A, I-B}{Lean checks finite composition, coefficient transport, precision, fiber parity and interface matching. The gauge interpretation and the geometric theorem use the written arguments above. The spectral properties are external inputs.}

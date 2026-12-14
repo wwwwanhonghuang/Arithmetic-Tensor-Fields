@@ -1,0 +1,170 @@
+\startstudy{IV}{Scale maps and time}{Compatible Markov Refinement, Continuous Time and the Arithmetic Cost of Coarse Graining}{
+We construct rational stochastic models of increasing resolution with exact encoding and decoding identities in both time directions of the comparison. On a finite divisibility diagram the encoders agree along all paths. On a prescribed infinite chain every earlier transition can be kept fixed. Its real norm completion supports a strongly continuous Markov semigroup whose distance from identity in operator norm is two at every nonintegral time. Separately, we minimize the common denominator of a three-state blocked channel under real and modular tolerances. A table near the uniform fixed point can require a denominator growing exponentially with the blocking length. These results separate compatibility across scales from the storage cost of an effective description.}
+\terms{Markov semigroups, coarse graining, inductive limits, rational approximation, scale consistency}
+
+\section{Introduction}
+When a fine model is replaced by a coarser one, two questions can be asked of the result. Does a state encoded at one resolution evolve consistently when a third resolution is inserted? And how much information must be stored if a whole block is replaced by one effective transition? A short program can answer the first question at many resolutions while its expanded tables have large entries or denominators.
+
+We use the equal-input family \cite{BaakeSumner} and impose two comparisons of stochastic dynamics. The first embeds coarse preparations, the second tests arbitrary fine states after decoding. The motivation comes from consistency across discretizations \cite{DittrichConsistency,BahrRenormalization}. Our model has a prescribed time coordinate and a specified stochastic norm. Its continuous limit is an example of dynamics on an inductive system, a subject studied far more generally in \cite{Inductive}.
+
+We first give simultaneous choices on a finite diagram and a different construction along any prescribed chain of even refinements. We then identify the resulting real semigroup and compute its two continuity properties. Finally we solve a constrained quantization problem for an individual effective table, related to distribution synthesis at fixed precision \cite{Quant}.
+
+\section{Compatible scale maps}
+Use column-stochastic matrices over $R=\Ro$, and let $K(t)=tI+(1-t)P$ where $P$ has all entries $1/3$. Our unit time transition is $T_1=K(1/7)$. At resolution $n$ a transition $T_n$ takes time $1/n$. For $n\mid N$ write $r=N/n$ and require
+\begin{equation}
+ LE=I,\qquad T_N^r E=ET_n,\qquad LT_N^r=T_n L .
+ \label{IV-links}
+\end{equation}
+Here $E=E_{n,N}$ is an encoder and $L=L_{N,n}$ a decoder. Products of consecutive encoders and decoders must give the direct maps. The second equality controls the prepared subspace. The third also controls a fine preparation outside it.
+
+\begin{plate}
+\begin{tikzpicture}
+\node[port] (a) at (0,0){2}; \node[port] (b) at (3,1){4};
+\node[port] (c) at (3,-1){6}; \node[port] (d) at (6,0){12};
+\draw[flow] (a)--node[above]{$2$}(b);\draw[flow] (a)--node[below]{$3$}(c);
+\draw[flow] (b)--node[above]{$3$}(d);\draw[flow] (c)--node[below]{$2$}(d);
+\draw[guide,flow] (a)--node[above]{$6$}(d);
+\node[align=left] at (10,0) {First offset $h$\\Second offset $j$\\Final offset $sh+j$};
+\end{tikzpicture}
+\legend{Encoders on a finite diagram. Nodes are resolutions and arrows carry integral ratios. For the second split of ratio $s$, the direct weight of offset $sh+j$ equals the product of the two weights along the path.}
+\end{plate}
+
+At every even $n$, take state 0 and $n$ cycling states with contrast basis $f_i=e_i-e_0$. The stationary probability $w$ and a linear action on these contrasts specify a unique mass-preserving matrix. The dimension $n+1$ is minimal for rational full return. Indeed an encoded contrast survives under $T_n^n$ with multiplier $1/7$, forcing an eigenvalue whose reciprocal is a root of the Eisenstein polynomial $X^n-7$. This uses $n$ contrast dimensions. The split itself requires at least three states.
+
+\subsection{A finite divisibility diagram}
+\begin{proposition}
+Fix $N\ge1$. Resolution one and every $2M$ with $M\mid N$ admit strictly positive transitions in the indicated minimum dimensions and maps satisfying \eqref{IV-links} along all divisibility paths.
+\end{proposition}
+\begin{proof}
+At resolution two use uniform $w_2$ and the centered action
+\begin{equation}
+ A_2=\begin{pmatrix}0&1/(7x)\\ x&0\end{pmatrix},\qquad A_2^2=I/7 .
+\end{equation}
+The link from one to two is the identity on states. At level $2M$ make $M$ copies of each nonzero label indexed by $0,\ldots,M-1$. For a link from $2M$ to $2D$, $r=D/M$, keep 0 fixed and split copy $j$ into copies $rj+h$ with probabilities
+\begin{equation}
+ \theta_h=\frac{\delta^{hN/D}}{\sum_{a=0}^{r-1}\delta^{aN/D}},
+ \qquad 0\le h<r .
+\end{equation}
+The decoder forgets $h$. In a subsequent split of ratio $s$ the exponents add to $(sh+j')N/(sD)$. Each final offset occurs exactly once, so the geometric denominators multiply to the direct denominator. Integer division gives the decoder law. Put $w_{2M}=E_{2,2M}w_2$.
+
+Set $c_M=\beta^{N/M}$. On pairs of centered coordinates send each to the next copy by $c_M I$ and the last back to the first by $c_M^{1-M}A_2$. Fix $w_{2M}$. After $r$ fine steps any fixed offset proceeds to the next old copy with multiplier $c_D^r=c_M$, or across the wrap with matrix $c_D^{r-D}A_2=c_M^{1-M}A_2$. Distributing or summing offsets therefore intertwines these powers, and the stationary vectors agree.
+
+It remains to achieve positivity and integrality. Begin at real parameters $x=7^{-1/2}$, $\beta=7^{-1/(2N)}$, $\delta=1$. The centered action is a cycle scaled by $7^{-1/(2M)}$. The transition combines the corresponding permutation fixing 0 with a positive reset to $w_{2M}$. Perturb $x,\beta$ to nearby odd-over-odd rationals and $\delta$ to a nearby even-over-odd rational. Every geometric denominator then reduces to one modulo two. All identities hold algebraically and finitely many strict inequalities persist.
+\end{proof}
+
+A finite list of even resolutions is included by taking a common multiple of the half-resolutions. The parameters can depend on that multiple. This proof does not keep the old model fixed when a new upper level is introduced.
+
+\section{Extension along a fixed chain}
+Consider an unbounded chain $1,2,n_2,\ldots$ with each subsequent term a strict multiple of its predecessor. Write $Tf_i=p_i f_{i+1}$ cyclically with $w_0=1/3$ and $Tw=w$. Define
+\begin{equation}
+ z=Te_0=w-\sum_i w_i p_i f_{i+1},\qquad
+ \delta=\sum_{i>0}w_i(1-p_i),\qquad z_0=1-\delta .
+\end{equation}
+Each other column is $z+p_i f_{i+1}$. Maintain positive units $p_i$ of $R$, strictly positive $w$, and the inequalities
+\begin{equation}
+ \prod_i p_i=1/7,\qquad w_{i+1}>w_i p_i,\qquad
+ a=\max_i p_i<1-\delta . \label{IV-margins}
+\end{equation}
+Since $1-\delta$ is a positive weighted average of 1 and the factors, $a<1$. These conditions make all columns strictly positive. At level two choose $p_1=1/3$, $p_2=3/7$ and uniform $w$. The transition squares to $T_1$.
+
+\begin{lemma}[Extension without changing earlier levels]
+Given \eqref{IV-margins} at level $n$ and any integer $r>1$, there is a link to level $rn$ preserving all the conditions.
+\end{lemma}
+\begin{proof}
+Choose an odd-over-odd rational $c$ with $a<c^r<1-\delta$. Split each cycling state into $r$ consecutive copies. Their offset probabilities are $\theta_j=u^j/S_r(u)$, where $S_r(u)=\sum_{j=0}^{r-1}u^j$. Fix 0 and put $w'=Ew$. Use factors
+\begin{equation}
+ p'_{i,j}=c\quad (j<r-1),\qquad p'_{i,r-1}=p_i/c^{r-1}.
+\end{equation}
+Each run of $r$ steps from $(i,j)$ contains one wrap and multiplies by $p_i$, ending at $(i+1,j)$. The maximum new factor is $c$. The product around the cycle is unchanged. The two power identities follow from the centered action and stationarity.
+
+At $u=c$ the wrap margin is $(w_{i+1}-w_i p_i)/S_r(c)>0$. Telescoping the interior weights gives $\delta'=\delta/S_r(c)<1-c$ by the choice of $c$. Interior margins vanish at this provisional split. Now choose $u>c$ sufficiently close with even numerator and odd denominator. Every interior margin is $w_i\theta_j(u-c)>0$, while the wrap and reset margins remain positive by continuity. The geometric denominator is a unit at two.
+\end{proof}
+
+Iterate the lemma and define longer links by composition. Every old link remains unchanged. In particular one can compare successive finer instants on one space. This is a different conclusion from simultaneous consistency on an arbitrarily large finite branching diagram.
+
+\section{A continuous semigroup on the real completion}
+Give each real column space the $\ell^1$ norm. An encoder is an isometry because $LE=I$ and both matrices contract that norm. Form the increasing union via these isometries and take its norm completion $X$. The positive cone is the closure of the union of positive cones, and mass $m$ extends continuously. The stationary vectors define one element $w$.
+
+\begin{theorem}[Time limit]
+There is a unique strongly continuous semigroup of positive mass-preserving contractions $U(t)$ on $X$ extending the prescribed grid actions. With the operator norm on $X$,
+\begin{align}
+ U(1)x&=\tfrac17x+\tfrac67 w\,m(x),\\
+ \norm{U(t)-I}&=
+ \begin{cases}
+ 2(1-7^{-l}) & t=l\in\N\cup\{0\},\\
+ 2 & t\ge0,\ t\notin\Z .
+ \end{cases} \label{IV-norm}
+\end{align}
+\end{theorem}
+\begin{proof}
+For $t=j/n$ at a chain level and a vector from level $b$, choose any later common level $N$. Apply $T_N^{jN/n}$ to the encoded vector. The first power identity in \eqref{IV-links} makes the result independent of $N$. This gives a semigroup on a dense set of times acting by contractions on the union, hence on $X$. At time one every cycling contrast is multiplied by $1/7$, proving the reset formula.
+
+\parthead{Fixed preparations}
+At fine level $n$ we have
+\begin{equation}
+ \delta_n<1-\max_i p_i\le1-7^{-1/n}\le(\ln7)/n,
+ \qquad \max_{i>0}w_{n,i}\le7/n .
+\end{equation}
+For the second bound, start at a largest cycling weight. Every partial product around the cycle is at least $1/7$. The strict margins bound every other cycling weight from below by one seventh of the largest.
+
+A state $e_j$, $j>0$, from level $b\ge2$ becomes the stationary weights on a consecutive descendant block $J$, divided by $w_{b,j}$. The overlap of this probability column with its one-step image is at least
+\begin{equation}
+ \frac{1}{w_{b,j}}\sum_{i\in J\ \mathrm{except\ last}} w_{n,i}p_i .
+\end{equation}
+Each interior successor is distinct and its original mass exceeds the indicated moving mass. Missing overlap is at most $(\delta_n+7/n)/w_{b,j}$. Twice that quantity bounds the $\ell^1$ distance. For state 0 the distance is $2\delta_n$. Telescoping by contractivity yields, on a fixed level,
+\begin{equation}
+ \norm{(U(t)-I)x}_1\le
+ \frac{2(\ln7+7)}{\min_j w_{b,j}}\,t\norm x_1
+\end{equation}
+for every grid time, by passing to a later common level. Density and the uniform operator bound give continuity at zero on $X$. The semigroup law bounds increments by the corresponding difference at zero. Grid approximations are therefore Cauchy on each vector, which gives existence and uniqueness. Products pass to the limit by contractivity. Closedness of the cone and continuity of mass preserve the Markov properties.
+
+\parthead{Preparations depending on scale}
+Fix nonintegral $t$ and choose $b$ so large that $1/b<\operatorname{dist}(t,\Z)$. Near $t$, at grid times $k/n$ on later levels, the cyclic translate of a block of $n/b$ descendants misses that block. With $P_{i,k}$ the product of the next $k$ factors from $i$, the exact column formula is
+\begin{equation}
+ T_n^k e_i=w_n+P_{i,k}f_{i+k}-\sum_{a=1}^n w_{n,a}P_{a,k}f_{a+k}.
+\end{equation}
+For $i\in J$ the moving term puts no mass in $J$ and the sum only subtracts there. Hence the distance for the encoded $e_j$ is at least $2(1-w_{b,j})$. Pass to $t$ with this column fixed, then increase $b$. The lower bound tends to two, which is also the triangle bound. At integral $l$ iterate the reset formula and test columns of arbitrarily small stationary mass. This gives \eqref{IV-norm}.
+\end{proof}
+
+The time scale is prescribed. The operator has a genuine strong limit while a maximization over successively finer preparations destroys uniform continuity. Residues of the finite rational tables have not been extended to arbitrary elements of the real completion.
+
+\section{Replacing a blocked channel by one table}
+An independent experiment charges the least odd common denominator $q$ of a nonnegative column-stochastic three-state table. Let $Q=7^L$, $L\ge1$, $M=2^k$, $k\ge1$. We require equality to $K(1/Q)$ modulo $M$ and column total variation distance at most $\eta$. There is no congruence assumption on $Q$ beyond oddness and its specified form.
+
+\begin{theorem}[Minimum effective denominator]
+For $0\le\eta\le 2/(3Q)$ the unique minimizing table is $K(1/q_*)$, where
+\begin{equation}
+ q_*=\min\{q\ge1:q\equiv Q\pmod{3M},\
+ q\ge(1/Q+3\eta/2)^{-1}\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The target is feasible at $q=Q$, so restrict to $q\le Q$. The six off-diagonal entries have identical residues. Any two differ by a multiple of $M/q$ and both are within $\eta$ of the same target by the singleton event bound. Since $2\eta\le4/(3Q)<M/q$, all equal $b/q$. Stochasticity forces $K(e/q)$, $e=q-3b$. The residue requires $e/q\equiv1/Q\bmod M$, so $e$ is odd. The column distance $2|e/q-1/Q|/3$ implies $0\le e\le2q/Q\le2$. Thus $e=1$.
+
+Now $q\equiv Q\bmod M$ and $q\equiv1\equiv Q\bmod3$. The distance condition gives the stated lower endpoint, and conversely each qualifying $q\le Q$ works. The fraction $b/q$ is reduced since $q-3b=1$. For a real tolerance, deviations after clearing $qQ$ are integers, so their budget is exactly $\lfloor\eta qQ\rfloor$. The needed threshold $2(Q-q)/3$ is integral on the allowed progression. This explains why the endpoint survives rounding.
+\end{proof}
+
+At $Q=49$ and $\eta=2/147$ the joint minimum is 25 for $M=2$ and 49 for $M=16$. Without the arithmetic constraint the uniform table is feasible with denominator three, and a deterministic column is too far away. Outside the cap the formula can fail. At $Q=7$, $M=2$ and $\eta=8/35$, $K(-1/5)$ has diagonal $1/5$ and off-diagonals $2/5$. It has the right parity and attains the tolerance. For denominator three, off-diagonal counts must be even. Two positive such counts exceed three, and a zero entry already has error $2/7$. Denominator one fails as well. The minimum is five, where extrapolation would give seven.
+
+\subsection{Precision at a fixed blocking scale}
+A useful experimental control is to vary $k$ at fixed $L$ and the same real tolerance. Let $a=(1/Q+3\eta/2)^{-1}$. The number of downward steps in the permitted progression from $Q$ is
+\begin{equation}
+ j_*=\left\lfloor\frac{Q-a}{3\cdot 2^k}\right\rfloor,\qquad
+ q_*=Q-3\cdot 2^k j_* .
+\end{equation}
+In particular no denominator reduction is possible once $3\cdot2^k>Q-a$. The strict inequality matters when the target lies exactly one step above the lower endpoint. At $Q=49$ and $\eta=2/147$, the first three binary precisions all give $q_*=25$. The fourth forces a jump to 49.
+
+For a block of length $L$ the minimum number of binary digits for the positive denominator alone is $\lfloor\bits q_*\rfloor+1$. Throughout the stated tolerance regime this differs from $L\bits 7$ by at most one. In contrast, if the decoder is preloaded with the one-step rule, an instruction specifying the number of repetitions needs only $\lfloor\bits L\rfloor+1$ digits when its length is given. Executing the instruction still requires arithmetic or repeated sampling. The two descriptions supply the same exact blocked channel at $\eta=0$ while assigning the work to different stages of the experiment.
+
+\Needspace{23\baselineskip}
+\section{Discussion}
+The dimension result is sensitive to the centered spectrum. For a concrete test, put $u=(1,-1,0)^\top$ and consider the three-state target
+\begin{equation}
+ K'=K(1/13)+(3/91)uu^\top .
+\end{equation}
+It is positive and column-stochastic over $\Ro$. Indeed the off-diagonal baseline is $4/13$ and the perturbation has zero column sums. The contrast $u$ has multiplier $1/7$, while $(1,1,-2)^\top$ has multiplier $1/13$. For a rational exact return of $K'$ at subdivision $n$, the characteristic polynomial on fine contrasts must contain factors of degree $n$ from both multipliers. To see this, apply spectral mapping to each nonzero encoded contrast. The two reciprocal eigenvalues satisfy $X^n-7$ and $X^n-13$. These distinct polynomials are irreducible by Eisenstein, so their reciprocal factors are coprime. Thus $D\ge2n+1$. This is a lower bound. A positive compatible realization attaining it would require a separate construction.
+Under blocking by $r>1$, the equal-input parameter follows $t\mapsto t^r$. All $0<t<1$ flow to the uniform reset in real norm. Along $t=7^{-L}$ the residues stay periodic at each fixed precision. At the real endpoint tolerance considered above the minimum denominator still exceeds or equals $Q/2$. A program repeating a short exact rule avoids storing that expanded table. The storage theorem concerns the representation selected for the effective operation.
+
+The two-multiplier test also leaves a question of compatibility. Even for the scalar family, the existence of fixed rational choices on all divisibility branches at once remains open here.
+
+\checks{D5, D5a, D6, IV-A}{Lean verifies split identities, positivity margins and the cleared feasibility criterion including real tolerances. The compatible families, operator completion and norm formula are written arguments. Finite tests examine specific branching and chain resolutions.}

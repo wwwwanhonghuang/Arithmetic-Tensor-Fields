@@ -23,3 +23,6 @@ python3 rounds/04/check_witnesses.py
 python3 rounds/05/check_audit.py > "$scratch/round05"
 diff -u rounds/05/Checks.txt "$scratch/round05"
 cat "$scratch/round05"
+python3 rounds/06/check_manuscripts.py > "$scratch/round06"
+diff -u rounds/06/Checks.txt "$scratch/round06"
+cat "$scratch/round06"
