@@ -1,0 +1,45 @@
+\section{An audit of successive extensions}
+
+\subsection{Ten offsets and two intermediate scales}
+Index the fine descendants of one cycling parent by $h=0,\ldots,9$. A particular final encoder can be compared at the level of single columns before testing the transition. Write $S_r(u)=\sum_{j<r}u^j$. Through four the coarse offset and the remaining offset are $(i,j)=(\lfloor h/5\rfloor,h\bmod5)$. Through ten they are $(a,b)=(\lfloor h/2\rfloor,h\bmod2)$. Thus the two encoders assign
+\begin{equation}
+ \frac{(u^5)^i u^j}{S_2(u^5) S_5(u)}
+   =\frac{u^h}{S_{10}(u)}
+   =\frac{(u^2)^a u^b}{S_5(u^2) S_2(u)} .
+\end{equation}
+For example the offset seven has paths $(1,2)$ and $(3,1)$. The two denominators agree by multiplication of the geometric polynomials. Each power $u^h$ occurs exactly once. The coarser decoders are deterministic. Starting at the $l$th cycling parent, with indices from zero, the global child index is $10l+h$. Dividing successively by five and two, or by two and five, always returns $l$. The distinguished stationary label is kept separate from these integer divisions.
+
+For a check on physical columns take $p_1=x$, $p_2=1/(7x)$ and uniform stationary weights at level two. Use $x=379/1001$, $c=909/1001$ and $u=1000/1001$. In a direct split the nine interior factors are $c$ and the wrap is $p_i/c^9$. Through four the first split uses $c^5$ and the second uses $c$. A wrap of the first split, followed by the final wrap in its group of five, contributes $(p_i/c^5)/c^4$. Interior group boundaries carry $c^5/c^4=c$. The path through ten uses $c^2$ then $c$ with the same result. The final stationary columns and centered factors therefore coincide. In particular this example compares full matrices, including the reset, on the two routes.
+
+\subsection{How close the positive windows are}
+For extending a fixed model, the reset and cycling constraints need separate accounting. The following table uses the first interior odd numerator on each successive denominator $3^m$ starting at $m=2$ that satisfies $a<c^r<1-\delta$. It then tests $u=c+3^{-k}$ starting with $k=1$ until both margins are strictly positive. The first line gives the original data. Subsequent lines use the immediately preceding model. Define
+\begin{equation}
+  v_n=\min_i(w_{i+1}-w_i p_i),\qquad
+  r_n=1-\delta_n-\max_i p_i .
+\end{equation}
+The least entry of the complete transition matrix is $\min(v_n,r_n)$. The cycling rows receive nonnegative additions and the reset row is smallest in a column with maximal factor.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$n$ & $\max p_i$ & $u$ & $v_n$ & $r_n$ & Limiting row\\
+\midrule
+2 & $3/7$ & --- & $0.190476$ & $0.158730$ & Reset\\
+6 & $7/9$ & $10/9$ & $0.0124902$ & $0.0376558$ & Cycling\\
+12 & $73/81$ & $76/81$ & $0.00190378$ & $0.00102608$ & Reset\\
+60 & $6427/6561$ & $6454/6561$ & $0.0000390367$ & $0.00000302598$ & Reset\\
+\bottomrule
+\end{tabular}
+\end{center}
+The offset ratio may exceed one. Only finitely many powers are summed. At $u=c$ every interior cycling margin vanishes, even though the wrap condition still holds. For an interior offset $j$ the exact perturbed margin is $w_i u^j(u-c)/S_r(u)$. This confirms its sign without subtracting rounded values. At the wrap the expression is
+\begin{equation}
+ \frac{w_{i+1}-w_i p_i(u/c)^{r-1}}{S_r(u)} .
+\end{equation}
+It decreases in its numerator as $u$ rises. Taking a large perturbation to improve the first margin can therefore spoil the second. The \href{\repo/blob/main/rounds/07E/companions.py}{exact calculation} stores both margins as fractions until the last output step and verifies the identities of the links on every column.
+
+\subsection{The two orders of an approximation limit}
+Select a vector in a fixed level $b$ first. The factor $1/\min_j w_{b,j}$ in the continuity bound is then fixed, so the comparison at time $1/n$ tends to zero. If a maximizing observer can instead choose a new vector at level $n$ for each test, every cycling singleton is transported to another site in its moving part. The mass that can remain in its own site is at most $w_{n,i}\le7/n$. The observed norm difference is therefore at least $2(1-7/n)$. This proves the loss of uniform continuity already along the sequence of single steps, without requiring a fixed nonintegral observation time.
+
+The real completion does not extend coefficient reduction continuously. At any fixed binary precision $k$, the sequence $x_j=1/(1+2^k j)$ tends to zero in ordinary norm and has residue one throughout. Multiplying by a fixed unit vector gives the same discrepancy in one physical column space. Traceable arithmetic readings in the completed model must therefore refer back to specified finite input data or use a separately justified topology.
+
+\subsection{A denominator check at the endpoint}
+At $Q=49$ and $\eta=2/147$ the lower endpoint is $49/2$. The integer $25$ belongs to the progressions $49+3\cdot 2^k\Z$ at $k=1,2,3$. At $k=4$ the only candidate in $[49/2,49]$ is $49$. At $q=25$ the required integer budget is $2(49-25)/3=16$, while $\lfloor\eta qQ\rfloor=16$. Thus the smallest accepted table at three digits sits exactly on a cleared integer comparison. The algebraic comparison checked by \code{ATF.Audit.real_feasible} is used only after the progression and sign constraints have been proved.

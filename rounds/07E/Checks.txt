@@ -1,0 +1,242 @@
+43 planned topics, three long studies, six companion extensions, 14 named theorems.
+--- I_applications.py ---
+Equality tests: 6187 measurement rows for 1..7 bits and every pair budget.
+Stochastic roots: exact powers for m=2..7. Linear negative control and coherent contrast passed.
+Marked histories: 0..10 ones. Four-bit aggregate widths [1,5,11] and [5,5,15] verified.
+--- I_math.py ---
+Shared source, weighted closure and finite guard controls passed.
+Forward sweeps [(0, 3, 6), (0, 1, 4), (0, 1, 2), (0, 1, 2)]
+Backward sweeps [(0, 6, 10), (0, 1, 8), (0, 1, 3), (0, 1, 3)]
+Free width and class logarithm at depths 1 to 8 [(1, 1), (1, 2), (2, 4), (2, 6), (2, 8), (3, 11), (3, 14), (3, 17)]
+The stochastic example has rank 3 and maximum positive rectangle 2.
+n, four width counts 1 2 3 1 1
+n, four width counts 2 3 6 1 3
+n, four width counts 3 4 10 4 10
+n, four width counts 4 5 15 5 31
+n, four width counts 6 7 28 28 234
+n, four width counts 8 9 45 157 1887
+n, four width counts 16 17 153 118717 10382591
+Binomial n and leading-term ratio 4 0.76317
+Binomial n and leading-term ratio 8 0.84235
+Binomial n and leading-term ratio 12 0.87929
+Binomial n and leading-term ratio 16 0.90144
+Binomial n and leading-term ratio 24 0.92729
+Binomial n and leading-term ratio 32 0.94214
+Binomial n and leading-term ratio 64 0.96786
+Binomial n and leading-term ratio 128 0.98288
+All 256 input columns pass the 37-register CRT construction.
+Four-loop numerator array
+9 6 6 6 4 4 6 4 4
+4 4 6 6 6 9 4 4 6
+4 6 4 4 6 4 6 9 6
+4 6 4 6 9 6 4 6 4
+6 4 4 6 4 4 9 6 6
+6 6 9 4 4 6 4 4 6
+4 4 6 4 4 6 6 6 9
+6 9 6 4 6 4 4 6 4
+6 4 4 9 6 6 6 4 4
+Modulus, raw, normalized 2 1 0 0 1 0 0
+Modulus, raw, normalized 4 1 2 0 1 2 0
+Modulus, raw, normalized 8 1 6 4 1 6 4
+Modulus, raw, normalized 16 9 6 4 1 6 4
+Modulus, raw, normalized 32 25 6 4 17 22 4
+All seven cuts checked for 36 choices of face parameters.
+Omitting the filter, multiplicity histogram [(1, 24), (2, 8), (5, 32)]
+Two-copy mask and nonempty type tests 369
+Pairwise freedom does not determine a triple.
+--- affine.py ---
+p,n 2 1 elementary factors [(1, 3), (2, 1)]
+p,n 2 2 elementary factors [(1, 9), (2, 6), (4, 1)]
+p,n 3 1 elementary factors [(1, 6), (3, 3)]
+p,n 3 2 elementary factors [(1, 36), (3, 36), (9, 9)]
+p,n 5 1 elementary factors [(1, 15), (5, 10)]
+p,n 7 1 elementary factors [(1, 28), (7, 21)]
+ternary 1 real 7 arithmetic [6, 9, 9]
+ternary 2 real 46 arithmetic [36, 72, 81]
+ternary 3 real 298 arithmetic [216, 540, 702]
+ternary 4 real 2194 arithmetic [1296, 3888, 5832]
+ternary 8 real 8016706 arithmetic [1679616, 8398080, 20155392]
+ternary 16 real 112262154960514 arithmetic [2821109907456, 25389989167104, 110023286390784]
+--- V_math.py ---
+Vertex: 243 support entries. Integer 67-term certificate matched all 6,561 labels.
+Order 1: occupations, rooted types, zero assignments, depths = (27, 1, 3, [5, 4])
+Order 2: occupations, rooted types, zero assignments, depths = (378, 7, 45, [9, 7])
+Order 3: occupations, rooted types, zero assignments, depths = (3654, 97, 1035, [5, 4])
+Order 4: occupations, rooted types, zero assignments, depths = (27405, 2143, 30741, [5, 4])
+Order six: 17 closed-up faces, fiber dimension 3. A,B,A',B' modulo 128: [73, 50, 25, 18]
+Two independent parametrizations and 64 raw and normalized precision checks agree.
+Channels: 22 cosets, all 231 pairs at each depth 1 to 13. Position, reset and coherence checks passed.
+Frames: 48 label maps, four frequency lines and exact event counts at five lengths.
+Simultaneous moves: 1,008 two-line tests of the first-digit criterion.
+--- durations.py ---
+signed [-1, 393, -17199, 16807] mass 17200
+moments 1/103243 4/20588575 contrast -1728/85025049949
+guard digits, N=2..10 [4, 9, 13, 19, 23, 28, 32, 39, 43]
+persistent 337/85025049949 independent 1/10659117049
+persistent 295/12146435707 independent 1/10659117049
+cutoff 2 worst amplification 51.04167
+cutoff 3 worst amplification 125105.3
+cutoff 4 worst amplification 1.473065e+10
+cutoff 5 worst amplification 8.49207e+16
+cutoff 6 worst amplification 2.3988e+25
+--- IX_math.py ---
+255 cue words. Candidate histories, accepted histories, binary presentations: 335923 93643 3238
+order     0 1 2 3 4 5 6
+k = 1 4 8 0 0 0 0 0
+k = 2 4 8 12 16 0 0 0
+k = 4 4 8 12 16 20 24 0
+n cue    bits(f0,f1,f2) residues modulo 256    bits(den(f2/f0))
+16 0 (24, 26, 26) (0, 0, 0) 13
+16 1 (17, 19, 21) (85, 72, 100) 14
+16 01 (22, 24, 26) (85, 232, 108) 19
+64 0 (93, 97, 100) (0, 0, 0) 60
+64 1 (65, 69, 73) (85, 232, 68) 63
+64 01 (86, 91, 94) (117, 208, 240) 80
+256 0 (372, 378, 382) (0, 0, 0) 242
+256 1 (257, 263, 269) (85, 104, 196) 255
+256 01 (343, 349, 354) (245, 112, 128) 341
+1024 0 (1485, 1493, 1500) (0, 0, 0) 969
+1024 1 (1025, 1033, 1041) (85, 104, 196) 1016
+1024 01 (1369, 1377, 1384) (245, 240, 192) 1364
+d   ranks at 2d, 2d+1, 2d+2 in order of columns, rows, fragments, contexts
+0 (1, 1, 1, 1) (2, 2, 3, 3) (2, 2, 4, 4)
+1 (3, 3, 5, 5) (4, 4, 7, 7) (4, 4, 8, 8)
+2 (5, 5, 9, 9) (6, 6, 11, 11) (6, 6, 12, 12)
+3 (7, 7, 13, 13) (8, 8, 15, 15) (8, 8, 16, 16)
+4 (9, 9, 17, 17) (10, 10, 19, 19) (10, 10, 20, 20)
+5 (11, 11, 21, 21) (12, 12, 23, 23) (12, 12, 24, 24)
+6 (13, 13, 25, 25) (14, 14, 27, 27) (14, 14, 28, 28)
+7 (15, 15, 29, 29) (16, 16, 31, 31) (16, 16, 32, 32)
+8 (17, 17, 33, 33) (18, 18, 35, 35) (18, 18, 36, 36)
+9 (19, 19, 37, 37) (20, 20, 39, 39) (20, 20, 40, 40)
+10 (21, 21, 41, 41) (22, 22, 43, 43) (22, 22, 44, 44)
+11 (23, 23, 45, 45) (24, 24, 47, 47) (24, 24, 48, 48)
+12 (25, 25, 49, 49) (26, 26, 51, 51) (26, 26, 52, 52)
+odd denominator cap, entries, feasible rank-one products in box, excess
+3 2 6 4/9
+5 4 28 4/25
+7 6 66 4/49
+9 6 66 4/81
+11 8 120 4/121
+15 10 190 4/225
+21 14 378 4/441
+31 22 954 4/961
+s  q   squared loss, all residues checked
+3 1 16
+3 3 12652/729
+3 9 5693392/531441
+3 33 11826272272/1291467969
+4 1 16
+4 3 130220/6561
+4 9 499774160/43046721
+4 33 13020756573200/1406408618241
+5 1 16
+5 3 1268644/59049
+5 9 43690878544/3486784401
+5 33 14362970380412944/1531578985264449
+cycle 3 mixed assignments for steps 1,2,3: 16
+cycle 4 mixed assignments for steps 1,2,3: 42
+cycle 5 mixed assignments for steps 1,2,3: 100
+cycle 6 mixed assignments for steps 1,2,3: 200
+cycle 7 mixed assignments for steps 1,2,3: 320
+integer layer tests: 13986
+n k   counts for squared relative tolerances 1/n, 2^(-n/8), 2^(-n/2)
+8 1 67 9 91
+8 2 67 9 91
+8 4 93 93 93
+16 1 9678 2079 33545
+16 4 9678 2079 33545
+16 8 26333 26333 33545
+24 1 1195414 411850 9643616
+24 6 1195414 411850 9643616
+24 12 7036530 7036530 9643616
+32 1 159677851 79256092 2826546629
+32 8 159677851 79256092 2826546629
+32 16 1846943453 1846943453 2826546629
+40 1 18329566806 15174123186 763967798131
+40 10 18329566806 15174123186 763967798131
+40 20 480832549478 480832549478 763967798131
+48 1 1906645352808 2909733865510 210005790406516
+48 12 1906645352808 2909733865510 210005790406516
+48 24 124613686513778 124613686513778 210005790406516
+64 1 25849797656196285 108193399562974274 14831834211889571240
+64 16 25849797656196285 108193399562974274 14831834211889571240
+64 32 8307059966383480541 8307059966383480541 14831834211889571240
+q   peak depth, peak error floors at scale 10^8, tail upper floor at scale 10^8
+65 13 15415290 524634
+129 12 7108037 5798
+257 11 3426516 412
+1025 11 834333 23
+Two prime tests: n k2 k3 visible2 visible3 union rank at 1/10 squared tolerance
+1 1 1 2 2 3 2
+2 1 1 4 4 7 5
+3 1 1 8 8 15 12
+4 1 1 16 16 31 30
+5 1 1 32 32 63 74
+6 1 1 64 64 127 177
+8 2 1 1280 256 1527 1280
+16 4 2 7143424 589824 7723335 7143424
+32 8 5 213702540263424 12921409110016 226551086554007 213702540263424
+All Paper IX appendix checks passed.
+--- IX_controls.py ---
+Serial Hankel block comparisons, 110
+Normalized deletion comparisons, 328746
+Periods for k=1 through 10, [1, 2, 2, 4, 8, 16, 32, 64, 128, 256]
+Nonconstant frequency probes, 576
+Checked rational readouts at every phase and both structural signs.
+Squared-loss encoder and query-law comparisons, 768
+--- late_queries.py ---
+All parity-constrained and mixed pairs checked at six penalty values.
+independent 0 1/2 (0,)
+independent 1 5/16 (0, 7)
+independent 2 3/16 (0, 1, 14, 15)
+independent 3 1/8 (0, 1, 2, 3, 4, 5, 6, 7)
+independent 4 0 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+priority 0 1/2 (0,)
+priority 1 3/13 (0, 1)
+priority 2 3/26 (0, 1, 2, 3)
+priority 3 1/26 (0, 1, 2, 3, 4, 5, 6, 7)
+priority 4 0 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+even 0 1/2 (0,)
+even 1 1/4 (1, 14)
+even 2 3/16 (0, 1, 3, 14)
+even 3 0 (0, 3, 5, 6, 9, 10, 12, 15)
+even 4 0 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+feedback 0 1/4 (15,)
+feedback 1 3/16 (3, 15)
+feedback 2 15/128 (1, 6, 11, 15)
+feedback 3 1/16 (0, 1, 2, 3, 5, 9, 14, 15)
+feedback 4 0 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+--- companions.py ---
+II 2 7 40361193478119 153 557098048/1121144263281 gain 254757648946913642550861817555819471152969173211898428848/350162002930170876658868073152061137345649409084465685456239004151729450331131769761
+II 4 8 40361193478121 153 557098048/1121144263281 gain 84919216315654712704649890659346538206544355322121894848/116720667643424995058934917777773866602273378850159215445003162401087044619455207467
+III 2 (1, 1, 0, 0, 3) (3, 2, 2, 2, 0)
+III 3 (1, 0, 0, 0, 0, 1) (0, 0, 2, 1, 1, 1)
+III 5 (1, 0, 0, 1) (0, 0, 2, 3)
+III 7 (1, 0, 1) (1, 3, 1)
+III 31 (1, 0, 0, 1, 0) (1, 2, 0, 1, 1)
+Reconstructed tables match the Lean numerators and denominators.
+Seven-state witness, n=12. Positive, split and odd denominators. Passes at 0, 12 and 24, fails at 36 and full return at 12.
+III 12 entry error 0.0 valuation infinite
+III 24 entry error 0.0 valuation infinite
+III 36 entry error 2.140159196574346e-05 valuation 1
+IV 2 3/7 1 0.19047619 0.15873016 10/63
+IV 6 7/9 10/9 0.012490183 0.037655828 1161/92953
+IV 12 73/81 76/81 0.001903777 0.0010260795 88542536/86292080973
+IV 60 6427/6561 6454/6561 3.9036749e-05 3.0259809e-06 943510295297018116643498433162862178/311803119728761424229058576056411834200241
+VI 000 13072/121060821 16
+VI 001 1230870204448/11399088963393957 32
+VI 2 6895711684036480/63861185905863525753 128
+VI bare 3 4
+VI bare 5 5
+VI bare 9 6
+VI bare 81 7
+VII [[(1, 1, 1), (1, 1, 9), (1, 9, 1), (9, 1, 1)]]
+VII exact swap chi 819541648066657280000/496493402443730508070527 necessary samples 770
+VII likelihood crossing 3983 0.899984124229814 0.9000123638564741
+VII pair-only affinity lower 999896899509/1000000000000 necessary samples 4955
+VII full 3 999797310279/1000000000000 0.000202689721
+VII sufficient 16800
+VII pairs 4 62493556221/62500000000 0.000103100464
+VII sufficient 35800
+VIII [2, 2, 2, 2] [[2, 2, 1], [2, 1, 2]] [[2, 1], [1, 1, 0]]

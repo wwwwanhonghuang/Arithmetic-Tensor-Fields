@@ -1,0 +1,39 @@
+ATF.Round7E.Observations.four_atom_identity : ∀ (z : ℤ),
+  ATF.Round7E.Observations.moment 0 393 0 16807 z - ATF.Round7E.Observations.moment 1 0 17199 0 z =
+    -(z - 1) * (z - 49) * (z - 343)
+ATF.Round7E.Observations.disjoint_totals : ATF.Round7E.Observations.moment 0 393 0 16807 1 = 17200 ∧
+  ATF.Round7E.Observations.moment 1 0 17199 0 1 = 17200
+ATF.Round7E.Observations.disjoint_signals : ATF.Round7E.Observations.moment 0 393 0 16807 49 =
+    ATF.Round7E.Observations.moment 1 0 17199 0 49 ∧
+  ATF.Round7E.Observations.moment 0 393 0 16807 343 = ATF.Round7E.Observations.moment 1 0 17199 0 343 ∧
+    ATF.Round7E.Observations.moment 0 393 0 16807 2401 ≠ ATF.Round7E.Observations.moment 1 0 17199 0 2401
+ATF.Round7E.Observations.signed_change : ∀ (Q t z : ℤ),
+  ATF.Round7E.Observations.num Q t z - ATF.Round7E.Observations.num Q 0 z = -(7 * t) * (z - 1) * (z - 49) * (z - 343)
+ATF.Round7E.Observations.mass : ∀ (Q t : ℤ), ATF.Round7E.Observations.num Q t 1 = 7 * Q
+ATF.Round7E.Observations.positive : ∀ (Q t : ℤ),
+  0 ≤ t → 120393 * t < Q → 0 < Q - 7 * t ∧ 0 < 2 * Q + 2751 * t ∧ 0 < 2 * Q - 120393 * t ∧ 0 < 2 * Q + 117649 * t
+ATF.Round7E.Observations.equal_data : ∀ (Q t : ℤ),
+  ATF.Round7E.Observations.num Q t 49 = ATF.Round7E.Observations.num Q 0 49 ∧
+    ATF.Round7E.Observations.num Q t 343 = ATF.Round7E.Observations.num Q 0 343
+ATF.Round7E.Observations.marginal_digit : ∀ (Q : ℤ) (k : ℕ),
+  2 ^ k ∣ Q - 7 * 2 ^ k - Q ∧ ¬2 ^ (k + 1) ∣ Q - 7 * 2 ^ k - Q
+ATF.Round7E.Observations.odd_denominator : ∀ (Q z : ℤ), Odd Q → Odd z → Odd (7 * Q * z ^ 4)
+ATF.Round7E.Observations.hidden_at_all_precisions : ∀ (k : ℕ),
+  ∃ Q,
+    Odd Q ∧
+      120393 * 2 ^ k < Q ∧
+        (∀ (m : ℕ),
+            2 ^ m ∣ ATF.Round7E.Observations.num Q (2 ^ k) 49 - ATF.Round7E.Observations.num Q 0 49 ∧
+              2 ^ m ∣ ATF.Round7E.Observations.num Q (2 ^ k) 343 - ATF.Round7E.Observations.num Q 0 343) ∧
+          2 ^ k ∣ Q - 7 * 2 ^ k - Q ∧ ¬2 ^ (k + 1) ∣ Q - 7 * 2 ^ k - Q
+ATF.Round7E.Observations.signed_digit : ∀ (Q : ℤ),
+  2 ^ 11 ∣ ATF.Round7E.Observations.num Q 1 2401 - ATF.Round7E.Observations.num Q (-1) 2401 ∧
+    ¬2 ^ 12 ∣ ATF.Round7E.Observations.num Q 1 2401 - ATF.Round7E.Observations.num Q (-1) 2401
+@ATF.Round7E.Observations.hold_minus_renew : ∀ {ι : Type} (s : Finset ι) (w x : ι → ℚ),
+  ∑ i ∈ s, w i = 1 → ∑ i ∈ s, w i * x i ^ 2 - (∑ i ∈ s, w i * x i) ^ 2 = ∑ i ∈ s, w i * (x i - ∑ j ∈ s, w j * x j) ^ 2
+@ATF.Round7E.Observations.hold_ge_renew : ∀ {ι : Type} (s : Finset ι) (w x : ι → ℚ),
+  ∑ i ∈ s, w i = 1 → (∀ i ∈ s, 0 ≤ w i) → (∑ i ∈ s, w i * x i) ^ 2 ≤ ∑ i ∈ s, w i * x i ^ 2
+@ATF.Round7E.Observations.hold_eq_renew : ∀ {ι : Type} (s : Finset ι) (w x : ι → ℚ),
+  ∑ i ∈ s, w i = 1 →
+    (∀ i ∈ s, 0 ≤ w i) →
+      (∑ i ∈ s, w i * x i ^ 2 = (∑ i ∈ s, w i * x i) ^ 2 ↔ ∀ i ∈ s, w i ≠ 0 → x i = ∑ j ∈ s, w j * x j)

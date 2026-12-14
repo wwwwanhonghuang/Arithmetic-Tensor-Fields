@@ -1,0 +1,50 @@
+\section{Finite clocks and universal powers}
+
+\subsection{A signed control for the error estimate}
+The linear accumulation estimate concerns the norm of a stochastic propagator. For one column $v$ of mass one, take
+\begin{equation}
+ S=\begin{pmatrix}2&0\\-1&1\end{pmatrix},\qquad
+ S^j e_1=(2^j,1-2^j)^\top .
+\end{equation}
+The column sums are one. With identity encoding, target and decoding, the distance from the preparation after two steps is six. Twice the one-step distance is four. A test of normalization alone would miss the failure. The induction that proves the stochastic bound uses $\sum_i|T_{ij}|=1$ in every column.
+
+The shifted-block construction in the main text realizes the opposite extreme. At a shift $j\le m$ the overlap of two length-$m$ blocks has $m-j$ sites. The mass removed from the old block and added outside it is $j/m$ in each direction. Decoding does not merge any positive error with any negative error. For both possible starting blocks the $\ell^1$ distances are $2j/m$ before and after decoding. Counting $j=0,\ldots,m$ for $m=1,\ldots,16$ gives $2\sum_m(m+1)=304$ exact tests. Only odd $m$ give the displayed uniform preparation in $\Ro$. The even cases check the real norm assertion independently. A permutation of four sites gives an additional finite check. If sites 0 and 2 must end in their own two-site blocks after one shift, there are $2\cdot2\cdot2=8$ permitted permutations. Exactly three of the eight fail the binary identity at the second reading when testing both preparations.
+
+\subsection{An integer transcript for a rational interpolation}
+For the seven-state construction let $T=N/q$, $E=A/a$ and $L=B/b$ use positive common denominators. The letters in this paragraph denote integer tables. Multiplying each coarse basis vector $e_i$ by $A$, apply $N$ twelve times between successive observations. The exact condition at the $j$th observation is
+\begin{equation}
+ 3\cdot7^j BN^{12j}A e_i
+   = baq^{12j}\big((7^j-1)\one+3e_i\big).
+\end{equation}
+Dropping the final $B$ and replacing the right side appropriately gives the different condition
+\begin{equation}
+ 21N^{12}A e_i=q^{12}A(6\one+3e_i)
+\end{equation}
+for restoring the encoding. These tests are unchanged if one multiplies an integer matrix and its own denominator by a common positive factor.
+
+The \href{\repo/blob/main/rounds/07/r7_time.py}{interpolation calculation} reconstructs the rational tables from the cubic and the parameters $53,44$. Each common denominator is the least common multiple of entry denominators. Multiplying by it produces the integer numerators in the \href{\repo/blob/main/rounds/07/Review7/Twelve.lean}{twelve-step proof} and the \href{\repo/blob/main/lean/ATF/Witness.lean}{shared witness}. Equality of the complete serialized arrays is checked before the new trajectory is evaluated. The declarations \code{valid}, \code{first}, \code{second}, \code{third} and \code{failedReturn} in \code{ATF.Review.Twelve} test the fixed tables. The real perturbation argument for a positive interpolation at variable $n$ is separate.
+
+On the initial column indexed zero the first two decoded errors vanish. At the third reading the output-zero probability exceeds $(7^3+2)/(3\cdot7^3)$ by approximately $2.1401592\cdot10^{-5}$. The exact difference has binary valuation one. In particular a parity test of that entry misses a discrepancy that a second digit resolves. At time twelve an encoded-state test has already failed. Both decisions depend on which boundary is retained.
+
+\subsection{Companions for the universal obstruction}
+Let $f=X^d+\sum_{i<d}a_i X^i$ over $\Z/4\Z$. Store a degree-below-$d$ polynomial as an ascending list of coefficients. To multiply by $X$ shift up once, then replace the top term $v_{d-1}X^d$ by $-v_{d-1}\sum_i a_i X^i$. This is the companion action in the cyclic basis. Repeated squaring computes $X^N$ by reducing products in descending degree. Use $N=156240$.
+
+For each degree one through six enumerate every coefficient tuple in $\{0,1,2,3\}^d$. Compare the vectors for $2N$ and $N$ after reduction. The number of tests is $(4^7-4)/3=5460$. A single failure would disprove the universal claim by giving the companion itself. Conversely, equality for all monic moduli implies the matrix claim by applying the test at the characteristic polynomial, whose determinant definition and Cayley--Hamilton identity hold over this commutative ring.
+
+To check minimality one can shorten the computation. For each prime divisor $p$ of $N$ the following row exhibits an invertible companion. Entries are listed in ascending degree, with the leading monic coefficient suppressed. Each $X^N$ has residue one.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+$p$ & Coefficients of $f$ & Coefficients of $X^{N/p}\bmod f$\\
+\midrule
+ 2 & $(1,1,0,0,3)$ & $(3,2,2,2,0)$\\
+ 3 & $(1,0,0,0,0,1)$ & $(0,0,2,1,1,1)$\\
+ 5 & $(1,0,0,1)$ & $(0,0,2,3)$\\
+ 7 & $(1,0,1)$ & $(1,3,1)$\\
+31 & $(1,0,0,1,0)$ & $(1,2,0,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The order of each companion divides $N$ and contains the entire prime power corresponding to its row. If every matrix has idempotent $l$th power, every invertible matrix has $l$th power identity. Therefore $N\mid l$. The five short certificates complement the polynomial proof that $N$ works. The \href{\repo/blob/main/rounds/05/check_dynamics.py}{exhaustive loop} and \href{\repo/blob/main/rounds/07E/companions.py}{individual remainders} permit the two tests to be run separately.
+
+The obstruction applies to the full class of contrast matrices used in the modular argument. A fixed positive device imposes further constraints on which companions can occur and on the location of the encoded columns. Finding the first subdivision at which every such seven-state realization fails the two-observation problem remains a different question.

@@ -1,0 +1,4 @@
+Review7E.Observations compiled, 14 named theorems.
+Checked 14 public theorem dependencies. Union = Classical.choice, Quot.sound, propext.
+Round 7E matched 14 names and 0 generated theorems.
+Lean and Nanoda accepted 14 public theorems, 4731 declarations including dependencies.

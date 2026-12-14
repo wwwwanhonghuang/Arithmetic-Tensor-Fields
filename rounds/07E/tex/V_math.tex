@@ -1,0 +1,1469 @@
+\section{Vertex coordinates, product spans and descent}\label{Vapp:rank}
+
+The interaction supports several computations whose dimensions differ even for one tetrahedron. Here we derive the rank bounds in the four-factor model and give a certificate in integer arithmetic. We use the word \emph{site} for one of the four field arguments of the multilinear interaction. Each site has three slots. The calculation concerns the vertex alone. The covariance contracts sites in a different experiment, treated in the next appendix.
+
+\subsection{Coefficient systems and resource convention}
+
+Let $n\ge1$. Put $G=\F_3^n$, $g=3^n$ and $D=g^3$. At each site combine the $n$ labels of the same slot into one element of $G$. These combinations group all copies by site. A local vector is allowed to have arbitrary dependence among its own copies. Restricting it to $n$ separate vectors would require a different optimization.
+
+For a coefficient ring $A$ in which three is invertible take the free module on $G^3$ at each site. Denote its distinguished basis by $e_x$. For the moment keep all three edge labels at a site. Define
+\begin{align}
+ T_G&=\sum_{(x_{ij})_{i<j}\in G^6}
+ \bigotimes_{i=0}^{3} e_{(x_{ij})_{j\ne i}},\qquad x_{ji}=x_{ij}, \\
+ P_G e_x&=g^{-1}\sum_{a\in G} e_{x+a(1,1,1)}, \qquad
+ S_G=P_G^{\otimes4}T_G .
+\end{align}
+The tuple at every site is in increasing order of the other colors. The notation $x+a(1,1,1)$ means addition of the same vector $a$ in the three slots. Reordering tensor factors identifies $S_G$ with the grouped power of the one-copy projected tensor. This follows by independently choosing the edges and the four shifts in each copy.
+
+\begin{definition}[Product count]
+The rank $R_A(S_G)$ is the least $r$ for which
+\begin{equation}
+ S_G=\sum_{\ell=1}^r u_{0\ell}\otimes u_{1\ell}\otimes
+ u_{2\ell}\otimes u_{3\ell},
+ \qquad u_{i\ell}\in A^{G^3}.
+\end{equation}
+We allow all vectors in the displayed modules. The charge is one per product, irrespective of its support. There is no charge for a linear change of local coordinates with an inverse over $A$.
+\end{definition}
+
+An $A$-linear map at a site takes each product to another product, possibly zero. This elementary monotonicity justifies the last convention and also applies to noninvertible local projections in the forward direction. The charge therefore answers a specific simulation question. It leaves open the number of wires, the memory needed to store the vectors and the signs required in a stochastic realization.
+
+\begin{proposition}[Finite comparison]\label{Vapp:cost}
+Over $\C$ and over $\F_4$, the rank of $S_G$ is exactly $D$. For $A=\F_2$, $\Z/2^k\Z$ with $k\ge1$, or $\Ro$, the four-site convention gives the bounds
+\begin{equation}
+ D+(g-1)(2g-1)+2
+ \ \le\ R_A(S_G)\ \le\
+ 3D-2-6(g-1).
+ \label{Vapp:rankbounds}
+\end{equation}
+In particular one copy gives the interval $[39,67]$ and two give $[867,2137]$. The $n$th roots of the ranks tend to $27$ in all these systems.
+\end{proposition}
+
+The proof occupies the following subsections. The lower bound uses both sides of a single cut. The upper bound assigns separate products to conjugate pairs of flows. We will identify a class in which this allocation is optimal and explain why it leaves a gap for the unrestricted question.
+
+\subsection{Removing the redundant label}
+
+Write $H_G=G^2$ and $\pi(x)=(x_1-x_3,x_2-x_3)$. Define $J e_h=\sum_{\pi(x)=h}e_x$. Reading the entry at $(h_1,h_2,0)$ defines a left inverse $L$ of $J$. Over any of our rings $P_G e_x=g^{-1}J e_{\pi(x)}$. Consequently
+\begin{equation}
+ S_G=J^{\otimes4}\widetilde S_G,\qquad
+ \widetilde S_G=g^{-4}\sum_{x\in G^6}
+   \bigotimes_i e_{\pi((x_{ij})_{j\ne i})}.
+\end{equation}
+Applying $L^{\otimes4}$ reverses this equality. The two ranks coincide because each operation is local. Choosing the unnormalized orbit vectors avoids any use of square roots in the coefficient ring. For complex Hilbert space calculations $J/\sqrt g$ is the isometry instead.
+
+Let $\partial:G^6\to H_G^4$ be the map from the edge tuple to the four quotient labels. The kernel consists of the constant assignments. Indeed each site in the kernel requires all three incident labels to coincide, and the graph is connected. Each nonempty fiber has size $g$, giving
+\begin{equation}
+ \widetilde S_G(h_0,h_1,h_2,h_3)=g^{-3}\one_{\im\partial}(h_0,h_1,h_2,h_3),
+ \qquad |\im\partial|=g^5.
+ \label{Vapp:vertexsupport}
+\end{equation}
+For one copy there are $243$ support entries among $9^4=6{,}561$. Before projection the support consisted of $3^6=729$ entries among $27^4$. The decrease in support does not directly give a comparable rank decrease. Changing the basis can change the support dramatically.
+
+A coordinate check makes the quotient concrete. Write $h_0=(d,e)$, $h_1=(r,s)$ and $h_2=(t,u)$. Subtract a common translation so that $x_{03}=0$. Then $x_{01}=d$, $x_{02}=e$, $x_{13}=d-r$, $x_{12}=s+d-r$ and $x_{23}=e-t$. Consistency requires
+\begin{equation}
+ u=s+d-r-e+t,\qquad h_3=(t-e,d-r-e+t).
+\end{equation}
+Thus five elements of $G$ are free. At a detector that retains only sites zero and one all $g^4$ output pairs occur, each with $g$ continuations. With sites zero, one and two observed, a single failed equation excludes the pair of choices and otherwise determines the fourth site. The local quotient and the later choice to omit a site have different effects on the observable.
+
+\subsection{Cut ranks in three descriptions}
+
+For an unprojected balanced cut $01\mid23$, four labels cross the cut and two labels are local. With the crossing labels fixed, the remaining dependence factors into one vector on each side. Distinct crossing assignments have disjoint nonempty supports on both sides. The matrix rank is therefore $g^4$. Restricting to a representative entry in each support gives an identity minor of that size. This lower bound needs no assumption on a general complete-graph asymptotic formula. The preprint \cite[Theorem 1.8 and Corollary 5.19]{RA03} reports a matching unprojected asymptotic rank of $81$ for the ternary complete graph over fields in its scope.
+
+For the projected cut, put $\mathcal C=\im\partial$. Its projections on either side have size $g^4$ by the coordinate description and color symmetry. A subgroup indicator on a product of finite abelian groups has a useful elementary matrix form. The rows with nonempty support are coset indicators for the subgroup of right labels paired with zero on the left. Two such rows are equal or disjoint. Their number of distinct supports is the size of the right projection divided by the size of that subgroup. Hence the rank is
+\begin{equation}
+ \frac{|\pi_{01}\mathcal C|\,|\pi_{23}\mathcal C|}{|\mathcal C|}
+ =\frac{g^4g^4}{g^5}=D .
+\end{equation}
+The matrix consists, after permutation, of $D$ constant $g$-by-$g$ blocks. In a unit-norm complex state this gives $D$ equal nonzero squared Schmidt coefficients $1/D$. Across a one-site cut the local projection has size $g^2$ and the other three sites determine the missing site. The corresponding rank is $g^2$. These are entanglement data of a specified normalized array. Assigning geometric area to either logarithm would require a further calibration.
+
+The comparison also follows from incidence states \cite[Appendix C, Corollary 26]{RA04}. Insert a new vertex on every edge. Its value is the common edge label and the value at an original site is the negative of the site's shift. Oriented differences are then exactly the shifted half-edge labels, up to local signs. Group the half-edges by their original sites. Every common translation contributes the same multiplicity. This construction explains the relation to an incidence calculation and specifies the local grouping on which the comparison depends.
+
+Finally, the abelian code formula in \cite[Appendix A]{RA02} uses cut ranks in a geometric spectral functional. There one supplies positions for the sites and a distribution of cuts. The present integer counts have no such positions as inputs. In particular the cut used here alone does not supply a Euclidean distance matrix for a putative boundary.
+
+\subsection{Orthogonality in a free quadratic algebra}
+
+Take a primitive cube root $\omega$ in either splitting field. Over the other coefficient rings work provisionally in
+\begin{equation}
+ B=A[w]/(w^2+w+1),\qquad \omega=[w].
+\end{equation}
+This algebra is free of rank two with basis $1,\omega$. Conjugation fixes $A$ and exchanges $\omega$ with $\omega^2$. The matrix with entries $\omega^{a\cdot x}$, $a,x\in G$, has inverse $g^{-1}\omega^{-a\cdot x}$ in transpose order. In fact the character sum factors into $n$ sums of length three. Each is either three or $1+\omega+\omega^2=0$. This direct identity holds even when $A$ has zero divisors.
+
+A dual label $(a,b)$ of $H_G$ pulls back to the triple $(a,b,-a-b)$. At an edge the shared label sum imposes opposite outgoing momenta. This switch from equality to opposite signs is the usual graphical duality for finite abelian codes \cite{RA05}. Directly transforming the quotient formula with the positive sign in the exponent gives one factor $g$ per satisfied edge and zero for any failed edge. The original average $g^{-4}$ remains in place. Thus the Fourier entries are $g^2$ on the conserved flows and zero elsewhere.
+
+Orient the edges from smaller to larger color and use the order $01,02,03,12,13,23$. Three free choices give the flow
+\begin{equation}
+ f(a,b,c)=(a,b,-a-b,c,a-c,b+c),\qquad a,b,c\in G .
+\end{equation}
+Its local slots are the rows
+\begin{equation}
+ Q(a,b,c)=
+ \begin{pmatrix}
+ a&b&-a-b\\
+ -a&c&a-c\\
+ -b&-c&b+c\\
+ a+b&c-a&-b-c
+ \end{pmatrix}.
+ \label{Vapp:Qrows}
+\end{equation}
+Every row sums to zero. Each edge occurs once with each sign. The dual quotient label of a row is its first two entries. The expansion into conserved flow products has length $D$. Since the cut has rank $D$, this proves the splitting-field assertion.
+
+\subsection{One-copy flow table}
+
+The following table gives every admissible assignment. We use strings of ternary digits. The first column fixes the free variables. The next column gives all six edge values. The next four columns give the rows of \eqref{Vapp:Qrows}. Write $j$ for the number of nonzero edge values and $d$ for the number of active sites, meaning sites where some slot is nonzero. Counting active slots at all four sites gives $2j$. A vertex carrying one factor of $z$ per active slot therefore contributes $T^j$ for $T=z^2$.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccccrr@{}}
+\toprule
+$abc$ & $f$ & $Q_0$ & $Q_1$ & $Q_2$ & $Q_3$ & $j$ & $d$\\
+\midrule
+$000$ & $000000$ & $000$ & $000$ & $000$ & $000$ & 0 & 0\\
+$001$ & $000121$ & $000$ & $012$ & $021$ & $012$ & 3 & 3\\
+$002$ & $000212$ & $000$ & $021$ & $012$ & $021$ & 3 & 3\\
+$010$ & $012001$ & $012$ & $000$ & $201$ & $102$ & 3 & 3\\
+$011$ & $012122$ & $012$ & $012$ & $222$ & $111$ & 5 & 4\\
+$012$ & $012210$ & $012$ & $021$ & $210$ & $120$ & 4 & 4\\
+$020$ & $021002$ & $021$ & $000$ & $102$ & $201$ & 3 & 3\\
+$021$ & $021120$ & $021$ & $012$ & $120$ & $210$ & 4 & 4\\
+$022$ & $021211$ & $021$ & $021$ & $111$ & $222$ & 5 & 4\\
+$100$ & $102010$ & $102$ & $201$ & $000$ & $120$ & 3 & 3\\
+$101$ & $102101$ & $102$ & $210$ & $021$ & $102$ & 4 & 4\\
+$102$ & $102222$ & $102$ & $222$ & $012$ & $111$ & 5 & 4\\
+$110$ & $111011$ & $111$ & $201$ & $201$ & $222$ & 5 & 4\\
+$111$ & $111102$ & $111$ & $210$ & $222$ & $201$ & 5 & 4\\
+$112$ & $111220$ & $111$ & $222$ & $210$ & $210$ & 5 & 4\\
+$120$ & $120012$ & $120$ & $201$ & $102$ & $021$ & 4 & 4\\
+$121$ & $120100$ & $120$ & $210$ & $120$ & $000$ & 3 & 3\\
+$122$ & $120221$ & $120$ & $222$ & $111$ & $012$ & 5 & 4\\
+$200$ & $201020$ & $201$ & $102$ & $000$ & $210$ & 3 & 3\\
+$201$ & $201111$ & $201$ & $111$ & $021$ & $222$ & 5 & 4\\
+$202$ & $201202$ & $201$ & $120$ & $012$ & $201$ & 4 & 4\\
+$210$ & $210021$ & $210$ & $102$ & $201$ & $012$ & 4 & 4\\
+$211$ & $210112$ & $210$ & $111$ & $222$ & $021$ & 5 & 4\\
+$212$ & $210200$ & $210$ & $120$ & $210$ & $000$ & 3 & 3\\
+$220$ & $222022$ & $222$ & $102$ & $102$ & $111$ & 5 & 4\\
+$221$ & $222110$ & $222$ & $111$ & $120$ & $120$ & 5 & 4\\
+$222$ & $222201$ & $222$ & $120$ & $111$ & $102$ & 5 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The edge-weight histogram is $1,8,6,12$ at $j=0,3,4,5$, respectively. Reversing the sign of all labels pairs the nonzero entries of this table. The two statistics $j$ and $d$ enter different formulas. The trace cost is controlled by $d$, whereas the exponent in the Gaussian expansion is controlled by $j$.
+
+\subsection{The extra dimensions forced by descent}
+
+Consider first a decomposition into $r$ products over $\F_2$. A decomposition over $\Z/2^k\Z$ or $\Ro$ reduces to such a decomposition of no greater length. We may therefore prove a common lower bound in characteristic two. Carry out the Fourier changes after extending to $\F_4$. A nonzero minor over the ground field remains nonzero in the extension, and all larger vanishing minors still vanish. This preserves matrix ranks. Whether a particular product decomposition descends is a separate question.
+
+Write the cut as $XY^{\mathsf T}$, with columns of $X$ the products of vectors at sites zero and one, and columns of $Y$ their partners at sites two and three. Let
+\begin{equation}
+ \delta_X=\rank X-D,\qquad \delta_Y=\rank Y-D.
+\end{equation}
+Both quantities are nonnegative. Restrict $X$ to the image of $Y^{\mathsf T}$. Its kernel there has dimension at most $r-\rank X$. Rank and nullity give
+\begin{equation}
+ D\ge\rank X+\rank Y-r,\qquad
+ r\ge D+\delta_X+\delta_Y.
+ \label{Vapp:twospan}
+\end{equation}
+The two excess dimensions are added even though both come from the same list of products. The inequality follows from a linear map on the coefficient space of that list.
+
+At site zero group Fourier coordinates by the value $a$ on edge $01$, obtaining $g$ subspaces $U_a$ of dimension $g$. At site one label $V_a$ by the same oriented value, reversing the outgoing sign. The conserved column space of the cut on the left is exactly
+\begin{equation}
+ L=\bigoplus_{a\in G} U_a\otimes V_a.
+\end{equation}
+For a fixed $a$ the choices of $b$ and $c$ are independent. Each resulting pair of local labels extends uniquely to a flow. The right labels identify this flow too, giving a column with a single nonzero coordinate on the left. This proves the equality. The full space $L$ is contained in the span of $X$.
+
+Choose one representative from every nonzero pair $\{a,-a\}$ and call the resulting set $J_+$. Write $J_-=-J_+$, $h=(g-1)/2$, and use subscripts $+$ and $-$ for the corresponding direct sums. Project the columns of $X$ onto $U_+\otimes V_-$. The projection kills $L$. Its image dimension $t$ satisfies $t\le\delta_X$. The individual projected columns are products $x_i\otimes y_i$. Drop zero products.
+
+\begin{plate}
+\begin{tikzpicture}[x=.84cm,y=.84cm]
+\foreach \offset/\tag in {0/Ordinary,8/Twisted}{
+ \begin{scope}[shift={(\offset,0)}]
+  \draw (0,0) grid[step=1] (3,3);
+  \foreach \y/\lbl in {2.5/{0},1.5/{+},.5/{-}}{
+    \node[left] at (0,\y){$U_{\lbl}$};}
+  \foreach \x/\lbl in {.5/{0},1.5/{+},2.5/{-}}{
+    \node[above] at (\x,3){$V_{\lbl}$};}
+  \node[below] at (1.5,-.12){\sffamily\footnotesize\tag};
+  \foreach \x/\y in {.5/2.5,1.5/1.5,2.5/.5}{\node at (\x,\y){$\bullet$};}
+ \end{scope}}
+\draw[very thick] (2,1) rectangle (3,2);
+\draw[very thick] (9,1) rectangle (10,2);
+\draw[flow] (3.2,1.5)--node[above]{$y_i\mapsto\bar y_i$}(7.15,1.5);
+\end{tikzpicture}
+\legend{The two projections for one copy. Dots mark the conserved blocks. The heavy box on the left has zero intersection with the cut space. Its list of product generators determines the list in the heavy box on the right.}
+\end{plate}
+
+For a Fourier-transformed vector with original binary coordinates, squaring its coefficients exchanges opposite frequencies. Order the paired blocks so that the two internal indices correspond by negation. The projection of the same list onto $U_+\otimes V_+$ then consists of $x_i\otimes\bar y_i$, where a bar squares every entry in $\F_4$. A zero product in the first projection also vanishes in the second one. The new span contains all $h$ diagonal $g$-by-$g$ blocks independently, by projection of $L$.
+
+The operation just described acts on individual products. To see the issue with extending it to sums, take nonzero $x,y$ and compare $(\omega x)\otimes y$ with $x\otimes(\omega y)$. They are equal. Squaring the second factor separately gives outputs differing by multiplication by $\omega$ or $\omega^2$ relative to $x\otimes\bar y$. A formula on arbitrary matrices cannot impose both answers. The dimension comparison below keeps track of the factor lists.
+\subsection{A contraction kernel over the four-element field}
+
+\begin{lemma}[A single block]\label{Vapp:block}
+Suppose $x_i,y_i\in\F_4^3$ and the products $x_i\otimes\bar y_i$ span the space of all three-by-three matrices. The ordinary products $x_i\otimes y_i$ span at least six dimensions.
+\end{lemma}
+
+\begin{proof}
+Select nine independent twisted products. First, any three of the corresponding ordinary products are independent. To see this, suppose that a nonempty sublist of length $m\le3$ had a relation with all coefficients $c_i$ nonzero. Form $A$ with columns $c_ix_i$ and $B$ with rows $y_i^{\mathsf T}$. Then $AB=0$ implies $\rank A+\rank B\le m$. Both ranks are positive. Thus at least one equals one. If the first factors are all proportional, write $x_i=d_i x$ and conjugate the vector equation $\sum c_i d_i y_i=0$. This gives a nonzero relation among the twisted products by dividing each conjugated coefficient by $d_i$. If the second factors are proportional, write $y_i=d_i y$ and use the same equation among the $x_i$ with coefficients rescaled by $d_i/\bar d_i$. Both conclusions contradict independence.
+
+In the projective plane over $\F_4$ there are five lines through the point of the first $x_i$. Indeed we choose one-dimensional subspaces of a two-dimensional quotient, giving $(4^2-1)/(4-1)=5$. Each of the remaining eight indexed points lies on at least one of these lines. A repeated point may be assigned to any of them. Some line contains the first point and at least two others. This is the elementary incidence argument behind the bound on arcs \cite[Proposition 1.2]{RA07}.
+
+Let $\ell$ be a nonzero linear functional with this line as its projective kernel. The map $x\otimes y\mapsto\ell(x)y$ on the ordinary span has a kernel of dimension at least three by the preceding independence argument. Its image has dimension three. Indeed contraction of the full twisted span is onto, so the $\bar y_i$ with $\ell(x_i)\ne0$ span the whole second factor. Conjugation is an invertible semilinear operation and preserves the dimension of a span. The surviving $y_i$ thus span the same three-dimensional ambient space. Rank and nullity prove the lemma.
+\end{proof}
+
+The lemma applies on both sides of the cut at one copy, where $h=1$. Equation~\eqref{Vapp:twospan} gives $r\ge27+6+6=39$. The six in the auxiliary problem is sharp. Take $x_i=y_i$ equal to the three coordinate vectors and the six vectors $e_j+u e_k$ for $j<k$ and $u\in\{1,\omega\}$. The original products span the six-dimensional space of symmetric matrices. After twisting and subtracting the diagonal terms, the two off-diagonal coordinate pairs for a fixed $j,k$ are $(1,1)$ and $(\omega^2,\omega)$. Their determinant is one. The three choices of pair then give the other six dimensions in the twisted span. A sharp list for this projection need not be part of a decomposition with 39 terms.
+
+\subsection{A separate finite check of the obstruction}
+
+An independent way to test the lemma examines all potentially offending five-dimensional spans generated by products. A smaller product span can be extended to dimension five by adjoining independent matrix units. If its twisted products had full support, so would the enlarged list. The two factor supports of a product basis of the enlarged span must be full. Indeed if all its columns lie in a proper subspace of the first factor, every product in the span has that same constraint. On the second side conjugation carries the constraint to its conjugate.
+
+One can therefore put the first three independent first factors of an ordered basis on the three coordinate axes. Choose three positions among the five for independent second factors and normalize those as well. The two linear changes are independent, with the second conjugated in the twisted problem. The residual diagonal transformations rescale the three axes projectively. There are $21$ points in $\mathrm{PG}(2,4)$. On an ordered pair of remaining points, take simultaneous diagonal rescaling, fixing the first diagonal entry to one. This gives nine transformations of the $21^2$ ordered pairs. To check the orbit count, the identity fixes $21^2$ pairs. Six diagonal maps have two equal entries and fix six projective points each, while two have three distinct entries and fix three points each. The average number of fixed pairs is
+\begin{equation}
+ (21^2+6\cdot6^2+2\cdot3^2)/9=75 .
+\end{equation}
+Equivalently, enumerate the pairs and store the least representative of each orbit. There are at most $\binom53 75^2=56{,}250$ cases before checking independence.
+
+Each surviving five-dimensional span has $341$ projective points. Use the last nonzero coefficient equal to one in the chosen product basis to enumerate them. A dictionary indexed by matrix entries can be formed from the $21^2$ pairs of point representatives and three nonzero scalars. This lists the $1{,}323$ nonzero rank-one matrices. For each product in the span take the conjugate of its second factor and measure the resulting dimension. The choice of representative can change its nonzero scale and leaves this dimension unchanged.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome & Indexed cases \\
+\midrule
+Dependent initial products & 3,082\\
+Independent, twisted dimension five & 32,859\\
+Independent, twisted dimension six & 20,051\\
+Independent, twisted dimension seven & 258\\
+Independent, twisted dimension eight or nine & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{\repo/blob/main/rounds/07B/7b_rank.py}{enumeration} counts bases up to the displayed normalizations. Distinct cases can describe the same subspace. The sharper observation that even eight is absent concerns this finite test. The lower bound in Proposition~\ref{Vapp:cost} follows from the lemma without needing that observation.
+
+\subsection{Coupled blocks in grouped powers}
+
+For one full twisted block of size $g$ by $g$, quotient the first factor by the line of a nonzero first factor in the list. The span of the ordinary products loses at least one dimension since a nonzero product is removed. The twisted products still fill the quotient rectangle. Repeat until the first dimension has become three. Do the same on the second side, using on the twisted side the conjugate of the quotient map used on the ordinary side. At each step full support guarantees a nonzero product to remove. Lemma~\ref{Vapp:block} applies to the remaining three-by-three space. Reinstating the lost dimensions gives an ordinary dimension of at least $2(g-3)+6=2g$.
+
+With several blocks there is an additional issue. Projecting onto one block at a time need not preserve the sum of the separate lower bounds. We give the comparison that is sufficient for \eqref{Vapp:rankbounds}. Split the nonzero ordinary products into components with independent spans, recursively decomposing any component that permits a further split. Let $p_j,q_j$ denote the dimensions of the two factor spans of component $j$. By the dimension theorem for connected product families \cite[Theorem 6]{RA08}, each component spans at least $p_j+q_j-1$ dimensions. Singletons satisfy this directly. See also the coding-theoretic product estimate in \cite[Theorem 3.3]{RA09}. Consequently
+\begin{equation}
+ t\ge \sum_j(p_j+q_j-1).
+\end{equation}
+
+Consider the linear map on matrices in the twisted space
+\begin{equation}
+ \mathcal L_{\alpha,\beta}(M)=(M\alpha,M^{\mathsf T}\beta),
+\end{equation}
+where both block covectors are nonzero on each of their own summands. A twisted component lies in a rectangle with factor dimensions $p_j,q_j$. On that rectangle the two outputs share one scalar pairing, since $\beta^{\mathsf T}(M\alpha)=\alpha^{\mathsf T}(M^{\mathsf T}\beta)$. Unless both covectors vanish on the component factors this is a nontrivial condition on the two output spaces. If both vanish the output is zero. Thus the image dimension of the entire twisted span is at most $\sum_j(p_j+q_j-1)\le t$.
+
+The image of one full matched block has dimension $2g-1$. In coordinates putting the respective probes first it consists of one arbitrary column and one arbitrary row with a shared entry. Matched blocks have independent images. Since every matched block lies in the twisted span, $t\ge h(2g-1)$.
+
+\begin{lemma}[Failure of equality]\label{Vapp:strictblocks}
+In the stated comparison $t\ge h(2g-1)+1$.
+\end{lemma}
+\begin{proof}
+If $t=h(2g-1)$, every admissible probe has exactly the image of the matched blocks. Therefore for every twisted generator $M$ and every block $a$,
+\begin{equation}
+ \beta_a^{\mathsf T}(M\alpha)_a
+   =\alpha_a^{\mathsf T}(M^{\mathsf T}\beta)_a .
+\end{equation}
+Keep $a$ fixed, take $b\ne a$ and multiply $\alpha_b$ by $\omega$. The new probe is still admissible. Subtract its identity from the old one. Only the term $(1-\omega)\beta_a^{\mathsf T}M_{ab}\alpha_b$ remains. Varying the two nonzero block probes independently forces every entry of $M_{ab}$ to vanish. All generators are therefore block diagonal.
+
+A nonzero rank-one block diagonal matrix has nonzero factors in just one matched block. The ordinary products have the same property since conjugation preserves zero coordinates. Now the spans on distinct blocks really do add, and the one-block estimate gives $t\ge2gh$. This contradicts $t=h(2g-1)$ for $h\ge1$. The argument includes $h=1$, for which the single-block bound applies immediately.
+\end{proof}
+
+Applying Lemma~\ref{Vapp:strictblocks} on both sides of \eqref{Vapp:twospan} yields the lower bound in Proposition~\ref{Vapp:cost}. This extension uses the external connected-family theorem. The one-copy proof uses just the contraction argument over the four-element field.
+
+\subsection{Explicit descent of the Fourier expansion}
+
+The inverse transform at the four quotient sites introduces an overall factor $(g^2)^{-4}$. Combining it with the forward coefficient $g^2$ gives
+\begin{equation}
+ \widetilde S_G(h_0,h_1,h_2,h_3)
+ =g^{-6}\sum_{f}\prod_{i=0}^3 \omega^{-Q_i(f)_{[2]}\cdot h_i},
+ \label{Vapp:descend}
+\end{equation}
+where $[2]$ takes the first two entries and the sum ranges over the $D$ flows. The scalar is a unit and can be assigned to one site. For each pair $f,-f$ the product sum is the quadratic trace of the product associated with $f$. The zero flow gives one constant product. A site with vanishing frequency contributes the constant one outside the trace.
+
+Let $x=a+b\omega$ and $y=c+d\omega$. Multiplication and trace obey the integral identities
+\begin{align}
+ xy&=-bd-(a-b)(c-d)\omega-ac\omega^2,\\
+ \operatorname{Tr}(x)&=x+\bar x=2a-b
+   =\operatorname{const}((2+\omega)x),
+\end{align}
+where $\operatorname{const}$ extracts the coefficient of one. The first identity follows by using $\omega^2=-1-\omega$ on each side. For three active sites multiply two inputs as displayed and pair each of the three terms with the third input by trace. This uses three products of linear forms.
+
+For four active sites absorb $2+\omega$ in the first vector and expand the two pairs separately. If the selected pair exponents are $u,v\in\{0,1,2\}$, the scalar multiplier is the constant part of $\omega^{u+v}$. Its table in increasing exponent order is
+\begin{equation}
+ \begin{pmatrix}
+ 1&0&-1\\ 0&-1&1\\ -1&1&0
+ \end{pmatrix}.
+\end{equation}
+There are six nonzero entries. Each term multiplies four independent linear forms across the four sites. This construction works over $A$ itself. No division by two is involved in the trace or in the integer count of orbits.
+
+If one site of a nonzero flow is inactive, conservation on the remaining three sites forces a circulation around the complementary triangle. There are $g-1$ choices for the nonzero circulating momentum and four choices for the missing site. Two missing sites would force the flow to vanish. Thus $4(g-1)$ nonzero flows have three active sites and $D-1-4(g-1)$ have four. Pairing by negation gives
+\begin{equation}
+ R_A(S_G)\le 1+3\,\frac{4(g-1)}{2}
+        +6\,\frac{D-1-4(g-1)}{2}
+      =3D-2-6(g-1).
+\end{equation}
+Since $D=27^n$ and the right side is at most $3D$, the $n$th-root limit is $27$. General invariance results under field extension are relevant over fields \cite{RA06,RA03}. The explicit integral identities do the additional work over the residue rings. This completes the proof of Proposition~\ref{Vapp:cost}.
+
+\subsection{Optimality for separate orbit charges}
+
+A test of the upper bound must specify which sharing is allowed. Suppose each pair in \eqref{Vapp:descend} is to be reconstructed independently, with an additive charge and a separate charge for the constant term. Every active character takes both values $1,\omega$, and its remaining value is recovered linearly using $\omega^2=-1-\omega$. Restricting to those two entries and then restoring all entries gives mutually bounding local maps. A constant inactive factor can be removed by evaluation at a single coordinate and restored by tensoring with ones. The pair cost therefore equals the cost of the trace table on $d$ two-dimensional factors,
+\begin{equation}
+ T_d(i_1,\ldots,i_d)=\operatorname{Tr}(\omega^{i_1+\cdots+i_d}),
+ \qquad i_j\in\{0,1\}.
+\end{equation}
+
+Bremner and Stavrou already give the binary ranks in their classification \cite[Definition 1, Tables 3 and 5]{RA10}. To identify the arrays literally, use $(1,\omega^2)$ in the last slot. The preceding bits then count with positive sign and the final bit with negative sign. The binary trace is one just when this signed sum is nonzero modulo three. Lexicographic order gives the following representatives.
+
+\begin{center}\small
+\begin{tabular}{@{}cllr@{}}
+\toprule
+$d$ & Binary entries & Earlier classification & Rank\\
+\midrule
+3 & \texttt{01101011} & Table 3, orbit of size 12 & 3\\
+4 & \texttt{0110101110111101} & Table 5, row 30, orbit of size 24 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An independent elementary proof also explains the increase from three to six. Regard each slot as an argument in $\F_4$ over $\F_2$. The pairing $\operatorname{Tr}(xy)$ is nondegenerate since for each nonzero $x$ one can choose $y$ with $xy=\omega$. For any $u\ne0$, contracting $\operatorname{Tr}(uxyz)$ at any nonzero $x$ gives a matrix of rank two. A nonzero binary functional is active on two of the three nonzero arguments. Counting surviving product terms across the three contractions gives $2r\ge6$. At $r=3$ each of the three nonzero functionals appears exactly once in that slot. The same holds in each slot by symmetry.
+
+For the four-factor table a decomposition with $r\le5$ would have $2r\ge9$ by contracting the first slot at its three nonzero arguments. Thus $r=5$. No nonzero functional can appear more than twice there, since killing it must leave at least three terms. The multiplicities are $2,2,1$. Choose the two nonzero first-slot arguments killing the respective doubled functionals. The resulting length-three trilinear decompositions share the product from the singleton. In each of its remaining three factors take the nonzero kernel vector. These three arguments kill the shared product. The two other products in either decomposition each evaluate to one, so their sum vanishes. This gives two distinct nonzero kernel vectors for the same nonzero functional $u\mapsto\operatorname{Tr}(uxyz)$, an impossibility. The four-factor cost is at least six.
+
+Reduction modulo two gives the same lower bounds over the indicated rings. The explicit trace constructions give matching upper bounds. Therefore the separately charged minimum is $3D-2-6(g-1)$. At one copy the computation is $1+4\cdot3+9\cdot6=67$. The independent integer check multiplies both sides of \eqref{Vapp:descend} by $3^6$ and compares $6{,}561$ coefficients against the quotient counts. Every support entry has scaled value $27$, with all other values zero.
+
+\subsection{A test for improvements}
+
+A smaller four-site factorization can be tested without choosing a preferred orbit basis. Over $\F_2$ a proposed list of $r$ product terms needs four binary matrices of shape $9$ by $r$. For each of the $9^4$ tuples multiply the four entries in a common column, sum over columns modulo two, then compare with the indicator in \eqref{Vapp:vertexsupport}. The unit $3^{-3}$ reduces to one. A mismatch supplies a specific failed experiment. A successful binary list does not by itself give a lift through the next arithmetic precision.
+
+For example, let $A_i$ be binary factor matrices passing this test and choose integer representatives with entries zero and one. Seek $A_i+2B_i$ modulo four. Writing $\mathcal P$ for the product-sum map and $S$ for the target in these coordinates, the lifting equation is
+\begin{equation}
+ \sum_{i=0}^3
+ \mathcal P(A_0,\ldots,A_{i-1},B_i,A_{i+1},\ldots,A_3)
+ \equiv (S-\mathcal P(A_0,A_1,A_2,A_3))/2
+ \pmod 2 .
+\end{equation}
+The division on the right takes place on a difference already known to be even. The equation is linear in all entries of the $B_i$ since two corrections carry a factor four. It is necessary and sufficient for this chosen factorization to lift with the same product positions. A failed linear system rules out that particular lift. Determining the unrestricted rank would require controlling all candidate lists of a given length.
+
+\section{Connected enumeration and high perturbative orders}\label{Vapp:counts}
+
+This appendix computes the same formal coefficients in two ways. The first starts with a colored graph and solves its strand equations. The second takes moments of a polynomial in independent complex random variables and removes the vacuum by series division. Equality of all coefficients in an auxiliary variable checks the distribution of weights within each order. The occupation calculation also gives a real large-order limit for the separately normalized operators. We conclude with a finite-dimensional regularization and determine the scale at which its behavior changes.
+
+\subsection{A rooted representation of marked contractions}
+
+At positive order $n$ there are $n$ vertices of each orientation. Each external mark has color zero. A direct mark-to-mark contraction leaves all internal vertices in the vacuum, so exclude it from a connected type. Give the positive and negative vertices at the external marks the index zero. Give indices $1,\ldots,n-1$ to the other positive vertices. On the negative side assign each remaining vertex the index of its color-zero partner. Joining the external marks provisionally then makes the color-zero matching the identity.
+
+For each $i=1,2,3$ write $\sigma_i$ for the permutation taking a negative index to its positive color-$i$ partner. Put $\sigma_0=\mathrm{id}$. The undirected graph with the provisional matching is connected precisely when the group generated by the three permutations acts transitively. In one direction a step from positive index $u$ along color zero and back along color $i$ sends $u$ to $\sigma_i(u)$. In the other direction any walk alternates between the two orientations and is a sequence of permutations and inverses. Removing the provisional edge leaves its endpoints connected by the rest of the two-color cycle with colors zero and one, including the case of two parallel edges. The transitivity test therefore applies to the actual marked graph.
+
+A residual simultaneous relabeling $\tau$ fixing zero takes the triple to $(\tau\sigma_i\tau^{-1})_{i=1}^3$. Its stabilizer is trivial. Commuting with all generators and fixing zero forces every point in the orbit of zero to be fixed. Thus one may retain just the lexicographically first representative under simultaneous relabeling, or count every transitive triple and divide by $(n-1)!$. The division must be performed in characteristic zero or on exact integer multiplicities. This representation does not identify graphs under permutations of the physical colors.
+
+\begin{plate}
+\begin{tikzpicture}[x=1.17cm,y=.85cm]
+\foreach \k in {0,1}{
+ \pgfmathsetmacro{\yp}{2.9-3.3*\k}
+ \node[pointnode] (h\k) at (0,\yp) {};
+ \node[port,inner sep=0pt,minimum size=5pt] (b\k) at (6,\yp) {};
+ \node[above=4pt] at (h\k) {$+_{\k}$};
+ \node[above=4pt] at (b\k) {$-_{\k}$};
+ \draw (h\k) to[bend left=16] node[pos=.5,above] {$2$} (b\k);
+ \draw (h\k) to[bend right=16] node[pos=.5,below] {$3$} (b\k);
+}
+\draw (h0)--node[pos=.26,below]{$1$}(b1);
+\draw (h1)--node[pos=.26,above]{$1$}(b0);
+\draw[densely dashed] (h0)--node[pos=.5,above]{$0$}(b0);
+\draw[thick] (h1)--node[pos=.5,below]{$0$}(b1);
+\draw[thick](-1.45,2.9)node[left]{$x$}--node[above]{$0$}(h0);
+\draw[thick](b0)--node[above]{$0$}(7.45,2.9)node[right]{$y$};
+\end{tikzpicture}
+\legend{A single swap at order two. The dashed edge is used temporarily to count cycles. Restoring the marks cuts each of the three cycles through it into an open path.}
+\end{plate}
+
+\subsection{Cycle construction of the linear system}
+
+For colors $i<j$ choose a positive index $u$. Follow color $i$ to the negative vertex $\sigma_i^{-1}(u)$ and return along color $j$. The next positive index is $(\sigma_j\sigma_i^{-1})(u)$. Each cycle of this permutation defines one provisional face. Use a variable $x_{ij,o}\in\F_3$ for each cycle $o$, with a plus sign in slot $j$ of color $i$ and a minus sign in slot $i$ of color $j$. Denote the cycle through $u$ by $o_{ij}(u)$.
+
+At every positive index $u$ and color $i$ impose
+\begin{equation}
+ \sum_{j>i}x_{ij,o_{ij}(u)}-
+ \sum_{j<i}x_{ji,o_{ji}(u)}=0 .
+ \label{Vapp:inc}
+\end{equation}
+All signs here are in $\F_3$. The same equations at the negative vertices hold because a propagator matches a complete row. At the negative end of the $i$ line from $u$, its $j$ partner comes from the next point of the same $ij$ cycle. This ensures precisely the required antisymmetry. Conversely any assignment of admissible rows has constant signed label around each cycle and yields this system. Thus no consistency test has been dropped.
+
+Fix $x_{0j,o_{0j}(0)}=k_j$ for $j=1,2,3$. The three fixed faces are the ones cut by the mark. Write $f$ for the number of other faces and $r$ for the rank of \eqref{Vapp:inc} on those remaining columns. A constant assignment of the rows in \eqref{Vapp:Qrows} extends every admissible $k$. The affine space $\mathcal A_{\Gamma,k}$ therefore has dimension $b=f-r$. This derivation of the exponent $b$ explains why counting faces alone can give an incorrect multiplicity. It also specifies the field for the incidence rank, a choice to be kept distinct from a real power-counting rank in other models \cite{GR03}.
+
+Let $j(x)$ sum the cycle lengths in positive vertices over all nonzero face labels of $x$. A provisional cycle of length $\ell$ in positive vertices traverses $2\ell$ propagators. Restoring a cut replaces one line with two external lines, increasing by one the length of each cut cycle. Thus
+\begin{align}
+ F_{\Gamma,k}(T)&=\sum_{x\in\mathcal A_{\Gamma,k}}T^{j(x)},
+ &F_{\Gamma,k}(1)&=3^b,\\
+ \lambda_{\Gamma}(k)&=z^{s(k)}F_{\Gamma,k}(z^2),
+ &s(k)&=\#\{i:k_i\ne0\}.
+\end{align}
+Here $z=1/7$ for the arithmetic tests. With $T=z^2$ formal, $F_{\Gamma,k}$ is a polynomial with nonnegative integer coefficients. Summing over marked types gives $F_{n,k}$. For $n=0$ use $F_{0,k}=1$.
+
+\subsection{Low orders and a fully resolved sample}
+
+At $n=1$ the three faces without color zero have variables $c$, $k_1-c$ and $k_2+c$. Enumerating $c$ gives
+\begin{equation}
+ F_{1,000}=1+2T^3,\quad
+ F_{1,012}=T^3+T^4+T^5,\quad
+ F_{1,111}=3T^5 .
+ \label{Vapp:first}
+\end{equation}
+The powers in the middle polynomial arise because one, two or three of the three internal face labels can be nonzero for $012$. For $111$ exactly two are nonzero at each value of $c$. The distinction survives even after summing the assignments within one graph.
+
+At $n=2$ let a bit indicate whether each of $\sigma_1,\sigma_2,\sigma_3$ is a swap. The all-zero word fails transitivity. For one swap, three of the six pair permutations are transpositions, leaving nine provisional cycles. For two swaps, four are transpositions, leaving eight. For three swaps, three are transpositions again. The table gives the complete calculation for the three mode representatives. Here $\langle a_1,\ldots,a_s\rangle$ denotes $\sum_{i=1}^s T^{a_i}$, so repeated exponents count multiplicities.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrlll@{}}
+\toprule
+Swaps & $f$ & $b$ & $000$ & $012$ & $111$\\
+\midrule
+$001,010$ &6&2& $A$ & $\langle6,7,7,8,8,9,10,10,10\rangle$ & $B$\\
+$100$ &6&2& $A$ & $\langle3,6,6,7,8,8,9,9,10\rangle$ & $B$\\
+$011,101,110$ &5&1& $\langle0,6,6\rangle$ & $\langle6,8,10\rangle$ & $3T^{10}$\\
+$111$ &6&2& $C$ & $\langle6,7,7,8,8,8,9,9,10\rangle$ & $9T^{10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The abbreviations in this table are local polynomials
+\begin{align}
+ A&=1+2(T^3+T^6+T^7+T^8),\\
+ B&=2T^8+2T^9+5T^{10},\qquad C=1+4T^3+4T^6.
+\end{align}
+For the single-swap graph with word $100$ the mark at positive index zero fixes $a_0=k_1$ and $b_0=k_2$. Equality of the two rows at the relevant negative vertices requires $a_1=a_0$ and $c_1=c_0$, leaving $b_1,c_0$ free. Evaluating
+\begin{equation}
+ j=\frac12\sum_{i=0}^1\sum_{\ell=0}^3s(Q_\ell(a_i,b_i,c_i))
+\end{equation}
+on the nine pairs gives the second row. The counts of coefficients in the table refer to one graph per listed word. At $T=1$ their total is $4\cdot9+3\cdot3=45$ per boundary label.
+
+\subsection{The incidence-rank distribution}
+
+For $n\le4$ the rooted enumeration gives the following counts of graph types indexed by $f$ and $b$. Entries count types before weighting by the number of assignments.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $f$ & $b=1$ & $b=2$ & $b=3$ & $b=4$ & All\\
+\midrule
+1&3&1&0&0&0&1\\
+2&5&3&0&0&0&3\\
+2&6&0&4&0&0&4\\
+\midrule
+3&5&6&0&0&0&6\\
+3&6&12&0&0&0&12\\
+3&7&21&0&0&0&21\\
+3&8&0&36&0&0&36\\
+3&9&0&0&22&0&22\\
+\midrule
+4&5&27&0&0&0&27\\
+4&6&80&0&0&0&80\\
+4&7&222&0&0&0&222\\
+4&8&312&108&0&0&420\\
+4&9&228&228&0&0&456\\
+4&10&0&432&0&0&432\\
+4&11&0&0&366&0&366\\
+4&12&0&0&0&140&140\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At order four, keeping just $f=9$ leaves an equal number of types with three and nine assignments per boundary. A model assigning the same count to each type from its number of faces would fail on at least one of the two sets even though their face counts coincide. Their average multiplicity would be six. That even value is also unsuitable for the per-graph odd-unit argument.
+
+The unrestricted type counts at successive positive orders are $1,7,97,2143$. These follow separately by setting the graph weight to one in the marked-component recurrence. At order four the row sums by $b$ are $869,768,366,140$. Multiplying by $3^b$ gives $30{,}741$ assignments. This agrees with $F_{4,k}(1)$ for each label. The two tests address different possible errors. An incorrect quotient by label permutations changes the first test. An incorrect rank in \eqref{Vapp:inc} can preserve that test and change the second one.
+
+\subsection{Gaussian occupation vectors}
+
+To avoid a graph-dependent check of the same incidence equations, start from independent scalar Gaussian variables at each color and allowed momentum. Write $\xi_{i,k}$ for these coefficients in the counting-orthonormal basis. The variance is $z^{s(k)}$. For a centered circular variable with variance $\sigma>0$, integrating its density $(\pi\sigma)^{-1}\exp(-|w|^2/\sigma)$ gives
+\begin{equation}
+ \E[\xi^a\bar\xi^b]=\one_{a=b}\,a!\,\sigma^a .
+\end{equation}
+Angular integration kills unequal degrees and the substitution $r^2/\sigma=t$ gives the factorial when the degrees agree.
+
+Each holomorphic interaction is the sum of 27 monomials indexed by the flow table, with one variable of each color. This follows directly from the six character sums and the counting-orthonormal basis. The choice of orbit coordinates in \eqref{Vapp:vertexsupport} would require compensating normalization factors here. In the orthonormal basis the coefficient of each admissible monomial is one.
+
+Let $\alpha(f)$ be its vector of exponents on the 36 variables. In the $n$th power write $c_n(a)$ for the number of ordered sequences of flows giving total exponent vector $a$. Then
+\begin{align}
+ c_0(0)&=1,\qquad c_0(a)=0\quad(a\ne0),\\
+ c_{n+1}(a)&=\sum_f c_n(a-\alpha(f)).
+\end{align}
+Use zero for negative indices. Equivalently, for each multiset of $n$ flows of individual multiplicities $u_f$ add $n!/\prod_f u_f!$ to $c_n(\sum_f u_f\alpha(f))$. Different multisets giving the same exponent vector must be combined before squaring. The integral pairs holomorphic and conjugate occupations by equality of the total exponent vector. It does not require the same ordering of monomials.
+
+Put $e(a)=\frac12\sum_{i,k}a_{i,k}s(k)$, an integer by the two appearances of each active edge. Write $W_n$ for the vacuum polynomial and $N_{n,k}$ for the numerator with the bare external eigenvalue $z^{s(k)}$ removed. The Gaussian calculation gives
+\begin{align}
+ w_n(a)&=\frac{c_n(a)^2}{(n!)^2}\prod_{i,k}a_{i,k}!,\\
+ W_n(T)&=\sum_a w_n(a)T^{e(a)},\\
+ N_{n,k}(T)&=\sum_a (1+a_{0,k})w_n(a)T^{e(a)}.
+ \label{Vapp:occ}
+\end{align}
+In the last line the mark raises the factorial of one selected variable by one index. A mixed mark with distinct momenta would require different holomorphic and conjugate color-zero occupation totals. The matching occupations of the other colors already fix the three sums of momentum slots on color zero by the shared-edge constraints. A single off-diagonal mark would violate at least one sum.
+
+Since $W_0=1$, the formal quotient has the recurrence
+\begin{equation}
+ F_{n,k}=N_{n,k}-\sum_{j=0}^{n-1}F_{j,k}W_{n-j}.
+ \label{Vapp:remove}
+\end{equation}
+The construction of $F$ by connected graphs explains why the answer has nonnegative integer coefficients despite rational arithmetic and subtraction in this second formula.
+
+At $n=1$ the four edge-weight counts of the flow table give $W_1=1+8T^3+6T^4+12T^5$. For the mark at zero add just the three terms with zero frequency at color zero to obtain $N_{1,000}=W_1+1+2T^3$. Removing $W_1$ gives \eqref{Vapp:first}. At $n=2$, even the repeated zero monomial has a useful normalization check. Its exponent at each of four zero slots is two. Its contribution to $W_2$ is $(2!)^4/(2!)^2=4$, and to $N_{2,000}$ it is $12$. Subtraction of $W_2$ and $F_{1,000}W_1$ leaves constant coefficient $12-4-1=7$. At any order the constant coefficient at zero counts all connected types, since there is one all-zero assignment on each graph.
+
+\subsection{Coefficient comparison through order four}
+
+The two procedures give the following table. The index is the exponent of $T$, with the external factor still removed. All larger coefficients vanish. The table distinguishes agreeing polynomials from an accidental agreement at $T=1$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Order three} & \multicolumn{3}{c}{Order four}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$j$ & $000$ & $012$ & $111$ & $000$ & $012$ & $111$\\
+\midrule
+ 0 &97&0&0&2143&0&0\\
+ 1 &0&0&0&0&0&0\\
+ 2 &0&0&0&0&0&0\\
+ 3 &126&7&0&2522&97&0\\
+ 4 &0&0&0&0&0&0\\
+ 5 &0&0&0&0&0&0\\
+ 6 &132&22&0&2340&234&0\\
+ 7 &30&7&0&378&49&0\\
+ 8 &30&5&6&378&35&42\\
+ 9 &236&118&0&2380&510&0\\
+10 &114&95&0&954&265&0\\
+11 &150&156&51&1086&276&141\\
+12 &48&169&48&5560&2732&48\\
+13 &72&159&189&2934&1943&144\\
+14 &0&100&150&3654&3003&756\\
+15 &0&197&591&2012&3014&672\\
+16 &0&0&0&2244&4829&2244\\
+17 &0&0&0&834&2985&2292\\
+18 &0&0&0&1322&3546&5529\\
+19 &0&0&0&0&2330&4194\\
+20 &0&0&0&0&4893&14679\\
+\midrule
+Total &1035&1035&1035&30741&30741&30741\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest possible $j$ is at most $5n$ since each vertex has at most five active edges in the ternary one-copy flow table. The bound is attained by the last two columns at order four. At this order the Gaussian route has $27{,}405$ distinct nonzero occupation counts $c_4(a)$, compared with $27^4=531{,}441$ ordered choices. The graph route has $2{,}143$ distinct rooted types. Agreement can be checked by multiplying the Gaussian expressions by the common denominators before comparing coefficients.
+
+For the two nonconstant sectors the normalized precision relative to the bare operator is the smaller valuation of $F_{n,k}(1/49)/F_{n,000}(1/49)-1$. The bare powers of seven are units here. The separate precisions are $(5,4),(9,7),(5,4),(5,4)$ at the first four positive orders. The exceptional value at order two illustrates why the lower bound of four needs to be stated as a lower bound. These finite comparisons alone give no criterion for identifying every order with extra precision.
+\subsection{A large-order estimate in the ordinary norm}
+
+The finite coefficient check can be extended analytically in a different direction. Hold $z$ fixed with $0<z<1$. Let $C_z$ have the same gauge projection as $C$ and eigenvalue $z^{s(k)}$ on each allowed momentum. The eigenvalue on the constant mode is one. All other eigenvalues on the invariant space are strictly less than one. This strict inequality will be used to suppress a tail of the occupation sum. None of the real estimates below is uniform as $z$ approaches one.
+
+\begin{proposition}[Large-order estimate, written candidate]\label{Vapp:asymptotic}
+Use the full connected ensemble with both external propagators. Let $d_n=F_{n,000}(z^2)$ and let $B_n$ denote the connected matrix divided by $d_n$. Write $\beta_n(k)$ for its eigenvalue on mode $k$. As $n\to\infty$,
+\begin{align}
+ \frac{d_n}{(n+1)(n!)^2}
+ &=1+\frac{8z^6-1}{n}+O_z(n^{-2}),\\
+ \beta_n(012)&=\frac{z^8}{n^2}+O_z(n^{-3}),\\
+ \beta_n(111)&=O_z(n^{-4}).
+\end{align}
+In particular $B_n$ converges to the orthogonal projector on the constant vector in the ordinary operator norm, with difference of norm asymptotic to $z^8/n^2$.
+\end{proposition}
+
+This is a written derivation for independent review. The finite coefficient comparison does not establish its asymptotic claims. The argument has four steps. We bound a vacuum moment, suppress large nonzero occupations uniformly in $n$, isolate the first surviving terms, and control the subtraction of the vacuum including the two endpoints of the convolution.
+
+\subsubsection{An envelope for vacuum moments}
+
+Let $x_i$ be arbitrary arrays at the four colors with the counting Euclidean norms. The multilinear tetrahedral sum satisfies
+\begin{equation}
+ |V(x_0,x_1,x_2,x_3)|\le\prod_{i=0}^3\|x_i\|_2 .
+ \label{Vapp:tetnorm}
+\end{equation}
+To verify this, reshape the two arrays at $0,1$ into matrices with one index for their common edge and one for their respective two crossing edges. Summing the common index gives a matrix $X$ on two pairs of crossing labels. For each pair of row indices, scalar Cauchy--Schwarz bounds the squared entry by the product of the two squared row norms. Summing gives $\|X\|_F^2\le\|x_0\|_2^2\|x_1\|_2^2$. The same argument at $2,3$ gives $Y$. Reorder the four crossing indices and apply Cauchy--Schwarz to the final scalar pairing. Complex conjugation is unnecessary in the pairing because absolute values were taken in the norm bounds. Equality is attained when all four fields are supported on their unit constant Fourier vectors.
+
+For a single color write $L=\sum_k |\xi_k|^2$ in the orthonormal Fourier basis. The unit mode and the other modes have independent squared moduli. Expanding by occupations and integrating yields
+\begin{align}
+ \frac{\E L^n}{n!}
+ &=\sum_{\substack{m_k\ge0,\ k\ne0\\\sum_{k\ne0}m_k\le n}}
+     \prod_{k\ne0}z^{s(k)m_k}\\
+ &\le C(z)=(1-z^2)^{-6}(1-z^3)^{-2}.
+\end{align}
+There is no multinomial coefficient left because the factorials from the moments cancel it. The omitted zero-mode occupation is the remaining degree. By independence of the four colors and \eqref{Vapp:tetnorm},
+\begin{equation}
+ 1\le \frac{W_n(z^2)}{(n!)^2}
+  =\frac{\E|V|^{2n}}{(n!)^4}\le C(z)^4 .
+ \label{Vapp:envelope}
+\end{equation}
+The lower bound uses the all-zero term of \eqref{Vapp:occ}. These inequalities already give a factorial envelope for the connected zero mode by positivity and the mark bound $1+a_{0,000}\le n+1$.
+
+\subsubsection{Suppressing the tail}
+
+For each occupation $a$ put $r_i=\sum_{k\ne0}a_{i,k}$ and $R=\sum_i r_i$. Here $R$ counts nonconstant color occurrences, with multiplicity. Write
+\begin{equation}
+ U_n(a)=\frac{w_n(a)z^{2e(a)}}{(n!)^2}.
+\end{equation}
+These are positive terms. Since each nonzero $k$ has $s(k)\ge2$, we have $e(a)\ge R$. Choose any $z'$ strictly between $z$ and one. Applying \eqref{Vapp:envelope} at $z'$ gives
+\begin{equation}
+ \sum_{R>L} U_n(a)\le
+ (z/z')^{2L}\,C(z')^4.
+\end{equation}
+In every sum over $R$ the underlying index is the occupation vector. If the terms have an additional factor $a_{0,k}$ the right hand side may be multiplied by $n$. Choose $L=\lceil A\log n\rceil$ with $A>3/\log(z'/z)$ using natural logarithms. Then the latter bound is $O_z(n^{-5})$ with a fixed choice of $z'$ depending on $z$. Only occupations with $R\le L$ remain.
+
+We need a bound for this intermediate range that does not treat $L$ as constant. Every nonzero flow consumes at least three nonconstant color occurrences. In any ordered list giving $a$, at most $\lfloor R/3\rfloor$ factors can therefore be nonzero flows. We obtain
+\begin{equation}
+ c_n(a)\le \sum_{j=0}^{\lfloor R/3\rfloor}\binom nj26^j
+ \le (R+1)(26n)^{\lfloor R/3\rfloor}.
+\end{equation}
+This estimate permits different numbers of nonzero factors to lead to the same occupation vector. It bounds their sum before squaring. For $R\le L\le n/2$ the factorial ratio satisfies
+\begin{equation}
+ \frac{\prod_{i,k}a_{i,k}!}{(n!)^4}
+ =\prod_i\frac{(n-r_i)!}{n!}\prod_{i,k\ne0}a_{i,k}!
+ \le (2/n)^R R!.
+\end{equation}
+There are at most $32^R$ choices for the nonconstant multiplicities, by assigning $R$ labeled occurrences to the 32 slots and forgetting the order. The constant multiplicities then follow from the fixed degree $n$ at each color. Combining the bounds yields, for an absolute constant $K$ large enough,
+\begin{equation}
+ \sum_{a:\,\sum r_i=R}(1+R)U_n(a)
+ \le (R+1)^3 K^R R!\,n^{2\lfloor R/3\rfloor-R}.
+ \label{Vapp:Rtail}
+\end{equation}
+In particular the terms $R=7,8,9$ are $O_z(n^{-3})$ in total. For $10\le R\le L$, use $R!\le R^R$, $(R+1)^3\le8^R$ and $2\lfloor R/3\rfloor-R\le-R/3$. The sum is bounded by the geometric tail with ratio $8KL n^{-1/3}$ starting at power ten. This is $O_z((\log n)^{10}n^{-10/3})=O_z(n^{-3})$. For $k\ne0$, $a_{0,k}\le R$. For $k=0$ the normalized mark $(1+a_{0,000})/(n+1)$ is at most one. Both cases are covered. The finite set of $n$ too small for $L\le n/2$ is irrelevant for these asymptotic estimates.
+
+\subsubsection{The small occupations}
+
+For $R=0$ all mass is in the zero mode, and $U_n(a)=1$. Neither $R=1$ nor $R=2$ occurs. At $R=3$ a single triangular flow appears in one of $n$ positions. For each of the eight possibilities $c_n(a)=n$ and the three affected colors each contribute a factorial ratio $1/n$. Its weight $U_n(a)$ is $z^6/n$. At $R=4$ a single four-site flow gives weight $z^{2j}/n^2$, where $j$ is its edge weight in the one-copy table. There is no $R=5$ term. At $R=6$ there are two triangular flows. All these terms together are $O_z(n^{-2})$ by \eqref{Vapp:Rtail}.
+
+Write $w_n=W_n/(n!)^2$ and $p_{n,k}=N_{n,k}/(n!)^2$ for scalar quantities evaluated at $z^2$. The symbol $w_n$ without an occupation argument now refers to the whole scaled vacuum sum. The preceding calculation gives
+\begin{align}
+ w_n &= 1+8z^6/n+O_z(n^{-2}),\\
+ p_{n,000}/(n+1)&=1+8z^6/n+O_z(n^{-2}).
+\end{align}
+For the second formula the normalized mark at each triangle differs from one by at most $1/(n+1)$. For a nonzero mode subtract the unmarked value. The mark left in the difference is exactly $a_{0,k}$. Among triangular flows precisely one gives row $012$ at site zero. None gives $111$. Among the four-site flows three give $111$, all of edge weight five. A pair of triangular flows cannot generate a slot with label $111$ because occupations count occurrences of a single row, without summing their labels. Therefore
+\begin{align}
+ p_{n,012}-w_n&=z^6/n+O_z(n^{-2}),\\
+ p_{n,111}-w_n&=3z^{10}/n^2+O_z(n^{-3}).
+ \label{Vapp:cancel111}
+\end{align}
+
+\subsubsection{Subtraction at both endpoints}
+
+Divide \eqref{Vapp:remove} by $(n!)^2$ and put $f_{n,k}=F_{n,k}(z^2)/(n!)^2$. For $n>0$ we have
+\begin{equation}
+ f_{n,k}=p_{n,k}-w_n-
+ \sum_{j=1}^{n-1}\binom nj^{-2}f_{j,k}w_{n-j}.
+ \label{Vapp:normalconv}
+\end{equation}
+All quantities in the sum are nonnegative by the graph expansion. For later use,
+\begin{equation}
+ \sum_{j=1}^{n-1}\binom nj^{-2}=O(n^{-2}),\qquad
+ \sum_{j=2}^{n-2}\binom nj^{-2}=O(n^{-3}).
+\end{equation}
+For the second estimate there are at most $n$ terms and the minimum denominator before squaring is $\binom n2$. The first adds the two endpoints of size $1/n^2$.
+
+At the zero mode $f_{j,000}\le p_{j,000}\le(j+1)C(z)^4$. After division by $n+1$ the sum in \eqref{Vapp:normalconv} contributes $O_z(n^{-2})$. The term $-w_n/(n+1)$ contributes $-1/n+O_z(n^{-2})$. This proves the formula for $d_n$.
+
+At $012$ and $111$, positivity and \eqref{Vapp:normalconv} imply $f_{n,k}\le p_{n,k}-w_n$. Thus $f_{n,012}=O_z(1/n)$ and $f_{n,111}=O_z(1/n^2)$. Using these uniform bounds in the convolution shows $f_{n,012}=z^6/n+O_z(n^{-2})$. At $111$ the endpoint $j=1$ is
+\begin{equation}
+ \frac{f_{1,111}w_{n-1}}{n^2}
+ =3z^{10}/n^2+O_z(n^{-3})
+\end{equation}
+by \eqref{Vapp:first}. It cancels the leading term in \eqref{Vapp:cancel111}. The endpoint $j=n-1$ is $O_z(n^{-4})$ and the interior is $O_z(n^{-3})$. Thus $f_{n,111}=O_z(n^{-3})$.
+
+Finally $\beta_n(k)=z^{s(k)}f_{n,k}/f_{n,000}$. The zero-mode denominator is $n+O_z(1)$, and the two nonconstant formulas follow. Permutation symmetry of the full sum and simultaneous sign reversal exhaust the other modes. On the orthogonal complement of the invariant subspace both $B_n$ and the constant projector vanish. The asserted operator estimate follows by diagonalizing in the orthonormal character basis. This completes the derivation of Proposition~\ref{Vapp:asymptotic}.
+
+\subsection{Two different large-order observations}
+
+The factorial estimate gives
+\begin{equation}
+ \lim_{n\to\infty}\left(\frac{d_n}{(n!)^2}\right)^{1/n}=1 .
+\end{equation}
+In particular the growth of the zero mode is sufficiently fast to prevent ordinary convergence of its power series at any nonzero argument. Dividing each coefficient by $d_n$ is a different prescription. At $z=1/7$, $B_n$ approaches the constant projector in ordinary norm while retaining the action of $C$ modulo sixteen. The $012$ mode illustrates how these facts coexist. Its eigenvalue is positive and asymptotically proportional to $1/n^2$ in absolute value. As a rational number it has odd numerator and odd denominator after reduction for every $n$, since it agrees with $7^{-2}$ modulo sixteen. Its two-adic distance from zero therefore stays one.
+
+This conclusion concerns order as a combinatorial parameter. No graph metric or sequence of spacetime units entered the estimate. In particular $n$ should not be regarded as a measured time coordinate. The argument fails at $z=1$ where the other eight modes are as large as the constant one. A joint limit with $z\uparrow1$ would require an estimate controlling the constants in \eqref{Vapp:envelope} and the choice of $L$.
+
+\subsection{A positive cutoff along a conjugate coupling ray}
+
+We now examine whether the divergent formal series can still serve as an expansion for an explicitly defined positive family. Fix a phase $\theta$, take $u=\epsilon e^{i\theta}$, $v=\epsilon e^{-i\theta}$, $\epsilon>0$, and define
+\begin{equation}
+ R^2=\sum_i\|\phi_i\|_2^2,\qquad
+ H_\theta=2\operatorname{Re}(e^{i\theta}V),\qquad
+ D_\epsilon=\{R\le \rho/\sqrt\epsilon\}.
+\end{equation}
+Here $R$ is a field radius, unrelated to the occupation index in the preceding proof. Write $\gamma$ for the free Gaussian law on the invariant subspace and let
+\begin{equation}
+ \mathcal G_{\epsilon,\rho}(O)
+ =\frac{\int_{D_\epsilon}O\,e^{\epsilon H_\theta}\,\dd\gamma}
+        {\int_{D_\epsilon}e^{\epsilon H_\theta}\,\dd\gamma}
+\end{equation}
+for any polynomial observable $O$. The denominator is finite and positive for each $\epsilon>0$ and fixed $\rho>0$. This cutoff also preserves the color phase balance in the individual polynomial moments.
+
+\begin{proposition}[Cutoff regimes]\label{Vapp:regimes}
+For $0<\rho<\sqrt8$, the marked observable $O=\phi_0(y)\overline{\phi_0(x)}$ satisfies, at every fixed $N$,
+\begin{equation}
+ \mathcal G_{\epsilon,\rho}(O)=
+ \sum_{n=0}^N \epsilon^{2n} A_n[y,x]+O_{N,\rho,z}(\epsilon^{2N+2})
+ \qquad(\epsilon\downarrow0).
+\end{equation}
+For $\rho>\sqrt8$, the denominator grows at least exponentially in $1/\epsilon$, and the normalized probability of every fixed bounded ball goes to zero.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal Q(\phi)$ be the free quadratic exponent in the Gaussian density. All variances are at most one, so $\mathcal Q\ge R^2$. By \eqref{Vapp:tetnorm} and the arithmetic--geometric mean inequality,
+\begin{equation}
+ |H_\theta|\le 2\prod_i\|\phi_i\|_2\le R^4/8.
+\end{equation}
+The bound is sharp when the four fields are constant, of equal norm, and their phases make $e^{i\theta}V$ positive. On this ray $\mathcal Q=R^2$ as well. If $\rho<\sqrt8$, then on $D_\epsilon$
+\begin{equation}
+ -\mathcal Q+\epsilon |H_\theta|
+ \le -(1-\rho^2/8)R^2 .
+\end{equation}
+Taylor expansion of the scalar exponential through degree $2N+1$ has absolute remainder at most $\epsilon^{2N+2}|H_\theta|^{2N+2}e^{\epsilon|H_\theta|}/(2N+2)!$. Multiplying by the observable and the Gaussian density gives an integrable polynomial times the last Gaussian bound, with a constant independent of $\epsilon$. This proves the stated order of remainder in numerator and denominator.
+
+For each retained polynomial moment the integral outside $D_\epsilon$ is bounded by a constant times $\exp[-\rho^2/(2\epsilon)]$. Absorb half the Gaussian exponent into the polynomial integral and bound the remaining exponential on the complement. The whole-space moments thus give the coefficients through any fixed order. Independent color rotations eliminate unequal degrees of $V$ and $\bar V$. At degree $2n$ the binomial multiplicity divided by $(2n)!$ is $1/(n!)^2$. Formal division agrees with finite asymptotic division because the denominator starts at one. This proves the first assertion.
+
+If $\rho>\sqrt8$, choose a radius $s$ strictly between $\sqrt8$ and $\rho$ on the maximizing ray and change variables to $\psi=\sqrt\epsilon\,\phi$. The exponent is
+\begin{equation}
+ \epsilon^{-1}[-\mathcal Q(\psi)+H_\theta(\psi)] .
+\end{equation}
+At the chosen point the bracket is $-s^2+s^4/8>0$. On an open ball strictly inside the rescaled cutoff it is at least some $c>0$. The change of variables has Jacobian $\epsilon^{-36}$ from the 36 complex coordinates, so the denominator is at least a positive constant times $\epsilon^{-36}e^{c/\epsilon}$. On any fixed bounded ball of the original variables the weight is bounded as $\epsilon\downarrow0$, proving escape of the mass.
+\end{proof}
+
+The strict inequalities leave the critical radius open in this argument. The first regime supplies many positive families with the same perturbative coefficients. For two distinct small radii, at any fixed $\epsilon$ their supports differ on a set of positive volume. Their polynomial observables agree to every asymptotic order but need not agree exactly. This is a choice of regularization in finite dimension. It gives no uniqueness of analytic continuation, no summation theorem and no interacting measure at fixed nonzero coupling with the wall removed. At fixed coupling the cone of positive quartic growth remains.
+
+\subsection{The critical wall and the scaled two-point function}
+
+At $\rho=\sqrt8$ the strict Gaussian majorant fails just at the edge of the ball. The following argument uses the phases of the four constant fields to determine what happens there. It concerns the particular radial wall in the Euclidean norm of all four fields. Altering the norm could change the critical value.
+
+Let $u_i$ be the complex coefficient of the unit constant vector in field $i$ and $\eta_i$ its remaining eight complex Fourier coordinates. In rescaled variables $\psi=\sqrt{\epsilon}\,\phi$, put
+\begin{equation}
+ F_\theta(\psi)=-\mathcal Q(\psi)+H_\theta(\psi),\qquad
+ g(r)=-r^2+r^4/8,\qquad r=\|\psi\| .
+\end{equation}
+Then $F_\theta(\psi)\le g(r)$, with equality for $r>0$ precisely when
+\begin{equation}
+ \eta_i=0,\quad |u_i|=r/2\quad(0\le i\le3),\qquad
+ \theta+\sum_i\arg u_i\equiv0\pmod{2\pi}.
+ \label{Vapp:maxfamily}
+\end{equation}
+Indeed equality in $\mathcal Q\ge r^2$ requires every field to be constant since $z<1$. For constant fields the interaction is $u_0u_1u_2u_3$ and equality in the norm and phase bounds is exactly \eqref{Vapp:maxfamily}. In particular at each fixed positive radius the maximizers form a three-dimensional torus of phases.
+
+\begin{proposition}[Mass at the wall, written candidate]\label{Vapp:wall}
+For $\rho\ge\sqrt8$ the distribution of $\psi$ under the normalized cutoff law concentrates on the set \eqref{Vapp:maxfamily} with $r=\rho$. In particular, in the raw label coordinates of color zero,
+\begin{equation}
+ \lim_{\epsilon\downarrow0}
+ \epsilon\,\mathcal G_{\epsilon,\rho}(\phi_0(y)\overline{\phi_0(x)})
+ =\rho^2/108 .
+\end{equation}
+The unscaled marked expectation therefore diverges even at the critical radius.
+\end{proposition}
+\begin{proof}
+On the supercritical branch $g(\rho)>0$. The function $g$ decreases on $(0,2)$ and increases on $(2,\infty)$, so its maximum on the radial interval is attained only at $\rho$. By compactness, outside any open neighborhood of the wall maximizers, $F_\theta$ is at most $g(\rho)-\delta$ for some $\delta>0$. There is a positive-volume set inside the ball with $F_\theta>g(\rho)-\delta/2$. Taking the ratio of the two exponential integral bounds proves concentration.
+
+On the critical branch $g(\rho)=0$ and there is also a maximizer at the origin. We compare the volume contributions explicitly. For $r\le1$ the bound $F_\theta\le-7r^2/8$ holds. Thus the integral of $\exp(F_\theta/\epsilon)$ there, in rescaled Lebesgue measure on 72 real coordinates, is $O(\epsilon^{36})$. For $1\le r\le\rho$ outside the chosen open neighborhood of the torus, the maximum is strictly negative by compactness. That remaining contribution is exponentially small.
+
+To lower-bound the torus contribution, use polar coordinates in the interval $\rho-\epsilon<r<\rho$. On the unit sphere in the 72 real coordinates, use a local chart around a patch of the maximizing directions. One explicit chart takes the 64 real nonconstant coordinates of the unit direction, the first three constant moduli, three independent phases and the total phase including $\theta$. The final constant modulus is fixed by the unit norm and is positive near the patch. The fourth phase is the total minus $\theta$ and the other three. Restrict the three independent phases to a small fixed box. The chart is smooth with positive volume density bounded below on a compact subpatch. The maximizing directions have all 64 nonconstant coordinates zero, the three moduli equal to $1/2$ and the total phase zero.
+
+Restrict these $64+3+1=68$ remaining chart coordinates to distances at most $\sqrt\epsilon$ from their maximizing values. There is no first-order angular loss, since the angular derivatives vanish at a maximum for each fixed radius. The second derivatives are uniformly bounded on the compact patch. Taylor's formula bounds the decrease from $g(r)$ by $C\epsilon$. Also $g(r)\ge-C'\epsilon$ on the radial shell since $g(\rho)=0$ and $g'$ is bounded there. The integrand is bounded below by a fixed positive number on a set of volume at least
+\begin{equation}
+ c\,\epsilon\,(\sqrt\epsilon)^{68}=c\,\epsilon^{35}.
+\end{equation}
+The fixed angular box for the three free phases is essential in this count. The common Jacobian $\epsilon^{-36}$ of the original rescaling cancels in the probability ratio. The origin contributes at most $O(\epsilon)$ of this torus lower bound. This proves concentration also at the critical radius.
+
+The scaled observable is the continuous bounded function $\psi_0(y)\overline{\psi_0(x)}$ of the rescaled field on the fixed compact ball. On the whole maximizing torus it equals $|u_0|^2/27=\rho^2/108$. Its expectation tends to this common value by concentration.
+\end{proof}
+
+The transition at the wall depends on two independent properties of this example. Homogeneity fixes the radial scale $\epsilon^{-1/2}$, and the simple unit covariance mode in each color restricts the maximizing directions. The second property would fail at $z=1$. A positivity question about a regularization must include the prescription for removing it and which limit of the observables is intended.
+
+\subsection{A convergent transform with an exposed singular term}
+
+There is another quantitative use of the large-order estimate that leaves the ordinary integral untouched. Put $a=8z^6-1$ and divide the formal scalar coefficients by two factorials. Then
+\begin{equation}
+ \mathcal D(w)=\sum_{n\ge0}\frac{d_n}{(n!)^2}w^n,\qquad
+ \frac{d_n}{(n!)^2}=n+1+a+O_z(1/n)\quad(n\ge1).
+\end{equation}
+The radius of this transformed series is exactly one by Proposition~\ref{Vapp:asymptotic}. For $0<w<1$, summing the leading terms and bounding the remainder by a constant times $\sum_{n\ge1} w^n/n$ gives
+\begin{equation}
+ \mathcal D(w)=\frac1{(1-w)^2}+\frac{a}{1-w}
+     +O_z\!\left(1+\log\frac1{1-w}\right)
+     \quad(w\uparrow1).
+\end{equation}
+This is an estimate along the real radius. It does not presume a meromorphic extension across the unit circle.
+
+The two nonconstant sectors have different radial behavior. Define $\mathcal D_k(w)$ by replacing $d_n$ with the unnormalized connected eigenvalue $\lambda_n(k)$. From the proof of Proposition~\ref{Vapp:asymptotic},
+\begin{align}
+ \mathcal D_{012}(w)&=z^8\log\frac1{1-w}+O_z(1),\\
+ \lim_{w\uparrow1}\mathcal D_{111}(w)
+ &=\sum_{n\ge0}\frac{\lambda_n(111)}{(n!)^2}<\infty .
+\end{align}
+For $012$ the remainder is summable because it is $O_z(n^{-2})$. For $111$ the whole transformed tail is $O_z(n^{-3})$. The comparison separates the singular contribution of the zero mode from the response of a modulated detector.
+
+One might try to restore the two factorials with a double Laplace integral. At the level of one monomial the identity is
+\begin{equation}
+ \int_0^\infty\int_0^\infty e^{-x-y}
+       \frac{(txy)^n}{(n!)^2}\,\dd x\,\dd y=t^n.
+\end{equation}
+For $t>0$, however, the region $txy<1$ alone gives an infinite integral of $e^{-x-y}\mathcal D(txy)$. To see this restrict $1\le x\le2$ and let $y$ approach $1/(tx)$ from below. The exponential is bounded below by a positive constant for this fixed $t$, and the leading term is bounded below by a positive multiple of $(1-txy)^{-2}$ sufficiently close to the boundary. Its integral in $y$ diverges. Thus the simple positive-axis reconstruction fails even where the transformed series itself is defined. This obstruction concerns this particular transform and integration path. A proposal with a contour prescription would require a separate analytic continuation and a physical criterion for its choice.
+
+\section{Boundary dilations and operational channel controls}\label{Vapp:channels}
+
+This appendix constructs quantum operations with a fixed classical action. It gives a test of covariance in terms of overlaps in an environment, an explicit count of the environment dimensions, a class of partially dephased models with exact distance formulas and a reference-system test of entanglement. The classical kernel is common to all the examples. The distinction concerns which amplitudes the environment retains and how it is reset. We separate finite-dimensional identities about the proposed operations from the physical question of which operation a field experiment would realize.
+
+\subsection{The nine-dimensional quotient and normalization}
+
+For a single copy write $H=\F_3^2$ and $\mathcal H=\C^H$, and use $\pi(x)=(x_1-x_3,x_2-x_3)$. The complex isometry from the quotient to invariant fields is
+\begin{equation}
+ \mathcal J|h\rangle=\frac1{\sqrt3}\sum_{\pi(x)=h}|x\rangle .
+\end{equation}
+The three terms in any one column have equal coefficients and the column supports are disjoint. It follows directly that $\mathcal J^\dagger\mathcal J=I$ and $\mathcal J\mathcal J^\dagger=P$. With $\widetilde C=\mathcal J^\dagger C\mathcal J$ we have
+\begin{equation}
+ \widetilde C^m=\mathcal J^\dagger C^m\mathcal J,\qquad
+ C^m=\mathcal J\widetilde C^m\mathcal J^\dagger\quad (m\ge1).
+\end{equation}
+These equations use $PC=CP=C$. A zeroth power would give a different identity on the ambient complement.
+
+The quotient kernel is convolution by a law $p$. Its numerator at $a=(a_1,a_2)$ is the sum of three products of the weights $3,2,2$ over shifts of $(a_1,a_2,0)$. At equal entries the products are $27,8,8$. At exactly two equal entries they are $18,12,8$. At distinct entries they are $12,12,12$. Let $p_m=p^{*m}$ be the repeated convolution. Define $U_m=7^{-2m}$ and $V_m=7^{-3m}$. Orthogonality of the nine characters gives the entire law
+\begin{equation}
+ p_m(a)=\frac{1}{9}
+ \begin{cases}
+ 1+6U_m+2V_m,&a=0,\\
+ 1-V_m,&\text{exactly two of }a_1,a_2,0\text{ coincide},\\
+ 1-3U_m+2V_m,&\text{the three entries differ}.
+ \end{cases}
+ \label{Vapp:positions}
+\end{equation}
+Indeed the transforms at $v\in H$ are $7^{-m s(v_1,v_2,-v_1-v_2)}$. The two modes of weight three are opposite. Their character sum is two at $a_1+a_2=0$ and minus one elsewhere. Subtract this and the constant from the full sum to get the contribution of the other six.
+
+For an ordinary check, $p_m(0)$ decreases to $1/9$, whereas all eight other entries increase to $1/9$. For the last class in \eqref{Vapp:positions}, the size of the decrease in $3U_m$ exceeds the size of the decrease in $2V_m$ since $V_m/U_m=7^{-m}$. Thus
+\begin{equation}
+ \sum_{a\in H}|p_m(a)-p(a)|=2[p(0)-p_m(0)].
+\end{equation}
+For arithmetic comparison the three classes can instead be combined by the invertible character transform. The minimum precision of $p_m-p$ is $\nu_2(7^{m-1}-1)$ for $m>1$. In detail the weight-three mode attains this value by the odd factor $x^2+x+1$ at odd $x=7^{m-1}$. The weight-two mode has an additional factor $x+1$. Both comparisons use the same physical labels and the two normalizations agree on the quotient. No reduction of the individual square roots in $\mathcal J$ is required.
+
+\subsection{A class of explicit isometries}
+
+Choose a direct sum of environment spaces $\mathcal E=\bigoplus_{a\in H}\mathcal E_a$, one for each shift. For each input label $x$ choose a unit vector $e_{a,x}$ in $\mathcal E_a$. Distinct shift spaces are orthogonal. Define
+\begin{equation}
+ D|x\rangle=\sum_{a\in H}\sqrt{p(a)}\,|x+a\rangle\otimes e_{a,x}.
+ \label{Vapp:iso}
+\end{equation}
+The inner product of two columns can have contributions only at a common shift $a$. Their system labels agree there precisely when the inputs agree. The sum of the squared norms in one column is one. This proves $D^\dagger D=I$.
+
+Tracing out the environment yields a completely positive trace-preserving map with action on $E_{xy}=|x\rangle\langle y|$ given by
+\begin{equation}
+ \Phi(E_{xy})=\sum_a p(a)g_a(x,y)E_{x+a,y+a},
+ \qquad g_a(x,y)=\langle e_{a,y},e_{a,x}\rangle .
+ \label{Vapp:Gram}
+\end{equation}
+We use the inner product linear in its second argument. Each array $g_a$ is positive semidefinite with diagonal one. For instance, write $e_{a,x}$ in an orthonormal basis with coordinates $v_{a,r}(x)$. Then $g_a(x,y)=\sum_r v_{a,r}(x)\overline{v_{a,r}(y)}$. Conversely such a factorization of any positive matrix with diagonal one constructs the required environment vectors. One explicit set of Kraus operators is
+\begin{equation}
+ L_{a,r}=\sqrt{p(a)}\sum_x v_{a,r}(x)|x+a\rangle\langle x|.
+\end{equation}
+Summing $L_{a,r}^\dagger L_{a,r}$ over $r$ gives $p(a)I$, so summing over all $a$ gives the identity.
+
+The construction assumes that the shift can be distinguished by the environment. Nothing in the position transition alone forces this choice. For the class \eqref{Vapp:iso}, the position diagonal of any input evolves by $p$. In particular a phase variation of the input cannot affect the measured output distribution in this basis, although it may affect a later coherent probe.
+
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box] (in) at (0,0) {Position\\or superposition};
+\node[box] (d) at (4.35,0) {Controlled shift\\and environment};
+\node[box] (s) at (9.3,.85) {System\\$|x+a\rangle$};
+\node[box] (e) at (9.3,-.85) {Environment\\$e_{a,x}$};
+\draw[flow] (in)--node[above]{$D$}(d);
+\draw[flow] (d.east)--++(.65,0)|-(s.west);
+\draw[flow] (d.east)--++(.65,0)|-(e.west);
+\node[align=center,font=\footnotesize] at (12.1,.85) {Measure or\\reuse};
+\node[align=center,font=\footnotesize] at (12.1,-.85) {Discard or\\retain};
+\end{tikzpicture}
+\legend{An isometric extension of the position law. The overlap of two environmental records at a fixed shift determines the surviving coherence. Keeping an environment between calls requires a further specification of its dynamics.}
+\end{plate}
+
+\subsection{An environment test for Weyl covariance}
+
+Write $U_a|x\rangle=|x+a\rangle$, $Z_b|x\rangle=\omega^{b\cdot x}|x\rangle$ and $W_{a,b}=U_a Z_b$ for $\omega=\exp(2\pi i/3)$. Within the preceding isometric class there is a particularly simple test of the Weyl covariance used in the main argument \cite{QU01}.
+
+\begin{lemma}[Shift invariance of the records]
+The channel in \eqref{Vapp:Gram} commutes with every Weyl conjugation precisely when for each shift $a$ the overlap $g_a(x,y)$ depends on $x-y$ alone.
+\end{lemma}
+\begin{proof}
+The diagonal conjugations multiply $E_{xy}$ and every $E_{x+a,y+a}$ by the same phase. Hence they commute with the map regardless of the overlaps. For conjugation by $U_c$, compare the coefficients of $E_{x+c+a,y+c+a}$ in the two orders of composition. All $p(a)$ are positive and these matrix units are distinct as $a$ varies. The necessary and sufficient conditions are $g_a(x+c,y+c)=g_a(x,y)$ for every $a,c,x,y$. Taking $c=-y$ proves the assertion.
+\end{proof}
+
+When this condition holds write $g_a(x,y)=\gamma_a(x-y)$. The positive matrix $g_a$ has as eigenvectors the characters on $H$. Its eigenvalues are $9q_a(b)$ where
+\begin{equation}
+ q_a(b)=\frac19\sum_{d\in H}\gamma_a(d)\omega^{-b\cdot d}.
+\end{equation}
+Positivity gives $q_a(b)\ge0$, and the diagonal-one condition gives $\sum_b q_a(b)=1$. Inverting the character transform in \eqref{Vapp:Gram} recovers the law $\mu(a,b)=p(a)q_a(b)$. Thus conditional phase distributions and conditional record overlaps determine each other. A change in the chosen basis of $\mathcal E_a$ has no effect on either object.
+
+Conversely, for a proposed conditional law use the orthonormal labels $|a,b\rangle$ and take
+\begin{equation}
+ e_{a,x}=\sum_{b:q_a(b)>0}\sqrt{q_a(b)}\,\omega^{b\cdot x}|a,b\rangle .
+\end{equation}
+The Kraus operators become $\sqrt{\mu(a,b)}W_{a,b}$. A construction of this kind realizes the finite channel, even for probabilities with square roots outside the arithmetic coefficient ring. The arithmetic comparison is made on the channel coefficients after tracing out the environment. Applying a residue map to a chosen collection of Kraus amplitudes would impose a stronger requirement and could depend on their representation.
+
+\subsection{The smallest pure environment for a single use}
+
+Use the normalized maximally entangled vector $|\Omega\rangle=\frac13\sum_x|x,x\rangle$ on system and reference. In the output $(\Phi\otimes I)(|\Omega\rangle\langle\Omega|)$ the shift-$a$ block on the span of $\{|x+a,x\rangle:x\in H\}$ is $p(a)g_a/9$. These blocks are disjoint in the position basis. The rank of the whole output is
+\begin{equation}
+ d_{\rm env}=\sum_{a\in H}\rank g_a.
+\end{equation}
+A pure isometric realization with an environment of dimension $d$ gives at most $d$ vectors after expanding the environment in an orthonormal basis and tracing it out. The output rank is therefore at most $d$. On the other hand \eqref{Vapp:iso} achieves $d_{\rm env}$ by choosing a Gram factorization of each $g_a$ with exactly its rank many coordinates. This proves minimality even against pure isometries without the stipulated shift decomposition. Mixed initial environments with a separately priced purification require another convention.
+
+For the Weyl-covariant subfamily, $\rank g_a$ counts the nonzero conditional phase probabilities. In the three examples with no phase, completely uniform phase and deterministic nonzero phase, the minimal dimensions are $9,81,9$, respectively. These integers do not count probe settings. A single entangled input and one Bell measurement can distinguish the labels of all $81$ possible Weyl errors in principle. The number of trials needed to estimate a law on those labels is a third quantity.
+
+\subsection{Twenty-two partial records with the same classical data}
+
+Choose an additive subgroup $K\le H$ and a phase label $b\in H$. Take $q_a$ to be the uniform law on $b+K$, independently of $a$. Write the corresponding map as $\Phi_{K,b}$. The character sum over $K$ gives
+\begin{equation}
+ \Phi_{K,b}(E_{xy})=
+ \one_{x-y\in K^\perp}\omega^{b\cdot(x-y)}
+ \sum_a p(a)E_{x+a,y+a}.
+ \label{Vapp:cosets}
+\end{equation}
+Here $K^\perp$ uses the ordinary dot product on $H$. When $K$ is a line, the position space splits into three cosets of $K^\perp$. Within each coset a phase relation survives. Between different cosets it is lost. Measuring which coset contains $x$ without resolving $x$ inside it realizes this partial dephasing before the shift.
+
+There is one zero subgroup, four lines and one whole space. The number of distinct cosets for these choices is $9+4\cdot3+1=22$. The following table fixes the counted resources. The number of retained matrix units refers to the dephasing step before the invertible convolution.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Subgroup & Choices of $K$ & Cosets per $K$ & Units retained & $d_{\rm env}$\\
+\midrule
+Zero & 1 & 9 & 81 & 9\\
+Line & 4 & 3 & 27 & 27\\
+Whole space & 1 & 1 & 9 & 81\\
+\bottomrule
+\end{tabular}
+\end{center}
+The resources change in opposite directions. Each row retains $9|K^\perp|$ matrix units and uses an environment of dimension $9|K|$. Their product is $729$. This equality concerns the uniform coset family. Unequal nonzero probabilities on the same support can have different Fourier zeros.
+
+With fresh noise, the accumulated phase after $m\ge1$ calls is uniform on $mb+K$. This follows by convolution since the sum of two independent uniform subgroup elements is uniform. It remains independent of the shift, whose law is $p_m$. Hence the exact powers are given by replacing $p$ with $p_m$ and $b$ with $mb$ in \eqref{Vapp:cosets}. The dephasing indicator is unchanged because it is idempotent.
+
+\begin{proposition}[Distance between two partial records]\label{Vapp:distance}
+For two such devices at a common depth $m$ let $C_1=mb+K$, $C_2=mc+L$. In the diamond norm convention with maximum two,
+\begin{equation}
+ \|\Phi_{K,b}^{\,m}-\Phi_{L,c}^{\,m}\|_\diamond
+ =2\left(1-\frac{|C_1\cap C_2|}{\max(|K|,|L|)}\right).
+\end{equation}
+The optimum is attained without a reference system by the uniform input vector and a Fourier measurement.
+\end{proposition}
+\begin{proof}
+By the triangle inequality for a difference of mixtures of unitary conjugations, the diamond norm is bounded above by the sum of the absolute label differences. Each conjugation preserves the trace norm even on a system with an arbitrary reference. The common independent shift distribution factors out of that sum. For the remaining two uniform laws the overlap is the number of common labels times the smaller of their two probabilities. This gives the stated upper bound.
+
+For $|+\rangle=\frac13\sum_x|x\rangle$, the vectors $Z_b|+\rangle$ form a Fourier basis. Shifting any one of them multiplies it by a phase. Thus the measured output law is exactly the marginal phase law of the device. The sum of absolute probability differences attains the upper bound.
+\end{proof}
+
+For two distinct line directions every pair of cosets meets in one point. The distance is $4/3$ at every depth. Two distinct cosets of one line give distance two until $3\mid m$, when the distance becomes zero. A deterministic phase and a uniform full phase give distance $16/9$. The possibility of distinguishing different quantum realizations of a common classical action has prior examples. Here the coset structure gives a particular family of repetition laws and preparations.
+
+\subsection{Arithmetic versus ordinary returns of these devices}
+
+The position subexperiment forces $7^{m-1}\equiv1\bmod 2^k$ for any comparison with one use. A Fourier preparation of the type just described reads the phase coset. Distinct cosets of the same subgroup are disjoint and have probabilities with odd denominators. They differ already at parity. Conversely when the cosets coincide and the position test passes, the channels agree through the required precision by \eqref{Vapp:cosets}. For $m>1$ and $k\ge1$ this proves
+\begin{equation}
+ \Phi_{K,b}^{\,m}\equiv\Phi_{K,b}\pmod{2^k}
+ \quad\Longleftrightarrow\quad
+ 7^{m-1}\equiv1\pmod{2^k}\quad\text{and}\quad (m-1)b\in K .
+\end{equation}
+All congruences on matrices with phases use $\Ro[\omega]$ in the position basis. The Fourier measurement itself has projectors with entries in this ring. There are six choices with $b\in K$, one coset for each subgroup, and sixteen choices requiring the extra factor of three in $m-1$.
+
+An ordinary counterpart follows by using a common phase law whenever the cosets coincide. The common phase noise cancels from the label distance, and a fixed position input with position readout attains the remaining shift distance. When the phase cosets differ, the Fourier measurement gives perfect separation. Thus
+\begin{equation}
+ \|\Phi_{K,b}^{\,m}-\Phi_{K,b}\|_\diamond=
+ \begin{cases}
+  2[p(0)-p_m(0)],&(m-1)b\in K,\\
+  2,&(m-1)b\notin K.
+ \end{cases}
+\end{equation}
+In the first branch the limit as $m$ grows within that branch is $2(43/343-1/9)=88/3087$. In particular a sequence of increasingly accurate arithmetic returns in that branch need not approach the one-step operation in the ordinary metric.
+
+\subsection{A family with a finite coherence ceiling}
+
+Let the phase law instead be
+\begin{equation}
+ q_{\alpha,b}=\alpha\delta_b+(1-\alpha)u_H,
+ \qquad 0\le\alpha\le1,\quad \alpha\in\Ro ,
+\end{equation}
+where $u_H$ is uniform on all nine labels. The shift is again independent with law $p$. The uniform distribution absorbs convolution by any probability law, giving the exact power
+\begin{equation}
+ q_{\alpha,b}^{*m}=\alpha^m\delta_{mb}+(1-\alpha^m)u_H .
+\end{equation}
+For this channel $\Phi_{\alpha,b}$ and the completely position-dephased device $M$, the same Fourier preparation and norm upper bound yield
+\begin{equation}
+ \|\Phi_{\alpha,b}^m-M^m\|_\diamond=\frac{16}{9}\alpha^m .
+\end{equation}
+In particular arbitrarily weak additional dephasing at each step destroys this contrast at sufficiently long ordinary times.
+
+Suppose $0<\alpha<1$ and $c=\nu_2(\alpha)>0$. At every $m>1$ the difference of the phase laws has minimum valuation exactly $c$. In fact $\delta_b-u_H$ has entries $8/9$ at $b$ and $-1/9$ elsewhere. The one-step contribution therefore has minimum valuation $c$ and the repeated contribution has minimum valuation $mc>c$. The position and Fourier preparations give upper bounds on the precision of any coherent return. Conversely the difference of the two product laws splits into a difference in one factor at a time. All other coefficients are integral at two. We conclude
+\begin{equation}
+ h_{\Phi_{\alpha,b}}(m)=\min\{\nu_2(7^{m-1}-1),c\}.
+\end{equation}
+The extra phase congruence that occurs for a deterministic phase has disappeared here. For example, $\alpha=4/5$ gives a ceiling of two. At $m=3$ position alone retains four digits, the deterministic nonzero phase fails at parity, and the partially dephased device retains exactly two.
+
+The endpoints $\alpha=0,1$ require their own interpretation. At zero the phase law is already uniform and the position precision is exact. At one the channel belongs to the deterministic family. Although $\Phi_{\alpha,b}$ approaches that family in diamond distance as $\alpha\uparrow1$, the arithmetic ceiling need not approach its value there. Taking $\alpha=2^j/(2^j+1)$ gives $c=j$ with phase effects invisible modulo $2^j$ at a single use. For $b\ne0$ the ordinary limit at $\alpha=1$ and the parity behavior at tripling therefore encode different information.
+
+\subsection{Entanglement with a reference}
+
+For the coset devices there is an independent way to see that the residual coherence is physically consequential if a reference system is available. A channel is entanglement breaking if its application to one subsystem of every joint state produces a separable state. For a separable state the partial transpose in a product basis is positive because transposition preserves positivity on one factor and the cone is closed under positive sums. A negative eigenvalue in a principal block therefore certifies entanglement. We need only this direction of the partial-transpose test.
+
+At depth $m$ apply the channel to half of $|\Omega\rangle$. Its output is
+\begin{equation}
+ \rho_m=\frac19\sum_{a,x,y}p_m(a)
+  \one_{x-y\in K^\perp}\omega^{mb\cdot(x-y)}
+  |x+a,x\rangle\langle y+a,y|.
+\end{equation}
+For $K\ne H$ choose any nonzero $d=x-y\in K^\perp$. Transpose the reference factor and take the principal submatrix on the span of $|x,y\rangle,|y,x\rangle$. The diagonal entries come from the two shifts $d,-d$. The off-diagonal entries have shift zero. The result is
+\begin{equation}
+ \frac19\begin{pmatrix}
+ p_m(d)& p_m(0)\omega^{mb\cdot d}\\
+ p_m(0)\omega^{-mb\cdot d}&p_m(-d)
+ \end{pmatrix}.
+\end{equation}
+By \eqref{Vapp:positions}, $p_m(-d)=p_m(d)<p_m(0)$ at every finite depth, so the smaller eigenvalue is strictly negative. This proves the channel retains some entanglement at every finite depth in this family. For $K=H$ the formula \eqref{Vapp:cosets} measures position and prepares a shifted result. With any reference the output is a convex combination of prepared states times conditional reference states, hence separable.
+
+The result concerns the ability to transmit entanglement in this experiment. It does not require a finite lower bound on its strength uniform in $m$. For a deterministic phase one can see the decay directly. The phase is a local unitary on the output and can be removed for this calculation. Choose Fourier basis on the system and its conjugate on the reference. In that basis the output is
+\begin{equation}
+ \frac19\sum_{u,v\in H}\widehat p_m(u-v)
+ |u,u\rangle\langle v,v|.
+\end{equation}
+After reference transposition each unordered pair $u\ne v$ contributes a two-dimensional block with eigenvalues $\pm|\widehat p_m(u-v)|/9$. The nine one-dimensional diagonal blocks have eigenvalue $1/9$. Counting all pairs gives the sum of the absolute negative eigenvalues
+\begin{equation}
+ \mathcal N_m=\tfrac12(6U_m+2V_m)=3\,7^{-2m}+7^{-3m}.
+\end{equation}
+It tends to zero even though every finite-depth value is positive. For the partially dephased law $q_{\alpha,b}$, the off-diagonal entries of the position block above acquire the factor $\alpha^m$. The same test is conclusive whenever $\alpha^m p_m(0)>p_m(d)$ at some nonzero $d$. Failing that sufficient test alone cannot certify separability.
+
+\subsection{A control that changes only the environment reset}
+
+In the coset family draw a phase label $B$ uniformly from $b+K$. Either discard it after each step or retain the same draw through the full run. Draw the shifts independently at every step in both cases. Use no intermediate coherent controls. The two prescriptions agree at one use and generate identical position path laws at every depth. In the retained experiment the total phase is $mB$. Across shifts the ordering phases drop out in conjugation. If $3\nmid m$, multiplication by $m$ is invertible in $\F_3$, so $mB$ is uniform on $mb+K$. For $3\mid m$ it is the point mass at zero. Thus at multiples of three the retained channel is the pure random shift with position law $p_m$, while the fresh channel has the uniform phase law on $K$. The exact distance is
+\begin{equation}
+ \|\Phi_{\rm retained}(m)-\Phi_{\rm fresh}(m)\|_\diamond=
+ \begin{cases}
+ 0,&3\nmid m,\\
+ 2(1-1/|K|),&3\mid m.
+ \end{cases}
+\end{equation}
+
+In particular, take $K=H$. At one use the channel breaks entanglement. At three uses with a retained phase, the partial transpose of the system and reference output has a negative eigenvalue. This does not contradict closure of entanglement-breaking maps under composition. The three-use prescription retains information about the common phase draw. The intervening reduced state does not contain the correlations with that stored draw, so a composition of reduced one-use maps is inapplicable.
+
+A direct laboratory control would compare the Fourier output at depths two and three, keeping the distribution of shifts fixed. The fresh full-dephasing model gives the uniform phase law at both depths. The retained model gives a uniform law at two and a certain outcome at three. At three, after $N$ independent repetitions of the full experiment, the decision rule selecting retention when every outcome is zero has false-positive probability $9^{-N}$ under fresh noise and zero false negatives under ideal retention. A detector with dark counts, an unknown preparation error or a fluctuating reservoir would require a different pair of probability laws. This is an example of how identifying a physical mechanism requires control of the repeated interaction.
+
+\subsection{An observer with access to the environment}
+
+The preceding comparisons give the system output to the observer. The isometry \eqref{Vapp:iso} also defines a second experiment. Draw $X$ uniformly on $H$, prepare the position state $|X\rangle$ and ask an observer to guess $X$ from the environment alone. Suppose the phase law $q$ is independent of $a$ and use the pure isometry with environmental basis $|a,b\rangle$ described above. Tracing out the system leaves
+\begin{equation}
+ \rho_{\mathcal E,x}
+ =\bigoplus_a p(a)|e_x\rangle\langle e_x|,
+ \qquad
+ |e_x\rangle=\sum_b\sqrt{q(b)}\,\omega^{b\cdot x}|b\rangle .
+\end{equation}
+The direct-sum blocks are mutually orthogonal and carry the same ensemble with a shift tag independent of $X$. Measuring the block label first loses no information, since deleting off-diagonal blocks of a measurement preserves positivity and all probabilities on these states.
+
+\begin{proposition}[Optimal guessing of a uniform position]\label{Vapp:guess}
+With the entire pure environment available, the greatest one-trial probability of guessing $X$ is
+\begin{equation}
+ p_{\rm guess}(q)=\frac19\left(\sum_b\sqrt{q(b)}\right)^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Within one block write $M_x$ for the positive effects labeling the guesses, with $\sum_x M_x=I$. If multiple outcomes lead to the same guess, add the corresponding effects. By the triangle inequality,
+\begin{equation}
+ \langle e_x|M_x|e_x\rangle
+ =\|M_x^{1/2}|e_x\rangle\|^2
+ \le\left(\sum_b \sqrt{q(b)}\,\sqrt{(M_x)_{bb}}\right)^2 .
+\end{equation}
+Expand the square and sum over $x$. For each $b,c$ the sum of $\sqrt{(M_x)_{bb}(M_x)_{cc}}$ is at most one by Cauchy--Schwarz and the normalization of the two diagonals. Dividing by nine gives the upper bound.
+
+For attainment take the Fourier vectors $|d_x\rangle=\sum_b\omega^{b\cdot x}|b\rangle/3$ and measure the nine projectors. The amplitude $\langle d_x|e_x\rangle$ is the same for all $x$ and equals $\sum_b\sqrt{q(b)}/3$. When some $q(b)$ vanish, one may compress these projectors onto the nonzero support. Their sum is then the identity of the reduced space, which suffices for the measurement.
+\end{proof}
+
+For $q$ uniform on $b+K$, the success probability is $|K|/9$. A deterministic phase leaves the environment with no advantage over guessing a label at random. A uniform line permits success $1/3$ and the full phase law permits perfect recovery. This matches the number of dephased classes in \eqref{Vapp:cosets}. The overlap is zero exactly when the two inputs belong to different cosets of $K^\perp$. Within a coset the two environment vectors are equal up to phase, so their density matrices are identical.
+
+The system alone, with position inputs and any output measurement, has a different guessing probability. Its outputs are diagonal in the common position basis. For fixed observed $y$, the posterior mass of $x$ is $p(y-x)$ under the uniform prior. Its maximum is $43/343$, attained at $x=y$. Thus all 22 coset devices have exactly the same optimal system-only success probability, despite the three possible values for environment-only success. If both observers share the system position and the shift tag, $X=y-a$ is recovered without a phase measurement. This last inference uses joint access and does not follow from either marginal success rate.
+
+\subsection{Repeated use and a loss of environmental access}
+
+For independent phase law $q_{\alpha,b}$ the optimal one-trial environment success becomes
+\begin{equation}
+ p_{\rm guess}=
+ \frac{\left(\sqrt{1+8\alpha}+8\sqrt{1-\alpha}\right)^2}{81}.
+\end{equation}
+At $\alpha=4/5$ this gives $(\sqrt{37}+8)^2/405$. This probability need not be rational even though the system channel coefficients belong to the declared arithmetic extension. Changing the allowed observation can require changing the coefficient system. Arithmetic assertions about the channel cannot automatically be transferred to an optimum over environment measurements.
+
+For $m$ independent uses with no intermediate controls, an environment containing all successive pure records is equivalent for this guessing problem to the environment of the product channel with phase law $q^{*m}$. To verify this, expand the isometry on sequences of Weyl labels. The product of the Weyl matrices is a scalar phase depending only on the sequence times the Weyl matrix of the summed label. Group the path vectors in the environment by this summed label. Distinct groups have disjoint supports on the orthonormal record basis. The squared norm of each grouped vector is the corresponding probability of the summed label because the phases have modulus one. Normalizing the nonzero vectors therefore gives the same isometry on its occupied environment subspace as that of the convolved law. Isometric embedding does not change the attainable measurement probabilities, since effects can be restricted to the occupied subspace or extended by a fixed outcome on its complement.
+
+For $q_{\alpha,b}$ this means replacing $\alpha$ with $\alpha^m$ in the formula above. For $0\le\alpha<1$ the complete record eventually permits arbitrarily accurate position guessing, while the system position law approaches uniform. These are statements about complementary subsystems in a specified dilation. Discarding some registers changes the experiment. For instance, reading the phase labels $b$ directly in the record basis gives probabilities $q(b)$ independent of $X$. The Fourier measurement used in Proposition~\ref{Vapp:guess} relies on coherence between those record labels. A classical log of the labels cannot reproduce its outcome distribution for unknown $X$.
+
+This distinction matters when one interprets a contraction as eliminating internal degrees of freedom. The reduced system channel determines the ideal complementary information for a pure environment made wholly accessible. It does not determine which environmental coherences are measurable or which parts of a physical reservoir an observer can control.
+
+\section{Incidence checks, simultaneous moves and gluing}\label{Vapp:glue}
+
+This appendix examines a closed sector with a one-dimensional constant row, classifies the exact first failed digit under several simultaneous line changes, and studies how linear identifications of a boundary affect reconstruction. The three calculations keep the group and the bare kernel fixed. Their allowed operations differ. In the first two, the graph retains its marked boundary while selected propagators acquire new powers. In the third, the observer composes complete normalized operators through quotient ports with specified orientations of the labels.
+
+\subsection{A sixth-order graph with a constant projected line}
+
+Write positive and conjugate indices as $0,\ldots,5$ and use the rooted convention of Appendix~\ref{Vapp:counts}. The three nontrivial color permutations, listed as images of the six indices in increasing order, are
+\begin{align}
+ p&=(3,2,1,0,5,4),\\
+ q&=(0,3,4,2,1,5),\\
+ s&=(4,2,1,5,0,3).
+\end{align}
+The letter $s$ in this triple is a permutation, distinct from the weight function $s(k)$. From zero, $p$ and $s$ reach three and four. Applying $q$ to those two reaches two and one, and applying $p$ to four reaches five. This proves transitivity. Select the internal color-zero propagator at index five.
+
+The two-color cycles in positive indices can be read directly from $\sigma_j\sigma_i^{-1}$. Parentheses in the table denote cyclic lists, including cycles of length one.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Pair & Cycles & Cut cycle & Selected cycle\\
+\midrule
+01 & $(0\,3)(1\,2)(4\,5)$ & $(0\,3)$ & $(4\,5)$\\
+02 & $(0)(1\,3\,2\,4)(5)$ & $(0)$ & $(5)$\\
+03 & $(0\,4)(1\,2)(3\,5)$ & $(0\,4)$ & $(3\,5)$\\
+12 & $(0\,2\,3)(1\,4\,5)$ & &\\
+13 & $(0\,5)(1)(2)(3\,4)$ & &\\
+23 & $(0\,4\,1)(2\,5\,3)$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are seventeen provisional faces. The three cut faces give open paths of lengths five, three and five. The selected propagator touches none of them. The sum of the lengths of all cycles in positive vertices is $6\cdot6=36$, since every pair permutation partitions six indices. Counting traversals after the marks are restored gives $2\cdot36+3=75$. This equals three slots on each of the $25$ actual propagators. These checks catch a change of convention in which the external lines are omitted.
+
+\subsection{Solving the constraints in vertex coordinates}
+
+Let $Q(a_i,b_i,c_i)$ denote the positive rows from \eqref{Vapp:Qrows}. Fix $k=(u,v,-u-v)$, so $a_0=u$ and $b_0=v$. At negative vertex $i$ the four rows come from positive indices $i,p(i),q(i),s(i)$, respectively. The color-zero input at index zero carries the same prescribed boundary value. Testing the paired slots for antisymmetry gives
+\begin{align}
+ a_i&=a_{p(i)},& b_i&=b_{q(i)},\\
+ a_i+b_i&=a_{s(i)}+b_{s(i)},&
+ c_{p(i)}&=c_{q(i)},\\
+ a_i-c_{p(i)}&=a_{s(i)}-c_{s(i)}. &&
+ \label{Vapp:vertexconstraints}
+\end{align}
+There are six pairs but the last equality of opposite slots follows by summing the four row sums after the other five pairs have canceled. This is a reason to check the row-sum condition before eliminating a pair.
+
+The first, second and fourth relations give
+\begin{align}
+ a&=(u,A,A,u,B,B),\\
+ b&=(v,J,J,J,J,D),\\
+ c&=(X,Y,X,X,Y,Y).
+\end{align}
+The third at zero gives $B=u+v-J$. At three it gives $u+J=B+D$, hence $D=2J-v=-J-v$. The fifth at zero gives $Y=X+v-J$. The third relation now holds on the two pairs $(0,4)$ and $(3,5)$ by construction and on $(1,2)$ by identical entries of $a,b$. For the last relation, the vector $(a_i-c_{p(i)})_i$ and the vector $(a_{s(i)}-c_{s(i)})_i$ both become
+\begin{equation}
+ (u-X,\ A-X,\ A-Y,\ u-X,\ B-Y,\ B-Y).
+\end{equation}
+Thus $A,J,X\in\F_3$ are free at each boundary, giving exactly 27 extensions. There are fourteen closed faces after cutting. Their constraint rank is eleven since the dimension at zero boundary is three.
+
+On the selected line the row is
+\begin{equation}
+ (B,D,-B-D)=(u+v-J,-J-v,-u-J).
+ \label{Vapp:selectedrow}
+\end{equation}
+At zero boundary this is $(-J,-J,-J)$, giving the exceptional constant line. At any boundary with $u=v$ the row again lies on that line. In all other cases its entries are a permutation of $0,1,2$. Each of the three possible rows in a coset occurs nine times. The row therefore has constant weight two on the latter six boundary modes.
+
+\subsection{Four short polynomials determine all depths}
+
+Let $T=1/49$, $Y=7^{-(m-1)}$, and put $h=\nu_2(Y-1)$ for the subdivision factor $m>1$. Here $Y$ is the propagation variable, distinct from the solved label in the preceding paragraph. Remove the common external power $z^{s(k)}$. At zero mode the modified polynomial is $A(T)+B(T)Y^3$. At the constant nonzero mode $111$ it is $A'(T)+B'(T)Y^3$. The primes distinguish a second boundary and denote no differentiation. Negating all variables gives the same answer at $222$. The four polynomials sum $T^j$ over assignments in the respective zero and nonzero row sectors.
+
+For a reproducible check, use
+\begin{equation}
+ j=\frac12\sum_{i=0}^{5}\sum_{d=0}^3 s(Q_d(a_i,b_i,c_i))
+\end{equation}
+or add the positive cycle lengths at the active faces in the preceding table. The two procedures agree. The following table lists all nonzero coefficient rows of the four polynomials. The final rows give the sums of multiplicities and of exponents counted with multiplicity.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$j$ & $A$ & $B$ & $A'$ & $B'$\\
+\midrule
+0 & 1&0&0&0\\
+6 & 2&0&0&0\\
+18& 2&4&2&0\\
+20& 2&0&0&0\\
+21& 0&2&1&2\\
+22& 2&0&0&0\\
+24& 0&0&0&1\\
+25& 0&4&2&2\\
+26& 0&4&2&4\\
+27& 0&4&2&2\\
+28& 0&0&0&2\\
+30& 0&0&0&5\\
+\midrule
+$\sum c_j$ &9&18&9&18\\
+$\sum j c_j$ &132&426&213&480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $T=1/49$, $T\equiv81\bmod128$ and $(T-1)^2\equiv0\bmod128$. Thus $T^j\equiv1+80j\bmod128$. The last two rows suffice to give the four values
+\begin{equation}
+ (A,B,A',B')\equiv(73,50,25,18)\pmod{128}.
+ \label{Vapp:fourweights}
+\end{equation}
+In particular $A+B$ and $A'+B'$ are odd, $B$ and $B'$ have valuation one, and
+\begin{equation}
+ \nu_2(2A-B)=5,\qquad
+ \nu_2(A-2B)=0,\qquad
+ \nu_2(B'A-A'B)=6.
+ \label{Vapp:residueconstants}
+\end{equation}
+For example, the last determinant is congruent to $18\cdot73-25\cdot50=64$ modulo 128. This calculation avoids computing very large numerator powers of seven at every requested depth.
+
+\begin{proposition}[All-depth constant-line calculation]\label{Vapp:alldepth}
+For the specified sixth-order diagram and the color-zero line at index five, the raw precision of the replacement is $h+1$. After dividing each operator by its own zero-mode eigenvalue the precision is
+\begin{equation}
+ H_{\rm norm}(m)=
+ \begin{cases}
+  2h,& h<5,\\
+  11,& h=5,\\
+  h+5,& h>5 .
+ \end{cases}
+ \label{Vapp:exceptiondepth}
+\end{equation}
+These statements concern this single move in this graph, for every integer $m>1$.
+\end{proposition}
+\begin{proof}
+Write $\delta=Y-1$. The raw zero-mode difference is $B(Y^3-1)$ of valuation $h+1$ by \eqref{Vapp:fourweights} and oddness of $Y^2+Y+1$. The same argument holds for $B'$. Each remaining mode has the form $C_k(T)Y^2$, with $C_k(T)$ an odd sum since its 27 assignments are all units. Its difference has valuation $h+\nu_2(Y+1)\ge h+1$.
+
+The zero-mode denominators are odd. The normalized difference therefore has the valuation of its cross product. At constant nonzero mode the cross product is
+\begin{equation}
+ (B'A-A'B)(Y^3-1)
+\end{equation}
+and has valuation $h+6$. At any of the six other nonzero modes the cross product divided by the unit $C_k(T)$ is
+\begin{align}
+ Y^2(A+B)-A-BY^3
+ &= (2A-B)\delta+(A-2B)\delta^2-B\delta^3 .
+\end{align}
+The valuations of the three terms are $h+5,2h,3h+1$. When $h<5$ the second is strictly smallest. When $h>5$ the first is strictly smallest. At $h=5$ the first two have valuation ten and the third has valuation sixteen. The two leading odd parts add to an even element, so the valuation is at least eleven. The constant nonzero mode attains eleven and thus settles the minimum without an upper estimate on the additional cancellation in the other six modes. Since the Fourier matrices and their inverses are integral at two, this minimum is exactly the entrywise precision.
+\end{proof}
+
+The arithmetic $h$ itself has a simple form. If $m-1$ is odd, $h=1$. For $m-1$ even the initial squaring gives $7^2-1=48$, of valuation four. Every further squaring adds one since the value being squared is one modulo four. Taking an odd power preserves the valuation. Hence $h=3+\nu_2(m-1)$ on the even branch. The following examples display the exceptional tie.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $h$ & Raw & Normalized & Full-plane lower bound $h+4$\\
+\midrule
+2 &1&2&2&5\\
+3 &4&5&8&8\\
+5 &5&6&11&9\\
+9 &6&7&11&10\\
+17&7&8&12&11\\
+33&8&9&13&12\\
+65&9&10&14&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Doubling has a normalized discrepancy below the full-plane estimate. At tripling it lands exactly on that estimate. At five and nine pieces, different bare precisions produce the same normalized precision in this graph. Even exact knowledge of the number of agreeing normalized digits in this comparison does not recover the length of the inserted chain.
+
+\subsection{The first discrepancy for several simultaneous line changes}
+
+Now fix any one connected marked graph with positive order and the same finite color convention. Give each of a nonempty finite set of its lines $E_*$ a replacement length $m_e>1$. Set
+\begin{equation}
+ Y_e=7^{-(m_e-1)},\qquad h_e=\nu_2(Y_e-1),\qquad
+ h_*=\min_{e\in E_*} h_e.
+\end{equation}
+The chosen lines need not be disjoint in their strands. Keep the original momentum variables and assign to each extension $x$ the additional factor $\prod_{e\in E_*}Y_e^{r_e(x)}$, where $r_e$ is the number of active slots on $e$. This formula follows by summing each bivalent insertion before the rest of the graph. In the Fourier basis all new segments on one line carry the same three momenta.
+
+Let $\mathcal L$ be the vector space of all extensions with arbitrary admitted boundary. Write $\kappa:\mathcal L\to P_3$ for the boundary map to the plane of row-sum-zero triples, and $H_0=\ker\kappa$. The map is surjective by the constant-row extension. Every slot $\sigma$ on a selected line defines a linear form $\ell_\sigma:\mathcal L\to\F_3$. If this form vanishes on $H_0$, it factors uniquely through the boundary:
+\begin{equation}
+ \ell_\sigma=\lambda_\sigma\circ\kappa,\qquad \lambda_\sigma\in P_3^* .
+\end{equation}
+Indeed the value on a boundary fiber is constant and a linear choice of section exists for finite-dimensional vector spaces. Call such slots determined. In the graph family studied here none of the $\lambda_\sigma$ for a determined slot is zero. The assignments \eqref{Vapp:Qrows} with common $a,b,c$ across the graph vary every slot. There are four possible kernels of nonzero forms on $P_3$.
+
+\begin{proposition}[Simultaneous first-digit criterion]\label{Vapp:multiline}
+Count the determined slots on the lines with $h_e=h_*$, with multiplicity, by the kernel of $\lambda_\sigma$. The raw and the zero-mode normalized precisions are both at least $h_*$. Both are exactly $h_*$ if and only if at least one of the four counts is odd.
+\end{proposition}
+\begin{proof}
+Write $Y_e=1+2^{h_e}u_e$ with $u_e$ an odd unit. The extension factor minus one, divided by $2^{h_*}$ and reduced modulo two, is
+\begin{equation}
+ \sum_{e:h_e=h_*}r_e(x)\pmod2 .
+\end{equation}
+All cross terms vanish since $2h_*\ge h_*+1$. The original weight of each extension is an odd unit. The first digit of the eigenvalue difference at $k$ is thus the parity of the slot indicators summed over the fiber.
+
+A slot varying nontrivially on $H_0$ has each ternary value equally often at fixed boundary. It is nonzero an even number of times. A determined slot contributes its boundary indicator $\one_{\lambda_\sigma(k)\ne0}$ since the fiber has odd size. At $k=0$ every such indicator vanishes. The raw zero-mode discrepancy is therefore divisible by $2^{h_*+1}$, so division by the two odd zero modes preserves the computed first digit at every boundary.
+
+On the four projective classes of nonzero boundary vectors, the four indicators are the columns of a four-by-four matrix with zero diagonal and ones elsewhere. Over $\F_2$ its square is the identity, since $J_4^2=4J_4=0$ and $(I+J_4)^2=I$. The linear combination of indicators vanishes precisely when every multiplicity is even. Fourier inversion again preserves the minimum across all modes.
+\end{proof}
+
+A useful check is to double both external propagators of the same graph. Each has all three slots determined and the modes coincide up to a common sign. The class counts are even and the first discrepancy cancels. In fact the extra factor is $7^{-2s(k)}$ on every assignment. Since each original eigenvalue is an odd unit, the precision is exactly four, achieved on $111$. The zero-mode value does not change. Doubling one external line alone gives one digit. There is no general additive rule for the accuracies of several moves.
+
+The criterion can also be used to audit a calculation in which a face passes through several selected lines. The contribution of that face to the first discrepancy is counted once per changed slot at minimal depth, even when all these occurrences represent the same linear form. Replacing the multiset by a set would destroy the cancellation in the preceding example.
+
+\subsection{Comparing orders of summation and gluing}
+
+Let $A$ and $B$ be two boundary kernels on the raw labels with both sides invariant under the simultaneous shifts. Suppose their common column sums are $d_A,d_B\in\Ro^\times$. Counting-measure gluing gives $BA$, whose column sum is $d_Bd_A$. The quotient isometry gives
+\begin{equation}
+ \mathcal J^\dagger B A\mathcal J
+ =(\mathcal J^\dagger B\mathcal J)(\mathcal J^\dagger A\mathcal J).
+\end{equation}
+The inserted $\mathcal J\mathcal J^\dagger=P$ acts trivially on the intermediate invariant subspace. This identity holds for operator composition with the indicated external legs retained. Identifying two propagators and deleting one of them would change the prescription. For example the composition of two bare kernels is $C^2$, with the nonconstant eigenvalue at weight three equal to $7^{-6}$. Dropping one of the factors changes this to $7^{-3}$.
+
+For a single product the identity $BA/(d_Bd_A)=(B/d_B)(A/d_A)$ allows either order of normalization and composition. A sum behaves differently. If $A_i=d_i B_i$ and $\sum_i w_i d_i$ is invertible, the normalized sum is
+\begin{equation}
+ \frac{\sum_i w_i A_i}{\sum_i w_i d_i}
+ =\sum_i\widetilde w_i B_i,\qquad
+ \widetilde w_i=\frac{w_i d_i}{\sum_jw_j d_j}.
+\end{equation}
+The reweighting is required even when every $w_i$ is one. Oddness of all individual $d_i$ does not imply oddness of the total. In particular two equal odd weights acting on two odd column sums give an even denominator. One cannot infer the precision of the quotient until the numerator has been checked for cancellation.
+
+Take a collection of normalized operators diagonal in the same character basis. At fixed $k$ let the relative multiplier of a proposed change be $1+\eta_k$, where the old eigenvalue is an odd unit. Repeating that entire change $r$ times gives the factor $(1+\eta_k)^r$. If the original minimum $v=\min_k\nu_2(\eta_k)$ is finite and at least two, the new minimum is
+\begin{equation}
+ v+\nu_2(r).
+\end{equation}
+To prove this, at each mode with a nonzero discrepancy first take an odd power, which preserves its valuation. Each subsequent squaring adds one by the valuation of $2+\eta_k$. The minimum is attained on an original minimizing mode. The formula applies to a pair of whole diagonal channels or kernels repeated without any changes of basis. At $v=1$ the first squaring can produce a larger increase. At modes with a zero baseline eigenvalue the definition of the relative multiplier fails entirely.
+
+For example the full normalized second order differs from the bare covariance through exactly seven agreeing digits. Comparing two copies of that normalized second order with two consecutive bare covariances gives eight. Comparing four copies gives nine. These arithmetical gains are statements about a matched-length reference. Comparing the same four copies with a single bare covariance is another experiment.
+
+\subsection{Boundary frames and a recoverable statistic}
+
+We finish with a model of gluing that requires more information than an integer length. On $\mathcal H=\C^H$ let $B$ be the bare quotient kernel or one full connected coefficient normalized by its zero mode. The group of permutations of the three nonzero colors preserves the ensemble. Simultaneous sign change is a symmetry as well. Thus on the character labels $v\in H$ the eigenvalues have the form
+\begin{equation}
+ \widehat B(v)=
+ \begin{cases}
+ 1,&v=0,\\
+ \beta,&v\in L_*\setminus\{0\},\\
+ \alpha,&v\notin L_*,
+ \end{cases}
+ \qquad L_*=\langle(1,1)\rangle .
+ \label{Vapp:twoorbits}
+\end{equation}
+Here $(v_1,v_2,-v_1-v_2)$ has weight three precisely on the two nonzero elements of $L_*$. Positivity of the Fourier sums and the arithmetic coefficient theorem imply
+\begin{equation}
+ \alpha>0,\quad\beta>0,\qquad
+ \alpha\equiv7^{-2},\quad\beta\equiv7^{-3}\pmod{16}.
+\end{equation}
+These are odd units. In particular the positive rational $\gamma=\beta/\alpha$ satisfies $\gamma\equiv7\bmod16$, so $\gamma\ne1$.
+
+For $D\in\mathrm{GL}(2,3)$ let $U_D|x\rangle=|Dx\rangle$. Implement the kernel $U_D B U_D^{-1}$ between two fixed reference ports. This operation permutes the exceptional Fourier line to $D^{-\mathsf T}L_*$. Every projective line is obtained in this way by extending one nonzero vector to a basis. Such a test can be implemented by relabeling a preparation before a segment and relabeling its result inversely at the output. The exterior detector labels remain fixed. A passive change of basis on a whole experiment including its preparations and detectors would leave every reading unchanged.
+
+Now connect $q$ such segments, all with the same $B$ and with independently chosen $D_i$. Let $n_\ell$ count occurrences of each of the four projective lines $\ell$ among their exceptional lines. The four counts are nonnegative and sum to $q$. In the common character basis the product is diagonal with nonzero-frequency multipliers
+\begin{equation}
+ \alpha^{q-n_\ell}\beta^{n_\ell}
+ =\alpha^q\gamma^{n_\ell}
+ \qquad (v\in\ell\setminus\{0\}).
+ \label{Vapp:seams}
+\end{equation}
+In particular the order of the segments is lost. Conversely, at known $q$ the exact real or rational matrix determines the count on each line because the positive number $\gamma$ differs from one.
+
+\begin{theorem}[Information in a frame-dependent composition]\label{Vapp:seamthm}
+At known length $q$ the four counts are determined by the kernel modulo $2^k$ precisely up to the componentwise congruences modulo
+\begin{equation}
+ M_k=
+ \begin{cases}
+ 1,&k=1,\\
+ 2^{\max(1,k-3)},&k\ge2.
+ \end{cases}
+\end{equation}
+That is, the kernels of two choices agree to this precision if and only if all four corresponding counts agree modulo $M_k$. For a fixed $k$ and $q\ge1$, every count vector is uniquely recoverable among all count vectors if and only if $q<M_k$.
+\end{theorem}
+\begin{proof}
+Given two count vectors, take the ratio on a nonzero vector of each line in \eqref{Vapp:seams}. It is $\gamma^d$ for the signed difference $d$ of the two counts. Inverting a unit preserves the valuation of its difference from one. We may therefore take $d>0$ for any line with different counts. From $\gamma\equiv7\bmod16$ we have
+\begin{equation}
+ \nu_2(\gamma-1)=1,\qquad \nu_2(\gamma+1)=3.
+\end{equation}
+An odd $d$ preserves the first valuation. For even $d$ the first squaring has valuation four and further squarings each add one. Hence $\nu_2(\gamma^d-1)=3+\nu_2(d)$ for even $d$. This yields exactly the divisibility condition $M_k\mid d$, including the trivial case $d=0$. Inversion of the boundary character transform is integral at two, proving the matrix equivalence.
+
+When $q<M_k$, all counts lie in the range of least nonnegative residues. When $q\ge M_k$, move $M_k$ occurrences from the first line to the second starting at $(q,0,0,0)$. This gives two different allowed vectors with the same residues. This proves the last assertion as a uniform statement over the possible observations.
+\end{proof}
+
+The difference between a passive relabeling and an active choice can also be checked on two segments. Repeat the same exceptional line twice and compare with using two different lines. On one line the power of $\gamma$ changes by one. The discrepancy has valuation one, despite exact agreement of the segment count and the multiset of eigenvalues of each individual segment. In contrast, exchanging the order of the two different lines causes no discrepancy in the final product at any precision. Measurements at the intermediate seam could retain this information.
+
+\subsection{Counting distinguishable compositions}
+
+Each experiment with $q$ segments gives one of $4^q$ ordered line sequences. The exact matrix has only $\binom{q+3}{3}$ possible values, the number of four-part weak compositions of $q$. For $M=M_k$, a residue vector $(r_1,\ldots,r_4)$ with each $0\le r_i<M$ can occur if and only if its sum is at most $q$ and is congruent to $q$ modulo $M$. Necessity follows from summing the four counts. For sufficiency place the whole remaining multiple of $M$ on one line. Thus the number of distinct observed matrices is
+\begin{equation}
+ N(q,M)=
+ \sum_{j=0}^{\lfloor q/M\rfloor}
+ [x^{q-jM}](1+x+\cdots+x^{M-1})^4.
+\end{equation}
+Once $q\ge4(M-1)$ the inequality on the sum is automatic. The first three residues are then free and the last is fixed modulo $M$, giving exactly $M^3$. The following counts can also be obtained directly by listing all four-part compositions.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $k=1$ & $2\le k\le4$ & $k=5$ & $k=6$ & $k=7$ & Exact\\
+\midrule
+4 &1&8&32&35&35&35\\
+6 &1&8&54&84&84&84\\
+8 &1&8&63&162&165&165\\
+12&1&8&64&350&455&455\\
+16&1&8&64&477&966&969\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance at $q=8$ and $k=5$ there would be $4^3=64$ choices with the prescribed residue sum modulo four. The vector $(3,3,3,3)$ is inadmissible because its least possible sum is twelve. This accounts for the missing choice. At $q=16$ and $k=7$ the four vectors with all sixteen occurrences on a single line give the same residues, accounting for the loss of three values.
+
+The four multipliers can be probed with nonnegative preparations. For a representative $v$ of a line define $f_v(x)=\omega^{v\cdot x}+\omega^{-v\cdot x}$, equal to two on a three-element kernel and minus one elsewhere. Prepare
+\begin{equation}
+ \rho_v(x)=(1+\epsilon f_v(x))/9,\qquad 0<\epsilon<1.
+\end{equation}
+The result is a probability law. Its outgoing expectation of $f_v$ is $2\epsilon\alpha^q\gamma^{n_{\langle v\rangle}}$ since the mean of $f_v^2$ under the uniform law is two. For an odd unit such as $\epsilon=1/3$ the factor two loses one binary digit if only this scalar is supplied at fixed precision. Instead sum the outgoing mass over the kernel of $v$. This gives $(1+2\epsilon\alpha^q\gamma^{n_{\langle v\rangle}})/3$ and still incurs the same factor two. The abstract full-matrix condition and the realized readout must be distinguished.
+
+There is a readout with no such loss. Prepare a delta input at zero. Measure the event $v\cdot x=1$. Its indicator has the character expansion
+\begin{equation}
+ \one_{v\cdot x=1}=\frac{1+\omega^{-1}\omega^{v\cdot x}
+                         +\omega\,\omega^{-v\cdot x}}{3}.
+\end{equation}
+The mass of this event is $(1-\alpha^q\gamma^{n_{\langle v\rangle}})/3$ by the equality of the opposite eigenvalues. Multiplying by three and subtracting from one recovers the multiplier with odd-denominator arithmetic. Four such exact probabilities therefore suffice to realize Theorem~\ref{Vapp:seamthm}. Finite samples would have to resolve the corresponding ordinary differences, which may be very small.
+
+\subsection{Sharp separation at fixed length}
+
+For the bare kernel the preceding test admits an exact statistical analysis. Keep the length $q\ge1$ known. Use the same frame sequence for every trial, with independently sampled shifts from one trial to the next. There are no intermediate observations. The event probabilities for a count vector $n=(n_1,\ldots,n_4)$ are
+\begin{equation}
+ r_i(n)=\frac{1-z^{2q+n_i}}{3},\qquad z=1/7.
+\end{equation}
+Take the maximum absolute difference over these four probabilities as the separation of two vectors. Estimating each count with no use of the known sum would require resolving the very small gap at counts $q-1$ and $q$. The sum constraint makes the worst pair of admissible experiments appreciably easier to distinguish.
+
+\begin{lemma}[Smallest separation]\label{Vapp:smallgap}
+Let $s=\lfloor(q-1)/2\rfloor$. The minimum separation of two distinct count vectors is
+\begin{equation}
+ \Delta_q=\frac{1-z}{3}z^{2q+s}=2\,7^{-(2q+s+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two distinct vectors with equal sum have an increasing coordinate and a decreasing coordinate. Let the smaller values of those respective coordinates in the two vectors be $a$ and $b$. In each vector the sum of the selected coordinates is at least $a+b+1$, hence $a+b\le q-1$. At least one of $a,b$ is no larger than $s$. The adjacent event gap beginning at $j$ is $(1-z)z^{2q+j}/3$, decreasing with $j$. Thus even an increment of one in the selected coordinate with smaller value at most $s$ forces separation at least $\Delta_q$.
+
+For $q=2m+1$ use $(m,m+1,0,0)$ and $(m+1,m,0,0)$. Both changing coordinates have the gap starting at $s=m$. For $q=2m$ compare $(m,m,0,0)$ with $(m-1,m+1,0,0)$. The larger gap starts at $m-1=s$. All these vectors are realizable by frame choices.
+\end{proof}
+
+The exponent comes from the need to change at least two counts. An example is $q=4$. The four possible exceptional directions generate $256$ ordered sequences and $35$ exact count vectors. A worst pair gives a gap $2/7^{10}$. The naive single-count comparison of four occurrences against three would instead use $2/7^{12}$. A decision rule can exploit the difference without observing any additional boundary.
+
+\subsection{Sampling from full endpoint labels}
+
+The four probabilities can be estimated from the same $N$ endpoint samples. In each trial take the input to be zero, record the displacement $a$, and compute all four event indicators. Let $\widehat r$ be their empirical mean. Return a count vector whose probability vector is closest in the maximum norm to $\widehat r$, breaking ties in a fixed order. If all four errors are strictly less than $\Delta_q/2$, only the correct vector can minimize. The variance of each empirical indicator is at most $1/(4N)$. Applying the second-moment bound separately and taking a union bound gives
+\begin{equation}
+ \Pr\{\text{wrong count vector}\}\le
+ \min\left(1,\frac{4}{N\Delta_q^2}\right).
+ \label{Vapp:riskup}
+\end{equation}
+No independence among the four indicators of one trial was assumed. Consequently $N\ge16/\Delta_q^2$ suffices for at least three-quarter success on all admissible count vectors.
+
+An opposite bound can be obtained even when the detector records the entire output label rather than just the four bits. Every segment is translation invariant after its relabeling, so a trial with any chosen position input gives an independent displacement with the same law $P_n$. If the next input is chosen from previous observations, the strategy can still be simulated from independent displacement samples and its own random choices. This comparison prices full traversals of the length-$q$ network. It allows no internal probes and no coherent superposition of inputs.
+
+For a representative frequency $v_i$ of line $i$, set $c_i(a)=\omega^{v_i\cdot a}+\omega^{-v_i\cdot a}$. Fourier inversion gives
+\begin{equation}
+ P_n(a)=\frac19\left(1+\sum_{i=1}^4 c_i(a)z^{2q+n_i}\right),
+ \qquad P_n(a)\ge\frac{1-4z^{2q}}9\ge\frac5{49}.
+\end{equation}
+The lower bound uses $c_i(a)\ge-1$. Take a pair attaining Lemma~\ref{Vapp:smallgap}, with laws $P,P'$. Two lines change and each difference of multipliers has absolute value at most $3\Delta_q$. Orthogonality of the characters gives
+\begin{align}
+ \sum_{a\in H}(P(a)-P'(a))^2
+ &=\frac29\sum_{i=1}^4
+       \left(z^{2q+n_i}-z^{2q+n'_i}\right)^2
+ \le4\Delta_q^2,\\
+ \chi^2(P,P')&=\sum_a\frac{(P(a)-P'(a))^2}{P'(a)}
+ \le \frac{196}{5}\Delta_q^2 .
+\end{align}
+
+For clarity, if $L=P/P'$ is a likelihood ratio, its first two moments under $P'$ are one and $1+\chi^2(P,P')$. On $N$ independent draws, the ratio is a product. Subtracting one and applying Cauchy--Schwarz to its absolute first moment yields
+\begin{equation}
+ \|P^{\otimes N}-{P'}^{\otimes N}\|_1
+ \le\sqrt{(1+\chi^2(P,P'))^N-1}.
+\end{equation}
+At equal priors the best decision selects the larger likelihood at each transcript, giving success one half plus one quarter of the displayed distance. Since a uniformly successful count estimator also distinguishes this pair, three-quarter success requires
+\begin{equation}
+ N\ \ge\ \frac{5\log 2}{196\,\Delta_q^2},
+ \label{Vapp:risklow}
+\end{equation}
+where the logarithm is natural. Indeed a smaller $N$ would give $(1+\chi^2)^N\le\exp(N\chi^2)<2$.
+
+The two bounds have matching dependence on $q$. Up to constants the required number of independent position trials grows as $7^{5q}$. In comparison, full recovery from exact residues in Theorem~\ref{Vapp:seamthm} requires a number of binary digits growing only logarithmically with $q$. These quantities count different inputs to a decision. An arithmetic table known by construction supplies exact residues, whereas a physical detector supplies noisy estimates of ordinary probabilities. The comparison gives no algorithm for reading an exact residue of an unknown real probability from a bounded number of samples.
+
+\subsection{A calibration limit for the four-event detector}
+
+Consider a detector whose reported four probabilities may have an unknown error of at most $\eta$ in each coordinate. For $\eta<\Delta_q/2$ the maximum-norm nearest-vector test remains exact with perfect knowledge of the reported probabilities. At $\eta=\Delta_q/2$ the midpoint of two nearest vectors is compatible with either original vector. This midpoint is itself physically obtainable by randomizing the two preparations of the network with equal probabilities before each trial. If the nuisance model permits that kind of contamination, arbitrarily many trials of those four observables cannot guarantee identification.
+
+With finite samples and fixed systematic error below threshold, repeat the proof of \eqref{Vapp:riskup} with the remaining slack $\Delta_q/2-\eta$. This gives the upper bound
+\begin{equation}
+ \min\left(1,\frac{4}{N(\Delta_q-2\eta)^2}\right)
+\end{equation}
+for independent trials of the reported law. The result assumes the calibrated law remains fixed. Correlated drift within a run could invalidate the variance bound. It would have to be represented by an additional state of the measurement apparatus.
+
+An exact arithmetic control is available in parallel. For each of the 48 invertible two-by-two matrices over $\F_3$, push the nine bare probabilities through its label permutation. Read the four events and test that one multiplier is $1/343$ and the others are $1/49$. Convolve the resulting four distinct laws in every count class at lengths $4,6,8,12,16$. Inverting the odd denominators modulo $128$ gives all precisions through seven bits by projection. The computed event vectors and residue classes are in bijection at each precision. This direct probability calculation checks the level counts without inferring them from the abstract period of $\gamma$.
+
+\subsection{What these controls can establish}
+
+The constant-line example tests whether a proposed formula for a local insertion has eliminated a relevant closed sector. The simultaneous-move criterion tests whether incidences are counted with multiplicity. The composition example tests whether a claimed invariance has specified the handling of intermediate frames. They concern three distinct maps from local data to boundary readings. A rule can pass one test and fail another.
+
+For a family of spin foams or group field observables a further task is to specify which frames are gauge, which are set by a reference system and which are identified by a refinement map. The consistency requirements for composing embeddings \cite{GR08,GR09} and the local rule for splitting an edge \cite{GR06} constrain such a specification. Here all exceptional lines can be selected deliberately. If a physical symmetry instead identifies them, the count vector must itself be quotiented by that symmetry before any reconstruction claim can be made. Even a recoverable vector in this finite model does not order the underlying sequence or assign it a duration.

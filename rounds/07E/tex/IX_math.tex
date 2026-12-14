@@ -1,0 +1,1250 @@
+\section{Agreement, Rule Marks and the Cost of an Open Fragment}
+\label{ixm:agreement}
+
+A calculation on a completed sentence tells us little about the state required to reuse a phrase. Outside material can test both edges of a phrase. To isolate this difference we construct a grammar in which an earlier decision excludes exactly one later alternative. We shall determine the minimum width of its open fragments, compare two ways to count multiple marks, and derive an explicit error guarantee for a normalized interpretation on sentences of unbounded length.
+
+The experiment is motivated by the separation of production and interpretation in \cite{AX01,AX02}. The symbols stand for two alternative attachments of the same string. A deliberately imposed rule forbids two consecutive attachments of the second kind. Nothing in the calculation presupposes such a constraint in a natural language. Its function is to make a hidden decision at the boundary relevant to the next constituent.
+
+\subsection{The complete productions}
+
+Let $x=x_1\cdots x_n$ be a cue string over $\{0,1\}$. A cue is given to the grammar separately from the surface string. Each position emits the same indivisible surface token $w$. A record of decisions has letters $N,V$, and each letter also carries a rule identity. Set
+\begin{equation}
+ (a_0,b_0)=(2,1),\qquad (a_1,b_1)=(1,2).
+\end{equation}
+Here $a_x$ counts the available $N$ identities and $b_x$ counts the available $V$ identities. The state $0$ means that a $V$ is permitted, and the state $1$ records a preceding $V$. At the left boundary the state is zero. The right boundary accepts either state.
+
+\begin{center}
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+Cue & State in & State out & Rule identities & Emission & Mark\\
+\midrule
+$0$ & $0$ & $0$ & $N_1,N_2$ & $w$ & $1$\\
+$0$ & $1$ & $0$ & $N_1,N_2$ & $w$ & $1$\\
+$0$ & $0$ & $1$ & $V_1$ & $w$ & $z_i$\\
+$1$ & $0$ & $0$ & $N_1$ & $w$ & $1$\\
+$1$ & $1$ & $0$ & $N_1$ & $w$ & $1$\\
+$1$ & $0$ & $1$ & $V_1,V_2$ & $w$ & $z_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each listed identity denotes a separate rule. The cue, input state and identity together name a transition. Both states have an end rule of weight one when no cue remains. There is no other end rule. Unlisted transitions have multiplicity zero. This specifies every allowed history, including the empty history.
+
+The state update at position $i$ has rows indexed by the outgoing state and columns by the incoming one. Put $e=(1,0)^\top$ and $s=(1,1)^\top$. The polynomial that counts marked histories is
+\begin{equation}\label{ixm:prod}
+ T_x(z)=\begin{pmatrix}a_x&a_x\\ b_xz&0\end{pmatrix},
+ \qquad
+ P_x(z_1,\ldots,z_n)=s^\top T_{x_n}(z_n)\cdots T_{x_1}(z_1)e .
+\end{equation}
+In the first expression $x$ is a single cue. In the second it is a word. The empty product is the identity. The rightmost matrix acts first. This order matters since $T_0(1)$ and $T_1(1)$ fail to commute.
+
+\begin{proposition}[Marked path expansion]\label{ixm:indsets}
+For any cue word, the coefficient of $\prod_{i\in U} z_i$ in $P_x$ vanishes if $U$ contains a consecutive pair of indices. Otherwise the coefficient is
+\begin{equation}
+ m_x(U)=\prod_{i\in U} b_{x_i}\prod_{i\notin U} a_{x_i}.
+\end{equation}
+There are no other monomials.
+\end{proposition}
+\begin{proof}
+Once $U$ is specified, the states after the successive letters have to be the indicators of $U$. A consecutive pair forces the missing transition $1\to1$. In its absence every required transition is present. The multiplicity at one step depends on the cue and the outgoing state alone, conditional on legality. Thus choices of identities have a Cartesian product and the displayed cardinality. A history consumes each cue once, so no variable can occur twice.
+\end{proof}
+
+In the corresponding unmarked parse forest, one node is sufficient for every live pair of a prefix length and a final state. Incoming edges retain the separate rule identities. A traversal that replaces the edge list with a set of neighboring nodes changes the polynomial. This is an application of the distinction between recognition and weighted parsing in \cite{AX03}. Treating the state variables and their pair constraints explicitly gives a path instance of a factor graph \cite{AX04}.
+
+\begin{plate}
+\begin{tikzpicture}[x=3.25cm,y=1.6cm]
+\node[port] (l) at (0,0) {$0$};
+\foreach \i/\q in {1/1,2/0,3/1}{
+ \node[port] (a\i) at (\i,0) {$0$};
+ \node[port] (b\i) at (\i,-1) {$1$};
+ \node at (\i-.5,.48) {cue $\q$};}
+\draw[flow] (l)--node[above]{$1$} (a1);
+\draw[flow] (l)--node[below left]{$2z_1$} (b1);
+\draw[flow] (a1)--node[above]{$2$} (a2);
+\draw[flow] (a1)--node[pos=.72,below left]{$z_2$} (b2);
+\draw[flow] (b1)--node[pos=.8,below right]{$2$} (a2);
+\draw[flow] (a2)--node[above]{$1$} (a3);
+\draw[flow] (a2)--node[pos=.77,below left]{$2z_3$} (b3);
+\draw[flow] (b2)--node[pos=.75,below right]{$1$} (a3);
+\node[right=3mm of a3] {accept};
+\node[right=3mm of b3] {accept};
+\end{tikzpicture}
+\legend{The complete forest for the cue word $101$, with parallel edges collected by addition. A path chooses an assignment of the states. Its edge coefficients still count all compatible rule identities. The two accepting nodes preserve the right boundary for a future continuation.}
+\end{plate}
+
+\subsection{A calculation with two independent checks}
+
+For $101$, the five legal state histories are listed below. The table records every choice of identity by giving its permitted set at each position. Write $N_{12}$ for either $N_1$ or $N_2$, and likewise for $V_{12}$.
+
+\begin{center}
+\begin{tabular}{@{}lcccrl@{}}
+\toprule
+Path & First & Middle & Last & Number & Weight\\
+\midrule
+$NNN$ & $N_1$ & $N_{12}$ & $N_1$ & 2 & $2$\\
+$VNN$ & $V_{12}$ & $N_{12}$ & $N_1$ & 4 & $4z_1$\\
+$NVN$ & $N_1$ & $V_1$ & $N_1$ & 1 & $z_2$\\
+$NNV$ & $N_1$ & $N_{12}$ & $V_{12}$ & 4 & $4z_3$\\
+$VNV$ & $V_{12}$ & $N_{12}$ & $V_{12}$ & 8 & $8z_1z_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A prefix calculation gives successive column vectors
+\begin{equation}
+ \binom{1}{2z_1},\quad
+ \binom{2+4z_1}{z_2},\quad
+ \binom{2+4z_1+z_2}{4z_3+8z_1z_3}.
+\end{equation}
+Adding the final entries recovers the path table. At unit marks there are 19 histories. Setting all variables to $z$ gives the polynomial $2+9z+8z^2$. These coefficients count the number of histories with each possible number of $V$ decisions. An observer who reads the first variable alone obtains $12$ marked histories. The analogous observation at the middle gives $1$. After identifying the variables, the coefficient $9$ counts all singletons and does not by itself locate the rare middle decision.
+
+Two independent checks are available. First, divide a path's multiplicity by $a_{x_1}a_{x_2}a_{x_3}$ and give a selected vertex on the path graph the activity $b_{x_i}/a_{x_i}$. The partition function is
+\begin{equation}
+ 1+2+\tfrac12+2+2\cdot2=\tfrac{19}2 .
+\end{equation}
+Restoring the product of the $a$ values gives 19. This calculation requires rational division and cannot be carried out directly with the activity $1/2$ in a ring modulo eight. The undivided path expansion works in that ring.
+
+Second, allow all three independent choices at each position. Exactly $2\cdot1\cdot3=6$ histories violate the left adjacency constraint. Another six violate the right constraint, and four violate both. The valid total is $27-6-6+4=19$. This check uses inclusion and exclusion. The matrix recursion uses only addition and multiplication and admits a direct implementation with nonnegative counts.
+
+\subsection{Changing the interpretation while retaining the forest}
+
+For a nonempty sentence let $M(h)$ count the $V$ decisions in a history $h$, and sample uniformly from valid histories. A first interpreter asks for the unnormalized number of marked pairs. A second asks for the expected number of marked positions. They use the same polynomial $p(z)=P_x(z,\ldots,z)$ but distinct maps,
+\begin{equation}
+ I_{\rm pair}(p)=[t^2]p(1+t),\qquad
+ I_{\rm mean}(p)=\frac{[t]p(1+t)}{p(1)}.
+\end{equation}
+The notation $[t^j]$ means coefficient extraction in formal polynomials. For $101$ the shifted polynomial is $19+25t+8t^2$. The answers are 8 and $25/19$. The expected number of pairs is $8/19$. Counting \emph{ordered} marked pairs gives $16$, changing the first answer by a factor of two even before normalization.
+
+Modulo eight the unordered pair count and the ordered pair count both vanish. Modulo sixteen the first survives and the second vanishes. The mean at precision three is defined since 19 is odd. Its residue is $25\cdot 19^{-1}=3$ modulo eight. The statement concerns a rational number whose reduction happens to be defined. To infer a residue of a quotient from residues of numerator and denominator one must also know that division by the denominator is permitted at the available precision.
+
+For $00$ one gets $p(z)=4+4z$. The mean $4/8=1/2$ lacks a reduction modulo two. Real normalization is unproblematic. Even when a quotient is integral at two, reducing first can lose the information needed to determine it. For example the pairs $(4,4)$ and $(12,4)$ coincide modulo eight, while their quotients one and three disagree modulo four. Both examples can be implemented by finite edge multiplicities and integer marks. The amount of retained information required is a property of the interpreter.
+
+The two-token fragments $01$ and $10$ both have total seven at unit marks. The two final-state vectors are $(3,4)^\top$ and $(6,1)^\top$. Appending the cue $1$ gives totals $13$ and $19$, respectively. The whole table at the right boundary predicts this difference. Keeping the total for the observed pair alone makes the two continuations indistinguishable.
+
+\subsection{Tree presentations and a reuse test}
+
+Let the constructor alphabet have nullary symbols $0,1,\lambda$ and a binary symbol $b$. The yield of $b(u,v)$ places the yield of $u$ before that of $v$. The symbol $\lambda$ contributes the empty word. A fixed bracketing is given as the input. Its score counts the paths through its yield. When the bracketing is itself a production choice one must sum those choices separately.
+
+A fragment carries a matrix from its incoming to its outgoing state. Bracketing is immaterial because its value is computed recursively by
+\begin{equation}\label{ixm:cat}
+ M_\lambda=I,\qquad M_x=T_x(1+t),\qquad
+ M_{b(u,v)}=M_v M_u .
+\end{equation}
+A one-hole tree context first supplies a prefix and then a suffix, possibly empty. Its action on a matrix $X$ has scalar value $s^\top LXR e$ before extracting coefficients, with $L$ the suffix transfer and $R$ the prefix transfer. Conversely every pair of words can occupy these two sides. The identities of intermediate parse nodes play no role once a yield is given. This assertion follows from matrix associativity and the chosen boundary convention. It would fail for a constructor carrying its own structural mark.
+
+The repeated use of a fragment must specify what is repeated. For the one-token fragment with cue one, two unconnected copies would give nine independently chosen rule pairs. Joining the output of the first to the input of the second leaves five pairs since both cannot choose $V$. If the identities in both copies are constrained to be the same, only the $N_1$ pair survives. Squaring a total, composing a matrix and identifying two hidden choices are three different operations. The matrix in \eqref{ixm:cat} accounts for the second operation. The last demands a further exposed register for the identity or an equivalent constraint.
+
+\subsection{Exact price of retaining several marked positions}
+
+Let $R=\Z/2^k\Z$ with $k\ge1$ and let $\mathcal A_d=R[t]/(t^{d+1})$, $d\ge0$. All congruences below refer to completed outputs. One device reads a cue word sequentially by linear maps, starting from a fixed vector. Another uses fixed multilinear tables on the tree alphabet in \eqref{ixm:cat}. Each has a single linear readout. We charge the number of free $R$ coordinates, so an element of $\mathcal A_d$ is represented by $d+1$ coordinates. For every input the required output is
+\begin{equation}\label{ixm:binomial}
+ f_d(x)=[t^d]P_x(1+t,\ldots,1+t)
+       =\sum_{\text{valid histories }h}\binom{M(h)}{d}\pmod{2^k}.
+\end{equation}
+Only the specified coefficient is requested. Requiring all lower coefficients at the same time will turn out to cost the same.
+
+\begin{theorem}[Two boundaries and one boundary]\label{ixm:boundarycost}
+For the specified cue grammar the minimum widths for \eqref{ixm:binomial} are $2(d+1)$ for the sequential presentation and $4(d+1)$ for the tree presentation. The same minima hold among rational devices with unrestricted internal entries whose completed scores are integral at two and have the prescribed residues.
+\end{theorem}
+
+\begin{proof}
+The upper bounds follow by using columns and matrices, respectively, over $\mathcal A_d$. Polynomial multiplication truncated above degree $d$ is bilinear over $R$. Integer representatives of all the tables give rational devices with the same residues. These constructions also make every lower coefficient available.
+
+We first show that the products of cue matrices span all of $\operatorname{Mat}_2(\mathcal A_d)$ over $R$. Let $E_{ij}$ denote the matrix units with indices $1,2$, put $\alpha=1+t$, and set
+\begin{equation}
+ A=E_{11}+E_{12},\qquad D=\alpha E_{21}.
+\end{equation}
+Then $T_0=2A+D$ and $T_1=A+2D$. The change of generators has determinant three, a unit. The span of words is closed under multiplication, so it contains $A,D$ and their products. The identities
+\begin{equation}
+ ADA=\alpha A,\qquad DAD=\alpha D
+\end{equation}
+supply $\alpha^j A$ and $\alpha^j D$ for every $j\ge0$, by repeated multiplication by $AD$ or $DA$. Consequently it contains every $t^j A$ and $t^jD$ for $0\le j\le d$, by the binomial theorem for $t=\alpha-1$. Since $\alpha^{-1}=\sum_{j=0}^d(-t)^j$, we obtain $t^j E_{21}$ as well. Now
+\begin{equation}
+ AE_{21}=E_{11},\qquad E_{21}A=E_{21}+E_{22},\qquad
+ A-E_{11}=E_{12}.
+\end{equation}
+The same multiplications with a factor $t^j$ give every matrix unit at each degree.
+
+It follows that prefix columns $Ge$ and suffix rows $s^\top L$ span all columns and rows over $\mathcal A_d$ as $R$-modules. Here $G$ denotes an arbitrary prefix matrix. For sequential testing, choose linear combinations of prefixes with states $t^j e_i$, and of suffixes with rows $t^{d-j}e_i^\top$, $i=1,2$. Taking the coefficient of $t^d$ gives an identity pairing of size $2(d+1)$. Every chosen row or column is a finite linear combination of actual tests or inputs.
+
+For the tree presentation choose fragment combinations with values $t^j E_{i\ell}$. On either side of the hole one may independently take linear combinations of words. The resulting tests include
+\begin{equation}
+ X\longmapsto [t^d]\big(t^{d-j} e_i^\top X e_\ell\big),
+ \quad 1\le i,\ell\le2,\quad 0\le j\le d .
+\end{equation}
+Thus the tree context pairing contains an identity of size $4(d+1)$ after these linear combinations.
+
+A device of width $r$ factors the corresponding observation block through $r$ coordinates, by fixing every sibling along the path from the hole. For a device over the residue ring, reduction of an identity block modulo two forces the claimed lower bounds by ordinary rank. For a rational device, lift the row and column combinations to integers and apply them to the completed scores. The resulting square matrix is integral at two and is the identity modulo two. Its determinant is nonzero over $\Q$, while the factorization at the cut bounds its rational rank by $r$. This proves both lower bounds.
+\end{proof}
+
+\begin{corollary}[Ordered markings]\label{ixm:factorial}
+If the query counts ordered selections of $d$ distinct marked positions, the same widths hold at precisions $k>\nu_2(d!)$. At $k\le\nu_2(d!)$ the minimum is zero, allowing the zero-dimensional device.
+\end{corollary}
+\begin{proof}
+The requested scalar is $d!f_d$. In the low-precision case every output is zero. In the other case every identity pairing in the proof is multiplied by $d!$. For rational devices division of each row by $d!$ exposes an identity modulo two because all errors are divisible by $2^k$. A residue device can be lifted entrywise to an integer device of the same width before making this argument. The upper construction multiplies its readout by $d!$.
+\end{proof}
+
+The following small values exhibit the effect of this convention. Entries for the two marked interpretations charge the tree presentation.
+
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Order $d$ & $\nu_2(d!)$ & Unordered & Ordered, $k=1$ & $k=2$ & $k=4$\\
+\midrule
+0 & 0 & 4 & 4 & 4 & 4\\
+1 & 0 & 8 & 8 & 8 & 8\\
+2 & 1 & 12 & 0 & 12 & 12\\
+3 & 1 & 16 & 0 & 16 & 16\\
+4 & 3 & 20 & 0 & 0 & 20\\
+5 & 3 & 24 & 0 & 0 & 24\\
+6 & 4 & 28 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, moving from $d=5$ to $d=6$ at four bits makes all ordered counts vanish. The combinatorial set of choices has grown richer whenever six positions are available. The observed divisibility has grown at the same time. This is a concrete reason to specify whether an implementation stores a coefficient of a shifted polynomial or an ordinary derivative.
+
+
+\section{Effective Context Tests and Simultaneous Matrix Approximation}
+\label{ixm:contexts}
+
+The identity pairings just used give unusually convenient certificates. Many grammars have no unit pivot at the requested precision. We develop a second method which works when every observed entry is divisible by the same prime. It also explains how to stop the search through context depth when an initial finite realization is known.
+
+\subsection{A module of completed readings}
+
+Fix a finite alphabet with prescribed arities and one sort. Let $\mathcal T$ contain all its finite ordered trees and let $\mathcal H$ contain its one-hole contexts. Include the hole alone. Fix $f\colon\mathcal T\to\Z$, a prime $p$ and $k\ge1$. Write $R_k=\Z/p^k\Z$, and put
+\begin{equation}\label{ixm:image}
+ h_t(c)=f(c[t])\bmod p^k,\qquad
+ \mathcal M_k=\Span_{R_k}\{h_t:t\in\mathcal T\}\ \subseteq R_k^{\mathcal H}.
+\end{equation}
+A context may place a hole under several successive substitutions. Each of these occurrences is a \emph{single} hole. A rule that forces one unobserved value to occur twice needs a different model of substitution.
+
+For a finitely generated $R_k$-module $M$, denote the minimum number of generators by $\mu(M)$. Put $\mu(M)=\infty$ if no finite generating set exists. Reduction of a generating family spans $M/pM$ over $\F_p$. Conversely, if the images of a list span $M/pM$, its span $L$ satisfies $M=L+pM$. Iterating gives $M=L+p^k M=L$. In particular,
+\begin{equation}\label{ixm:nakayama}
+ \mu(M)=\dim_{\F_p} M/pM
+\end{equation}
+whenever the dimension on the right is finite. The argument establishes finite generation in that case as well. The image of $M$ under entrywise reduction in an ambient coordinate space can be smaller. For example $p^{k-1}R_k$ has one generator for every $k$, and its entrywise reduction is zero for $k>1$.
+
+The field version of tree minimization is classical, with one formulation in \cite{LA01}. The induced operations on context images use the construction in \cite{LA02}. The argument below treats free coordinate counts and the location of denominators explicitly. Compare the role of localization in \cite{LA03} for words.
+
+\begin{lemma}[Coordinate bound]\label{ixm:coordinate}
+If $S$ is $R_k$ or $\Rp$, every submodule of $S^r$ can be generated by at most $r$ elements.
+\end{lemma}
+\begin{proof}
+Both rings have principal ideals. In either ring a nonzero ideal contains an element of smallest $p$-adic valuation among its nonzero elements. Its unit factor is invertible, and the corresponding power of $p$ generates the ideal. Project the submodule onto its first coordinate. If the image is nonzero, lift one generator to the submodule. Subtract a multiple of this lift to kill the first coordinate of any element. The remaining kernel embeds in $S^{r-1}$. If the image is zero, only the kernel is needed. Induction starting with $r=0$ proves the assertion.
+\end{proof}
+
+\begin{theorem}[Free width from completed readings]\label{ixm:module}
+The least width of a fixed multilinear $R_k$ device for $f\bmod p^k$ is $\mu(\mathcal M_k)$. The same lower bound and minimum hold for rational multilinear devices with every completed reading in $f(t)+p^k\Rp$. An infinite minimum denotes the absence of any finite device.
+\end{theorem}
+\begin{proof}
+For a residue device of width $r$, let $U$ be the span of its reachable states in $R_k^r$. Each context gives a linear functional on the state at the hole. This follows by induction along the unique path up to the root, keeping other inputs fixed. The resulting map $U\to R_k^{\mathcal H}$ has image precisely $\mathcal M_k$. Lemma~\ref{ixm:coordinate} gives $\mu(\mathcal M_k)\le r$.
+
+For a rational device, denote its scalar output by $u(t)$. The column $v_t=(u(c[t]))_c$ has entries in $\Rp$ because every $c[t]$ is complete. The rational span $W$ of these columns has dimension $a\le r$ by the same factorization at the hole. Choose $a$ context coordinates separating $W$. Such a list exists because the coordinate functionals span its dual. Indeed, their common kernel is zero and the dual is finite dimensional. Evaluation on the selected coordinates embeds
+\begin{equation}
+ L=\Span_{\Rp}\{v_t\}\hookrightarrow\Rp^a.
+\end{equation}
+The coordinate bound gives at most $a$ generators for $L$. Reducing their \emph{full columns} modulo $p^k$ generates $\mathcal M_k$. The selected coordinates proved the generator bound. Dropping unselected coordinates before reduction could change the answer.
+
+For the upper bound, first define each constructor on the context image. If a relation $\sum_i r_i h_{t_i}=0$ holds, insert the $t_i$ into one child position of a constructor with its other children fixed to trees. In every outside context the resulting test is in $\mathcal H$. The relation therefore survives. Applying this observation one position at a time gives a well-defined multilinear operation on $\mathcal M_k$. For a nullary symbol take its own column. Evaluation at the empty context is linear and gives the required output.
+
+Suppose $b=\mu(\mathcal M_k)<\infty$ and choose a surjection $\pi\colon R_k^b\to\mathcal M_k$ by lifting generators as in \eqref{ixm:nakayama}. For an $h$-ary constructor $\sigma$, take every tuple of basis vectors of $R_k^b$, apply $\sigma$ to their images under $\pi$ and choose any preimage of the result. Extend this table multilinearly. The compatibility equation
+\begin{equation}
+ \pi\big(\widehat\sigma(v_1,\ldots,v_h)\big)
+   =\sigma(\pi v_1,\ldots,\pi v_h)
+\end{equation}
+holds on the basis and hence everywhere. Choose a preimage of every nullary value. Composition of $\pi$ with evaluation at the empty context supplies the readout. Induction verifies the device on all finite trees. Integer lifts of its finitely many coefficients preserve all output residues and give a rational device of the same width. If $b=0$, all reachable columns vanish and the zero device suffices.
+\end{proof}
+
+The lift does not require a linear splitting of $\pi$. In fact no such splitting need exist. With $R_2=\Z/4\Z$ and $\pi(x)=2x$ onto $2R_2$, a section would have to send $2$ to an odd element annihilated by two. There is no such element. Selecting table entries independently suffices because the constructor equations are required after projection. If extra identities are required between the lifted tables on all free states, the selection problem changes.
+
+\subsection{Finite closure and stopping conditions}
+
+Assume now that an initial device over $R_k$ of width $D$ is supplied. Denote its column for a tree $t$ by $v(t)$ and its final row by $\ell$. We describe how to replace the infinite table in \eqref{ixm:image} by a finite block whose column module has the same generator count. All closure steps can keep actual trees and contexts as certificates.
+
+Start a list $U$ with the nullary columns, discarding a column whenever it lies in the span of those already present. For each constructor of positive arity evaluate every tuple of the current list, with repetitions permitted. Append any result outside its span, retaining a witnessing tree. Continue until a complete pass yields no addition. Every appended column enlarges a finite additive subgroup by a factor of at least $p$, since a nonzero quotient of subgroups of $R_k^D$ has order a positive power of $p$ greater than one. Consequently there are at most $kD$ additions from the zero span, including initialization. At termination the span contains all reachable states by multilinearity and induction. Its generators are reachable by construction.
+
+For each slot of each constructor, fix the other children to members of $U$, and let $A$ be the resulting linear endomorphism of the free coordinate space. Let $\mathcal A$ be this finite set of elementary context maps. A unary constructor contributes its own matrix, with no fixed children. Start a row list $W$ with $\ell$ when it is nonzero. Close under $\rho\mapsto\rho A$, $A\in\mathcal A$, appending only rows outside the current span. Again at most $kD$ additions occur. Every appended row records an actual context, and every context row belongs to this span. To see the latter, decompose the hole path into elementary maps and expand each off-path sibling in the final column generators. The composition is a linear combination of products from $\mathcal A$.
+
+Form the finite matrix
+\begin{equation}\label{ixm:finiteblock}
+ H=(\rho v)_{\rho\in W,\,v\in U}.
+\end{equation}
+Restriction of a completed column to $W$ determines all its coordinates by the row-span property. All completed columns are generated by those from $U$. Thus the restriction of $\mathcal M_k$ is isomorphic to the column module of $H$. This isomorphism holds over the residue ring itself. The separation over the rational span in Theorem~\ref{ixm:module} was used for a different purpose.
+
+\begin{proposition}[Size of finite certificates]\label{ixm:finite}
+For a supplied device the block \eqref{ixm:finiteblock} can be chosen with each side at most $kD$. The witness trees admit height at most $kD$, counting leaves at height zero. Each context admits a hole path of at most $kD$ edges, with all its side trees of height at most $kD$.
+\end{proposition}
+\begin{proof}
+Each appended tree has height at most one larger than the largest height used in its construction. The list starts with leaves. The analogous argument on the row list increments the length of a path from the root to the hole. The two additive subgroup counts give the stated bounds.
+\end{proof}
+
+These are bounds on the number and depth of certificates. A tree of height $kD$ can be exponentially large in that parameter, and the number of generator tuples for a symbol of arity $h$ can be as large as $(kD)^h$. Recording a common subexpression once can save storage. Every reuse in the expansion still takes its own argument position in the multilinear table.
+
+\subsection{Elimination in a residue ring}
+
+Choose a nonzero entry of least valuation in $H$, move it to the upper left and divide its row by the unit factor. If the entry is $p^a$, all entries of the active block are multiples of $p^a$. Subtract row multiples to clear the remainder of the first column and then column multiples to clear the remainder of the first row. Each step is invertible over $R_k$. No inverse of $p^a$ is requested. Recursing gives
+\begin{equation}
+ U_0 H V_0=\diag(p^{a_1},\ldots,p^{a_b},0,\ldots),\qquad
+ 0\le a_1\le\cdots\le a_b<k,
+\end{equation}
+with a rectangular diagonal understood. The column module is a direct sum of the $b$ nonzero ideals. Each needs one generator and contributes one dimension after quotienting the module by its own $p$-multiple. Hence $b=\mu(\mathcal M_k)$. This is the prime-power inner rank calculation in \cite{LA04}. To test membership of a prospective column in a list used during closure, apply the same row transformation to the column. Its active coordinates must be multiples of the corresponding powers, and all other coordinates must vanish. Back substitution with $V_0$ gives coefficients witnessing membership.
+
+A three-state unary example shows why the second closure matters. Let the initial vector be $e_1$, and let $A e_1=e_2$, $A e_2=e_3$, $A e_3=0$. Take row $(4,2,1)$. The first three columns and the first three contexts give the block
+\begin{equation}
+ H=\begin{pmatrix}4&2&1\\2&1&0\\1&0&0\end{pmatrix},
+ \qquad
+ H_{\rm short}=\begin{pmatrix}4&2\\2&1\end{pmatrix}
+   =\binom{2}{1}\begin{pmatrix}2&1\end{pmatrix}.
+\end{equation}
+The determinant of $H$ is $-1$. The shorter block has just one nonzero factor over every $R_k$. No inference that all contexts have rank one follows from testing only the first two depths. The supplied device gives an upper bound matching the longer block, and the nilpotence of the transition shows that all further rows vanish.
+
+For a different obstruction use
+\begin{equation}\label{ixm:torsion}
+ H'=\begin{pmatrix}2&2\\2&6\end{pmatrix}
+ \ \longrightarrow\
+ \begin{pmatrix}2&2\\0&4\end{pmatrix}
+ \ \longrightarrow\
+ \begin{pmatrix}2&0\\0&4\end{pmatrix}.
+\end{equation}
+The operations subtract row one from row two, then column one from column two. At $p=2$ the generator counts are zero at $k=1$, one at $k=2$, and two for $k\ge3$. At $k=3$ the determinant vanishes modulo eight and every entry vanishes modulo two. Both observations miss the need for two free coordinates. A linear dependence over a ring with zero divisors can coexist with a lower bound of two on the number of generators.
+
+\subsection{Several primes in a single device}
+
+Integer message formats often preserve several residue tests at once. For a finite set of distinct primes $p$ let $k_p\ge1$, put $m=\prod_p p^{k_p}$ and write $b_p$ for the generator count of the completed image at $p^{k_p}$. Each local condition is imposed on the same rational output. A rational satisfying them has reduced denominator coprime to $m$.
+
+\begin{corollary}[One common table]\label{ixm:multilocal}
+For a fixed grammar and arbitrary multilinear tables the common minimum width is $\max_p b_p$. If all $b_p$ are finite the optimum is attainable with integer entries.
+\end{corollary}
+\begin{proof}
+Each local lower bound holds for any common implementation. For the converse pad every local device to the maximum width by using zero coordinates and setting all unused coefficients to zero. For every table entry take a simultaneous integer representative by the Chinese remainder theorem. The resulting device reduces to the corresponding local device at each prime. Evaluation is polynomial in table entries on each tree, so the conclusion holds for all trees at once.
+\end{proof}
+
+For example, at the single interface $\diag(2,3)$ the visible count is one at each of $2,3$. A common rank-one representative modulo six is
+\begin{equation}
+ \binom{2}{3}\begin{pmatrix}4&3\end{pmatrix}
+ =\begin{pmatrix}8&6\\12&9\end{pmatrix}.
+\end{equation}
+The two primes distinguish different diagonal positions. Assigning one coordinate to each visible position in their union would spend two. The example charges table dimensions and leaves integer height free. Requiring small entries or nonnegative stochastic normalization can destroy this construction.
+
+\subsection{From a matrix threshold to a real infimum}
+
+Fix an integer matrix $H\in\Z^{a\times b}$ of completed readings. Its rows and columns may be sets of contexts and fragments, but a candidate for this comparison can use independent coefficients for every row and column. Let $s_1,\ldots,s_\ell$ be its nonzero integer Smith factors, let $\sigma_i$ be its real singular values in decreasing order with zeros appended, and put
+\begin{equation}
+ b(m)=\max_{p\mid m}\#\{i:\nu_p(s_i)<k_p\}.
+\end{equation}
+We assume $m\ge2$. A rational product $Z=AB$ is admissible if the inner dimension is at most $r$ and $Z-H$ has entries in $p^{k_p}\Rp$ at every prescribed prime.
+
+\begin{theorem}[Fixed observation block]\label{ixm:matrix}
+For $r<b(m)$ the admissible set is empty. For $r\ge b(m)$ it satisfies
+\begin{equation}
+ \inf_{Z}\norm{H-Z}_F^2=\sum_{i>r}\sigma_i^2.
+\end{equation}
+When the admissible set is nonempty, the infimum is attained precisely if there is a real minimizing matrix of rank at most $r$ whose entries are rational and pass all residue tests.
+\end{theorem}
+\begin{proof}
+Apply the integer unimodular transformations giving Smith form to $H$ and $Z$ simultaneously. They preserve the tests and the rational rank. At any prescribed prime restrict to the diagonal positions of valuation less than $k_p$ and divide each such row by its nonzero Smith entry. The resulting submatrix of the transformed $Z$ reduces to the identity modulo $p$. The determinant is a rational unit at $p$, which proves the lower bound on $r$.
+
+For each prime keep its visible terms in the Smith decomposition, undo the transformations and pad the two integer factors to inner dimension $r$. By entrywise Chinese remaindering of these factors produce integer matrices $A_0,B_0$ whose product has all the desired residues. If $r=0$, the zero product is the sole option and the conclusion follows immediately.
+
+Return to the original Euclidean coordinates. A truncated singular value decomposition gives a real minimizing pair $A_*,B_*$ by the least-squares theorem of \cite{LA05}. To see the relevant inequality directly, project $H$ onto the column space of a competitor by an orthogonal projection $P$. The squared residual is at least $\tr(HH^\top)-\tr(PHH^\top)$. In an eigenbasis of $HH^\top$, the diagonal of $P$ lies in $[0,1]$ and sums to at most $r$. The captured trace is therefore at most the sum of the largest $r$ eigenvalues. Projection onto the corresponding subspace attains this bound.
+
+For each positive integer $q$ coprime to $m$, approximate a real coefficient $c_*$ whose prescribed residue representative is $c_0$ by $u/q$. Choose an integer $u$ nearest to $q c_*$ in the progression $q c_0+m\Z$. Then
+\begin{equation}\label{ixm:nearest}
+ |u/q-c_*|\le \eta_q=\frac{m}{2q},\qquad u/q-c_0\in m\,\Z[1/q].
+\end{equation}
+The resulting rational factors $A_q,B_q$ preserve all tests. Their products converge to $A_*B_*$, proving the infimum. Finally, a rational matrix of real rank at most $r$ also has rational rank at most $r$ by minors. Choosing independent columns over $\Q$ and solving for all others gives the needed rational factorization whenever the matrix itself passes the tests.
+\end{proof}
+
+The singular values in this proof belong to the original matrix. The transformations that expose the divisibility tests can strongly distort Euclidean loss. In \eqref{ixm:torsion} the squared Frobenius norm changes from $48$ to $20$. A singular-value truncation of the Smith result would generally optimize a different measurement.
+
+The common denominator used in \eqref{ixm:nearest} also gives an error certificate. Denote $Z_*=A_*B_*$ and let $\Delta$ be the additional distance in Frobenius norm one is willing to allow above the real minimum. Since $\norm{UV}_F\le\norm{U}_F\norm{V}_F$, it suffices to choose $q$ with
+\begin{equation}
+ \eta_q\big(\sqrt{ar}\norm{B_*}_F+\sqrt{rb}\norm{A_*}_F\big)
+ +r\sqrt{ab}\,\eta_q^2\le\Delta.
+\end{equation}
+This follows by expanding $A_qB_q-A_*B_*$ into two linear terms and the product of the two differences. The output denominator divides $q^2$. The estimate displays a choice left open by the rank theorem. Replacing the two real factors by $cA_*,B_*/c$ for $c>0$ changes the linear bound. When both are nonzero the minimizing scale is determined by equality of its two terms, giving
+\begin{equation}
+ c^2=\frac{\sqrt{ar}\norm{B_*}_F}{\sqrt{rb}\norm{A_*}_F}.
+\end{equation}
+This balances a sufficient error estimate. It need not minimize the bit length of any actual realization.
+
+\subsection{Attainment and the orientation of a tied singular subspace}
+
+Suppose $0<r<\rank H$ and $\sigma_r>\sigma_{r+1}$. The trace inequality in the proof forces $P$ to fix the first $r$ singular directions and kill the rest. The closest competitor within that column space is $PH$. Thus the minimizing matrix is unique. For the block with rows $(3,1),(1,3)$, the singular values are four and two. Its unique best rank-one matrix is $2J$, where $J$ is the two-by-two all-ones matrix. The target has odd entries. At parity the rank-one problem has infimum four and no solution attaining that value. For odd $q$, the product $(2+1/q)J$ has the required parity and squared residual $4+4/q^2$.
+
+The same example yields a lower bound with a denominator cap. Put $u=(1,1)^\top/\sqrt2$, so $Z_*=4uu^\top$ and $H=2I+2uu^\top$. For a real rank-one $Z=ab^\top$ with $x=\norm a\norm b$, one has $\tr Z\le x$. A direct expansion gives
+\begin{equation}
+ \norm{H-Z}_F^2-4-\tfrac12\norm{Z-Z_*}_F^2
+   = 8+\tfrac12 x^2-4\tr Z\ \ge\ \tfrac12(x-4)^2 .
+\end{equation}
+If each reduced denominator is at most $Q$, every odd rational entry differs from two by at least $1/Q$. Consequently the squared excess above four is at least $2/Q^2$. The preceding family with $q$ the largest odd integer at most $Q$ gives an upper bound $4/q^2$. The order of decay follows already from these estimates. Theorem~\ref{ixm:cap} below determines the sharp constant.
+
+A tie can leave an entire family of optimal real projections. Consider the integer block
+\begin{equation}
+ H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad HH^\top=2I.
+\end{equation}
+Both singular values are $\sqrt2$, and the visible rank at parity is one. Every rank-one real minimizer takes the form $Z=PH$ for a rank-one orthogonal projection $P$. Let $J_0$ denote rotation through a right angle and put $K=H^{-1}J_0^{-1}H$. For this $H$, $K$ is a signed permutation. In the plane $I-P=J_0 P J_0^{-1}$, so
+\begin{equation}
+ H-Z=(I-P)H=J_0 Z K .
+\end{equation}
+If $Z$ has the target residues, every entry on the right is odd at two while every entry on the left is even. Thus none of the minimizing family is admissible. The argument tests the entire family, avoiding a choice of singular vectors.
+
+For a contrasting tie take $H=\diag(3,2,2)$ and $r=2$. Keep the first axis and project the final two coordinates onto the span of a primitive integer vector $(a,b)$. In the lower block the minimizer is
+\begin{equation}
+ \frac{2}{a^2+b^2}
+ \begin{pmatrix}a^2&ab\\ab&b^2\end{pmatrix}.
+\end{equation}
+If $a,b$ have opposite parity the denominator is odd and all lower entries are even. If both are odd, $a^2+b^2$ has valuation one and the lower entries are odd. In both cases the real loss is four. The projection onto $(3,4)$ is therefore admissible and that onto $(1,1)$ fails. Every rational minimizing lower block arises from a rational line because one of its nonzero columns gives such a direction.
+
+\subsection{Continuous loss on a finite forest}
+
+One may replace the independent rows and columns by a reusable tree device. This changes the real comparison because the same table appears at multiple occurrences. There is still a general way to separate feasibility of the residue tests from a real infimum.
+
+\begin{proposition}[Finite forest]\label{ixm:finiteforest}
+Let $F$ be a finite list of complete trees and let $\mathcal L\colon\R^F\to\R$ be continuous. Fix width $r$ at least the common residue minimum of Corollary~\ref{ixm:multilocal}. The infimum of $\mathcal L$ over rational devices satisfying all the prescribed tests on \emph{every} finite tree equals its infimum over unconstrained real devices of width $r$ with the same signature.
+\end{proposition}
+\begin{proof}
+Choose an integer table passing all tests and a real table of the required width. Use \eqref{ixm:nearest} simultaneously on the finitely many coefficients of the latter, with the former providing residues. Induction over each tree proves the residue claim on the whole domain. Scores on a fixed tree are polynomials in these coefficients, with repeated uses of a coefficient represented by powers. The finite list of scores converges, hence so does its loss. Doing this for each real table proves the upper bound, including the case of an infimum unbounded below. The subset inclusion gives the reverse bound.
+\end{proof}
+
+This statement allows any finite forest, including all trees up to a specified size. It leaves open the exchange of an infimum and a supremum over sizes. For a unary device with initial and final scalars one, use the transition $1+2/q$ with $q$ odd. It approximates the constant one on every fixed window as $q\to\infty$ and passes the parity test at all depths. Its error at depth $q$ is at least two by the binomial theorem. No such window proves uniform control for this sequence of approximants.
+
+
+\section{Sharp Slice Bounds, Tied Weights and Polygon Networks}
+\label{ixm:polygon}
+
+The equal-triple grammar has one word of least weight. More general rule systems can place several words at that weight, and the least weight may be invisible at the requested prime. We derive the endpoint criterion in that setting. We also allow more than three synchronized records and keep track of the physical layout used for charging a pairwise index.
+
+\subsection{Problem and conventions}
+
+Fix $s\ge3$ registers, each indexed by the same $N\ge1$ labels. Write
+\begin{equation}\label{ixm:diag}
+ T=\sum_{i=1}^N d_i e_i^{\otimes s},\qquad d_i\in\Z\setminus\{0\}.
+\end{equation}
+Negative weights permit a signed interpretation. For pure counts all $d_i$ are positive. Identically zero target coordinates can be deleted in all registers when only their zero outputs are required. Restriction decreases the real error and preserves congruences on the retained coordinates. Extension by zero reverses the restriction at no increase in wire sizes. The entirely zero target can be realized by one zero alternative with all sizes one.
+
+Fix $p,k$ as before, let $m=p^k$, and let $V=\{i:p^k\nmid d_i\}$ be the visible set. A rational tensor $Z$ passes the arithmetic test when every entry of $Z-T$ belongs to $p^k\Rp$. Its squared loss is $\norm{T-Z}_F^2$. A slice in direction $j$ is a vector at register $j$ times an arbitrary tensor on the other $s-1$ registers. The terms in a slice sum may choose different directions. In particular a product of $s$ vectors counts as one slice.
+
+List the weights $w_i=d_i^2$ in nonincreasing order, breaking ties arbitrarily, and write
+\begin{equation}
+ E_r=\sum_{i>r}w_i,\quad 0\le r\le N,\qquad
+ E_r=0\quad(r>N).
+\end{equation}
+At $0<r<N$, any set of $r$ labels containing all weights above $w_r$ and no weight below it is called a largest-weight selection. The empty set and the full set have this meaning at $r=0,N$ respectively. The selection criterion below depends on the existence of a good choice among the ties.
+
+\subsection{An arithmetic cut with rational coefficients}
+
+\begin{lemma}\label{ixm:slice-arithmetic}
+Every rational slice sum passing the arithmetic test has at least $|V|$ terms.
+\end{lemma}
+\begin{proof}
+Restrict to the visible labels on every register. Induct on the order, starting with matrices. A slice of a matrix has rank at most one. Dividing row $i$ of the competitor by $d_i$ turns its visible submatrix into an identity modulo $p$. This matrix has nonzero determinant over $\Q$. The assertion is immediate if there are no visible labels.
+
+For order $s\ge3$, let $r_1$ be the number of terms with first-register vectors. If $r_1\ge |V|$ we are done. Otherwise put these vectors, restricted to $V$, into the rows of a rational matrix. There is a vector $h\in\Rp^V$ annihilated by every row and equal to one on a set $J$ of at least $|V|-r_1$ positions. To see this, take a nonzero row and choose a pivot of least valuation in that row. Divide by the pivot, obtaining a row in $\Rp^V$. Eliminate that column from every other row. Repeat on the unprocessed rows, which may still have arbitrary rational entries. The new normalized row is zero in the earlier pivot columns. When its pivot is cleared from an earlier normalized row, the multiplier belongs to $\Rp$. Thus all normalized rows remain integral at $p$. At the end set every free coordinate to one and solve the pivot equations. The free coordinates constitute $J$.
+
+Contract the first register with $h$ and restrict every other register to $J$. The tensor \eqref{ixm:diag} becomes a diagonal of order $s-1$ with the original weights on $J$. The residual remains in $p^k\Rp$ because the contracting vector is integral there. All $r_1$ selected slices vanish. Every remaining term is a slice on the smaller array or zero. Induction requires at least $|J|$ such terms, giving $r_1+|J|\ge |V|$.
+\end{proof}
+
+A small calculation illustrates the pivot rule. For $p=2$, put the two rows
+\begin{equation}
+ \begin{pmatrix}
+ 1/2 & 1/8 & 1/4 & 0\\
+ 3/4 & 0 & 1/2 & 1/4
+ \end{pmatrix}
+\end{equation}
+at the first register. The first normalized row is $(4,1,2,0)$ with pivot in column two. The next normalized row is $(1,0,2/3,1/3)$ with pivot in column one. Setting coordinates three and four to one gives $h=(-1,2,1,1)^\top$. The cleared coefficients have no even denominator. Reducing the original factors individually modulo two would have failed before either pivot was taken.
+
+The contraction tests the completed tensor in the presence of unrestricted internal denominators. It leaves open whether a prescribed slice decomposition admits integral factors at the same dimensions.
+
+\subsection{Projection and equality for real slice approximation}
+
+\begin{lemma}[Real loss with mixed directions]\label{ixm:real}
+If $Z$ is a real sum of at most $r$ slices then
+\begin{equation}
+ \norm{T-Z}_F^2\ge E_r .
+\end{equation}
+For $0\le r<N$, equality implies the following structure. At most one direction is active at any one label $i$. There is an orthogonal projection $P$ of rank $r$ on $\R^N$ such that the contribution of label $i$ to $Z$ is obtained by replacing its active vector $e_i$ in \eqref{ixm:diag} by $Pe_i$. An inactive label contributes zero. The projection fixes all strictly larger weights than the cutoff and kills all strictly smaller ones, with $P=0$ at $r=0$.
+\end{lemma}
+\begin{proof}
+The inequality is immediate for $r\ge N$. Otherwise let $r_j$ count the slices in direction $j$ and let $Q_j$ project orthogonally onto the span of their single-register vectors. Write $R_j=I-Q_j$. The product projection $\mathcal R=\bigotimes_{j=1}^s R_j$ kills $Z$. Flatten $\mathcal R T$ along the last register. Its matrix is $AD R_s$, where $D=\diag(d_i)$ and
+\begin{equation}
+ A e_i=R_1e_i\otimes\cdots\otimes R_{s-1}e_i .
+\end{equation}
+The embedding $e_i\mapsto e_i^{\otimes(s-1)}$ is an isometry, so $A$ is a contraction. With $q_{ji}=(Q_j)_{ii}$ we have
+\begin{equation}\label{ixm:trace-product}
+ \tr(A^\top A)
+  =\sum_i\prod_{j<s}(1-q_{ji})
+  \ \ge\ N-\sum_{j<s}\rank Q_j
+  \ \ge\ N-\sum_{j<s} r_j .
+\end{equation}
+For $q_j\in[0,1]$, $\prod(1-q_j)\ge1-\sum q_j$. One proof uses independent indicator variables of means $q_j$. The probability of their union is bounded by the expected number of successes. Equality holds precisely when at most one mean is positive.
+
+Let $M$ project onto the orthogonal complement of the range of $AD Q_s$. Then $MAD R_s=MAD$ and $\rank(I-M)\le r_s$. Since $AA^\top\le I$, one obtains
+\begin{equation}
+ \tr(A^\top M A)=\tr(A^\top A)-\tr((I-M)AA^\top)
+   \ge N-\sum_{j=1}^s r_j\ge N-r .
+\end{equation}
+The matrix $A^\top M A$ is a positive contraction. Its diagonal $p_i$ therefore satisfies $0\le p_i\le1$. We conclude
+\begin{equation}\label{ixm:chain}
+ \norm{T-Z}_F^2
+ \ge\norm{\mathcal R T}_F^2
+ \ge\norm{MAD}_F^2
+ =\sum_i p_i w_i\ge E_r .
+\end{equation}
+The last inequality follows by moving a mass of at least $N-r$ to the least expensive coordinates subject to the individual capacities one.
+
+Assume equality. All $w_i$ are positive, so $\sum_i p_i=N-r$ and every trace inequality is tight. In particular \eqref{ixm:trace-product} is tight at each coordinate. For any pair of distinct directions, one can choose a different last register because $s\ge3$. Repeating the proof with that ordering shows $q_{ji}q_{\ell i}=0$ whenever $j\ne\ell$. A zero diagonal entry of an orthogonal projection implies that its corresponding column and row vanish, since $\norm{Q_j e_i}^2=q_{ji}$. Thus the coordinate supports of the $Q_j$ are disjoint. Their sum $P=\sum_j Q_j$ is an orthogonal projection of rank $r$.
+
+Equality in the first step of \eqref{ixm:chain} means $T-Z=\mathcal R T$. In each term of the diagonal, at most one of the factors is altered by $\mathcal R$. Consequently $Z=T-\mathcal R T$ has exactly the asserted single-direction form with $Pe_i$ in that direction. For different labels $i,\ell$, at least one register remains unaltered in both terms. The terms of the residual are therefore pairwise orthogonal. Hence
+\begin{equation}
+ E_r=\norm{T-Z}_F^2=\sum_i w_i(1-P_{ii}).
+\end{equation}
+The numbers $P_{ii}$ lie in $[0,1]$ and sum to $r$. If a strictly heavier coordinate has unused capacity and a strictly lighter one carries positive mass, transferring mass gives a strictly larger captured weight. Thus $P_{ii}=1$ above the cutoff and $P_{ii}=0$ below it. For an orthogonal projection these conditions respectively fix and kill the corresponding basis vectors. This proves the structure claim.
+\end{proof}
+
+For every largest-weight selection, the ordinary diagonal truncation attains $E_r$ over the reals. The structure statement is stronger. It limits how a minimizing tensor can use a tie to pass simultaneous congruences. It also indicates why the matrix case is different. With just two directions there is no third register that one can reserve in the proof of disjointness.
+
+\subsection{The exact criterion at a tied cutoff}
+
+\begin{theorem}[Attainable boundary of the loss constraint]\label{ixm:criterion}
+Let $0\le r\le N$ and $r\ge |V|$. The infimum squared loss over sums of at most $r$ rational slices satisfying the arithmetic test is $E_r$. The value is attained if and only if some largest-weight selection of size $r$ contains every visible label. The infimum and criterion are unchanged if each slice is required to be a product of $s$ vectors.
+\end{theorem}
+\begin{proof}
+The lower bound is Lemma~\ref{ixm:real}. For the infimum take two lists of $r$ integral products. The first is a largest-weight diagonal truncation, the second contains the visible terms, padded by zero products. Approximate the individual factors of the first list by rational numbers with the prescribed residues of the second using \eqref{ixm:nearest}. Products and sums preserve the residues. The real losses converge to $E_r$. For $r=0$ both lists are empty. If a largest-weight selection contains $V$, its diagonal truncation is admissible and attains $E_r$.
+
+For necessity, the endpoints $r=0,N$ are immediate. Take an attaining tensor at $0<r<N$ and its projection $P$ from Lemma~\ref{ixm:real}. Write $G=\{i:w_i>w_r\}$ and $L=\{i:w_i<w_r\}$. For a label $i$ in $V$, the entry $Z_{i\cdots i}$ cannot be zero. Therefore this label has an active direction, indexed by $j(i)$. Fix the other $s-1$ coordinates to $i$ and vary coordinate $j(i)$. The resulting fiber of $Z$ is precisely $d_i P e_i$. Indeed, for any other label at most one register of its term is altered, so among the $s-1\ge2$ fixed coordinates at least one still contains that other label. Arithmetic agreement gives
+\begin{equation}\label{ixm:proj-res}
+ P e_i-e_i\ \in\ p^{k-\nu_p(d_i)}\Rp^N,\qquad i\in V .
+\end{equation}
+In particular these columns of $P$ are rational, even though the proof of the projection lemma was over the reals.
+
+Projection kills $e_i$ for $i\in L$, whence $V\cap L$ is empty. For $i\in G$ we know $Pe_i=e_i$ exactly. The principal submatrix on $G\cup V$ is therefore the identity modulo $p$ by \eqref{ixm:proj-res}. Its determinant is nonzero, giving $|G\cup V|\le r$. Fill any remaining places with labels of weight $w_r$. There are enough by the definition of that weight. This is a largest-weight selection containing $V$.
+\end{proof}
+
+For instance let $p=2$, $k=1$, $r=2$. The examples in the table have the same length. The first two have the same number of visible labels. The tie in the first example lies below a compulsory larger entry, while the two visible labels in the second example already occupy the largest positions.
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Weights $d_i$ & $|V|$ & $E_2$ & $|G\cup V|$ & Attainment\\
+\midrule
+$(4,3,3)$ & 2 & 9 & 3 & Excluded by the tie\\
+$(3,3,2)$ & 2 & 4 & 2 & Keep both threes\\
+$(6,4,1)$ & 1 & 1 & 2 & Visible label below the cutoff\\
+$(3,2,2)$ & 1 & 4 & 1 & Keep three and either two\\
+$(4,2,2)$ & 0 & 4 & 1 & Either largest pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The third line explains why the cardinality $|G\cup V|$ alone cannot decide the endpoint. A visible label of strictly smaller weight would have a zero column in the projection. At the other extreme every term of the last line vanishes in the arithmetic target, although a real observer still distinguishes the larger weight. For the equal-triple grammar with $n\ge1$ and $k\ge1$, the unique least weight is visible. No largest-weight selection of size below $N$ can contain it. The strict loss threshold in that grammar thus persists for any number of synchronized registers $s\ge3$.
+
+\subsection{The geometry of the charge}
+
+Place the registers at the vertices of a regular $s$-gon of side one. Each pair may share an index of size $n_{uv}\ge1$. Every register supplies an arbitrary rational array indexed by its output label and all incident indices. Contract by summing over all edge labels. Denote the length of a chord by $\ell_{uv}$, so $\ell_{uv}\ge1$. A single alternative has cost
+\begin{equation}
+ c=\sum_{u<v}\ell_{uv}\bits n_{uv}.
+\end{equation}
+Use $a\ge1$ alternatives with possibly different edge sizes and add their tensors. Give the resulting network the charge
+\begin{equation}\label{ixm:charge}
+ C=\max_j c_j+\frac{s}{2}\bits a.
+\end{equation}
+The last coefficient is the half-perimeter of the polygon. It adopts the geometric convention for a shared index in \cite{OAIarithmetic}. The specified optimization uses a single residual tested in two ways and permits unequal diagonal weights. It needs its own proof.
+
+At a given register $u$ a sum over the incident labels has at most $\prod_{v\ne u} n_{uv}$ slices in direction $u$. The remaining contractions are performed inside the other factor of the slice. The geometric mean over the $s$ possible choices of $u$ is
+\begin{equation}
+ \left(\prod_{u<v} n_{uv}^2\right)^{1/s}\le 2^{2c/s}.
+\end{equation}
+Each alternative may choose a cheapest direction independently. The sum of all resulting counts is at most $a\,2^{2\max_j c_j/s}=2^{2C/s}$. This bound uses that every wire has two endpoints and length at least one. Extra interior sites with shorter wires are outside the model.
+
+For a squared budget $D\ge0$ define $r_*$ as the least integer $r$ with $0\le r\le N$, $r\ge|V|$ and a loss obeying one of the two conditions below.
+\begin{enumerate}
+\item $E_r<D$.
+\item $E_r=D$ and there is a largest-weight selection of size $r$ containing $V$.
+\end{enumerate}
+
+\begin{corollary}[Polygon optimum]\label{ixm:polyopt}
+With the alternatives in \eqref{ixm:charge}, the least charge is
+\begin{equation}
+ C_*=\frac{s}{2}\bits\max(1,r_*).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The criterion is satisfied at $r=N$. Lemma~\ref{ixm:slice-arithmetic} and Theorem~\ref{ixm:criterion} force the slice count of any feasible network to be at least $r_*$. Hence the charge is at least the displayed number, since every charge is nonnegative. A sum of $r_*$ products works by the theorem, taking a sufficiently accurate lift in the strict case. Give each product its own alternative and all wires size one. The zero result at $r_*=0$ is implemented with one zero product.
+\end{proof}
+
+This formula includes exact recovery at $D=0$ and the case of a budget covering the whole target norm. In the latter case a nonempty visible set still imposes a cost. When a single visible product suffices the charge is zero because a local factor may be an arbitrarily complicated table and there is one alternative. The normalization is a wire charge. It is silent about how much work is required to evaluate a local coefficient.
+
+\subsection{A symbolic finite certificate for the strict case}
+
+The approximation by two lists is an existence argument. For a finite experiment, verifying it by constructing an $N^s$ array can obscure the distinction between arithmetic and real errors. One can instead certify the squared norm from small Gram matrices. Let
+\begin{equation}
+ Z_q=\sum_{a=1}^r v_{1a}\otimes\cdots\otimes v_{sa},\qquad
+ v_{ja}=b_{ja}+\frac{c_{ja}}q,
+\end{equation}
+where $b_{ja}$ are the factors of the real truncation and $c_{ja}$ are integral corrections. Require $q\equiv1\bmod m$ and choose $b_{ja}+c_{ja}$ to be the factors of the arithmetic list. This choice allows negative corrections and does not require rounding. The full entrywise arithmetic certificate follows at once. The exact real test uses
+\begin{equation}\label{ixm:gram}
+\begin{aligned}
+ \norm{T-Z_q}_F^2={}&\sum_i d_i^2
+  -2\sum_i d_i\sum_{a=1}^r\prod_{j=1}^s(v_{ja})_i\\
+ &+\sum_{a,b=1}^r\prod_{j=1}^s
+       \langle v_{ja},v_{jb}\rangle .
+\end{aligned}
+\end{equation}
+The identity follows by bilinearity and factorization of the product inner product. It uses $O(sr^2N)$ scalar operations if the products are dense. Multiplication by $q^{2s}$ clears all denominators. This converts the comparison to an integer inequality for rational budgets after also clearing the budget denominator.
+
+For a concrete example use $d=(4,3,3)$, $r=2$ and $m=2$. A real truncation keeps labels one and two. Pair the product at label two with itself and move that at label one towards the product at label three. With $x=1-1/q$, $y=1/q$, one obtains
+\begin{equation}
+ Z_q=3e_2^{\otimes s}+
+       (4xe_1+3ye_3)\otimes(xe_1+ye_3)^{\otimes(s-1)}.
+\end{equation}
+The arithmetic diagonal is correct for every odd positive $q$. The real residual squared is
+\begin{equation}\label{ixm:entie}
+ 25-32x^s-18y^s+(16x^2+9y^2)(x^2+y^2)^{s-1}.
+\end{equation}
+At $q=1$ its value is $16$, and in the limit it is nine. Theorem~\ref{ixm:criterion} excludes nine at every finite $q$ and even for alternative choices of all factors. Expanding around $y=0$ for $s\ge3$ gives
+\begin{equation}
+ \norm{T-Z_q}_F^2=9+\frac{16s^2+16(s-1)+9}{q^2}+O_s(q^{-3}).
+\end{equation}
+The term $16s^2$ is the squared first-order change at label one. The remaining contributions come from the $s$ possible positions of exactly one index three in an otherwise all-one tuple, with amplitude three in the first position and four elsewhere. No such tuple lies on the target diagonal. This explains why the amplitude perturbation can be first order while the loss excess is second order.
+
+
+\subsection{A single network for an arbitrary list of products}
+
+An alternative label can be eliminated with a controlled increase in cost. The construction uses progression avoidance by equal-norm digit vectors, following the principle of \cite{Behrend}. For three sites it amounts to selecting triangles that create no further triangle among their edges \cite{Triangles}. We give the argument for all $s\ge3$ because one must exclude unintended cycles of length $s$, a different combinatorial requirement.
+
+\begin{lemma}[Cycle realization]\label{ixm:cycle}
+For each fixed $s\ge3$, a sum of $r\ge1$ products of $s$ rational vectors can be realized exactly with a single alternative on the polygon and charge at most
+\begin{equation}
+ \frac{s}{2}\bits r+O_s\big(\sqrt{\bits r}+1\big).
+\end{equation}
+Only sides of the polygon require nontrivial indices.
+\end{lemma}
+\begin{proof}
+We first construct a set $S\subseteq\{1,\ldots,L\}$ for which the equation
+\begin{equation}\label{ixm:average}
+ t_1+\cdots+t_{s-1}=(s-1)t_s,\qquad t_i\in S
+\end{equation}
+forces all terms equal. Choose an integer $d\ge1$, let $q=2^d$, $b=(s-1)q$, $L=b^d$, and encode $d$ digits by
+\begin{equation}
+ t(u)=1+\sum_{j=0}^{d-1}u_j b^j,\qquad 0\le u_j<q.
+\end{equation}
+Take all vectors with a most frequent value of $\sum_j u_j^2$. The number of possible values is at most $d(q-1)^2+1$. Hence their encoded set $S$ satisfies
+\begin{equation}
+ |S|\ge\frac{q^d}{d(q-1)^2+1}.
+\end{equation}
+After cancelling the added ones from \eqref{ixm:average}, each side is a sum with no carry in base $b$, since $(s-1)(q-1)<b$. Thus $u_s$ is the componentwise average of the other vectors. They all have the same squared norm. The sum of squared distances from their average is zero, forcing equality.
+
+Give each side an index in $\{1,\ldots,sL\}$. In cyclic order, designate the sequences
+\begin{equation}\label{ixm:designated}
+ (x,x+t,\ldots,x+(s-1)t),\qquad 1\le x\le L,\quad t\in S.
+\end{equation}
+There are $L|S|$ sequences. At any vertex its ordered pair of incident indices recovers $t$ and $x$. This includes the closing pair, where one divides the difference by $s-1$. Choose any $r$ sequences and assign one product to each. At each vertex a local table returns the vector of its product on a designated pair and the zero vector on every unused pair.
+
+Consider a global assignment using only designated local pairs. The successive differences on the first $s-1$ steps belong to $S$. The total difference on the closing pair is $(s-1)t_s$ for $t_s\in S$. Equation~\eqref{ixm:average} forces equal steps. The assignment is therefore a progression, and pair uniqueness identifies the same starting point and the same product at every vertex. Conversely every designated sequence gives exactly its assigned product. This proves tensor equality even if different products coincide or their entries cancel.
+
+For the cost, $d(q-1)^2+1\le(d+1)2^{2d}$ implies
+\begin{equation}
+ \bits(L|S|)\ge 2d^2+d\bits(s-1)-2d-\bits(d+1).
+\end{equation}
+One can take $d=\lceil\sqrt{(\bits r)/2}\rceil+2$. Indeed $\bits(d+1)\le d$ and $s-1\ge2$, so the lower bound is at least $2d^2-2d\ge\bits r$. Then
+\begin{equation}
+ \bits L=d^2+d\bits(s-1)=\tfrac12\bits r+O_s(\sqrt{\bits r}+1).
+\end{equation}
+The $s$ side indices cost $s\bits(sL)$. Diameters and other chords have size one. At $r=1$ the one-product representation needs no nontrivial index, independently of this estimate.
+\end{proof}
+
+\begin{plate}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[port] (a) at (0,2.5) {$A$};
+\node[port] (b) at (3.6,2.5) {$B$};
+\node[port] (c) at (3.6,0) {$C$};
+\node[port] (d) at (0,0) {$D$};
+\draw[thick] (a)--node[above] {$x$} (b)--node[right] {$x+t$} (c)
+--node[below] {$x+2t$} (d)--node[left] {$x+3t$} (a);
+\node at (1.8,1.25) {$t_1+t_2+t_3=3t_4$};
+\node[align=left,anchor=west] at (5.0,1.25)
+{$B$ reads $(x,x+t)$.\\
+ $C$ reads $(x+t,x+2t)$.\\
+ $D$ reads $(x+2t,x+3t)$.\\
+ $A$ closes the cycle with $(x+3t,x)$.};
+\end{tikzpicture}
+\legend{A four-register contraction. Adjacent pairs specify one local vector each. A spurious assignment would produce a nonconstant solution of the displayed averaging equation among the permitted step sizes.}
+\end{plate}
+
+For a small negative control, use a square and choose the steps $1,2,3$ with all starting points $1$ through $10$. The assignment $(5,6,8,11)$ has consecutive differences $1,2,3$ and total difference six. At its four vertices the incident pairs are all permitted. They come from progressions starting at $5,4,2,5$ with respective steps $1,2,3,2$. Thus the contraction includes a mixed product. Uniqueness of each local incident pair did not suffice. With steps $\{1,3\}$ the average of three steps is in this set precisely when they are all equal. The mixed contribution disappears. This comparison isolates the role of the equal-norm construction.
+
+Combining the cycle lemma with Corollary~\ref{ixm:polyopt}, every finite optimum with $r_*\ge1$ has a single-alternative realization within an additive $O_s(\sqrt{\bits r_*}+1)$ of its charge, with exactly the same output tensor. The bound concerns the existence of a realization. Searching for short finite progressions with the required local property can be expensive, and the explicit construction uses a table at each adjacent pair. It also need not attain the finite variable-alternative optimum.
+
+\subsection{A prescribed speed of real approximation}
+
+We next return to the binary synchronous grammar, now emitting $s$ equal registers on each history. The coefficient of a word with $t$ ones is $2^t$ and the squared norm remains $5^n$ for every $s$. At length $n$ require reduction modulo $2^{k_n}$ with $k_n\ge1$, and normalized squared error at most $\delta_n$. The symbol $\delta_n$ denotes the \emph{squared} relative tolerance. For example a relative norm tolerance of $2^{-cn}$ corresponds to $\delta_n=2^{-2cn}$.
+
+Use binary entropy $h(x)=-x\bits x-(1-x)\bits(1-x)$, with $0\bits 0=0$. Define the divergence from $p_0=4/5$ by
+\begin{equation}\label{ixm:KL}
+ D(x\Vert p_0)=x\bits\frac{x}{p_0}+(1-x)\bits\frac{1-x}{1-p_0}
+             =\bits 5-2x-h(x).
+\end{equation}
+Its derivative on $(0,1)$ is $\bits(x/(4(1-x)))$, negative for $x<4/5$. The critical value at one half is
+\begin{equation}
+ \beta_c=D(1/2\Vert p_0)=\bits(5/4).
+\end{equation}
+For $0\le\beta\le\beta_c$ let $q_\beta\in[1/2,4/5]$ be the unique solution of $D(q_\beta\Vert p_0)=\beta$. For $\beta>\beta_c$, including $\beta=\infty$, define $q_\beta=1/2$.
+
+\begin{theorem}[Exponential error schedule]\label{ixm:exp}
+Suppose $k_n/n\to\alpha\in[0,\infty]$, $0\le\delta_n\to0$, and $-n^{-1}\bits\delta_n\to\beta\in[0,\infty]$, using $-\bits0=\infty$. Let $C_n$ be the finite minimum charge at that tolerance. Then
+\begin{equation}\label{ixm:exp-rate}
+ \lim_{n\to\infty}\frac{C_n}{n}
+ =\frac{s}{2}\max\left\{h\big(\min(\alpha,1/2)\big),\ h(q_\beta)\right\}.
+\end{equation}
+The limit is the same under the restriction to one alternative for every length.
+\end{theorem}
+
+\begin{proof}
+We give elementary counting bounds that also handle slowly varying tolerances. For $0\le t\le n$ and $x=t/n$ one has
+\begin{equation}\label{ixm:type}
+ \frac{2^{nh(x)}}{n+1}\le\binom nt\le2^{nh(x)}.
+\end{equation}
+For $0<t<n$, under independent Bernoulli trials of mean $x$, the term at $t$ is maximal by the ratio of consecutive binomial probabilities. Its probability therefore lies in $[1/(n+1),1]$. Divide by $x^t(1-x)^{n-t}=2^{-nh(x)}$. The endpoints follow directly. It follows that the probability of this layer under the weights $4^t/5^n$ per word lies between $2^{-nD(x\Vert p_0)}/(n+1)$ and $2^{-nD(x\Vert p_0)}$.
+
+The arithmetic requirement gives a visible count
+\begin{equation}
+ B_n=\sum_{0\le t\le n,\ t<k_n}\binom nt.
+\end{equation}
+A largest summand occurs at $t=\min(k_n-1,\lfloor n/2\rfloor)$. Bounding the sum by $n+1$ such summands, using \eqref{ixm:type} and continuity of $h$, gives
+\begin{equation}
+ \lim_{n\to\infty}\frac{\bits B_n}{n}=h(\min(\alpha,1/2)).
+\end{equation}
+This includes $k_n=1$, sublinear growing precision, sequences crossing half the length repeatedly, and every sequence with $k_n>n$ eventually.
+
+For the real lower bound write $r_n$ for the least count in Corollary~\ref{ixm:polyopt}. A largest-weight selection with $r_n$ words has discarded mass at most $\delta_n$ by Lemma~\ref{ixm:real}. Suppose first that $\beta>0$. Choose a fixed $x$ with $q_\beta<x<4/5$. Then $D(x\Vert p_0)<\beta$, also when $\beta\ge\beta_c$. Take $t_n=\lfloor nx\rfloor$. The total mass of the layer at $t_n$ divided by $\delta_n$ tends to infinity by \eqref{ixm:type}, with the quotient interpreted as infinite for zero tolerance. Each word in that layer has the same mass, so the selection must retain a fraction tending to one of all its words. Thus $\liminf n^{-1}\bits r_n\ge h(x)$. Let $x$ decrease to $q_\beta$.
+
+If $\beta=0$ a particular layer can have probability smaller than $\delta_n$ even at the mean. Instead let $U_n$ comprise all words with $|t-4n/5|\le n^{3/4}$. The variance $4n/25$ gives complement mass at most $4/(25\sqrt n)$. The largest-weight selection must therefore carry mass $1-o(1)$ inside $U_n$. The maximum mass of a single word there is at most $2^{-nh(4/5)+2n^{3/4}}$. This gives the same lower bound with $q_0=4/5$.
+
+For the upper bound at $\beta<\beta_c$ fix $x$ with $1/2<x<q_\beta$. Keep every word with $t/n>x$, as well as every visible word. The omitted entries are divisible by the specified modulus. Their total normalized squared mass is bounded by
+\begin{equation}
+ \sum_{t/n\le x}2^{-nD(t/n\Vert p_0)}
+ \le(n+1)2^{-nD(x\Vert p_0)}.
+\end{equation}
+Because $D(x\Vert p_0)>\beta$, this is strictly below $\delta_n$ for all sufficiently large $n$. The retained count is bounded above by $B_n+(n+1)2^{nh(x)}$, using monotonicity of entropy above $1/2$. Taking the upper exponential limit and then increasing $x$ to $q_\beta$ gives the claimed bound. For $\beta\ge\beta_c$, the exact diagonal with $2^n$ products suffices. Any initial exceptional lengths can also use it. The degree of overlap between the arithmetic and real selections changes finite counts but cannot raise their exponential rate above the larger of the two rates.
+
+The variable-alternative charge follows from Corollary~\ref{ixm:polyopt}. Since $1\le r_n\le2^n$, Lemma~\ref{ixm:cycle} adds at most $O_s(\sqrt n+1)$ to the charge of an attaining product realization. The lower bound also applies to one alternative, completing the proof.
+\end{proof}
+
+\subsection{Reading the transition points}
+
+At $\beta=0$ the arithmetic count catches up with the real count at $\alpha=1/5$. This includes every prescribed polynomial decay of $\delta_n$ to zero. For positive $\beta<\beta_c$, the catch-up point is $1-q_\beta$ by symmetry of entropy. It moves towards $1/2$ as the error schedule becomes more demanding. At $\beta_c$ the real test alone requires the full exponential rate. Requiring that rate does not force exact recovery at each finite depth.
+
+For illustration, the entries below express the exponent of the squared tolerance, the exponent of a sufficient real count, and the transition in the arithmetic requirement. Values are rounded to four decimal places. The full cost exponent multiplies the larger count exponent by $s/2$.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$q_\beta$ & $\beta=\bits5-2q_\beta-h(q_\beta)$ &
+   $h(q_\beta)$ & $1-q_\beta$\\\midrule
+$4/5$ & 0 & 0.7219 & 0.2000\\
+$3/4$ & 0.0106 & 0.8113 & 0.2500\\
+$7/10$ & 0.0406 & 0.8813 & 0.3000\\
+$3/5$ & 0.1510 & 0.9710 & 0.4000\\
+$1/2$ & 0.3219 & 1.0000 & 0.5000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A constant nonzero tolerance requires separate interpretation. For $0<\delta_n=\delta<1$, the same rate as at $\beta=0$ holds. The preceding typical-window lower bound retains at least $1-\delta-o(1)$ of the mass inside the window. A positive constant has zero effect on the exponent. The upper bound still omits a mass tending to zero. At $\delta=1$ this argument ceases to apply. Indeed the visible diagonal alone is feasible, since it discards less than the whole mass and exactly satisfies the arithmetic requirement. The rate there is $s\,h(\min(\alpha,1/2))/2$. The condition $\delta_n\to0$ in Theorem~\ref{ixm:exp} excludes approaching this different boundary.
+
+\subsection{Exact counts without an exponential table}
+
+The finite optimum for the binary synchronous family can be evaluated by a scan of $n+1$ layers. Take a rational squared budget $D=A/B$ with $A\ge0$, $B>0$. At a layer $t$ there are $L_t=\binom nt$ entries of squared weight $w_t=4^t$. Let $S_t=\sum_{j<t}L_j w_j$ be the mass of all smaller layers. For $D>0$ we seek the largest number of least-weight entries whose total is strictly less than $D$. Once $S_t<D\le S_t+L_tw_t$, this count is
+\begin{equation}\label{ixm:layers}
+ J=\sum_{j<t}L_j+
+ \left\lfloor\frac{A-B S_t-1}{B w_t}\right\rfloor .
+\end{equation}
+The subtraction of one converts a strict integer inequality into a weak one. Here $0\le A-BS_t-1<B L_t w_t$, so the count within the active layer is in range. The optimal $r_*$ is then $\max(B_n,2^n-J)$. If $D>5^n$ the count is $J=2^n$, whereas $D=0$ requires the entire support. The case $D=5^n$ is covered by the scan. At $n=0$ the target is the single weight one, and the visible term always suffices.
+
+The recurrence $L_{t+1}=L_t(n-t)/(t+1)$ uses exact division. The scan can be done with a constant number of integer registers of $O(n+\log(1+A)+\log(1+B))$ bits. This is an algorithm to determine a minimum charge. Writing down the full lists of local factors or the selected forest can still take exponential space. Equality at the boundary is the reason a floating-point comparison of tails is a poor test of the integer optimum.
+
+
+\section{Several Lexical Multiplicities and Several Primes}
+\label{ixm:many}
+
+A grammar may have one family of rules occurring in pairs and another occurring in triples. At parity the pair is erased, while at modulus three the triple disappears. We now allow both observers to query the same rational realization. At a fixed length, some arithmetic information can be combined in a single product even when the observers see disjoint parts of the support. At large lengths the interaction with an independently specified real tolerance has a description in terms of the frequencies of the lexical classes.
+
+\subsection{Combining different visible sets}
+
+Use the diagonal tensor of \eqref{ixm:diag}. Fix a finite, nonempty set $\mathcal P$ of primes, with $k_p\ge1$ for each $p\in\mathcal P$. Define
+\begin{equation}
+ V_p=\{i:p^{k_p}\nmid d_i\},\qquad
+ B=\max_{p\in\mathcal P}|V_p|,\qquad
+ U=\bigcup_{p\in\mathcal P}V_p .
+\end{equation}
+The geometric charge and the real objective are unchanged. Assume the completed tensor passes all the specified congruences.
+
+\begin{theorem}[Shared products and exact endpoints]\label{ixm:many-primes}
+With a budget of $r$ slices, feasibility of the arithmetic observations alone is equivalent to $r\ge B$. In that range the infimum of squared error is $E_r$. For $B\le r\le N$ the infimum is attained precisely when a largest-weight selection of size $r$ contains $U$. The statements hold also for products. The polygon charge is therefore given by Corollary~\ref{ixm:polyopt} with the cardinality constraint replaced by $r\ge B$ and the selection constraint by containment of $U$.
+\end{theorem}
+
+\begin{proof}
+Each prime supplies the lower bound in Lemma~\ref{ixm:slice-arithmetic}. For each prime separately take its visible diagonal products, pad their list to size $r$ by zero products and use the Chinese remainder theorem entrywise in their factors. This yields a common integer list, even though the products in corresponding positions can refer to different labels at different primes. At each prime the sum of the products has the desired residues, since evaluating the list involves only addition and multiplication. Apply \eqref{ixm:nearest} with $m=\prod_p p^{k_p}$ to approximate the real truncation with those simultaneous factor residues. The real lower bound \eqref{ixm:chain} proves the infimum.
+
+A largest-weight selection containing $U$ gives exact attainment by deletion. For necessity let $0<r<N$ and let an attaining tensor be given. Theorem~\ref{ixm:criterion} rules out every visible label of weight strictly below the cutoff, by applying its necessity part separately at each prime. If there is a visible label on the tied cutoff, choose one prime that sees it. All tied labels have the same absolute integer coefficient, so this prime sees the entire tied class. A largest-weight selection containing that prime's visible set must therefore include the whole class. All other visible labels are strictly above the cutoff and belong to every largest-weight selection. If no tied label is visible, any such selection works. At $r=0,N$ the result follows directly. The slice count and the construction with unit wires then give the charge as before.
+\end{proof}
+
+The proof avoids an invalid inference about rational independence. Two sets of columns can each be independent modulo their respective primes and have a dependent union over $\Q$. The common absolute value on a tied class is the reason a single prime suffices for the endpoint argument. Charging the union size at all intermediate losses could substantially overestimate the width.
+
+For example, take $d=(2,3)$, with tests modulo two and three. Here $B=1$ and $U$ has size two. The single product
+\begin{equation}
+ (2e_1+3e_2)\otimes(4e_1+3e_2)^{\otimes(s-1)}
+\end{equation}
+reduces to $e_2^{\otimes s}$ at parity and to $2e_1^{\otimes s}$ modulo three. The respective observers see different words. For $q\equiv1\bmod 6$ consider
+\begin{equation}
+ Z_q=(2e_1/q+3e_2)\otimes
+      \big(4e_1/q+(1+2/q)e_2\big)^{\otimes(s-1)}.
+\end{equation}
+This has the same congruences and approaches $3e_2^{\otimes s}$ in the ordinary norm. Its squared error is strictly greater than four for every finite $q$ by Theorem~\ref{ixm:many-primes}. For $s=3,4,5$ the verification program compares every coordinate at $q=1,7,31,121$. The contrast between one and two products persists at the exact boundary of the real loss. These alternatives refer to whole words. The result places no assumption of a separate arithmetic channel on each lexical symbol.
+
+\subsection{A finite-alphabet rate theorem}
+
+Let the alphabet $\Sigma$ have $b\ge2$ symbols. To each symbol $a$ assign a positive integer multiplicity $m_a$. On each generation step, $m_a$ distinct rules emit $a$ synchronously to all $s$ registers. Thus every word $x$ of length $n$ has weight $\prod_{i=1}^n m_{x_i}$. An observer using the squared ordinary norm assigns the product probability with single-letter law
+\begin{equation}
+ P_a=\frac{m_a^2}{\sum_{c\in\Sigma}m_c^2}.
+\end{equation}
+Write $v_{pa}=\nu_p(m_a)$ for the local cost in digits at $p$. For each of the prescribed primes assume there is at least one unit letter, meaning some $a$ has $v_{pa}=0$. This will let the arithmetic boundary be approached by visible words even when the precision grows sublinearly.
+
+For a probability vector $q$ on $\Sigma$ write
+\begin{equation}
+ H(q)=-\sum_a q_a\bits q_a,\qquad
+ D(q\Vert P)=\sum_{a:q_a>0}q_a\bits(q_a/P_a).
+\end{equation}
+Both functions are continuous on the closed simplex under the zero convention. Put
+\begin{equation}\label{ixm:variational}
+\begin{aligned}
+ A_p(\alpha)&=\max\{H(q):\sum_a q_a v_{pa}\le\alpha\},\\
+ L(\beta)&=\max\{H(q): D(q\Vert P)\le\beta\}.
+\end{aligned}
+\end{equation}
+When a parameter is infinite the corresponding constraint is absent. The maxima exist because the domains are compact and nonempty.
+
+\begin{theorem}[Lexical frequencies]\label{ixm:alphabet}
+Suppose $k_{p,n}/n\to\alpha_p$ at each prime. Use the relative squared error schedule of Theorem~\ref{ixm:exp}, with exponent $\beta$. For the prescribed simultaneous observations the minimum charge satisfies
+\begin{equation}\label{ixm:lexrate}
+ \lim_{n\to\infty}\frac{C_n}{n}
+  =\frac{s}{2}\max\left\{L(\beta),\ \max_{p\in\mathcal P}A_p(\alpha_p)\right\}.
+\end{equation}
+A single alternative has the same rate.
+\end{theorem}
+
+\begin{proof}
+The type of a word is its vector of relative letter frequencies. There are at most $(n+1)^b$ types. Let $N(q)$ be the number of words of type $q$ at length $n$ when $nq_a$ are integers. Applying \eqref{ixm:type} successively to the number of positions of each letter among the remaining positions gives
+\begin{equation}
+ (n+1)^{-b}2^{nH(q)}\le N(q)\le 2^{nH(q)}.
+\end{equation}
+Indeed the multinomial coefficient factors into the successive binomial coefficients. In their logarithmic entropy terms the remaining-position contributions cancel, leaving $nH(q)$. A zero remaining length contributes the factor one. Every word of this type has mass $2^{-n(H(q)+D(q\Vert P))}$ under the independent-letter law. Thus the total mass of the type lies between $(n+1)^{-b}2^{-nD(q\Vert P)}$ and $2^{-nD(q\Vert P)}$.
+
+A type is visible at $p$ precisely when $\sum_a q_a v_{pa}<k_{p,n}/n$. For the upper arithmetic bound choose a type of largest entropy among the visible ones. Along any convergent subsequence of these types the limiting type satisfies the weak inequality defining $A_p$. The polynomial bound on the number of types then gives $\limsup n^{-1}\bits |V_p|\le A_p(\alpha_p)$.
+
+For the reverse bound at positive finite $\alpha_p$, mix a maximizing type in the simplex with an arbitrarily small positive amount of a unit letter. If the maximum was on the boundary this gives strict slack. Round to a sequence of length-$n$ types tending to the mixture, by taking floors of $nq_a$ and distributing the fewer than $b$ missing counts. For all sufficiently large lengths these types are visible. The lower counting bound and continuity approach the maximum as the mixture weight tends to zero. At $\alpha_p=0$ choose types supported entirely on the unit letters. All such words are visible since $k_{p,n}\ge1$. Their exponent equals the entropy maximum on that face. At $\alpha_p=\infty$ all words are visible eventually, since the single-letter valuations are finite.
+
+For the real lower bound at $\beta>0$, take a distribution satisfying $D(q\Vert P)<\beta$. Approximate it by rounded types as above. The mass of the type exceeds the allowed discarded mass by a factor tending to infinity. Consequently a largest-weight truncation meeting the loss must keep a fraction tending to one of the type. Its count exponent is at least $H(q)$. Every distribution on the boundary $D(q\Vert P)=\beta<\infty$ is a limit of distributions with strict inequality, by mixing with $P$ and using convexity of divergence. That convexity follows from convexity of $x\bits x$ and the remaining linear term. This proves the lower bound, also at infinity.
+
+When $\beta=0$, the divergence constraint is met precisely by $P$. Indeed the inequality $\ln u\le u-1$ applied to $P_a/q_a$ on the positive support gives $D(q\Vert P)\ge0$, with equality requiring full support and agreement. For a random word drawn from $P$, every frequency has variance at most $1/(4n)$. A union bound implies that the event $\max_a|q_a-P_a|\le n^{-1/4}$ has probability tending to one. Each word on this event has probability at most $2^{-nH(P)+O_P(n^{3/4})}$ by the formula for its log probability. Retaining mass tending to one needs at least $2^{nH(P)-o(n)}$ words.
+
+For the upper bound at finite $\beta$ fix $\eta>0$. Keep all words in types with $D(q\Vert P)\le\beta+\eta$ and all words visible at any prime. The total discarded mass is at most $(n+1)^b 2^{-n(\beta+\eta)}$, eventually strictly below the tolerance. The union size has exponential rate at most the larger of $L(\beta+\eta)$ and the largest arithmetic exponent. For the limit as $\eta$ decreases to zero, take a convergent subsequence of maximizing distributions in the compact simplex. The limiting distribution satisfies the constraint at $\beta$ and its entropy is the limit of the maxima. Thus $L(\beta+\eta)$ tends to $L(\beta)$. If $\beta=\infty$, retaining everything suffices.
+
+The real and arithmetic lower bounds apply by the mixed-slice lemmas. The truncation just constructed is an exact product list on its selected words. Applying the polygon charge and the single-alternative simulation proves \eqref{ixm:lexrate}.
+\end{proof}
+
+\subsection{Computing the entropy maxima}
+
+The arithmetic optimization in \eqref{ixm:variational} has a one-parameter solution. Let $\bar v_p$ be the mean of the $v_{pa}$ under the uniform law. When $\alpha\ge\bar v_p$, all $b$ letters can be used with equal frequency and the maximum is $\bits b$. At $\alpha=0$, the answer is the logarithm of the number of unit letters. For $0<\alpha<\bar v_p$ put
+\begin{equation}
+ Z(\tau)=\sum_a 2^{-\tau v_{pa}},\qquad
+ q_a(\tau)=2^{-\tau v_{pa}}/Z(\tau).
+\end{equation}
+The mean valuation decreases continuously from $\bar v_p$ to zero as $\tau$ increases from zero to infinity. Its derivative is $-(\ln 2)\operatorname{Var}_{q(\tau)}(v_p)$, strictly negative since unit and nonunit letters both occur in this case. Choose the unique $\tau$ making the mean equal to $\alpha$. For any feasible $q$, nonnegativity of $D(q\Vert q(\tau))$ gives
+\begin{equation}
+ H(q)\le\bits Z(\tau)+\tau\sum_a q_a v_{pa}
+       \le\bits Z(\tau)+\tau\alpha .
+\end{equation}
+Equality holds at $q(\tau)$.
+
+For the real maximum let $U_b$ denote the uniform law. If $\beta\ge D(U_b\Vert P)$ one obtains $\bits b$. At zero the answer is $H(P)$. In the remaining range $P$ is nonuniform. Put $Z_t=\sum_a P_a^t$ and $Q_{t,a}=P_a^t/Z_t$ with $0<t<1$. The divergence $D(Q_t\Vert P)$ decreases strictly from $D(U_b\Vert P)$ to zero. Its derivative is $(t-1)(\ln 2)\operatorname{Var}_{Q_t}(\bits P_a)$, obtained by differentiating the finite sum. Choose $t$ giving the prescribed $\beta$. Rearrangement of $D(q\Vert Q_t)\ge0$ yields
+\begin{equation}
+ (1-t)H(q)\le tD(q\Vert P)+\bits Z_t\le t\beta+\bits Z_t .
+\end{equation}
+Both inequalities are equalities for $Q_t$. This parametrization explains why a sampling distribution can become relevant in a squared-loss problem. At $t=1/2$ the distribution $Q_t$ is proportional to the original lexical multiplicities.
+
+\subsection{A grammar with one, two and three choices}
+
+Let $m=(1,2,3)$ and use the primes two and three. The squared-weight law is $(1,4,9)/14$, with entropy approximately $1.1981$ bits. At each prime the two unit letters and one letter of valuation one give
+\begin{equation}
+ A_p(\alpha)=h(a)+1-a,\qquad a=\min(\alpha,1/3).
+\end{equation}
+The nonunit letter occupies fraction $a$ and the two remaining frequencies are equal. The two primes constrain different letters even though their entropy curves coincide.
+
+Take $\alpha_2=1/4$ and $\alpha_3=1/6$. The larger arithmetic exponent is $h(1/4)+3/4$, approximately $1.5613$. The distribution at $t=1/2$ is $(1,2,3)/6$, which gives $\beta\approx0.0966$ and $L(\beta)\approx1.4591$. The arithmetic requirement still controls the rate at this $\beta$. Once $\beta$ reaches $D(U_3\Vert P)\approx0.4991$, the real constraint alone gives the full exponent $\bits3\approx1.5850$.
+
+For a separate finite test take $k_{2,n}=\max(1,\lfloor n/4\rfloor)$ and $k_{3,n}=\max(1,\lfloor n/6\rfloor)$, with constant squared relative tolerance $1/10$. The table compares the two visible counts with the size of their union and the optimal number of products.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $(k_{2,n},k_{3,n})$ & $|V_2|$ & $|V_3|$ & $|U|$ & Products\\
+\midrule
+1 & $(1,1)$ & 2 & 2 & 3 & 2\\
+2 & $(1,1)$ & 4 & 4 & 7 & 5\\
+3 & $(1,1)$ & 8 & 8 & 15 & 12\\
+4 & $(1,1)$ & 16 & 16 & 31 & 30\\
+5 & $(1,1)$ & 32 & 32 & 63 & 74\\
+6 & $(1,1)$ & 64 & 64 & 127 & 177\\
+8 & $(2,1)$ & 1,280 & 256 & 1,527 & 1,280\\
+16 & $(4,2)$ & 7,143,424 & 589,824 & 7,723,335 & 7,143,424\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each type with $i$ letters of multiplicity two and $j$ of multiplicity three, the exact count is $\binom ni\binom{n-i}j$ and the squared weight is $4^i9^j$. The sum of all squared contributions is $14^n$. The absolute squared budget $14^n/10$ is never an integer at positive lengths, so the equality test for a tied endpoint is unnecessary in this table. The verification program compares the type counts with explicit word enumeration through length eight and checks the visible counts independently by summing $\binom ni2^{n-i}$ over the allowed nonunit counts at each prime.
+
+The first row already permits a smaller product list than retaining the full visible union. At lengths five and six the real approximation instead requires more products than the union has words. The reversal at length eight occurs when the binary precision increases. An approximation that uses the union truncation at every length would be convenient for evaluation and correct asymptotically at the level of exponents. It would overpay at some of these finite lengths.
+
+\section{Exact Benchmarks and Tests of Reuse}
+\label{ixm:bench}
+
+A test that agrees with a formula on every short input can still miss a direction in the space of permitted continuations. Here we derive exact lengths for an experiment that can detect the full space in the agreement grammar. Further tests address growing bit costs, uniform scores, finite denominator caps and a change in the rate of decay of the error budget. All reported calculations use integer or rational arithmetic. In particular, displays of rounded values are summaries of exact inequalities.
+
+\subsection{Enumerating paths and bracketings independently}
+
+At each cue the grammar of Section~\ref{ixm:agreement} first offers three local identities before imposing adjacency. Number them $0,1,2$, with the first $2-x_i$ assigned to $N$. An independent enumerator takes the full Cartesian product of these choices and rejects an assignment if its decision sequence has adjacent $V$ letters. It accumulates a histogram $H_j$ of survivors with exactly $j$ letters $V$. There is no polynomial substitution or matrix multiplication inside this enumerator.
+
+The packed calculation propagates two arrays indexed by $0\le j\le d$, recording coefficients after the change $z=1+t$. Call the arrays $u$ and $v$, for endings $N,V$. Start from $u_0=1$ with every other entry zero. For the next cue $x$ use the updates
+\begin{equation}\label{ixm:update}
+ u'_j=(2-x)(u_j+v_j),\qquad
+ v'_j=(1+x)(u_j+u_{j-1}),\qquad u_{-1}=0 .
+\end{equation}
+The old arrays are used throughout the update. The term $u_{j-1}$ enters from the marked transition. The absence of a term $v_{j-1}$ expresses the forbidden adjacency. A direct comparison at the end of each word is
+\begin{equation}
+ u_i+v_i=\sum_{j=i}^n\binom ji H_j,\qquad 0\le i\le d .
+\end{equation}
+For the short exhaustive test choose $d=n$ so that no coefficient of the univariate polynomial is omitted.
+
+For a third calculation, form the matrix at every leaf and enumerate every ordered full binary bracketing of the cue word. At an internal node multiply the two polynomial matrices in reverse child order, truncating at degree two. The empty word is handled separately. Compare every matrix on each fixed word before applying either boundary, then compare the first column sum with the first three shifted coefficients, filling absent coefficients with zero. Two unequal matrices can have the same first column sum. Testing matrix equality gives a stronger check of the reuse calculation than testing a completed reading.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrl@{}}
+\toprule
+Quantity & Total & Range of lengths\\
+\midrule
+Cue words & 255 & $0$ through $7$\\
+Candidate histories across these words & 335,923 & $0$ through $7$\\
+Accepted histories & 93,643 & $0$ through $7$\\
+Bracketed inputs & 3,238 & $1$ through $6$\\
+Independent residue calculations per word & 4 & moduli $2,4,16,81$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The candidate count is $\sum_{n=0}^7 6^n$. The accepted count supplies a further test. For a fixed legal decision string, summing over the cue at each position gives three choices regardless of whether the decision is $N$ or $V$, since $a_0+a_1=b_0+b_1=3$. The number $c_n$ of binary strings of length $n$ without consecutive $V$ satisfies
+\begin{equation}
+ c_0=1,\qquad c_1=2,\qquad c_n=c_{n-1}+c_{n-2}\quad(n\ge2).
+\end{equation}
+Indeed the final block can be $N$ or $NV$. Thus $\sum_{n=0}^7 3^n c_n=93{,}643$. For the bracketings, the split at the root yields the Catalan recursion and the number $\binom{2n-2}{n-1}/n$ per word. The total is its sum weighted by $2^n$ for $1\le n\le6$. The independently evaluated quantities agree exactly. These counts describe the finite design, so the rows of the table do not represent independent random draws.
+
+\subsection{The shortest complete tests for the agreement grammar}
+
+The general closure bound of Proposition~\ref{ixm:finite} permits certificates much larger than necessary here. We now measure the length by the number of cue letters. For an open context count the letters on the two sides of the hole together. Empty yields are allowed throughout. Work first modulo two in the algebra $\mathcal A_d=\F_2[t]/(t^{d+1})$ and set $\alpha=1+t$. Denote the two standard columns by $e_1,e_2$, with the allowed initial state $e_1$. The final row is $s^\top=(1,1)$ as before. The two cue matrices now reduce to
+\begin{equation}
+ T_0=\alpha e_2 e_1^\top,\qquad T_1=e_1 s^\top .
+\end{equation}
+In particular the cue word $00$ has zero transfer. For a nonempty word without consecutive zeros let $j$ be its number of zeros. The transfer is $\alpha^j$ times a rank-one matrix. Its column is $e_2$ if the last letter is zero and $e_1$ otherwise. Its row is $e_1^\top$ if the first letter is zero and $s^\top$ otherwise. This follows by multiplying the displayed outer products. Every intervening scalar pairing is one except $e_1^\top e_2=0$, which occurs precisely for two adjacent zeros.
+
+For each $j\ge0$, the $d+1$ powers $\alpha^j,\ldots,\alpha^{j+d}$ form a basis of $\mathcal A_d$ over $\F_2$. The powers starting at zero have a triangular coefficient matrix with diagonal one in the basis of monomials in $t$. Multiplication by $\alpha^j$ is invertible. Every initial segment up to length $d+1$ of the shifted list is therefore independent, even when $d$ exceeds the characteristic.
+
+\begin{proposition}[Lengths of a full test]\label{ixm:shortest}
+For the unordered query of order $d$, the first length at which all sequential columns are spanned by inputs up to that length is $2d+1$. The same holds for sequential rows. For tree fragments and for tree context tests the first length is $2d+2$. These first lengths are unchanged over $\Z/2^k\Z$ for all $k\ge1$.
+\end{proposition}
+\begin{proof}
+Apply the word transfer to the initial column. The $e_1$ family consists of $\alpha^j e_1$ with minimum length $2j$, $j\ge0$. The $e_2$ family consists of $\alpha^j e_2$ with minimum length $2j-1$, $j\ge1$. The alternating words attain both minima. Each family needs $d+1$ consecutive powers, so length $2d$ is short by one vector and length $2d+1$ suffices. Applying the final row gives the same two lists of lengths for $s^\top$ and $e_1^\top$.
+
+For a nonempty fragment, use the following four independent constant matrices as directions. The first and last cue letters determine the direction. The table records the shortest length for a specified number $j$ of zeros.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Endpoints & Constant direction & Allowed $j$ & Minimum length\\
+\midrule
+$0,0$ & $e_2e_1^\top$ & $j\ge1$ & $2j-1$\\
+$0,1$ & $e_1e_1^\top$ & $j\ge1$ & $2j$\\
+$1,0$ & $e_2s^\top$ & $j\ge1$ & $2j$\\
+$1,1$ & $e_1s^\top$ & $j\ge0$ & $2j+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lengths follow by separating successive zeros with ones and adding an initial or final one when required. At length at most $2d+1$, the first and fourth directions give $d+1$ coefficients each. The two middle directions each give $d$. The empty fragment contributes $I=e_1e_1^\top+e_2s^\top-e_2e_1^\top$. This adds one independent vector since the constant polynomial $1$ lies outside the span of $\alpha,\ldots,\alpha^d$. Thus the dimension is $4d+3$, one short of the full dimension. Length $2d+2$ fills both middle families.
+
+A tree test at an open matrix $X$ is obtained by applying a suffix row and a prefix column and extracting the coefficient of $t^d$. The pairing $(u,v)\mapsto[t^d]uv$ on $\mathcal A_d$ is nondegenerate, since monomials of complementary degree pair to one and all other monomial pairs vanish. Therefore the dimensions of the four test directions can be computed from the products of their scalar powers of $\alpha$. With no shifted family, one shifted family or two shifted families among the column and row, the minimum lengths for total exponent $j$ are respectively $2j$, $2j-1$ and $2j-2$. Their starting exponents are $0,1,2$. The last family reaches its $(d+1)$st power precisely at $2d+2$. All others reach it earlier.
+
+For $k>1$, a family spanning the corresponding free coordinate space modulo two spans the full space over $\Z/2^k\Z$ by the lifting argument of \eqref{ixm:nakayama}. A shorter family cannot do so since its reduction would then span modulo two. This proves the assertion for all precisions.
+\end{proof}
+
+In the fragment argument the two middle directions are each missing the constant polynomial. The identity supplies a common linear combination of them and leaves their difference unresolved. This accounts for a one-dimensional shortfall despite the disappearance of two individual basis vectors. The loss is detectable with ordinary parity, without invoking higher valuations.
+
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$d$ & Length & Columns & Rows & Fragments & Contexts\\
+\midrule
+0 & 0 & 1 & 1 & 1 & 1\\
+0 & 1 & 2 & 2 & 3 & 3\\
+0 & 2 & 2 & 2 & 4 & 4\\
+2 & 4 & 5 & 5 & 9 & 9\\
+2 & 5 & 6 & 6 & 11 & 11\\
+2 & 6 & 6 & 6 & 12 & 12\\
+5 & 10 & 11 & 11 & 21 & 21\\
+5 & 11 & 12 & 12 & 23 & 23\\
+5 & 12 & 12 & 12 & 24 & 24\\
+12 & 24 & 25 & 25 & 49 & 49\\
+12 & 25 & 26 & 26 & 51 & 51\\
+12 & 26 & 26 & 26 & 52 & 52\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The computational test builds parity matrices by breadth-first extension with the two actual cue transfers. An already visited matrix is discarded on subsequent visits, since every continuation of its shortest representation is also available no later than the continuation of a longer representation. At each length it inserts the new columns, rows and flattened matrices into separate binary elimination tables. To build contexts it pairs all shortest prefix and suffix representatives within the total length. Each product of coefficients is reversed in degree before use as a dual row, implementing the complementary coefficient pairing. The program checks the three lengths $2d,2d+1,2d+2$ for all $d$ from zero through twelve. The proof uses the form of the transfers and is independent of this search.
+
+A practical distinction concerns the length of a \emph{completed} test. Using both a fragment and a context of length at most $2d+2$ can require $4d+4$ cue letters in the combined input. The preceding result concerns the two sets of generators separately. It supplies a sufficient completed length without an assertion that this combined length is optimal among all experimental designs.
+
+\subsection{Memory charged by the representation of a coefficient}
+
+The number of coordinates in \eqref{ixm:update} stays fixed while the bits per coordinate can grow. An implementation using two buffers stores $4(d+1)$ integer cells during the update. Over $\Z/2^k\Z$ this corresponds to $4(d+1)k$ payload bits for the arrays, excluding temporaries, control information and representation overhead. With $d=2$ and $k=8$ the payload is 96 bits. Reversing the order of the degree updates permits an in-place variant because $u_{j-1}$ has not yet changed. One must save the two old degree-$j$ values until both new values have been computed. The in-place persistent arrays then use 48 bits.
+
+For exact counts, every stored degree-$i$ entry after $n$ positions is at most $3^n\binom ni$ by counting all independent paths and all selections of $i$ positions. At fixed $d$ this bounds the largest bit length by $n\bits 3+d\bits(n+1)+1$. The bound is on a particular nonnegative computation. An equivalent rational realization related by a change of basis can have larger intermediate coefficients. For the straightforward buffered implementation, per letter there are $d+1$ additions for the first row, $d$ nontrivial additions for the second, and $2(d+1)$ scalings by one or two. Carry lengths and shifts in the exact arithmetic depend on the coefficient sizes.
+
+The table reports the bit lengths of the three completed coefficients $f_i$ from \eqref{ixm:binomial} computed as integers, the three residues modulo 256, and the bit length of the reduced denominator of $f_2/f_0$. The last quantity pertains to the normalized expected number of unordered pairs. The cue notation $01$ denotes repetition of the block up to the indicated length.
+
+\begin{center}
+\begin{tabular}{@{}rcrrrcr@{}}
+\toprule
+$n$ & Cue & $f_0$ bits & $f_1$ bits & $f_2$ bits & Residues & Denominator bits\\
+\midrule
+16 & 0 & 24 & 26 & 26 & $(0,0,0)$ & 13\\
+16 & 1 & 17 & 19 & 21 & $(85,72,100)$ & 14\\
+16 & 01 & 22 & 24 & 26 & $(85,232,108)$ & 19\\
+64 & 0 & 93 & 97 & 100 & $(0,0,0)$ & 60\\
+64 & 1 & 65 & 69 & 73 & $(85,232,68)$ & 63\\
+64 & 01 & 86 & 91 & 94 & $(117,208,240)$ & 80\\
+256 & 0 & 372 & 378 & 382 & $(0,0,0)$ & 242\\
+256 & 1 & 257 & 263 & 269 & $(85,104,196)$ & 255\\
+256 & 01 & 343 & 349 & 354 & $(245,112,128)$ & 341\\
+1024 & 0 & 1485 & 1493 & 1500 & $(0,0,0)$ & 969\\
+1024 & 1 & 1025 & 1033 & 1041 & $(85,104,196)$ & 1016\\
+1024 & 01 & 1369 & 1377 & 1384 & $(245,240,192)$ & 1364\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All entries of the all-zero cue rows disappear in the residue test. This behavior has a direct explanation. Every legal path of length $n$ contains at least $\lfloor n/2\rfloor$ decisions $N$, and each of these decisions has two identities. Hence every product contributing to each $f_i$ is divisible by $2^{\lfloor n/2\rfloor}$. This applies to the pair count even though its binomial weight varies with the path. At $n=16$ and above, no increase in retained polynomial degree can make any of the coefficients visible modulo 256. A Boolean recognizer would continue to accept the all-$N$ path.
+
+The cue-one rows provide a different test. For $n\ge2$ the unmarked count $b_n$ satisfies $b_n=b_{n-1}+2b_{n-2}$, with $b_0=1$ and $b_1=3$. This follows by separating paths ending in $N$ from those ending in $NV$. Solving gives
+\begin{equation}
+ b_n=\frac{2^{n+2}-(-1)^n}{3}.
+\end{equation}
+At each even length in the table the residue is $-1/3=85$ modulo 256. The recurrence for exact counts thus explains a constant modular response across a large increase in coefficient size. A fixed residue by itself is weak evidence for a stable real conditional expectation.
+
+\subsection{A uniform lift for an unbounded grammar}
+
+For a specific normalized observation, the finite-forest approximation of Proposition~\ref{ixm:finiteforest} extends to \emph{all} lengths. The argument uses the deleted adjacency. Consider a uniform selection of one of the three rule identities at each position, independently of the legality of the full path. The probability of an entirely valid assignment is $f_0(x)/3^n$. More generally write
+\begin{equation}
+ g_d(x)=f_d(x)/3^n,\qquad
+ u_{q,d}(x)=f_d(x)\left(\frac{q+2}{3q}\right)^n,
+ \qquad q\equiv1\bmod 2^k,\quad q>0.
+\end{equation}
+Here $f_d$ denotes the exact nonnegative count. The normalization is by the number of unconstrained choices. It differs from conditioning on legal histories, which would divide by $f_0$. The new score is obtained by scaling both leaf matrices by $(q+2)/(3q)$ and retaining matrix multiplication and the readout. The empty word remains unchanged. Since the scaling is one modulo $2^k$ and its denominator is odd, the output preserves every original count residue. The construction costs the same number of coordinates.
+
+\begin{proposition}[Uniform error with a fixed number of marks]\label{ixm:uniform}
+Let $\gamma=\sqrt{8/9}$ and $r=(1+2/q)\gamma$. If $r<1$, then for every fixed $d\ge0$,
+\begin{equation}\label{ixm:uniform-bound}
+ \sup_x |u_{q,d}(x)-g_d(x)|
+ \le\frac{2}{q}\frac{\dd}{\dd r}\left(\frac{r^d}{(1-r)^{d+1}}\right).
+\end{equation}
+In particular the error tends to zero uniformly in the cue string as $q\to\infty$ in the specified residue class.
+\end{proposition}
+\begin{proof}
+In an unconstrained draw each position has probability at least $1/3$ of a $V$. On each disjoint pair of consecutive positions the forbidden event has probability at least $1/9$. These pair events are independent across the disjoint pairs, so
+\begin{equation}
+ 0\le g_d(x)\le\binom nd(8/9)^{\lfloor n/2\rfloor}
+       \le \binom nd\gamma^{n-1}\quad(n\ge1).
+\end{equation}
+The first upper bound counts at most $\binom nd$ possible marks on any valid history. For $a=1+2/q$, use $a^n-1\le(2/q)na^{n-1}$. The error is at most $(2/q)n\binom nd r^{n-1}$. Sum these nonnegative bounds over all positive lengths. The geometric power series differentiated $d$ times gives $\sum_{n\ge0}\binom nd r^n=r^d/(1-r)^{d+1}$. Differentiating once more proves \eqref{ixm:uniform-bound}. The length-zero error vanishes. For fixed $d$ the derivative stays bounded near $\gamma<1$.
+\end{proof}
+
+A maximum of the individual length bounds can improve the series estimate. For $d=0$, a still sharper calculation supplies the exact worst input at every length. Couple all cue words by independent uniform variables $U_i$ in $[0,1]$, declaring $V$ at $i$ when $U_i\le b_{x_i}/3$. Increasing any cue can add a $V$ and can never remove one. The event of avoiding adjacent $V$ is decreasing under additions. Its probability is therefore largest for the all-zero word. Since $a^n-1$ is nonnegative and independent of the cue, that word also maximizes the error at length $n$.
+
+Denote its count by $c_n$. The last-block decomposition now gives $c_0=1$, $c_1=3$ and $c_n=2c_{n-1}+2c_{n-2}$ for $n\ge2$. This gives an exact evaluation of the maximum through length 256. To handle the rest note that $n r^{n-1}$ decreases starting at $n=257$ if $(258/257)r<1$. Squaring the check avoids roots and gives this rational bound for all $n\ge257$.
+\begin{equation}
+ \frac{514}{q}\left((1+2/q)^2\cdot\frac89\right)^{128}.
+\end{equation}
+For the values below the upper bound lies strictly below the listed peak. Both numerical columns are integer floors after scaling by $10^8$, allowing comparison without printing the large exact fractions.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & Peak length & Scaled maximum & Scaled bound beyond 256\\
+\midrule
+65 & 13 & 15,415,290 & 524,634\\
+129 & 12 & 7,108,037 & 5,798\\
+257 & 11 & 3,426,516 & 412\\
+1025 & 11 & 834,333 & 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four denominators satisfy the promise for $k=4$. At $q=257$ the global error is strictly less than $1/16$. At $q=129$ the word of length twelve already violates that tolerance. If adjacent $V$ decisions were allowed freely, $g_0$ would be identically one, and the same scaled realization would have error $(1+2/q)^n-1$. There would be no finite uniform bound at fixed $q$. The deleted adjacency plays two roles. It increases the information a fragment must retain at its boundaries and provides the contraction needed for this particular simultaneous approximation.
+
+
+\subsection{An exactly solvable cap on output denominators}
+
+Consider again the two-by-two observation block
+\begin{equation}
+ H=\begin{pmatrix}3&1\\1&3\end{pmatrix}.
+\end{equation}
+Its four coordinates could be the readings of two marked lexical fragments under two continuations. The cap introduced here applies to the reduced denominator of each completed reading, allowing different denominators. No common factor denominator or bound on the numerators of the internal tables is imposed. This gives a small problem in which the dependence of loss on precision can be determined without an appeal to a limit.
+
+\begin{theorem}[Finite denominator budget]\label{ixm:cap}
+Fix an integer cap $Q\ge1$ and let $q$ be the largest odd integer at most $Q$. Among rational matrices of rank at most one which are congruent to $H$ modulo two and whose entry denominators are at most $Q$, the least squared error is
+\begin{equation}\label{ixm:capvalue}
+ 4+\frac{4}{q^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The candidate $(2+1/q)J$ attains the displayed value. When $q=1$ all entries are odd integers, so each squared error is a multiple of four. Zero error is impossible by rank. An error of four would change a single entry by two in absolute value. The determinant of $H$ is eight, and its change under this modification would have absolute value two or six. Hence the next possible error is at least eight, as required.
+
+For odd $q\ge3$, write the entries of a potential competitor as
+\begin{equation}
+ Z=\begin{pmatrix}2+x&2+y\\2+z&2+w\end{pmatrix},\qquad
+ g=\norm{H-Z}_F^2-4 .
+\end{equation}
+All four deviations have absolute value at least $1/q$ since their numerators in reduced odd-denominator form are odd. It suffices to consider $g\le4/q^2$. The distance estimate from the singular-gap calculation gives
+\begin{equation}
+ x^2+y^2+z^2+w^2\le 2g\le8/q^2.
+\end{equation}
+In particular all entries of $Z$ are positive. Expanding the determinant and using $\det Z=0$ gives $2(x+w-y-z)=yz-xw$. Substitution into the squared error yields the exact identity
+\begin{equation}\label{ixm:capidentity}
+ g=(x^2+xw+w^2)+(y^2-yz+z^2).
+\end{equation}
+Each parenthesis is at least $1/q^2$, since for $A,B\ge1/q$ one has $A^2-AB+B^2=(A-B)^2+AB\ge1/q^2$. If $x,w$ have the same sign, the first parenthesis is at least $3/q^2$. If $y,z$ have opposite signs, the second is at least $3/q^2$. In either case the desired bound follows.
+
+It remains to consider opposite signs of $x,w$ and equal signs of $y,z$. Interchange the two axes of both the domain and codomain if necessary to put $x=X/q$ and $w=-W/q$ with $X,W\ge1$. Write $Y=q|y|$, $Z'=q|z|$. These four positive numbers are at most $\sqrt8$ by the distance estimate.
+
+If $y,z$ are positive, the determinant equation is
+\begin{equation}
+ (2q+X)(2q-W)=(2q+Y)(2q+Z').
+\end{equation}
+It implies $2q+X\ge (2q+1)^2/(2q-1)>2q+3$, contradicting $X\le\sqrt8$. For negative $y,z$ one has
+\begin{equation}
+ W=2q-\frac{(2q-Y)(2q-Z')}{2q+X}
+ \ge 2q-\frac{(2q-1)^2}{2q+1}
+ =3-\frac{4}{2q+1}\ge\frac{17}{7}.
+\end{equation}
+Completing the square gives $X^2-XW+W^2\ge3W^2/4$. Thus \eqref{ixm:capidentity} yields $q^2g\ge3(17/7)^2/4+1>4$, again excluding the case. This proves the lower bound for all caps.
+\end{proof}
+
+The proof allows a direct independent search over a small set. Every entry of a candidate no worse than \eqref{ixm:capvalue} must lie within $\sqrt8/q$ of two. A deviation with reduced odd numerator of absolute value at least three already exceeds the radius. Hence the entries belong to
+\begin{equation}
+ \mathcal E_q=\left\{2\pm1/d:1\le d\le q,\quad d\text{ odd},\quad 8d^2\ge q^2\right\}.
+\end{equation}
+For $q\ge3$ enumerate the first three entries in this set and complete the fourth from the rank-one identity $Z_{22}=Z_{12}Z_{21}/Z_{11}$. Keep a candidate when the fourth entry is in the same set. The resulting box can contain points outside the original Euclidean ball, which are harmless since the search minimizes the actual loss.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & $|\mathcal E_q|$ & Rank-one matrices in the box & Least excess\\
+\midrule
+3 & 2 & 6 & $4/9$\\
+5 & 4 & 28 & $4/25$\\
+7 & 6 & 66 & $4/49$\\
+9 & 6 & 66 & $4/81$\\
+11 & 8 & 120 & $4/121$\\
+15 & 10 & 190 & $4/225$\\
+21 & 14 & 378 & $4/441$\\
+31 & 22 & 954 & $4/961$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The finite cap converts a nonattained infimum into a staircase of attainable optima. An extra bit may increase the maximum integer that can be stored, but only an admissible odd denominator can improve this particular result. With a $b$-bit unsigned denominator field, $b\ge1$, the largest odd denominator is $2^b-1$. The excess is exactly $4/(2^b-1)^2$. Inverting the formula, an excess at most $\eta>0$ needs $b\ge\lceil\bits(1+2/\sqrt\eta)\rceil$. This is an output-denominator requirement in the stipulated format. A grammar that stores the same rational once and reuses it at all four positions has a different total memory bill from a file with four unrelated fractions.
+
+\subsection{Experiments on endpoint and cycle obstructions}
+
+In the tied example \eqref{ixm:entie}, the loss is calculated in two independent ways. Direct enumeration visits every one of the $3^s$ ordered tensor entries, compares its reduced parity with the target and accumulates the squared residual. The scalar formula uses powers of $x$ and $y$ and visits no entries. Both evaluations agree for all combinations of $s=3,4,5$ and $q=1,3,9,33$. Some illustrative values are
+\begin{equation}
+\begin{array}{c|ccc}
+  &q=1&q=3&q=9\\ \hline
+ s=3&16&12652/729&5693392/531441\\
+ s=4&16&130220/6561&499774160/43046721\\
+ s=5&16&1268644/59049&43690878544/3486784401
+\end{array}
+\end{equation}
+The first increase in $q$ raises the loss for these three orders. Being closer to the real truncation in the factor coordinates need not make the output closer to the target. A stopping rule that terminates at the first increase would therefore reject working families of approximants. The large-$q$ expansion describes a different regime from this initial movement.
+
+A second experiment tests the local-pair rule used in Lemma~\ref{ixm:cycle}. Starting indices are $1,\ldots,10$. For each designated progression put its label into the table for every ordered adjacent pair, including the closing one. Search for compatible sequences from the first index, extending through a permitted local pair at each step, and finally checking the closing table. Keep a separate count of assignments in which all tables return the same progression label. This count must equal ten times the number of permitted steps.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Registers & Mixed assignments for $\{1,3\}$ & Mixed assignments for $\{1,2,3\}$\\
+\midrule
+3 & 0 & 16\\
+4 & 0 & 42\\
+5 & 0 & 100\\
+6 & 0 & 200\\
+7 & 0 & 320\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The third column counts assignments of register indices, with a distinguished starting side. It does not quotient by rotations or identify different assignments leading to the same scalar after the local vectors are inserted. To detect unwanted assignments algebraically, give vertex $j$ and progression $a$ the formal scalar $X_{ja}$. Every assignment then contributes a monomial of degree $s$. A mixed assignment uses at least two progression labels and cannot occur in the intended sum of unmixed products. With nonnegative integer coefficients its contribution cannot disappear by cancellation. Testing only the final parity could conceal an even multiplicity of an unwanted monomial.
+
+For a check of the first nonzero count, take three registers. A mixed assignment must have successive steps $1,3$ or $3,1$, with closing step two. If the first index is $x$, the progression at the second step starts at $x-2$ or $x+2$, respectively. The requirement that both starts lie between one and ten leaves eight choices in either case. The total of sixteen agrees with the search. The calculation uses the allowed starting interval as well as the arithmetic progression equation. Merely counting nonconstant solutions of \eqref{ixm:average} would miss the boundary loss.
+
+\subsection{Finite schedules and exact integer comparison}
+
+Finally the layer scan of \eqref{ixm:layers} is tested against explicit sorting at all lengths $0\le n\le8$. For each $1\le k\le n+2$, construct every word weight using its binary population count. Sort the squared weights in increasing order and accumulate all prefix sums including zero. For each such sum $E$ use budgets $\max(0,E-1/2),E,E+1/2$. The explicit minimum is obtained by searching counts from the visible cardinality upward, allowing full recovery at zero budget. The 13,986 tests include repetitions of a budget when clipping at zero. Every count agrees with the scan. The tests exercise integer equality, including ties within one layer, and both adjacent half-integer budgets.
+
+For larger inputs the scan needs no explicit tensor. The following entries give the optimal number of product alternatives $r_*$ at three prescribed \emph{relative squared} tolerances. Each absolute squared budget is obtained by multiplying the column heading by $5^n$. The charge in bits is obtained by taking $\tfrac{s}{2}\bits r_*$ before rounding.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $k$ & $1/n$ & $2^{-n/8}$ & $2^{-n/2}$\\
+\midrule
+8 & 1 & 67 & 9 & 91\\
+8 & 4 & 93 & 93 & 93\\
+16 & 1 & 9,678 & 2,079 & 33,545\\
+16 & 8 & 26,333 & 26,333 & 33,545\\
+24 & 1 & 1,195,414 & 411,850 & 9,643,616\\
+24 & 12 & 7,036,530 & 7,036,530 & 9,643,616\\
+32 & 1 & 159,677,851 & 79,256,092 & 2,826,546,629\\
+32 & 16 & 1,846,943,453 & 1,846,943,453 & 2,826,546,629\\
+40 & 1 & 18,329,566,806 & 15,174,123,186 & 763,967,798,131\\
+48 & 1 & 1,906,645,352,808 & 2,909,733,865,510 & 210,005,790,406,516\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $n=8,k=4$ the visible set alone imposes the count 93 on all three reported optima. At $n=16,k=8$ the most stringent real test has overtaken that restriction. The apparent ordering of the first two tolerance schedules at short lengths can also be misleading. Through length 40 in this grid, $2^{-n/8}>1/n$. At 48 it is smaller. The two corresponding finite counts at $k=1$ reverse their order as well. An estimate of limiting rates from the early rows alone would obscure this crossover.
+
+A final distinction is important for evaluating the experiment. The table gives the number of unit-wire products sufficient and necessary when the implementation is limited to such products. It also determines the optimal charge among all the networks in \eqref{ixm:charge}. A network using nontrivial wires can redistribute that charge, so its count of alternatives need not equal the listed number. The cycle construction can use one alternative at a controlled additive cost. The table measures representation cost. An execution-time comparison would also require specified parsers, hardware and runtime conditions.
+
+\subsection{Conditions for replication}
+
+The accompanying \href{\repo/blob/main/rounds/07E/IX_math.py}{\texttt{IX\_math.py}} uses integers and reduced fractions. Run with assertions enabled. The checks require no training data, random seed or floating-point threshold.
+
+\begin{enumerate}
+\item Path enumeration tests rule identities and marks. Rebracketing tests orientation of open interfaces.
+\item Binary closure detects directions missed at short lengths. The transfer proof extends the result beyond the tested orders.
+\item The denominator search uses the distance bound to justify a finite set of admissible products.
+\item Cycle enumeration preserves the different progression labels, exposing unintended products before numerical substitution.
+\item Integer layer tests check exact endpoints. The counting proof addresses limiting rates.
+\end{enumerate}
+
+A parser can disagree with its own packed representation, omit a relevant parse or assign it a poor weight. The algebraic tests isolate the first failure. The other two require independent evidence about admissible structures and their interpretation.

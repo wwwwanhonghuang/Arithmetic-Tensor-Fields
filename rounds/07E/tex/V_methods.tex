@@ -1,0 +1,173 @@
+\section{A clock with an unobserved duration}
+\label{VM-clock}
+\subsection{A finite identification problem}
+
+Suppose the boundary apparatus reports two labels connected by a sequence of bare propagators. A counter attached to the apparatus can count the number of segments. In an initial calibration run the counter is hidden. Each trial still uses the same elementary propagator, but the number of intervening segments can vary. We study two protocols that have exactly the same single-segment statistics after the counter is hidden. Their multiple-segment statistics depend on what the apparatus does with the hidden record.
+
+The example concerns the finite boundary model. A positive integer clock variable is extra structure. Its distribution does not follow from the expansion in colored diagrams. In particular the construction does not identify any of the perturbative coefficients with a probability of time. It gives an operational example of what one would need to specify to use a clock in an experiment on finite histories.
+
+Take the bare ternary covariance $C=P K^{\otimes3}$ with $K=U+z(I-U)$, $U=J/3$ and $z=1/7$. On the translation-invariant subspace use the three orthogonal spectral projectors $P_0,P_2,P_3$, grouped by the number of nonconstant slots. Their ranks are $1,6,2$. The remaining 18 directions vanish after one step. With the counting convention at every intermediate port, for $m\ge1$,
+\begin{equation}
+ C^m=P_0+z^{2m}P_2+z^{3m}P_3 .
+ \label{VM-power}
+\end{equation}
+The two nonconstant groups can each be measured with a bounded real statistic. Start at $000$ and read the final raw label $y=(y_1,y_2,y_3)$. Put
+\begin{equation}
+ f_2(y)=\cos(2\pi(y_1-y_2)/3),\qquad
+ f_3(y)=\cos(2\pi(y_1+y_2+y_3)/3).
+\end{equation}
+Each function takes values in $\{1,-1/2\}$ and is invariant under a simultaneous shift. Its Fourier support consists of a conjugate pair in the indicated sector. Both functions equal one at the preparation. By symmetry of the kernel, the mean of $f_l$ after $m$ steps equals $z^{lm}$. If the initial label is instead known individually, take the same functions of the final-minus-initial difference. An unrecorded uniform initial label would make both means vanish.
+
+\begin{definition}[Hidden-duration experiment]
+A positive integer $M$ has probability law $\pi$. In the experiment with one observed segment, the transition conditional on $M=m$ is $C^m$. For several observed segments there are two rules. Under independent renewal the apparatus draws a fresh $M$ before each segment. Under persistence one draw is shared by all segments of the trial. Conditional on all durations, the elementary label transitions are independent given their incoming labels. No readout is fed back into the apparatus.
+\end{definition}
+
+Use the notation $a_l=\E_\pi z^{lM}$ for positive integers $l$. For convenience put $a_0=1$. The common one-segment law is $P_0+a_2P_2+a_3P_3$. If $\pi$ is supported on finitely many lengths this follows by a finite sum. It holds for arbitrary probability laws by absolute convergence of all matrix entries. Only finite rational laws enter our modular calculations.
+
+\subsection{What two moments determine}
+Set $t_m=z^{2m}$. Each deterministic duration has a point $(t_m,t_m^{3/2})$ in the plane of the two observed means. A finite mixture gives a convex combination. The elementary inequality
+\begin{equation}
+ a_2^{3/2}\le a_3\le z a_2
+\end{equation}
+has two distinct equality conditions. The lower equality holds precisely for a single duration by strict convexity. At the upper end, $t_m^{3/2}=z^m t_m\le zt_m$ with equality only for $m=1$. Neither comparison requires assigning a coordinate time to the hidden label.
+
+\begin{proposition}[Finite moment region]
+Assume $M\in\{1,\ldots,N\}$ with $N\ge2$. The admissible region is bounded above by the chord joining the two extreme points and below by the polygonal line through the points in increasing order of $t_m$. For a fixed value $x$ in $[t_N,t_1]$ the extremal values of $a_3$ are attained by laws on at most two lengths.
+\end{proposition}
+\begin{proof}
+Let $g$ be the piecewise linear interpolation of $t^{3/2}$ on the nodes. Its slopes are increasing by strict convexity of the original function. Thus $\E g(t_M)\ge g(x)$ when $\E t_M=x$. Equality is obtained by a mixture of the two adjacent nodes containing $x$, or one node if $x$ itself is a node. For the upper bound every node is below the extreme chord. A mixture of its endpoints with the correct mean attains the bound. Convex combinations of these two laws leave the mean fixed and attain every intermediate value.
+\end{proof}
+
+For three candidate durations the matrix with columns $(1,t_m,t_m^{3/2})^\top$ is invertible because its points are not collinear. The complete one-segment law then determines the three probabilities. This conclusion includes the knowledge of the candidate lengths. If the apparatus allows four lengths, the following two preparations give a counterexample.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mass in units of $1/17200$ & $M=1$ & $M=2$ & $M=3$ & $M=4$\\
+\midrule
+A & 0 & 393 & 0 & 16807\\
+B & 1 & 0 & 17199 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both laws have total mass one. They have disjoint supports and hence total variation distance one on the clock variable. Taking the difference of their four weights and forming its generating polynomial gives
+\begin{equation}
+ -s+393s^2-17199s^3+16807s^4
+ =s(s-1)(49s-1)(343s-1).
+ \label{VM-cancel}
+\end{equation}
+The roots at $1,7^{-2},7^{-3}$ certify equality of the total and the two measured moments. Direct substitution gives $a_2=1/103243$ and $a_3=4/20588575$. Thus the entire raw one-segment matrix is identical. For any preparation and any final test on that matrix, even with an unlimited number of independent trials under the same protocol, these two duration laws have identical observation distributions.
+
+There is an arithmetic qualification. The common denominator $17200$ is even. Assigning binary residues separately to all four probabilities of each law is inadmissible. The two ordinary matrices agree exactly and their displayed means have odd denominators, so the final readings can still be reduced. It is necessary to specify at which step the record is claimed to exist.
+
+\subsection{A corresponding example with odd denominators}
+A construction with full support avoids this distinction if termwise reduction is required. Retain the integer vector $v=(-1,393,-17199,16807)$ and choose a strictly positive reference distribution $\pi_0=(1,2,2,2)/7$. The vector has sum zero. Take an odd integer $Q>7\max_i|v_i|$ and put
+\begin{equation}
+ \pi_\pm=\pi_0\pm v/Q .
+\end{equation}
+Every entry is strictly positive and has odd denominator. The one-segment laws coincide by \eqref{VM-cancel}. All finite arithmetic observations of those laws consequently agree. Yet the difference at duration one has valuation one. A counter that records even a single duration category at two binary digits separates the preparations.
+
+For any prescribed number of agreeing clock digits one can instead use $\pi_0$ and $\pi_0+2^k v/Q$ with $Q>7\cdot 2^k\max_i|v_i|$ odd. The difference in the first probability has valuation exactly $k$. The two probabilities can be made arbitrarily close in the ordinary metric by increasing $Q$ further. Reading the first failed digit would require either a trusted arithmetic description or a sampling problem with a specified separation.
+
+\section{Distinguishing renewal from persistence}
+\subsection{A second moment as a clock test}
+For $j\ge1$ observed segments, write $A_j^{\rm new}$ and $A_j^{\rm hold}$ for the resulting kernels under renewal and persistence, respectively. The superscripts concern the duration protocol, independently of the formal order used to define interacting field coefficients. Orthogonality and iterated conditioning give
+\begin{align}
+ A_j^{\rm new}&=P_0+a_2^jP_2+a_3^jP_3,\\
+ A_j^{\rm hold}&=P_0+a_{2j}P_2+a_{3j}P_3 .
+\end{align}
+A device with just the averaged one-segment kernel necessarily realizes the first expression if its randomness is refreshed on each call. The second preparation keeps a statistical dependence across observed segments even though the label update at every elementary step is Markovian.
+
+\begin{proposition}[Exact persistence test]
+For the same duration law the difference between the two $f_2$ readings at two segments is $\operatorname{Var}(z^{2M})$. The full two-segment kernels agree exactly if and only if $M$ is constant almost surely.
+\end{proposition}
+\begin{proof}
+The persistent coefficient is $\E z^{4M}$ and the renewed coefficient is $(\E z^{2M})^2$. Equality forces $z^{2M}$ constant, and $m\mapsto z^{2m}$ is injective. A constant duration gives the same elementary composition under either rule at every length.
+\end{proof}
+
+The proposition yields two experiments. One compares renewal and persistence for a fixed law. A different experiment assumes persistence and compares two possible duration laws. For the disjoint-support example the persistent $f_2$ readings at two segments are
+\begin{equation}
+ a_4^{A}=\frac{337}{85025049949},\qquad
+ a_4^{B}=\frac{295}{12146435707}.
+\end{equation}
+Their difference is $-1728/85025049949$ and has valuation six. At the same time their common renewed reading is $1/10659117049$. The first six binary digits of the persistent $f_2$ readings do not distinguish A and B. A seventh digit of this single reading suffices. This claim concerns the specified reading. It puts no upper bound on what a different measurement could detect.
+
+For the odd-denominator preparations $\pi_\pm$ the same polynomial gives the difference $2v(7^{-4})/Q$, where $v(s)$ denotes the polynomial in \eqref{VM-cancel}. Its valuation can be calculated without division by an even mass. In the three nontrivial factors at $s=7^{-4}$ the valuations are those of $7^4-1$, $7^2-1$ and $7-1$, namely five, four and one. The additional factor two raises the result to eleven. The absolute real separation can thus be arbitrarily small and positive while the first differing binary digit remains the twelfth.
+
+\subsection{A sample experiment with a prespecified gap}
+A bounded score can be estimated in each of the two protocols. Fix a common duration law for the two arms of the comparison and suppose the difference is either zero or at least $\delta>0$. Run $n$ independent trials of each protocol, randomizing the duration from scratch between trials. Let $\widehat d$ be the persistent sample mean minus the renewed sample mean of $f_2$. Reject the null of zero difference if $\widehat d>\delta/2$.
+
+The variance of a variable taking values $1$ and $-1/2$ is at most $9/16$. Indeed writing its upper-outcome probability as $a$ gives $9a(1-a)/4$. The variance of the difference of the two independent sample means is at most $9/(8n)$. Under either hypothesis an error requires a deviation of at least $\delta/2$ from its own mean. The error probability is therefore at most $9/(2n\delta^2)$. A sufficient per-protocol budget for error at most $\alpha$ is
+\begin{equation}
+ n\ge \left\lceil\frac{9}{2\alpha\delta^2}\right\rceil .
+\end{equation}
+This is a conservative guarantee. It exhibits the dependence on an operational gap. The conclusion about the first failed arithmetic digit alone cannot set that gap. At fixed nonzero variance of the clock, one can also reduce the signal contrast by changing the coupling between clock and detector. The above calculation assumes the stipulated $C^m$ dependence exactly.
+
+One possible negative control resets the duration after the first segment even in the apparatus designated persistent. The expected difference then vanishes. Another changes only the initial phase convention by a common translation of the raw labels. Both statistics should be unchanged. A nonzero difference under the reset control would call into question the assumption of a common elementary propagator or independent preparations.
+
+\section{Reconstructing a finite distribution of lengths}
+\subsection{Known support and exact inversion}
+This is a finite moment problem. For context, Prony-type reconstruction studies recovery of atomic measures from collections of moments \cite{FiniteMoments}. Here the nodes are known and distinct, so the proof uses elementary polynomial interpolation. It makes no claim about recovering unknown, nearly coincident physical times.
+
+Assume a known cutoff $N$ and persistence during each trial. The $f_2$ signal at $j$ successive segments is
+\begin{equation}
+ b_j=\sum_{m=1}^N \pi_m t_m^j,\qquad t_m=49^{-m}.
+\end{equation}
+The zeroth moment equals one by normalization. The measured moments for $1\le j<N$ together with this value determine all $N$ masses. Define
+\begin{equation}
+ L_i(X)=\prod_{m\ne i}\frac{X-t_m}{t_i-t_m}
+       =\sum_{j=0}^{N-1}c_{ij}X^j .
+\end{equation}
+As $L_i(t_m)=\one_{i=m}$, interchanging two finite sums gives
+\begin{equation}
+ \pi_i=\sum_{j=0}^{N-1}c_{ij} b_j .
+ \label{VM-lagrange}
+\end{equation}
+Any inferred negative mass rules out the exact experiment at those readings. Nonnegative masses summing to one reproduce each of the supplied readings since the Vandermonde matrix is invertible. They also predict every $f_3$ reading. A discrepancy in that other sector tests the assumed one-parameter dependence on duration independently of the fit to $f_2$.
+
+For $N\ge2$, with only $b_0,\ldots,b_{N-2}$ there is a nontrivial kernel. Since each of the first $N-1$ columns at distinct nodes is independent, the kernel is one-dimensional. Any nonzero vector in it sums to zero and hence has both signs. A sufficiently small perturbation of a strictly positive distribution in either direction preserves positivity and all supplied moments. Thus $N-1$ nonconstant consecutive $f_2$ measurements are necessary for unconditional identification using that particular schedule. Extra observables such as $f_3$ may change the number of segments needed.
+
+\subsection{What conditioning costs}
+Let every measured $b_j$ have error at most $\epsilon$. An error bound for the $i$th reconstructed weight follows from
+\begin{equation}
+ A_i=\sum_{j=0}^{N-1}|c_{ij}|=\prod_{m\ne i}\frac{1+t_m}{|t_i-t_m|}.
+\end{equation}
+The equality holds since the numerator coefficients have alternating signs, so their absolute sum is its absolute value at $-1$. Equation \eqref{VM-lagrange} gives $|\widehat\pi_i-\pi_i|\le A_i\epsilon$. The term $|c_{i0}|$ can be removed if the known total is imposed exactly. Direct rational multiplication of the interpolation polynomials gives the following worst row sums, rounded for display.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Cutoff $N$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$\max_i A_i$ & $51.04$ & $1.2511\cdot10^5$ & $1.4731\cdot10^{10}$ &
+ $8.4921\cdot10^{16}$ & $2.3988\cdot10^{25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the final node each gap to an earlier node is smaller than that earlier node. Hence $A_N>49^{N(N-1)/2}$ for $N>1$. Increasing the number of exact observations can resolve an algebraic ambiguity while making reconstruction from approximate moments extraordinarily sensitive. The row norm is a worst-case bound for the linear inverse. A method fitting nonnegative masses could be better on restricted sets of physically generated errors.
+
+\subsection{An arithmetic counterpart}
+All $t_m$ have odd denominators and are one modulo sixteen. Direct inversion at the same precision as the data is generally impossible. With $m\ne i$ put
+\begin{equation}
+ \nu_2(t_i-t_m)=4+\nu_2(|i-m|).
+\end{equation}
+Indeed $49-1=48$ and $49\equiv1\bmod4$. Odd exponents preserve this valuation by factoring a sum with an odd number of odd terms. Each doubling adds one through the factor $49^s+1$. The denominator in the Lagrange product for row $i$ has valuation
+\begin{equation}
+ g_i=4(N-1)+\nu_2((i-1)!)+\nu_2((N-i)!).
+\end{equation}
+Its unscaled numerator polynomial has coefficients in $\Ro$. If two odd-denominator laws have moments agreeing through $k+g_i$ digits, their $i$th masses agree through $k$ digits. This follows by clearing that single interpolation row before taking residues. For a uniform sufficient budget use $g_{\max}=4(N-1)+\nu_2((N-1)!)$, since the product of the two factorials divides $(N-1)!$ and equality holds at an endpoint.
+
+In fact this loss is sharp for the prescribed consecutive moment vector and odd-denominator rational probabilities. For $N\ge2$, let
+\begin{equation}
+ u_i=\frac{2^{g_{\max}}}{\prod_{m\ne i}(t_i-t_m)} .
+\end{equation}
+The entries belong to $\Ro$ and the endpoint entries are units. Comparing the leading coefficient of $X^j=\sum_i t_i^j L_i(X)$ for $0\le j<N$ shows
+\begin{equation}
+ \sum_i u_i t_i^j=0\quad(0\le j<N-1),\qquad
+ \sum_i u_i t_i^{N-1}=2^{g_{\max}}.
+\end{equation}
+In particular the signed vector has zero total. Choose any strictly positive reference distribution in $\Ro^N$, for example $N-1$ masses $1/(2N+1)$ and the remaining mass at the final node. Add $2^{k-1}u/Q$ with $Q$ odd and sufficiently large to preserve positivity. The endpoints now differ at the $k$th digit, although all measured moments still agree through $k+g_{\max}-1$ digits. This proves sharpness. For $N=1$ the only weight is one and there is no inverse problem.
+
+The ordinary condition number and this integer loss concern different records. The former propagates errors in a real-valued mean. The latter assumes a certificate of congruence for each moment. Treating a finite sample average as if it supplied the latter certificate would require a separate proof. The construction supplies a finite operational distinction between persistence and renewal while leaving the probability law of a dynamical reference variable to be derived in a field model.
+
+\subsection{Reading the formal checks}
+The linked module \code{ATF.Round7E.Observations} proves the polynomial identities in inverse-attenuation coordinates and the variance identity for finite rational weights. For example, substituting $s=1/z$ into \eqref{VM-cancel} and clearing $z^4$ produces $-(z-1)(z-49)(z-343)$. This accounts for the change of sign and the numerical arguments of the formal statement. The positive example in the module chooses an odd denominator after fixing the desired first discrepancy. The elementary propagator, its spectral decomposition and the physical protocol are assumptions of the application. The interpolation and sharp loss formulas are written deductions. The accompanying program checks them for cutoffs two through ten, with the endpoint losses $4,9,13,19,23,28,32,39,43$ binary digits.

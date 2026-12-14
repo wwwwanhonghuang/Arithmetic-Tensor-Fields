@@ -6,6 +6,10 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
+**Round 7E.** [326-page book with Papers I–VIII](rounds/07E/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Paper I on ATF](rounds/07E/papers/Paper_I.pdf) · [Paper V on group field theory and quantum spacetime](rounds/07E/papers/Paper_V.pdf) · [Paper IX on formal and computational language](rounds/07E/papers/Paper_IX.pdf) · [All nine papers and reproduction guide](rounds/07E/README.md) · [Topic index](rounds/07E/Coverage.csv) · [14 new Lean statements](rounds/07E/Statements.txt).
+
+The standalone foundational papers I, V and IX have 122, 132 and 128 pages respectively, including their own appendices and references. The [page counts by section](rounds/07E/Pages.csv) separate mathematical work, methods, annotated calculations and references. Each of the six companion studies includes a technical appendix. All nine manuscripts await adversarial review.
+
 **Round 7D.** [Observation and Evidence in Arithmetic Tensor Fields](rounds/07D/Round_7D.pdf) reviews attribution, tests the physical interpretation of the finite group field and develops two synthetic language experiments. The 32-page supplement adds 38 named Lean theorems. [Research guide](rounds/07D/README.md) · [25 comparisons](rounds/07D/Attribution.csv) · [Source records](rounds/07D/Sources.csv) · [Checks](rounds/07D/Checks.txt) · [Lean statements](rounds/07D/Statements.txt).
 
 **Round 7C.** [Formal Proofs and Remaining Questions](rounds/07C/Round_7C.pdf) adds 164 named Lean theorems. The [25-entry register](rounds/07C/Scope.csv) distinguishes exact results in restricted models, partial proofs, written arguments, finite evidence and open problems. [Statements](rounds/07C/Statements.txt) · [Ten proof modules](rounds/07C/Review7C) · [Verification and limits](rounds/07C/README.md).
@@ -13,8 +17,6 @@ The history through Round 1 was assembled retrospectively from the completed pro
 **Round 7B.** [The Cost of Preserving Observations](rounds/07B/Round_7B.pdf) develops eight studies for the long editions. The new comparisons cover compatible state spaces, open and closed readings, binary tensor rank, refinement of finite complexes and Wick diagrams, quantum probes and recursive grammars. [Results and limits](rounds/07B/README.md) · [25 entries](rounds/07B/Results.csv) · [Calculations](rounds/07B/Checks.txt) · [Formalization priorities](rounds/07B/Formalization.md).
 
 **Round 7A.** [Foundations, research questions and applications](rounds/07A/Round_7A.pdf) · [72-page book with six worked appendices](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Technical appendices](rounds/07A/Technical_Appendices.pdf) · [Paper IX](rounds/06/Paper_IX.pdf) · [The projected tetrahedral vertex and the limits of the geometric comparison](rounds/07A/geometry.md) · [Evidence and next steps](rounds/07A/README.md).
-
-The foundational papers on ATF (I), quantum spacetime and field theory (V), and language (IX) are short research drafts. The planned long editions will each exceed 100 pages including appendices. The proposed section budgets are [120, 132 and 120 pages](rounds/07A/Sections.csv), respectively. These targets are separate from current PDF lengths.
 
 **Round 7.** The [critical review](rounds/07/Round_7.pdf) records corrections and new results from the internal cross-paper review. [Revised 53-page book](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/1102d1e54f5be37d7f55c1a3517b8aa28694268d/rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Revised Paper IX](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/1102d1e54f5be37d7f55c1a3517b8aa28694268d/rounds/06/Paper_IX.pdf) · [26 decisions](rounds/07/Review.csv) · [16 supplementary Lean theorems](rounds/07/Statements.txt) · [Reproduction guide](rounds/07/README.md).
 
@@ -47,10 +49,11 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7B](rounds/07B/README.md) | Mathematical development, counterexamples and independent checks | `round-07B` |
 | [Round 7C](rounds/07C/README.md) | Formal proofs, independent replay and remaining obligations for all 25 entries | `round-07C` |
 | [Round 7D](rounds/07D/README.md) | Attribution, physical interpretation, language experiments and three Lean modules | `round-07D` |
+| [Round 7E](rounds/07E/README.md) | Three long studies, six expanded technical appendices and a proof module on hidden durations | `round-07E` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7D are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7A–7F before final production in Round 8. Next is Round 7E at Max for the three long manuscripts and the other six appendix programmes. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7E are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7A–7F before final production in Round 8. Next is Round 7F at Ultra for adversarial review of the nine manuscripts, their claims and their evidence. The user changes the effort setting at each boundary.
 
 ## Reproduction
 

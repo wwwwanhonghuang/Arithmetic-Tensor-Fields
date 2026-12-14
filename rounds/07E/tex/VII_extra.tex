@@ -1,0 +1,129 @@
+\section{Using the joint likelihood after arithmetic calibration}
+
+\subsection{Two distinct decision problems}
+A laboratory has an ordered three-arm network. It trusts either a full table of six-bit residues or the three certified pair summaries. In addition it can repeat the physical experiment, receiving the three labels jointly on every repetition. Assume fresh independent draws from the same network. The arm lengths are positive integers, each pair distance is at most ten, and the one-step attenuation is exactly $1/7$. We ask for the least number of trials giving error at most $1/10$ for every permitted network. Denote the minima by $m_{\rm full}$ and $m_{\rm pairs}$.
+
+The earlier bounds used only pair indicators to make the final decision. If the raw observations are available one can use all 27 cells of each trial even when the calibration supplies only three pair summaries. This distinction is material. It is possible to certify a substantially narrower interval for the number of trials.
+
+\begin{proposition}[Certified intervals for six bits]
+For the experiment just specified,
+\begin{align}
+ 3983&\le m_{\rm full}\le 16800,\label{VII-new-full}\\
+ 4955&\le m_{\rm pairs}\le 35800.\label{VII-new-pairs}
+\end{align}
+The first lower endpoint is exact for the equal-prior binary problem between the ordered preparations $(1,1,9)$ and $(1,9,1)$. The upper bounds use a deterministic maximum-likelihood decision in the class selected by the certified record.
+\end{proposition}
+
+\begin{proof}
+Write $P,Q$ for the two laws in the stated order. Their pair distance lists are $(2,10,10)$ and $(10,2,10)$. The totals coincide and the distance differences are multiples of eight, so even a full arithmetic record is identical. For any multiple-choice rule with worst-case error at most $1/10$, map all reports other than the first candidate to the second. Neither binary error increases on this pair. The equal-prior Bayes success must therefore reach $9/10$.
+
+We first compute that success. The detector exchange $2\leftrightarrow3$ interchanges $P$ with $Q$. The strict positive set of $P-Q$ consists of the six outcomes with the first two labels equal and the third different. Its image under the exchange gives the negative set. Each law is constant within each of these two sets, by relabeling the common alphabet. Assign the scores $+1,-1,0$ to the positive, negative and remaining cells. Under $P$ the three probabilities are
+\begin{equation}
+  p=\frac{457340876}{1977326743},\qquad
+  q=\frac{430438476}{1977326743},\qquad r=1-p-q.
+\end{equation}
+For example, the first probability follows by subtracting the all-equal event from agreement of the first two detectors. Under $Q$ the first two masses exchange. The likelihood ratio of a sample is $(p/q)^{S_j}$, where $S_j$ is the sum of its $j$ scores. At a tie the prior-averaged success is unchanged by the choice. With fair ties the success under $P$ equals the prior average by symmetry.
+
+Let $u_j=\Pr_P(S_j=0)$ and $b_j=\Pr_P(S_j>0)+u_j/2$. Conditioning on the current score sum, only the states $-1,0,1$ change their expected contribution when another score is appended. The changes at $-1,1$ cancel because $p\Pr_P(S_j=-1)=q\Pr_P(S_j=1)$, by reflecting the signs. Thus
+\begin{equation}
+ b_0=\tfrac12,\qquad b_{j+1}=b_j+\tfrac12(p-q)u_j .
+ \label{VII-likelihood-step}
+\end{equation}
+This gives a monotone sequence and a way to certify the first crossing without computing the tail of a multinomial distribution.
+
+To obtain the tie masses use the constant term in $(r+pX+qX^{-1})^j$. Summing over $j$ first and expanding in the number of nonzero steps gives
+\begin{align}
+ U(z)&=\sum_{j\ge0}u_jz^j
+ =\frac1{1-rz}\sum_{i\ge0}\binom{2i}{i}
+     \left(\frac{pqz^2}{(1-rz)^2}\right)^i\\
+ &=\left(1-2rz+(r^2-4pq)z^2\right)^{-1/2}.
+\end{align}
+These are identities of formal series with constant term one. Differentiate the last identity, multiply by its quadratic denominator and compare coefficients to obtain
+\begin{equation}
+ (j+1)u_{j+1}=(2j+1)r u_j-j(r^2-4pq)u_{j-1},
+ \qquad u_{-1}=0,\quad u_0=1.
+\end{equation}
+The subtraction in this recurrence is a reason to work in integers. With $D=7^{11}$, put $a=Dp$, $b=Dq$, $c=Dr$, $t_j=D^ju_j$ and $s_j=2D^jb_j$. Then
+\begin{align}
+ t_{j+1}&=\big((2j+1)c t_j-j(c^2-4ab)t_{j-1}\big)/(j+1),\\
+ s_{j+1}&=D s_j+(a-b)t_j .
+\end{align}
+The first division is exact by the integer interpretation of $t_{j+1}$. Initialize $s_0=t_0=1$. Compare $5s_j$ with $9D^j$. The last strict failure occurs at $j=3982$, followed by success at $3983$. The corresponding probabilities rounded to nine decimal places are $0.899984124$ and $0.900012364$. The integer comparisons, including every preceding failure, are reproduced by the accompanying calculation. This proves the first lower bound and a preliminary common bound.
+
+A further binary comparison is available when only the pair record is supplied. Compare $(1,1,9)$ and $(5,5,5)$. Their three distances agree modulo eight. The full records differ, so this restriction cannot be used for the full-record lower bound. Let $P',Q'$ be their ordinary laws and let $A=\sum_x\sqrt{P'(x)Q'(x)}$. For any two probability laws $R,S$, factoring the difference of probabilities into a sum and a difference of square roots and applying Cauchy--Schwarz yields
+\begin{equation}
+ \TV(R,S)\le \sqrt{1-\left(\sum_x\sqrt{R(x)S(x)}\right)^2}.
+\end{equation}
+The affinity multiplies for independent observations. For success at least $9/10$ one needs total variation at least $4/5$ and hence $A^{2m}\le9/25$. For each cell round the square root down to a multiple of $10^{-12}$ by integer square root. The sum gives $A\ge999896899509/10^{12}$. Raising this rational lower bound to the power $9908$ gives a value strictly above $9/25$. Thus 4,954 trials are insufficient for the pair-only problem.
+
+
+For the upper bounds enumerate the surviving class $\mathcal A$ of labeled preparations. For fixed true law $P$ and another candidate $Q$ in this class, a likelihood comparison can favor $Q$ only if the square root of its likelihood ratio is at least one. All cells have positive probability. By the expectation bound for a nonnegative variable and independence, the probability of this event is at most
+\begin{equation}
+ \left(\sum_x\sqrt{P(x)Q(x)}\right)^m.
+\end{equation}
+There is no requirement that the likelihood comparisons with different competitors be independent. Let $d$ be the maximum number of competing candidates in one class and $\rho$ an upper bound on the affinity in parentheses for distinct candidates in the same class. A union bound gives $d\rho^m\le d\exp(-m(1-\rho))$.
+
+A finite certificate for $\rho$ avoids floating-point decisions. For every product $v=P(x)Q(x)$ use the integer square root to round $\sqrt v$ upward to
+\begin{equation}
+ \frac{1+\lfloor\sqrt{\lfloor10^{24}v\rfloor}\rfloor}{10^{12}} .
+\end{equation}
+Sum the rounded values over the 27 cells and maximize over within-class pairs. The full-table classes have only six unordered comparisons in total. For pair summaries the twelve classes of two and the one class of five give 22 comparisons. The resulting bounds are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Record & $d$ & $\rho$ upper bound & Sufficient $m$\\
+\midrule
+Full & 3 & $0.999797310279$ & 16,800\\
+Pairs & 4 & $0.999896899536$ & 35,800\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each displayed $m$, put $z=m(1-\rho)$ and sum $z^i/i!$ for $0\le i\le20$. The rational partial sum exceeds $10d$. This verifies the required risk. Ties may be resolved by any fixed ordering of the candidate list.
+\end{proof}
+
+The two upper bounds reflect different sets of possible comparisons. The class of five admitted by the pair summaries has a fifth preparation, $(5,5,5)$, that the full record excludes from the class containing $(1,1,1)$. Its sum of lengths differs by four modulo eight from the others. Besides removing that member, the full record resolves the twelve classes of two. Both the list of likelihood comparisons and the multiplicity penalty change. An inequality between the two exact minimax sample sizes does not follow from the two upper estimates.
+
+\subsection{A check using the divergence bound}
+One can reproduce the earlier lower-bound method before using the recurrence. Summing the Pearson terms of the same two ordered laws at all 27 cells gives
+\begin{equation}
+ \chi^2(P,Q)=\frac{819541648066657280000}{496493402443730508070527}.
+\end{equation}
+The least $j$ for which $(1+\chi^2)^j\ge89/25$ is 770. The denominator estimate based on the smallest possible cell gave 714. The exact likelihood calculation improves both by avoiding the passage through a second moment.
+
+\section{The role of calibrated geometry}
+For three given positive distances the usual half-sums give a unique ordered triple of arm lengths if the triangle inequalities are strict and the perimeter is even. Boundary measurements can determine those three numbers while remaining insensitive to how one realizes the arms internally. Two changes illustrate different sources of ambiguity.
+
+Erase the detector names and keep the unordered triple of distances. Permuting detectors realizes every permutation of the three edges. The recovered arms are now an unordered multiset. Its orbit has size six for three distinct arms, three for a repeated pair and one for three equal lengths. More joint samples without persistent labels cannot recover the discarded assignment.
+
+Next retain the names and allow a different elementary attenuation. The full law on arms $(2,4,4)$ with multiplier $1/7$ per step agrees with that on $(1,2,2)$ with multiplier $1/49$. The equality holds on each arm conditional on the hidden trit and hence on every boundary cell, before arithmetic reduction. More generally the effective products of elementary attenuations can remain fixed under arbitrary decompositions of a path. Counting internal steps therefore needs an independent calibration.
+
+\subsection{The length information in an uncalibrated experiment}
+The ambiguity of the last example admits an exact description. Suppose that the three detector names are fixed and that one unknown attenuation $0<a<1$ applies to all steps. Let $c_{ij}$ denote the probability of agreement between detectors $i,j$ and put
+\begin{equation}
+ b_{ij}=-\log\big((3c_{ij}-1)/2\big),\qquad
+ u_i=(b_{ij}+b_{ik}-b_{jk})/2
+\end{equation}
+for distinct $i,j,k$. Within the model the logarithm has an argument strictly between zero and one. The pair law yields $b_{ij}=-(\ell_i+\ell_j)\log a$ and hence $u_i=-\ell_i\log a$. In particular, positive $u_i$ with rational ratios are necessary for integer lengths at a common scale.
+
+Suppose these conditions hold. Clear the denominators in $(1,u_2/u_1,u_3/u_1)$ and divide by the greatest common divisor to obtain the primitive positive triple $v$. Write $u=\lambda v$. Every allowed integer length triple has the form $h v$ for a positive integer $h$. Indeed, if an integer triple is a real multiple of $v$, an integer linear combination of the coordinates of $v$ giving one also expresses the multiple as an integer. Conversely, the choice
+\begin{equation}
+ \ell=h v,\qquad a=\exp(-\lambda/h)
+\end{equation}
+reproduces each effective arm multiplier and hence the same full law for every $h$. This conclusion concerns observations already known to come from a star. For arbitrary reported data one must still reconstruct and compare the joint law.
+
+For $v=(1,2,2)$, the distance bound ten leaves exactly $h=1,2$, since the largest primitive pair distance is four. The two calibrations above exhaust this ambiguity. Assuming coprime arm lengths would select one representative. An independent determination of the one-step attenuation could instead identify the actual scale. With finite frequency estimates the rational ratio condition is unstable, so this reconstruction concerns exact probabilities.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
+\toprule
+Information retained & Identifiable object under the star assumption & Additional evidence needed\\
+\midrule
+Exact pair frequencies, known common attenuation, fixed names & Ordered arm lengths & Internal probes to test a different network topology\\
+Unordered exact distances & Orbit of arm triples & Persistent detector names\\
+Known effective attenuation products & End-to-end multipliers & Calibrated time or length per step\\
+Six-bit residues only & A finite class in the given range & Samples or a stronger exact record if the class has several members\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The accompanying \href{\repo/blob/main/rounds/07E/companions.py}{exact calculation} uses the raw labels and two separately constructed lists of candidate classes. It also checks equality of the two differently calibrated preparations before reduction. The likelihood recursion and its application to these classes are written and computational arguments outside the formal distance theorem.

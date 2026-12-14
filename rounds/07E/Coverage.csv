@@ -1,0 +1,74 @@
+paper,plan,topic,standalone_entry_pages
+I,main,Introduction,1
+I,main,Arithmetic tensor geometry,3
+I,main,Fields and boundaries,6
+I,main,Local arithmetic data,9
+I,main,Observations and gluing,12
+I,main,Minimal free realizations,15 18
+I,main,Repeated interfaces,22 25
+I,main,Partial gauge boundaries,32
+I,main,Applications,38 42 45 48 89
+I,main,Research programme,50
+I,appendix,Diagram identities,55
+I,appendix,Integral algorithms,61
+I,appendix,Asymptotic arguments,68
+I,appendix,Reproduction,77 95
+II,focused,A. Calibrating one arm.,1 10
+II,focused,B. Testing two known laws (II-B).,2 7
+II,focused,C. The damaged table (II-A).,3 10
+II,focused,D. Attainment at equality.,4 10
+II,focused,E. Changing the resource.,5 11
+III,focused,A. Which state is prepared (F05).,1 8
+III,focused,B. Dimension of a return (D1–D2).,2 10
+III,focused,C. Reading only a finite horizon (D3).,3 11
+III,focused,D. Seven states at twelve steps.,5 8
+III,focused,E. Exceptional subdivision counts (D4).,5 11
+IV,focused,A. A commuting finite diagram (D5).,2 11
+IV,focused,B. Extending a fixed chain (D5a).,3 8
+IV,focused,C. Incompatible branches.,7 9
+IV,focused,D. Completing the grid (D6).,3 11
+IV,focused,E. Pricing a single table (IV-A).,5 12
+V,main,Introduction,1
+V,main,Quantum field observables,3
+V,main,Group fields and complexes,7
+V,main,Gauge projection,9
+V,main,Connected coefficients,12
+V,main,Choice of diagrams,16
+V,main,Convergence and reconstruction,20
+V,main,Coherent boundary probes,25
+V,main,Subdivision and clocks,34 93
+V,main,Quantum spacetime,45
+V,main,Research programme,49
+V,appendix,Vertex calculations,53
+V,appendix,Graph enumeration,62 113
+V,appendix,Channel calculations,74 109
+V,appendix,Operational controls,82 93 99
+VI,focused,A. Observable class (VI-A).,1 7
+VI,focused,B. Exact precision.,2 7
+VI,focused,C. Two limiting experiments.,3 10
+VI,focused,D. Normalized orders (VI-B).,3 11
+VI,focused,E. Conditioning after subdivision.,5 9
+VII,focused,A. Arithmetic fibers (VII-A).,2 6
+VII,focused,B. Sharp separation.,3 4
+VII,focused,C. Accepting or rejecting a submission.,7
+VII,focused,D. Sampling.,4 8
+VII,focused,E. Identifiability limits.,11
+VIII,focused,A. Realizing a query (VIII-A).,1 7
+VIII,focused,B. Detection.,2 9
+VIII,focused,C. Recovery bounds (VIII-B).,3 8
+VIII,focused,D. Projective search.,4 7
+VIII,focused,E. Observable equivalence.,2 10
+IX,main,Introduction,1
+IX,main,Group field linguistics,3
+IX,main,Formal languages,6
+IX,main,Generating functions,8
+IX,main,Context observations,11
+IX,main,Arithmetic representation,14
+IX,main,Real accuracy,17
+IX,main,Three-output grammars,26
+IX,main,Computational language,37 92
+IX,main,Research programme,50
+IX,appendix,Grammar and marks,57
+IX,appendix,Algebraic proofs,62 68
+IX,appendix,Rate derivations,68 78
+IX,appendix,Reproduction,82 98
