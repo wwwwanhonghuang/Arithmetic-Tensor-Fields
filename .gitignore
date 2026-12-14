@@ -1,0 +1,21 @@
+# Generated builds
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.bundle
+*.zip
+.DS_Store
+# Local configuration
+.env
+.env.*
+.ssh/
+*.key
+*.pem
+*.p12
+id_ed25519*
+id_rsa*

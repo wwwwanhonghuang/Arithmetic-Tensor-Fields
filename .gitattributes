@@ -1,0 +1,5 @@
+* text=auto
+*.pdf binary
+*.csv -text
+*.sh text eol=lf
+*.lean text eol=lf

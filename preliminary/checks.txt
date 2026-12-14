@@ -1,0 +1,10 @@
+One-vertex complexes passed: 120. Nontrivial cuts checked: 408
+ L     real excess P(a=b)-1/3    relative Frobenius error    v2(off diagonal K^L)
+ 1       1.360544218e-02          5.009635042e-02             1
+ 2       2.776620852e-04          1.020265929e-03             4
+ 3       5.666573168e-06          2.082034877e-05             1
+ 4       1.156443504e-07          4.249044874e-07             5
+ 8       2.006042366e-14          7.370670298e-14             6
+16       6.036308961e-28          2.217881533e-27             7
+32       5.465553881e-55          2.008172725e-54             8
+All exact checks passed. Only the displayed decimals use floating point.
