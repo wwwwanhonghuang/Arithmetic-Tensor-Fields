@@ -4,15 +4,15 @@
 
 *Physical Realizability, Refinement, and Reconstruction*
 
-This 53-page research draft integrates Papers I–VIII. The opening experiment uses a signal sent down a three-state channel. Different observers can keep a frequency estimate, an exact record of counts, or the interface needed to repeat an operation. In the concluding comparison, two devices agree if every allowed continuation gives the same observation. Which continuations the experiment permits matters for all eight studies.
+This 72-page research draft integrates Papers I–VIII. The first 53 pages contain the studies, synthesis and references. The final 19 pages contain the new [worked appendices](../07A/Technical_Appendices.pdf). The opening experiment uses a signal sent down a three-state channel. Different observers can keep a frequency estimate, an exact record of counts, or the interface needed to repeat an operation. In the concluding comparison, two devices agree if every allowed continuation gives the same observation. Which continuations the experiment permits matters for all eight studies.
 
 [Paper IX](Paper_IX.pdf) is an independent nine-page study of formal language and computational representations. It connects [Huang’s GFT linguistics proposal](https://philarchive.org/rec/HUATGF) to ordered grammars with marked histories. It compares three tasks, namely reading one input, serializing the count function and representing its whole output table. Its resource bounds refer to the specified representations. They imply no computational lower bound for ordinary language comprehension.
 
-The reviewed copies incorporate the [Round 7 revisions](../07/README.md). The [original submission](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06) is preserved at its own commit.
+The reviewed copies incorporate the [Round 7 revisions](../07/README.md) and the [Round 7A supplements](../07A/README.md). The 53-page version is [archived here](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/1102d1e54f5be37d7f55c1a3517b8aa28694268d/rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf). The [original submission](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06) is preserved at its own commit.
 
 ## Reading guide
 
-The individual manuscripts share their body text with the book. Section and equation numbers are local to each paper. References in the book are collected at the end. Each standalone manuscript has its own bibliography.
+The individual manuscripts share their body text with the book. Section and equation numbers are local to each paper. The book collects references on pages 52–53. Each standalone manuscript has its own bibliography. The appendices follow the references. Use the [page map](../07A/README.md#technical-appendices-in-the-current-edition) for their separate locations. Papers I, V and IX remain the short versions pending expansion.
 
 | Study | Book pages | Main comparison | Claims |
 | --- | --- | --- | --- |

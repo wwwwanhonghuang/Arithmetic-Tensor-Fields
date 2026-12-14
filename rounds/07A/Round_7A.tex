@@ -1,0 +1,245 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.81]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,tikz,titlesec,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Foundations and Research Questions}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\topic}{Decision}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 7A\qquad\textcolor{black!65}{\topic}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.6}{14.7}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#2}{\sffamily\small\bfseries #1\hfill\MakeUppercase{#2}}\par\vspace{2pt}\hrule\section{#3}}
+\newcommand{\code}[1]{\mbox{\small\ttfamily\detokenize{#1}}}
+\newcommand{\audit}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/07A/#1}{\textbf{#2}}}
+\newcommand{\note}[2]{\par\medskip\hrule\smallskip\sffamily\small\textbf{Supporting record}\quad \audit{#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\status}[1]{\par\medskip\hrule\smallskip{\sffamily\small #1\par}}
+\newcommand{\refpaper}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/06/#1}{#2}}
+\newcommand{\atglink}{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}
+\begin{document}
+\pdfbookmark[0]{Programme}{first}
+\renewcommand{\topic}{Research programme}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{3pt}\hrule\vspace{11pt}
+{\fontsize{22}{25}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{17}{21}\selectfont\itshape Foundations, Research Questions and Applications\par}
+\vspace{5pt}{\large Wanhong HUANG}\quad\href{mailto:huangwanhong@serendip.ngo}{\sffamily\small huangwanhong@serendip.ngo}\par
+\medskip\hrule\smallskip
+{\sffamily\small\bfseries ROUND 7A\quad / \quad RESEARCH DESIGN\hfill PAPERS I--IX}
+\subsection{A common experiment}
+A laboratory replaces a device by one that passes every measurement it has made. A second laboratory wires the device into a larger experiment and detects a difference. A parser faces much the same problem when it stores a count for a phrase and a later query asks which reading produced it. The central question of the programme is how much information a replacement must carry to preserve the answers to \emph{all permitted subsequent operations}.
+
+The arithmetic qualification introduces another test. Two tables can agree on an exact counting record modulo a prime power while having different ordinary probabilities. Conversely, rational tables can approach one another in real error while retaining different residues. The source of the counting record, the unit of accuracy and the price of representing an entry are part of each experiment.
+\subsection{Three foundational works}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+&Subject&Current PDF&Main text&Appendices&Target\\\midrule
+I&ATF foundations and applications&6&84&36&120\\
+V&Quantum spacetime and field theory&8&94&38&132\\
+IX&Formal and computational language&9&84&36&120\\\bottomrule
+\end{tabular*}
+\end{center}
+The current column gives the lengths of the individual short drafts. The last three columns allocate future pages. Each completed study must exceed 100 pages including its own appendices. The working budgets exclude the bibliography. The final check will use the actual standalone PDFs at the existing type size and margins.
+
+Papers I--VIII remain an integrated book. Paper IX can be read independently. Each of the other six papers now carries a worked technical appendix. These calculations can be read together in the \audit{Technical_Appendices.pdf}{companion collection}. The 30-part specification describes further material for their expanded editions.
+\subsection{Status of the arguments}
+The earlier evidence register retains 26 entries. New results in these pages are mathematical candidates and applications for review. The controls certify selected arithmetic steps. The programme has yet to establish a physical continuum limit or a psychological model of language processing.
+\status{OpenAI tools assisted with the writing, derivations and checks. This is an internal research draft awaiting author review and external assessment. See \audit{Sections.csv}{the section budgets and deliverables}.}
+
+\leaf{01\quad / \quad SCOPE}{Mathematical sources}{Euclidean Geometry and Physical Geometry}
+\subsection{The supplied distance}
+Consider three sites sharing the same index. A placement of those sites in a Euclidean plane assigns a length to each possible connecting wire. In the geometry used by \href{\atglink}{OpenAI, \emph{Arithmetic tensor geometry}}, the cost of one shared index of alphabet size $d$ is half the perimeter of the convex hull times $\log_2 d$. For a segment the half-perimeter is its length. In a unit equilateral triangle it is $3/2$.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[thick] (0,0)--(2.6,0) node[midway,below]{$1$};
+\foreach \x in {0,2.6}{\fill (\x,0) circle(2pt);}
+\node at (1.3,-.92) {Two sites, one bit};
+\draw[thick] (6,0)--(8.6,0)--(7.3,2.252)--cycle;
+\foreach \x/\y in {6/0,8.6/0,7.3/2.252}{\fill (\x,\y) circle(2pt);}
+\node at (7.3,.61) {$3/2$};
+\node at (7.3,-.92) {Three sites, one bit};
+\end{tikzpicture}
+\end{center}
+Under the preprint's local-map assumptions, its planar bound for $n$ shared bits forces wire cost at least $3n/2-o(n)$ in some summand. The hypotheses include subexponentially many summands, a vanishing relative Euclidean error, a divisibility error at $2^q$ and $o(q)$ binary fractional places for the dyadic approximant. The given locations enter the price calculation at the outset.
+\subsection{A distinct rank calculation}
+For a tensor $T$ grouped by sites, let $R(T)$ be the least number of products of local vectors summing to it. Its asymptotic rank is
+\begin{equation}
+ \widetilde R(T)=\lim_{n\to\infty}R(T^{\otimes n})^{1/n},
+\end{equation}
+where the copies at each site are combined. This measures a cost per copy. It supplies neither an equation of motion for a metric nor a rule assigning physical time to a sequence of diagrams. The mathematical preprints give no support to the reported claim of a unification of general relativity and quantum mechanics.
+\subsection{Where the programme depends on prior work}
+Paper I uses an external exact formula for abelian codes from Appendix A of the arithmetic preprint after transferring a test on partial rows to the full code. Paper V admits another precise comparison through a single interaction, developed on the next two pages. Quantum information already has related applications, including recent conditional bounds by \href{https://hexagonmath.org/pdf/2612.01599v1}{Lu and Ding} and \href{https://hexagonmath.org/pdf/2612.01650v1}{Labib} on approximate stabilizer rank. Their choice of allowed summands differs from the unrestricted local products in equation (1).
+\status{Source analysis and the independent cut proof appear in \audit{geometry.md}{Euclidean tensor geometry and the tetrahedral interaction}.}
+
+\leaf{02\quad / \quad PAPER V}{One interaction}{The Cost of Imposing Gauge Symmetry}
+At one colored interaction each of four fields reads a triple. Every pair of fields shares one ternary variable. Before restricting the fields, the interaction is the graph tensor of the complete graph on four vertices. One can compare two versions of precisely the same coefficient array.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\y/\t in {0/2/0,0/0/1,4/2/2,4/0/3}{
+\node[draw,circle,minimum size=7mm] (v\t) at (\x,\y) {\t};}
+\foreach \x/\y in {0/1,0/2,0/3,1/2,1/3,2/3}{\draw[thick] (v\x)--(v\y);}
+\draw[dashed] (2,-.45)--(2,2.45);
+\node[text width=7.5cm,align=left] at (9,1) {The cut $01\mid23$ crosses four edges.\\[5pt]
+Each half contains one internal edge.\\[5pt]
+A crossing label appears on both sides.};
+\end{tikzpicture}
+\end{center}
+\subsection{Before projection}
+The matrix across the cut splits into $3^4=81$ disjoint all-ones blocks of size three by three. A block fixes the four crossing labels and lets each side choose its internal variable. Its rank is one. Thus the matrix rank is 81, a lower bound on both tensor rank and asymptotic rank. The matching asymptotic upper bound uses an external result, \href{https://arxiv.org/pdf/2611.38525\#page=11}{Zhou's Theorem 1.8}, which gives $q^{s^2/4}$ for the complete graph on $s$ sites with edge alphabet $q$. We have not verified that theorem.
+\subsection{After projection}
+Average over simultaneous translation of the three arguments at each field. Over the complex numbers a local Fourier transform makes the two momenta on every edge opposite and the sum of outgoing momenta zero at each field. In the edge order $01,02,03,12,13,23$ the solutions are
+\begin{equation}
+ (a,b,-a-b,c,a-c,b+c),\qquad a,b,c\in\F_3 .
+\end{equation}
+These 27 products supply an upper bound on the rank of the projected tensor $S$. The left pair sees $a,b,c$ directly. The right pair recovers $b,c$ and then $a$ from $a+b$. Each solution thus occupies its own row and column in a permutation submatrix. The lower bound multiplies under powers. The product expansion gives the opposite bound, proving
+\begin{equation}
+ R_{\mathbb C}(S^{\otimes n})=27^n,\qquad \widetilde R_{\mathbb C}(S)=27.
+\end{equation}
+The argument for 27 is independent of the reported matching upper bound for 81. The cut calculation is closely related to \href{https://arxiv.org/pdf/0812.2127\#page=23}{Hübener and collaborators, Corollary 26}. The rank-nine result for a connected two-point coefficient in Paper V concerns a different tensor after contraction and summation.
+\status{\audit{Controls.lean}{Lean controls} check (2) and right-hand recovery. \audit{check_models.py}{Enumeration} checks 729 assignments in two bases. The rank proof is written.}
+
+\leaf{03\quad / \quad PAPERS I AND V}{Arithmetic constraint}{A Finite Cost Hidden by the Limit}
+The projected vertex also permits a test that changes the coefficient system while keeping the diagram fixed. Let $A$ be $\F_2$, $\Z/2^k\Z$ for $k\ge1$, or the rationals with odd denominator. Charge the number of products of four vectors over $A$. Use the orbit basis, retaining the same local shift averages. Their denominators are units.
+\subsection{Proposed bound}
+Write $D=27^n$ and $m=9^n$ for $n\ge1$. The proposed inequalities are
+\begin{equation}
+ D+\frac{m}{3}\ \le\ R_A(S^{\otimes n})\ \le\ 3D-2.
+\end{equation}
+At one copy the resulting interval is $[30,79]$. The asymptotic rank is 27 by taking $n$th roots. The argument below explains the lower bound and the source of the constant overhead. The full calculation appears in the linked note.
+\subsection{Why a binary decomposition needs extra products}
+Reduce to $\F_2$. Extension to $\F_4$ leaves matrix rank unchanged and permits the Fourier calculation. The $01\mid23$ cut therefore has rank $D$. In any decomposition of length $r$ with nonzero terms let $W$ be the span of the left products $u_i\otimes v_i$. It contains the cut column space $L$. The simultaneous shift $g=g_0\otimes g_1$ on both ends of the internal edge in one copy fixes every column, since the shift just permutes an internal variable. Thus $\dim(g-I)W\le r-D$.
+
+Choose a basis for this image among the shifted differences of the products. Each difference is a matrix of rank at most two. Together their columns span at most $2(r-D)$ dimensions. This span contains $(g_0-I)u_i$ for every $i$. If $g_1v_i=v_i$, contract with a functional taking $v_i$ to one. Otherwise $v_i,g_1v_i$ are independent over $\F_2$ and both $u_i,g_0u_i$ can be isolated.
+
+The one-color cut has rank $m$, so the $u_i$ span that whole site. The shift $g_0$ consists of three-cycles, giving $2(r-D)\ge 2m/3$.
+\subsection{Why the rate still agrees}
+Adjoin $\omega^2+\omega+1=0$ in a free quadratic algebra. The inverse Fourier expansion has one zero-flow product and $(D-1)/2$ conjugate pairs. The trace of each pair's representative costs at most six products over $A$. Indeed, in multiplying two quadratic elements, three products suffice. Pairing the four sites gives nine, three of which drop out when taking a constant coefficient after absorbing the trace factor $2+\omega$. Thus $1+6(D-1)/2$ terms suffice.
+\status{Candidate proof in \audit{geometry.md}{Tighter bounds for review}. Exact tests check the 16 multilinear coefficients of the trace identity. No formal verification of (4) is claimed.}
+
+\leaf{04\quad / \quad PAPER I}{Foundations}{Preserving Every Allowed Continuation}
+\subsection{A local definition of the field}
+Each oriented port carries a finite set of labels and a specified basis. A local rule assigns a coefficient to every tuple of incident labels. A field fixes such rules across a family of diagrams. Summing products over hidden labels gives the exposed array. A second rule can sum over fields or diagrams. To speak about arithmetic information, a model must also supply an integral representative, the allowed denominators and the convention for normalizing each observable.
+
+A useful definition should predict when an internal array can be replaced. In the first tractable class, a diagram is an ordered, typed tree. Preparations feed multilinear operations. A linear effect reads the root. A continuation is a complete experiment with one open input of the right type. It can use every other branch as a probe.
+\subsection{A candidate minimum for each interface}
+Work over $R=\Z_{(p)}$ for a prime $p$. For a type $s$, let $U_s$ be the span of attainable states and $E_s$ the span of the linear effects induced by all continuations. Form the matrix of the pairing $E_s\times U_s\to R$ in module bases. Let $p^{a_i}$ be its nonzero Smith factors up to units. At precision $p^k$ the proposed minimum number of free coordinates is
+\begin{equation}
+ d_s(k)=\#\{i:a_i<k\}.
+\end{equation}
+Any realization factors the reduced matrix through its intermediate space. The image requires one generator per surviving factor, even if that factor vanishes at parity. Conversely, identify reachable states with identical readings in every continuation. Substitution in one input at a time makes each constructor act on these classes. Lift the operations to free coordinates on generators. The proof charges each type separately and assumes no extra equations identifying a joint type with the product of smaller types.
+\subsection{The price of permitting one more test}
+At precision four, a single pairing $\operatorname{diag}(1,2)$ needs two coordinates. Its independent square has diagonal $1,2,2,4$. Only three are visible. A compressed joint state is
+\begin{equation}
+ (x_0y_0,\ x_0y_1,\ x_1y_0).
+\end{equation}
+Allow a readout testing equality of the two input labels. Its row $(1,0,0,1)$ recovers the fourth coordinate after subtracting the first. An optimal realization now needs four coordinates. This is an explicit operational cost for enlarging the experiment.
+\subsection{A research programme with physical constraints}
+Study which free realizations admit nonnegative, normalized preparations and which survive closing a loop. Compare the gauge boundary, a channel with delayed readout and a parser. The free minima are benchmarks for these additional restrictions.
+\status{The context-image construction has prior work over modules. \audit{expansion_ATF.md}{Paper I research note} details the proof, its limits across precisions and the prior results to compare.}
+
+\leaf{05\quad / \quad PAPERS V AND VI}{Quantum probes}{Identical Histories of Position Readings}
+\subsection{From a group field to an observable}
+The finite gauge model averages common translations of three ternary labels. Use the nine orbit labels $H=\F_3^2$, given by the first two differences from the third coordinate. On the invariant space the bare covariance acts by convolution. The shift probabilities follow by summing products of the three local numerators $3,2,2$ over possible common translations.
+\begin{center}\small
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Relations among $h_1,h_2,0$&Number of shifts&Probability per shift\\\midrule
+All equal&1&$43/343$\\
+Exactly two equal&6&$38/343$\\
+All different&2&$36/343$\\\bottomrule
+\end{tabular*}
+\end{center}
+The position law alone leaves a freedom in quantum evolution. Write $U_h|x\rangle=|x+h\rangle$, let $D$ dephase in the position basis and put $Z|x\rangle=\omega^{x_1+x_2}|x\rangle$ for a primitive complex cube root. Consider the three channels
+\begin{equation}
+ Q(\rho)=\sum_h p(h)U_h\rho U_h^\dagger,\quad
+ M=Q\circ D,\quad \Psi(\rho)=ZQ(\rho)Z^\dagger .
+\end{equation}
+Every position preparation followed by any sequence of position measurements has the same path probabilities under all three channels. Each step shifts the diagonal by the same law. This leaves off-diagonal entries untested.
+\subsection{A distinguishing experiment}
+Prepare $|+\rangle=\sum_{x\in H}|x\rangle/3$. The first device leaves this pure state fixed. The second sends it to $I/9$. The third gives $Z^m|+\rangle$ after $m$ steps, orthogonal to the initial vector unless $3\mid m$. Even allowing auxiliary systems, the first two channels have distance $16/9$ after every positive power in the diamond norm. The preparation attains this bound. Averaging over the nine diagonal character conjugations gives a matching upper bound.
+
+The proposed arithmetic test compares the matrix units of the superoperators modulo $2^k$ in $\Z_{(2)}[\omega]$. Returning to the single-step position kernel requires $7^{m-1}\equiv1\bmod 2^k$. The coherent phase device additionally requires $3\mid(m-1)$. Tripling passes through four binary digits for positions and fails even at parity for the coherent test. Thirteen steps pass both tests through five digits.
+\subsection{Physical selection}
+These are possible operations on a quotient space. To predict which one is realized one must specify a physical preparation, coupling and readout or derive a reconstruction from the field model. The calculation identifies a measurement that such a derivation must address.
+\status{\audit{expansion_QFT.md}{Quantum note} gives the proposed norm and congruence proofs. Exact enumeration compares 1,040 choices of subdivision and precision.}
+
+\leaf{06\quad / \quad PAPER V}{Quantum spacetime}{From a Sum of Diagrams to a Physical Claim}
+\subsection{The role of a generative field theory}
+In the finite group field model the field has three arguments. Pairing arguments at a tetrahedral interaction determines how the strands continue. Wick contractions join the interactions by propagators. Following a closed strand around a diagram specifies a face of the associated two-complex. The sum therefore ranges over combinatorial structures generated by an interaction rule.
+
+The arithmetic question begins after the rule has been specified. Given a boundary reading, which changes to those structures preserve the reading, and what happens when another experiment is attached? An answer could constrain a proposed coarse graining by providing two diagrams or two ensembles that look equivalent under one test and disagree under a second.
+\subsection{Three levels of evidence}
+\textbf{Individual diagrams.} Trace every strand, orientation and boundary mark. Paper V relates each diagram to a common matrix modulo sixteen through a power of three from the internal momentum count. A diagram-level statement has to survive the combinatorial weights in an actual sum.
+
+\textbf{An ensemble at a fixed order.} The full connected ensemble passes a normalization test at every order in the finite model. At order two, one choice of normalization gives seven digits for the full sum and three for the melonic restriction. Recording the denominator before reduction exposes the sensitivity to the ensemble.
+
+\textbf{A completed theory.} The ordinary zero-mode power series in this model has zero radius of convergence. A compatible family of residues can still exist. Interpreting that family as a physical state would require a new construction supplying positive real observations and a controlled dynamical law.
+\subsection{Experiments that could change the interpretation}
+\textbf{A reference system.} Introduce a second field or explicit reference degree of freedom. Calculate a joint distribution before conditioning. Compare the resulting conditional probe against the raw-label calculation in VI. If accepted events become too rare or their normalization destroys the desired precision, the proposed clock fails this test.
+
+\textbf{A geometric observable.} Assign a proposed distance using a specified family of probes. Hold out independent boundary pairs when fitting its calibration. A global change of microscopic units can give the same observations, as VII illustrates. Expose that ambiguity before interpreting a count of propagators as a length.
+
+\textbf{A limit under changes of complex.} Choose a family of cell moves, transport boundary data explicitly and test path independence. A result for repeated subdivision of a single line gives one control. A claim about gravity would also need an effective metric, causal structure, dynamics and a regime recovering gravitational predictions.
+\status{\refpaper{papers/Paper_V.pdf}{Paper V} develops the finite coefficient calculation. \refpaper{papers/Paper_VI.pdf}{Paper VI} treats the companion subdivision experiments. All three extensions above remain open.}
+
+\leaf{07\quad / \quad PAPER IX}{Language}{The Information a Parser Must Retain}
+\subsection{From a field-theoretical proposal to ordered trees}
+\href{https://philarchive.org/rec/HUATGF}{Huang's \emph{Towards Group Field-Theoretical Linguistics}} separates generation from interpretation. Three elements of that proposal lead to concrete tests. The creation rules in §3.3 motivate a generating grammar. The interpreter in §3.4 motivates independent readouts. The recursive hierarchy in §5.1 motivates explicit coefficient recurrences. The restricted grammar adds ordered child ports because commuting, untagged creation operations can lose the difference between $01$ and $10$.
+
+For a single leaf and an ordered binary constructor, give every vertex degree one. Decomposition at the root gives $F=z+zF^2$. There are two trees at degree five. Erase child order and they coalesce. The two conventions differ even at parity. To go further one must match the rule weights, markings and symmetries of the corresponding field diagrams.
+\subsection{One block and the entire grammar}
+For a tree $t$ and a one-hole context $c$ write $H_{c,t}=f(c[t])$, with $f$ an integer multiplicity. A fixed finite block asks for one matrix factorization. A recursive parser must use a single table of operations wherever a symbol reappears. The unary series $4,2,1,0,0,\ldots$ separates the two tasks.
+\begin{equation}
+ H_2=\begin{pmatrix}4&2\\2&1\end{pmatrix},
+ \qquad H_3=\begin{pmatrix}4&2&1\\2&1&0\\1&0&0\end{pmatrix}.
+\end{equation}
+The first block has a one-coordinate factorization. The second has determinant $-1$, so it forces three coordinates at every binary precision. A three-position shift register suffices for the full series. A model trained only on the smaller block could miss this requirement completely.
+\subsection{Real accuracy and a controlled language experiment}
+At a fixed cut, a proposed result determines the least possible real squared error under a residue constraint. If the rank budget covers the visible Smith factors, the infimum is the ordinary singular-value tail. With unrestricted denominators an approximating sequence can meet every residue test even when no admissible factorization attains the real optimum.
+
+Consider “I saw the student with a telescope.” Permit exactly two attachments. Mark the verb attachment with $z$. The polynomial $1+z$ has even total but coefficient one at $z$. Compare caches storing a parity bit, separate attachment counts or full histories. Track memory and query errors as ambiguous clauses are nested. This controlled test makes no assumption that human comprehension is an arithmetic process.
+\status{\audit{expansion_Language.md}{Language note} gives the all-context construction, a finite-loss corollary, failure at unbounded depth and experimental controls.}
+
+\leaf{08\quad / \quad DELIVERY}{Checks and next steps}{A Reading Guide to the Expanded Drafts}
+\subsection{Six calculations available now}
+The \audit{Technical_Appendices.pdf}{technical collection} contains the same appendices as the individual studies and the integrated book. The page intervals below refer to the 72-page book. Each comparison is tied to the model and assumptions of the corresponding study.
+\begin{center}\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llp{12.45cm}@{}}
+\toprule
+Paper&Pages&Calculation\\\midrule
+II&54--56&For the two specified laws the likelihood test crosses success probability $2/3$ between 305 and 306 trials. The entropy argument concerns Shannon entropy. Expected fair-coin use requires a sampling protocol.\\
+III&57--59&Reconstruct a positive seven-state transition for twelve subdivisions. Test the third reading and the state returned to the device.\\
+IV&60--62&Follow two routes from level two to twelve and identify a fixed earlier choice that prevents a common refinement.\\
+VI&63--66&Sum the three kinds of raw outcome. Verify which intermediate readings and conditional selections lose precision.\\
+VII&67--69&The previous one-plane example changes a marginal. An eight-cell perturbation preserves all three. A one-sided bound gives a sufficient 36,749 trials at six bits for the stated $D=10$ problem at risk $1/10$.\\
+VIII&70--72&Trace eight replies of rank four through a family of 44 subspaces of $\F_4^3$. One candidate survives.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subsection{Evidence and stopping points}
+The \refpaper{Evidence.csv}{claim register} contains five formal core results, sixteen items with formal components and five written-only items. The new integer and ternary controls are separate. They check facts used in the examples. Formalizing the general statements requires explicit definitions of rank, arithmetic realizations and allowed operations.
+
+\textbf{7B\quad Mathematical development.} Examine the binary rank bounds and the typed realization theorem under changes of coefficient system and scope of reuse. Review the quantum channel example and the grammar reduction. Classify each result as inherited, derived or open before extending the formal inventory.
+
+\textbf{7C--7F\quad Verification and expansion.} Formalize selected statements, compare the closest literature and then write the long editions. Test every proof against its quantifiers, reproduce all reported experiments and check actual page counts. Resolve major objections before preparing the final edition in Round 8.
+\status{\audit{README.md}{Reproduction guide}\qquad \audit{Checks.txt}{Finite results}\qquad \audit{appendix_map.md}{Appendix specifications}\qquad \audit{Sections.csv}{Page budgets}}
+\end{document}

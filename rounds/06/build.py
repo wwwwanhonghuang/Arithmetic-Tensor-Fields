@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "build/round06"
 TEX = HERE / "tex"
 PARTS = "I II III IV V VI VII VIII IX".split()
+FOCUSED = "II III IV VI VII VIII".split()
 BOOK = "Arithmetic_Tensor_Fields_and_Quantum_Spacetime"
 TITLE = "Arithmetic Tensor Fields and Quantum Spacetime"
 with (HERE.parent / "01/Sources.csv").open(encoding="utf-8-sig") as file:
@@ -54,6 +55,21 @@ def bibliography(source, isbook):
     return "\n".join(out + [r"\end{thebibliography}\endgroup"])
 
 
+def appendix(name):
+    text = (TEX / "appendices" / (name + "_appendix.tex")).read_text()
+    return rf"""
+\clearpage\renewcommand{{\partid}}{{{name}.A}}
+\renewcommand{{\shortname}}{{{name}\quad/\quad Technical appendix}}
+\setcounter{{section}}{{0}}\setcounter{{theorem}}{{0}}\setcounter{{equation}}{{0}}
+\setcounter{{figure}}{{0}}\setcounter{{table}}{{0}}
+\renewcommand{{\thesection}}{{{name}.A\arabic{{section}}}}
+\bookmarksetup{{startatroot}}\pdfbookmark[0]{{Technical appendix to Paper {name}}}{{app{name}}}
+\label{{app{name}}}
+{{\sffamily\small\bfseries PAPER {name}\hfill TECHNICAL APPENDIX}}\par
+\vspace{{2pt}}\hrule\smallskip
+""" + text
+
+
 def render(part, install=False):
     isbook = part == "book"
     parts = PARTS[:-1] if isbook else [part]
@@ -68,10 +84,11 @@ def render(part, install=False):
     else:
         body += r"\notice"
     title = TITLE if isbook else re.search(r"\\startstudy\{[IVX]+\}\{[^}]+\}\{([^}]+)\}", body)[1]
+    supplement = "".join(appendix(n) for n in parts if n in FOCUSED)
     source = "\n".join([(TEX / "format.tex").read_text(),
                         "" if isbook else r"\def\ATFsingle{1}",
                         rf"\hypersetup{{pdftitle={{{title}}}}}", r"\begin{document}",
-                        body, bibliography(body, isbook), r"\end{document}"])
+                        body, bibliography(body + supplement, isbook), supplement, r"\end{document}"])
     (directory / f"{job}.tex").write_text(source)
     for passes in range(4):
         run = subprocess.run(["xelatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode",

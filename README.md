@@ -6,7 +6,11 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
-**Round 7.** The [critical review](rounds/07/Round_7.pdf) records corrections and new results from the internal cross-paper review. [Revised 53-page book](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Revised Paper IX](rounds/06/Paper_IX.pdf) · [26 decisions](rounds/07/Review.csv) · [16 supplementary Lean theorems](rounds/07/Statements.txt) · [Reproduction guide](rounds/07/README.md).
+**Round 7A.** [Foundations, research questions and applications](rounds/07A/Round_7A.pdf) · [72-page book with six worked appendices](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Technical appendices](rounds/07A/Technical_Appendices.pdf) · [Paper IX](rounds/06/Paper_IX.pdf) · [The projected tetrahedral vertex and the limits of the geometric comparison](rounds/07A/geometry.md) · [Evidence and next steps](rounds/07A/README.md).
+
+The foundational papers on ATF (I), quantum spacetime and field theory (V), and language (IX) are short research drafts. The planned long editions will each exceed 100 pages including appendices. The proposed section budgets are [120, 132 and 120 pages](rounds/07A/Sections.csv), respectively. These targets are separate from current PDF lengths.
+
+**Round 7.** The [critical review](rounds/07/Round_7.pdf) records corrections and new results from the internal cross-paper review. [Revised 53-page book](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/1102d1e54f5be37d7f55c1a3517b8aa28694268d/rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Revised Paper IX](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/1102d1e54f5be37d7f55c1a3517b8aa28694268d/rounds/06/Paper_IX.pdf) · [26 decisions](rounds/07/Review.csv) · [16 supplementary Lean theorems](rounds/07/Statements.txt) · [Reproduction guide](rounds/07/README.md).
 
 **Round 6.** The original [book manuscript](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) integrates Papers I–VIII. [Paper IX](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Paper_IX.pdf) studies derivation multiplicity and arithmetic precision in ordered grammars. [Individual papers and reading guide](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/README.md) · [Interpretation](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Interpretation.md) · [Claim-to-proof index](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Evidence.csv). These are research drafts awaiting review.
 
@@ -33,10 +37,11 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 5](rounds/05/README.md) | Stage 7, statement audit, proof export and independent calculations | `round-05` |
 | [Round 6](rounds/06/README.md) | Stages 8–9, interpretation, integrated book and separate language study | `round-06` |
 | [Round 7](rounds/07/README.md) | Stage 10, internal referee review, revisions, counterexamples and proof supplement | `round-07` |
+| [Round 7A](rounds/07A/README.md) | Foundational scope, six worked appendices, tetrahedral rank comparison and finite checks | `round-07A` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 are complete. Next is Round 8, Stage 11 at High for final typesetting, layout and packaging. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and the new Round 7A are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7B–7F before final production in Round 8. Next is Round 7B for mathematical development. The user changes the effort setting at each boundary.
 
 ## Reproduction
 

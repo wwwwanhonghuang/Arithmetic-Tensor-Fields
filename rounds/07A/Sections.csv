@@ -1,0 +1,44 @@
+paper,part,pages,topic,deliverable
+I,main,6,Introduction,Identify the physical replacement problem and give a counterexample using a partial detector
+I,main,8,Arithmetic tensor geometry,Derive the triangle price and delimit exactly the two approximation errors
+I,main,9,Fields and boundaries,Construct the typed diagram calculus and exhibit two inequivalent measures for closing a wire
+I,main,8,Local arithmetic data,Compare a change of lattice with a change of basis and track all denominators
+I,main,9,Observations and gluing,Prove the context equivalence and determine when a restriction survives composition
+I,main,10,Minimal free realizations,Give constructive bounds for all sorts and distinguish quotient reduction from free coordinate deletion
+I,main,8,Repeated interfaces,Compute the product profile and its rate and measure the cost of an equality test
+I,main,8,Partial gauge boundaries,Prove the row transfer and compare the external code formula with elementary cuts
+I,main,10,Applications,Analyze a detector and a projected vertex and a grammar using the same observation test
+I,main,8,Research programme,Specify experiments on positivity and restricted probes and field dynamics with rejection criteria
+I,appendix,9,Diagram identities,Work through nullary operations and joined labels and division after contraction
+I,appendix,9,Integral algorithms,Give termination and membership certificates for the two module closures
+I,appendix,8,Asymptotic arguments,Prove the strict cutoff formula including zero-rate and boundary cases
+I,appendix,10,Reproduction,Supply complete gauge tables and executable counterexamples with a Lean concordance
+V,main,6,Introduction,Separate a generated diagram from a measured geometry and formulate the selection problem
+V,main,8,Quantum field observables,Define the regulated Gaussian measure and distinguish its moments from transition probabilities
+V,main,9,Group fields and complexes,Derive stranded incidences from the interaction and trace two orders into cell complexes
+V,main,9,Gauge projection,Compute the cost of the raw and constrained vertices and the binary rank obstruction
+V,main,9,Connected coefficients,Derive the symmetry factors and all-order parity test including disconnected subtraction
+V,main,8,Choice of diagrams,Calculate the effect of a restricted ensemble on normalization and precision
+V,main,8,Convergence and reconstruction,Separate the ordinary radius and residue limit and test reflection positivity where defined
+V,main,10,Coherent boundary probes,Compare the three channels and prove the norm bounds with a physical preparation protocol
+V,main,9,Subdivision and clocks,Test measurement dependence and compare VI with a dynamical reference degree of freedom
+V,main,10,Quantum spacetime,Define relational observables and a coarse-graining test with calibrated negative controls
+V,main,8,Research programme,Set criteria for a continuum regime and effective dynamics and identify missing physical input
+V,appendix,10,Vertex calculations,Tabulate the independent flows and prove both cut and scalar-extension bounds
+V,appendix,10,Graph enumeration,Reproduce the orbit counts and independent Gaussian expansion with failure cases
+V,appendix,9,Channel calculations,Supply Kraus operators and exact phase reductions and limits under different readouts
+V,appendix,9,Operational controls,Publish incidence and gluing checks and proof coverage for all physical assertions
+IX,main,6,Introduction,Distinguish membership from multiplicity and interpreter-dependent answers
+IX,main,8,Group field linguistics,Map the earlier generating functions and interpreter marks to a finite ordered grammar
+IX,main,9,Formal languages,Define the grammar and give yield-preserving and marking-sensitive derivations
+IX,main,8,Generating functions,Derive the marked recurrence and state conditions for finite coefficients under recursive rules
+IX,main,9,Context observations,Construct a tree device and compare a fixed window with all possible contexts
+IX,main,9,Arithmetic representation,Prove the residue threshold with rational internal factors and explicit finite controls
+IX,main,10,Real accuracy,Determine infima and attainment and compare finite losses with unbounded depth
+IX,main,8,Three-output grammars,Recover the network and slice bounds and separate storage from recognition
+IX,main,10,Computational language,Implement the ambiguous-attachment experiment and measure bit cost and held-out failure
+IX,main,7,Research programme,Specify corpus evidence and generalization tests and limits of semantic interpretation
+IX,appendix,9,Grammar and marks,Supply all productions and parse forests and two explicit interpreter maps
+IX,appendix,9,Algebraic proofs,Work through the full context and matrix theorems over residue rings and rationals
+IX,appendix,9,Rate derivations,Prove the finite optimum and asymptotic estimates with all boundary cases
+IX,appendix,9,Reproduction,Provide executable grammars and benchmarks and an index of formal statements

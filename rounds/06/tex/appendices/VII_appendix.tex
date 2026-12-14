@@ -1,0 +1,94 @@
+\section{Validation and sampling of ambiguous records}
+\label{VII-supplement}
+
+A calibration office supplies exact remainders of probabilities. The experimentalist receives independent triples of leaf labels. These two records answer different questions. A remainder can eliminate many candidate distances at once. A sample can then choose between candidates that survive. A third question arises if the calibration office submits a whole table. How can the experimentalist detect an internally inconsistent table, even when the entries used for decoding are correct?
+
+We solve this problem at a range of ten links and six bits of precision. In this experiment a decision between two distances requires only a one-sided tail estimate. This yields a smaller sufficient sample budget than the variance estimate in Paper VII. All counts below refer to ordered detectors. A permutation can change the required answer.
+
+\subsection{A lookup table derived from the channel}
+
+Let $S$ be uniform on $\Z/3\Z$. Conditional on $S$, transmit independently to the three leaves. A step adds a shift with probabilities $(3,2,2)/7$. Write $\ell_i\ge1$ for the integer lengths, $d_{ij}=\ell_i+\ell_j\le10$ for the distances and $s=\ell_1+\ell_2+\ell_3$ for the total. With $h(t)=3\one_{t=0}-1$, the probability of $x$ given $S=u$ on an arm of length $l$ is
+\begin{equation}
+   p_l(x\mid u)=\frac{1+7^{-l}h(x-u)}{3}.
+\end{equation}
+Indeed, a single step multiplies every zero-sum vector by $1/7$ and preserves the uniform vector. Averaging the product of three conditional laws yields
+\begin{equation}
+ 27P(x)=1+\sum_{i<j}7^{-d_{ij}}h(x_i-x_j)
+             +7^{-s}h(x_1+x_2+x_3).
+ \label{VII-supp-law}
+\end{equation}
+For the cubic term, the mean over $u$ of the product of the three $h$ factors equals two when the labels are all equal or all distinct. It equals minus one when just two agree. These are precisely the two values of $h$ on the sum. Summing over one omitted label leaves $P_{ij}(0,1)=(1-7^{-d_{ij}})/9$.
+
+Reduction modulo 64 uses the inverse of each odd denominator. Starting from $7^{-1}=55\bmod64$ and multiplying repeatedly gives the following complete lookup table.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Distance $d$ &2&3&4&5&6&7&8&9&10\\
+\midrule
+$7^{-d}$ &17&39&33&23&49&7&1&55&17\\
+$(1-7^{-d})/9$ &48&10&32&26&16&42&0&58&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read the three entries in the order $12,13,23$. The record $(10,26,16)$ gives $(3,5,6)$ uniquely. The perimeter is even and every side is shorter than the sum of the other two. Halving the perimeter gives $s=7$. Subtracting the opposite distances then gives $(1,2,4)$. All these operations take place on ordinary integers. In particular a modular division by two would have no justification.
+
+\subsection{Counting compatible preparations}
+
+For a second record, suppose all three entries are 48. Each distance is either two or ten. A lone ten violates a triangle inequality. A lone two makes the lengths a permutation of $(1,1,9)$. The two constant distance triples give $(1,1,1)$ and $(5,5,5)$. Thus a five-way ambiguity remains. A full table separates the last triple because its total is 15. The other totals are 3 and 11. In \eqref{VII-supp-law} the coefficient of $7^{-s}$ at $001$ is minus one, and seven has order eight modulo 64. The total classes three and seven are distinguishable.
+
+To audit the example exhaustively, loop over $1\le\ell_1,\ell_2\le9$ with $\ell_1+\ell_2\le10$. The third arm has $10-\max(\ell_1,\ell_2)$ choices. Group the resulting 215 preparations by their ordered records. The numbers in each row count groups of the indicated size.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Record & Size 1 & Size 2 & Size 4 & Size 5 & Groups\\
+\midrule
+Three entries &186&12&0&1&199\\
+Full table &211&0&1&0&212\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pair record can therefore require sampling in cases where the full table already determines the result. The worst ambiguity for distance estimation survives in both rows. The two preparations $(1,1,9)$ and $(1,9,1)$ exchange distances two and ten. They have identical full residues. Giving the midpoint of $7^{-2}$ and $7^{-10}$ for the first two real readings, and $7^{-10}$ for the third, makes the observations coincide at the closed half-gap.
+
+\subsection{Validating a table from an untrusted source}
+
+A table can agree with the decoded preparation on all three pair marginals and on cell $001$ while violating the joint law. The following construction explains the two-plane example in the decoding discussion of Paper VII. On the plane $x_3=2$, changing four entries by $(-1)^{i+j}/101$ for $i,j\in\{0,1\}$ preserves the two marginals involving the third coordinate. It changes $P_{12}(0,1)$ by $-1/101$, since summing out $x_3$ retains the perturbation.
+
+\begin{proposition}[A corruption invisible to all pair measurements]
+Let $P$ be the law of $(1,2,4)$. For $i,j,r\in\{0,1\}$ set
+\begin{equation}
+  Q(i,j,2r)=P(i,j,2r)+\frac{(-1)^{i+j+r}}{101}
+\end{equation}
+and leave all remaining cells unchanged. Then $Q$ is a positive probability law with the same pair tables and the same value at $001$ as $P$. Its full residue table disagrees with every admissible preparation at every binary precision $k\ge1$.
+\end{proposition}
+\begin{proof}
+Each conditional probability is at least $2/7$. Thus every cell has mass at least $8/343>1/101$ before the change. On summing out any coordinate, the two signs cancel for each affected pair. This proves all marginal identities and preserves total mass. The third coordinate of $001$ lies outside the modified set.
+
+Suppose a star law agreed with $Q$ modulo $2^k$. The shared pair entries would force all three reduced distance powers to agree with those of $P$. The value at $001$ would force agreement on the total power as well. Equation \eqref{VII-supp-law} would give equality with $P$ everywhere modulo $2^k$. Yet the change at $000$ is a unit at two.
+\end{proof}
+
+A validator should enumerate the surviving distance triples, apply the integer tests above and compare each predicted table cell by cell with the submission. An empty result means inconsistency. Several survivors mean ambiguity. Without a full submission the pair data alone give no way to detect this corruption, even with perfect estimates of every pair probability. A direct three-label frequency measurement can detect it in the real law.
+
+\subsection{A smaller sufficient sampling budget}
+
+Set $\Delta=7^{-2}-7^{-10}=5764800/282475249$. A pair reading 48 requires a binary decision. For a sample of $m$ independent triples, let $A_{ij}$ be the count of agreements of leaves $i,j$. The statistic
+\begin{equation}
+  Y_{ij}=\frac{3A_{ij}-m}{2m}
+\end{equation}
+has expectation $7^{-d_{ij}}$ by the two-leaf marginal. Choose distance two above the midpoint and ten below it, breaking ties in either direction. For all other records use the unique lookup result. If the integer checks subsequently fail, count this as a decoding error.
+
+\begin{proposition}[Six-bit sample guarantee]
+For every admissible preparation with a correct record, the probability of a decoding error is bounded by
+\begin{equation}
+  3\exp(-2m\Delta^2/9).
+\end{equation}
+Consequently 36,749 independent triples suffice for risk at most one tenth.
+\end{proposition}
+\begin{proof}
+For a single observation write $W=(3\one_{X_i=X_j}-1)/2$ and $f(t)=\log\mathbb E\exp(t(W-\mathbb EW))$. Its second derivative is the variance of $W$ under the law reweighted by $\exp(tW)$. Every such variance is at most $9/16$ because the two values differ by $3/2$ and a Bernoulli variance is at most $1/4$. Since $f(0)=f'(0)=0$, integration gives $f(t)\le9t^2/32$ for either sign of $t$.
+
+A wrong choice requires a deviation of at least $\Delta/2$ in one specified direction. Applying the exponential Markov inequality with $|t|=8\Delta/9$ to the centered sum and using independence across trials gives the bound $\exp(-2m\Delta^2/9)$ per ambiguous pair. Sum over at most three pairs. The ceiling of $9\log(30)/(2\Delta^2)$ is 36,749.
+\end{proof}
+
+The same triple supplies all three agreement indicators. The proof never multiplies their within-trial probabilities. If the record has error probability at most $0.01$, reserve $0.09$ for sample errors. The same calculation with $\log(3/0.09)$ gives 37,887 triples. A union bound on the record failure and the unconditional wrong-direction deviations permits dependence between these events.
+
+The two-law lower bound in Paper VII gives 714 trials after rounding up. The earlier variance argument gave 364,653 as a sufficient count. The new upper bound leaves room to improve the constants by exploiting joint outcomes. The companion calculation \code{check_marginals.py} reproduces the finite counts and corruption tests. The sampling estimate and validation proof are written extensions of VII-A. Their interpretation presupposes a trusted unit of length. Halving every even arm and changing attenuation to $1/49$ would preserve the full law.

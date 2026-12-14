@@ -29,3 +29,8 @@ cat "$scratch/round06"
 python3 rounds/07/check_review.py > "$scratch/round07"
 diff -u rounds/07/Checks.txt "$scratch/round07"
 cat "$scratch/round07"
+python3 rounds/07A/check.py > "$scratch/round07A"
+diff -u rounds/07A/Checks.txt "$scratch/round07A"
+cat "$scratch/round07A"
+lean --trust=0 -DwarningAsError=true rounds/07A/Controls.lean
+echo "Round 7A integer cube and ternary flow controls passed in Lean."
