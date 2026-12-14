@@ -34,3 +34,8 @@ diff -u rounds/07A/Checks.txt "$scratch/round07A"
 cat "$scratch/round07A"
 lean --trust=0 -DwarningAsError=true rounds/07A/Controls.lean
 echo "Round 7A integer cube and ternary flow controls passed in Lean."
+python3 rounds/07B/check.py > "$scratch/round07B"
+diff -u rounds/07B/Checks.txt "$scratch/round07B"
+cat "$scratch/round07B"
+lean --trust=0 -DwarningAsError=true rounds/07B/Closure.lean
+echo "Round 7B integer degree obstruction checked in Lean."

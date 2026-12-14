@@ -1,0 +1,49 @@
+Round 7B. 25 linked entries including 2 open tasks. Eight computational notes.
+[1] realization
+84 parameter triples passed the high construction and unary controls.
+p=2: 24 admissible matrices, 288 primitive-row tests, no scalar comparison.
+p=3: 216 admissible matrices, 15552 primitive-row tests, no scalar comparison.
+p=2, r=3: 224 primitive rows across all forced companion matrices.
+p=2, r=4: 1920 primitive rows across all forced companion matrices.
+p=2, r=5: 15872 primitive rows across all forced companion matrices.
+p=3, r=3: 6318 primitive rows across all forced companion matrices.
+The nilpotent realization admits a different compatible free cover.
+[2] closure
+Closure. Linear test agrees with all 256 binary two-state sources at dimensions 0, 1, 2.
+Closure. p=2, N=3, K=3, joint [1, 13, 25, 25], loops [1, 9, 17, 25].
+Closure. p=3, N=2, K=2, joint [1, 19, 19], loops [1, 10, 19].
+Closure. p=2, N=1, K=3, joint [1, 5, 9, 9], loops [1, 1, 1, 9].
+Closure. p=5, N=1, K=2, joint [1, 26, 26], loops [1, 1, 26].
+[3] rank
+V. Copies, analytic lower, descended upper: 1 37 67
+V. Copies, analytic lower, descended upper: 2 865 2137
+V. Copies, analytic lower, descended upper: 3 21061 58891
+V. All eight triangle and sixteen four-color trace coefficients passed.
+V. Normalized frames per factor: 75
+V. Five-generator cases by twisted rank: [(5, 32859), (6, 20051), (7, 258)]
+[4] rank_audit
+V. Trace on 3 factors: ball sizes [1, 28, 190, 256], binary rank 3.
+V. Trace on 4 factors: ball sizes [1, 82, 2350, 24094], binary rank 6.
+V. Conjugate pairs priced separately: 67 products for one vertex.
+[5] complexes
+Projective inversion checked for ternary dimensions 1 through 5.
+Leading digit in 1280 linear systems: 692 visible, 583 masked, 5 unchanged.
+Disk convolution and all 150 two-edge and three-edge cylinder comparisons passed.
+153 closed-face examples passed, including the normalized h + b - 1 rule.
+Order-two Wick graph: 729 vertex pairs, 81 assignments, mixed moments 112 and 145.
+At 33 subdivision factors: exterior (h,h), interior (h+1,h+4) for raw and normalized.
+[6] graphs
+V. Sixth-order constant-line example (factor, raw, normalized): [(2, 2, 2), (3, 5, 8), (5, 6, 11)]
+V. Connected labeled diagrams after fixing zero-color matches: 1, 7, 194.
+V. Single-line checks at subdivisions 2, 3 and 5: [('plane', 318), ('zero slot', 2272)]
+V. Independent plane and constant-line polynomials checked at 64 depths.
+[7] quantum
+V. Ten commuting settings, 270 omitted-setting witnesses and 960 exact power checks.
+V. Four fixed-profile rational lifts approach the shift law through diamond error < 2^-15.
+V. All 6561 shifted-parity trace products certify the one-setting readout.
+V. Quadratic phase and first-coordinate dephasing have the same one-use Bell law.
+[8] language
+IX. 160 periodic pulse constructions passed, including repeated factors modulo p.
+IX. Strict tolerances and the two-generator difference with zero entrywise parity passed.
+IX. 197 ordered binary trees passed the periodic interpreter and four-bit count test.
+Examples and finite searches passed. General mathematical statements require their written proofs.

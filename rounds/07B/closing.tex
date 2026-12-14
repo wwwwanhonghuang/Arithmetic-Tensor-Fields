@@ -1,0 +1,37 @@
+\clearpage\bookmarksetup{startatroot}\pdfbookmark[0]{Synthesis and proof status}{end}
+\renewcommand{\shortname}{7B\quad/\quad Synthesis}
+{\sffamily\bfseries\small SYNTHESIS\hfill RESEARCH DRAFT}\par\smallskip\hrule
+\section*{From Boundary Readings to Physical Tests}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[port] (a) at (1,1.8) {$A$};
+\node[port] (b) at (1,-.5) {$B$};
+\node[port] (c) at (5.4,1.8) {$\bar A$};
+\node[port] (d) at (5.4,-.5) {$\bar B$};
+\draw[thick] (-.5,1.8) node[left] {$0$} -- (a) node[midway,above] {$e$};
+\draw[thick] (c)--(6.9,1.8) node[right] {$0$};
+\draw (a) to[bend left=19]node[above]{$2$} (c);
+\draw (a)--node[pos=.33,above] {$3$} (c);
+\draw (a)--node[pos=.27,below]{$1$} (d);
+\draw (b)--node[pos=.27,above]{$1$} (c);
+\draw (b)--node[pos=.36,above]{$0$} (d);
+\draw[very thick] (b) to[bend right=19]node[below]{$2\quad e'$} (d);
+\draw (b) to[bend right=38]node[below]{$3$} (d);
+\node[align=left,anchor=west,text width=6.25cm] at (8,.55) {Tripling $e$ gives four common digits, before and after normalization.\\[6pt]Tripling $e'$ gives five common digits before normalization and eight afterward.};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} The selected external and internal lines of a connected second-order diagram from Study 5. The numbered edges are propagators of the indicated colors. The crossing has no vertex. The comparison retains the two marked ends.\par}
+\medskip
+A theory of refinement must specify its observables before declaring that two diagrams agree. The two insertions in Figure 2 have the same local rule and different boundary effects. Normalization by a quantity computed from the entire diagram changes the comparison again. A broader prediction requires control over which diagrams occur, their weights and any cancellations under summation. The present calculation holds before that sum.
+
+The quantum result identifies another limit. In the allowed channel family, incompatible subdivision behavior can occur arbitrarily close in diamond distance. Tests using a bounded number of samples therefore need a separation promise or information about the construction. A residue inferred from an exact model is a prediction about that representation. An experimental signature also needs a measurement protocol with error control.
+
+\section*{Limits of Verification}
+The binary rank interval combines an analytic bound, a finite search and an explicit decomposition. Its lower endpoint of 39 uses the search. The upper endpoint of 67 is exact under separate accounting for conjugate pairs. Unrestricted optimality remains open. The general realization, refinement, quantum and language results are written arguments awaiting review. The new Lean module checks the integer degree obstruction in Study 2 under its stated premises. The passage from trace data to those premises remains a written proof.
+
+\medskip\hrule\smallskip
+{\small\textbf{Evidence.} \href{\repo/blob/main/rounds/07B/Results.csv}{Result register}\quad
+\href{\repo/blob/main/rounds/07B/Checks.txt}{Finite checks}\quad
+\href{\repo/blob/main/rounds/07B/Closure.lean}{Lean statements}\quad
+\href{\repo/tree/main/rounds/07B}{Sources and attribution}\par}
+\end{document}

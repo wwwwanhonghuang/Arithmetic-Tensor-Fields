@@ -1,0 +1,26 @@
+id,studies,note,evidence,depends,statement or task,limit
+B01,I,realization,derived,7A,The full context image gives simultaneous least free dimensions at one precision,Independent typed trees without extra tensor product equations
+B02,I,realization,candidate,B01,The sum of the two free costs suffices for a compatible higher model,Surjectivity to a designated low device needs reachability
+B03,I,realization,candidate,B02,The low and high optimum pairs are (r r) and (1 r+1) for the specified family,The binary operation is essential to the stated obstruction
+B04,I III,closure,derived,7A,A joint recurrence and Newton identities give a finite linear feasibility test,One repeated matrix and ordinary traces with positive loop lengths
+B05,I III,closure,candidate,B04,A positive stochastic source forces an unbounded precision-dependent increase,Only the last degree step has a Lean proof
+B06,I III,closure,candidate,B05,Loop-only unrestricted states save p^k coordinates at intermediate precisions,Stochastic conservation removes this saving
+B07,I V,rank,derived,7A,The splitting field rank is 27^n and the asymptotic rate is 27,Does not require a general complete-graph rank exponent
+B08,I V,rank,candidate,B07,The two projected spans give the analytic lower bound 37 at one copy,Uses a connected product-family dimension theorem
+B09,I V,rank,computer-assisted,B08,Finite enumeration strengthens the one-copy lower bound to 39,Conditional on exhaustive frame normalization and the accompanying computation
+B10,I V,rank,candidate,B07,Triangular flow pairs reduce the descended one-copy upper bound to 67,Grouped copies at each of the four colors
+B11,I V,rank_audit,candidate,B10,Cost 67 is optimal if every flow orbit is priced separately,Unrestricted exact rank remains unknown
+B12,V VI,complexes,candidate,7A,Critical face classes detect the first failed digit exactly,Ternary incidence model with specified weights and boundary
+B13,V VI,complexes,candidate,B12,Closed sectors can hide arbitrarily many digits under normalization,Branched complex and a chosen observation
+B14,V VI,complexes,candidate,B12,Interior and exterior tripling differ in a fixed order-two Wick graph,One connected diagram before summing graph types
+B15,V VI,graphs,candidate,B14,The zero-boundary row space classifies raw precision for every selected line,The normalized estimates depend on the projected subspace
+B16,V VI,graphs,finite witness,B15,A sixth-order diagram realizes the constant line and defeats the full-plane bound,The selected internal color-zero line matters
+B17,V VI,quantum,candidate,7A,Three parameters give all subdivision depths for a fixed position kernel,Memoryless Weyl covariance and odd denominators
+B18,V VI,quantum,candidate,B17,Ten commuting bases suffice and nine can hide every profile,One common preparation and measurement basis per setting including position
+B19,V VI,quantum,derived,B18,One informationally complete measurement or Bell measurement suffices,Different measurement resources from B18
+B20,V VI,quantum,candidate,B17,Every feasible profile is dense in the specified marginal family,No uniform bound on denominator heights
+B21,IX,language,derived,B01,The arithmetic tree and single-cut statements use existing module and matrix theory,Unbounded heights and a single rational observation
+B22,IX,language,candidate,B21,A divisor minimum solves a periodic real interpreter with all unary residue tests,Uniform strict positive tolerance over unbounded depths
+B23,IX,language,candidate,B22,The same minimum holds for ordered binary trees with leaf-count targets,Arbitrary tree-dependent readings still have only conditional bounds
+B24,V VI,graphs,open,B15,Control a sum of modified connected graph types under compatible moves,No gravity continuum or physical evolution derived
+B25,I IX,language,open,B23,Quantify the tradeoff with finite stored heights and exact bit cost,No empirical language result or complexity lower bound for comprehension

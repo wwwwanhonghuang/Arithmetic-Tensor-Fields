@@ -1,0 +1,74 @@
+\usepackage{longtable,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\hypersetup{pdftitle={Arithmetic Tensor Fields | The Cost of Preserving Observations},pdfsubject={Round 7B. Mathematical studies and verification limits}}
+\renewcommand{\thesection}{\partid.\arabic{section}}
+\newcommand{\startnote}[5]{\clearpage
+\renewcommand{\partid}{#1}\renewcommand{\shortname}{7B\quad/\quad #3}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}
+\bookmarksetup{startatroot}\pdfbookmark[0]{#1. #4}{note#1}\label{n#1}
+{\sffamily\bfseries\small #2\hfill MATHEMATICAL STUDY\quad #1}\par
+\vspace{2pt}\hrule\vspace{8pt}
+{\raggedright\fontsize{21.4}{24}\selectfont\bfseries #4\par}
+{\sffamily\footnotesize\href{\repo/blob/main/rounds/07B/#5.md}{Written argument}\quad/\quad
+\href{\repo/blob/main/rounds/07B/#5.py}{Executable checks}}\par\smallskip}
+\begin{document}
+\renewcommand{\shortname}{7B\quad/\quad Research programme}
+\pdfbookmark[0]{Research programme}{intro}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill ROUND 7B}\par
+\vspace{2pt}\hrule\vspace{14pt}
+{\raggedright\fontsize{23.5}{26}\selectfont\bfseries The Cost of Preserving Observations\par}
+{\fontsize{15}{18}\selectfont\itshape Arithmetic Tensor Fields, Quantum Spacetime and Language\par}
+\vspace{7pt}
+{\large Wanhong HUANG}\quad\contact\par
+\medskip\hrule\medskip
+\textbf{Abstract.} A replacement for a field or a grammar can reproduce every reading of one experiment and fail after another operation is attached. We compare the dimensions and arithmetic precision required by several choices of operation. In one positive stochastic family, a single coordinate reproduces every open reading. At three binary digits the same machine needs 25 coordinates if it must also reproduce traces. In a finite group field, changing the location of one subdivision changes its detectability at the boundary. A lexical example supplies an exact dimension test when one signal must encode both derivation counts and a periodic interpretation. These are finite models with specified probes. The proofs, examples and computational checks are presented for independent review.
+\par\medskip
+{\small\textbf{Keywords}\quad tensor rank, arithmetic precision, group field theory, quantum channels, weighted automata\par}
+\section*{Introduction}
+The choice of an observation determines what a smaller device must remember. Consider a laboratory that records only the total outgoing mass of a transition. The laboratory sees one at every time. Its partner joins output labels to matching input labels and sums over the matched values. That partner reads the trace, which can vary even under strict conservation of mass. The same issue arises when a parser answers a question about an attachment after recording only the number of possible derivations.
+
+The eight studies use a common order of inquiry. Specify the permitted uses of a representation, including any operation that can be repeated. Fix the coefficient ring, admissible error and resource being charged. Then construct the cheapest device we can and try to exclude smaller ones. A failure of that exclusion is a gap in the argument. A counterexample under a new observation is evidence about what the original experiment was able to detect.
+
+This dossier develops the mathematics for the longer editions of Papers I, V and IX, with contributions to III and VI. The associated \href{\repo/tree/main/rounds/07B}{evidence register} distinguishes established inputs, applications, proposed theorems and computations. Statements about a gravity limit, human language performance and publication priority remain outside the results.
+\notice
+\clearpage
+\bookmarksetup{startatroot}\pdfbookmark[0]{A comparison of measurements}{comparisons}
+\renewcommand{\shortname}{7B\quad/\quad Measurement choices}
+{\sffamily\bfseries\small EXPERIMENTAL DESIGN\hfill PAPERS I, III, V, VI AND IX}\par\smallskip\hrule
+\section*{Three Measurements of One Device}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[box,minimum width=1.55cm] (a) at (1.4,1.4) {$T^j$};
+\draw[flow] (-.5,1.4) node[left] {$v$} -- (a.west);
+\draw[flow] (a.east) -- (3.35,1.4) node[right] {$\ell$};
+\node at (1.4,.2) {Open reading};
+\node[box,minimum width=1.55cm] (b) at (6.6,1.4) {$T^j$};
+\draw[flow,rounded corners=5pt] (b.east)--++(.76,0)--++(0,1.07)--++(-3.07,0)--++(0,-1.07)--(b.west);
+\node at (6.6,.2) {Trace reading};
+\node[box] (c) at (11.6,1.4) {$T^j$};
+\draw[flow] (c.east)--(13.35,1.4);
+\draw[flow] (9.85,1.4)--(c.west);
+\draw[guide,rounded corners=5pt] (13.35,1.4)--(13.35,2.47)--(9.85,2.47)--(9.85,1.4);
+\node at (11.6,.2) {Both uses permitted};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} A device repeated $j$ times. On the left the two ends are fixed by the preparation and detector. In the middle the ends are identified and summed. On the right one realization must answer both experiments, on separate trials.\par}
+
+\medskip
+The example in Study 2 uses a strictly positive 25-state transition matrix. The open reading records total mass. The trace adds the probabilities of returning to each possible starting label, without dividing by the number of labels. The experiment does not ask for the trace at zero steps.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Least number of coordinates} & 1 bit & 2 bits & 3 bits & 4 bits\\\midrule
+Open reading & 1 & 1 & 1 & 1\\
+Trace reading, unrestricted linear rule & 1 & 9 & 17 & 25\\
+Trace reading, stochastic rule & 1 & 13 & 25 & 25\\
+Both readings, one linear rule & 1 & 13 & 25 & 25\\\bottomrule
+\end{tabular*}
+\end{center}
+At two bits the unrestricted trace machine saves four coordinates. A stochastic device cannot realize that saving because it preserves total mass. The discrepancy persists even if every positive-length real trace is made arbitrarily close to one. Exact arithmetic data require a record of the coefficients or an independent means of recovering them.
+
+\section*{From Closure to Refinement}
+Three comparisons extend the experiment. Study 1 permits a state to be moved to a lower-precision implementation halfway through a computation. Studies 3 and 4 change the ring in which a field interaction must be decomposed. Studies 5 and 6 move the point of insertion in a connected diagram, testing what information reaches the boundary.
+
+Study 7 compares probes available on the same quantum device. Counting measurement settings is meaningful only after specifying which states and measurements are allowed. Study 8 puts the counting and interpretation tasks into a single rational output and asks for a guarantee at every depth of a grammar. In each case the choice of later use determines the mathematical problem.
