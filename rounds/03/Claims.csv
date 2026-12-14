@@ -1,0 +1,27 @@
+id,papers,scope,depends,on_disk,claim,proof_risk,priority
+F01,ALL,core,D01 D02,foundations/Obligations.md,Each typed assignment occurs once,The singleton empty boundary must survive enumeration,1
+F02,ALL,core,F01,foundations/Obligations.md,Finite composition and reindexing,Interchange needs scalar commutation and explicit bijections,1
+F03,ALL,core,F02 D03,foundations/Obligations.md,Transport is equivalent to homomorphism on unrestricted scalars,Converse may fail on restricted syntax,1
+F04,ALL,core,F03,foundations/Obligations.md,Reduction and precise loss for common-factor division,Do not invert a nonunit after reduction,1
+F05,III IV VI,core,F02 D05,foundations/Obligations.md,Split implication and repeated defect bound,Norm estimate uses extra stochastic assumptions,1
+I-A,I VII,baseline,F04 D06,tensor/BoundaryRows.md,Parity of the gauge boundary and full interface gluing,Check multiplicity and measure before normalization,1
+I-B,I VII,conditional,I-A E01,tensor/BoundaryRows.md,Partial-row geometric cost and the square separation,Requires ordinary spectral properties and residue decomposition,3
+II-A,II,finite,F04 D04,physics/physics.md,Shared alphabet versus damaged entries,Strict ordinary tolerance and known detector coordinates,2
+II-B,II,asymptotic,II-A,physics/physics.md,Sampling complexity for two specified laws,Independent samples and fixed hypotheses only,3
+D1,III,finite,F05,refine/refinement.md,Exact full return minimum,Irreducibility and strict positivity of the rational lift,2
+D2,III,finite,D1 F04,refine/refinement.md,Mixed precision full return minima,Primitive reduction and unrestricted denominator growth,2
+D3,III,finite,D1 F05,reuse/Horizon.md,Decoded horizon bound with matching coprime cases,Check cyclic basis and positivity after conjugation,2
+D4,III,finite,D3 F04,reuse/Horizon.md,Failure of the horizon formula at arbitrary subdivision counts,Use a characteristic polynomial of positive degree at most six,1
+D5,III IV,finite,D1 F05,refine/refinement.md,Compatible minima on finite even divisibility diagrams,Parameters may depend on top level,2
+D5a,III IV,asymptotic,D1 F05,refine/ContinuousTime.md,Indefinitely extensible chain of rational links,Maintain strict wrap and reset margins after every split,2
+D6,III IV,asymptotic,D5a,refine/ContinuousTime.md,Strong continuity on the completion and norm discontinuity,Time-grid extension and shrinking test supports,3
+IV-A,IV,finite,F04 D04,physics/physics.md,Minimum odd denominator of an explicit blocked table,No implicit programs and a shrinking tolerance,2
+V-A,V,finite,F04 D02,spin/V_VI.md,Common diagram factor modulo sixteen,Fourier inversion phases and open-strand signs,2
+V-B,V,finite,V-A,spin/V_VI.md,Connected residue rank nine at each fixed order,Marked symmetry weights and cancellation of vacuum diagrams,2
+VI-A,VI,finite,F04 D05,spin/V_VI.md,Exact subdivision precision for the bare covariance,Need full endpoint probes,1
+VI-B,V VI,finite,V-B VI-A,spin/V_VI.md,Uniform precision for normalized interaction orders,Normalize each fixed coefficient before gluing,2
+VII-A,VII,finite,F04 D04,inverse/reconstruction.md,Sharp arm recovery with two readouts,Handle the short range and the equality threshold,2
+VIII-A,VIII,baseline,I-A D04,inverse/reconstruction.md,Exact adaptive detection budget,Subspace covering is an established theorem,2
+VIII-B,VIII,finite,VIII-A,inverse/reconstruction.md,Full recovery interval and scalar optimum,No tight general optimum asserted,3
+IX-A,IX,finite,F03 D07 D06,language/Language.md,Valuation and energy lower bounds for an ambiguous grammar,Preserve the multiplicity and allow mixed slice orientations,2
+IX-B,IX,asymptotic,IX-A,language/Language.md,Optimal leading triangle cost under joint precision,Chosen vanishing tolerance and external progression-free construction for one term,3
