@@ -1,0 +1,9 @@
+Round,Stages,Requested effort,Scope,Status at Stage 0,Next setting
+1,0,Ultra,Literature and originality assessment,Complete,Max
+2,1 and 2,Max,"Unified foundations, definitions, axioms and notation",Pending,Ultra
+3,3 and 4,Ultra,"Theorem candidates, alternative approaches and counterexamples",Pending,Max
+4,5 and 6,Max,Proofs and Lean implementation,Pending,Ultra
+5,7,Ultra,Independent verification and statement audit,Pending,Max
+6,8 and 9,Max,Physical and linguistic interpretation followed by writing,Stage 8 grouping provisional,Ultra
+7,10,Ultra,Peer review and cross-paper consistency,Pending,High
+8,11,High,"LaTeX compilation, layout and final packaging",Pending,End

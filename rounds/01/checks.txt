@@ -1,0 +1,8 @@
+Cut matrices checked for three ternary codes, 26 nontrivial ordered cuts in total.
+Boundary reductions checked for all 27 triples in each model.
+Walsh basis change checked. Primitive ranks over F2 are 4 and 1.
+Walk, three-arm boundary, parity and correlations checked at lengths 0 through 8.
+Scalar obstruction checked on odd residue classes for even powers 2 through 20.
+Odd counts for rooted ordered 4-ary trees through order 100: [0, 1, 5, 21, 85]
+Ordered triple-copy tables, parse counts and always-reject errors checked through n = 6.
+All finite checks passed. They are not general formal proofs.

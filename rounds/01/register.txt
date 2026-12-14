@@ -1,0 +1,72 @@
+I VII|Euclidean spectral functionals and the geometric price of a shared index. The placement is supplied.
+I II IV VII IX|Separate the planar two-error theorem for products of shared indices from the exact abelian code formula in Appendix A.
+I III IV|Height and comparisons between places require explicit number-field and filtration assumptions.
+II|Early conditional application to approximate stabilizer rank. The preprint labels its text primarily AI-generated.
+II|Independent route via planar stability. Conditional approximation result and primarily AI-generated text.
+II III|A melonic theory over different number systems illustrates the choice of an underlying domain.
+II VII|Arithmetic geometry and non-Archimedean holography supply a comparison with different boundary data.
+II VII|An explicit p-adic conformal tensor network concerns a different notion of arithmetic.
+V VI|Direct prior proposal for non-Archimedean spin foam models.
+I II|Integral lattices in TQFT. Check tensor products and pairing hypotheses before importing gluing rules.
+I II|A specific arithmetic topological gauge theory. Check the underlying arithmetic space.
+II VII|An existing arithmetic entropy calculation in the abelian Chern–Simons setting.
+II VII|Topology and entanglement already meet in Chern–Simons theory.
+V VI|Finite-group spin foam models and their field-theoretic realization precede the proposal.
+IV V|Holonomy amplitudes and the effects of coarse graining.
+IV V|A comparison for preserving gauge information during tensor-network renormalization.
+V VI|GFT constructions generating combinatorial structures for loop quantum gravity.
+V VII|Quantum gravity states and second-quantized tensor networks are already linked.
+V VII|Dynamical contributions to holographic tensor-network quantities in GFT.
+III IV VI|Cylindrical consistency provides a standard beyond fitting each refinement separately.
+IV VI|Background-independent renormalization of spin foam models motivates explicit comparison maps.
+VI VIII|Relational observables require a specified reference and observable.
+I VII|Theorem 6 connects abelian configurations with an external code indicator times the size of the invisible kernel.
+I VIII|Connection tensors and graph homomorphisms provide algebraic comparisons across ground fields.
+I II|Ranks and reflection positivity characterize weighted graph models under stated hypotheses.
+I|Rank growth for edge-coloring partition functions constrains claims about recognition by gluing.
+I II|Network capacity and flattening rank need not coincide in complete generality.
+II|A realization obstruction for a specified Galois-conjugated topological phase has restricted hypotheses.
+II|Conditions on symmetries and unitarity across Galois orbits of TQFTs.
+II|Exact qubit gate synthesis permits denominators that obstruct direct reduction at two.
+II VI|Gauge constraints complicate subsystem factorization and entropy.
+II VIII|Choices of line operators can distinguish theories that agree on local observations.
+III IV|The equal-input matrix semigroup gives the classical transfer baseline.
+II III|Channel divisibility provides a separate quantum notion of a root.
+II IV|Gauge changes and truncations illustrate the need to specify the network representation.
+IV VI|Strong convergence can imply a topological limit under the specified assumptions. Compare distributional limits.
+V VI|The diagrammatic generation of discrete histories already has a GFT formulation.
+V|Rooted colored melonic counting provides the unit-weight comparison series.
+V|Melonic GFT amplitudes require accounting for actual graph-dependent weights.
+I IX|Weighted automata minimization and equivalence are the string baseline for a resource claim.
+IX|Explicit correspondences between weighted automata, neural models and tensor networks.
+I IX|A replacement grammar can already generate weighted factor graphs.
+IX|Approximate minimization is studied for a unary language. Record the alphabet, loss and state bound.
+I VII VIII|Minimal tree realizations give a coding-theoretic meaning to a cut state space.
+II VII|Group-generated quantum states have entanglement formulas under suitable orthogonality conditions.
+VII VIII|Spin-network boundary data can admit distinct bulk realizations.
+VII VIII|Positive reconstruction in planar Ising systems depends on which graphs are allowed.
+VII VIII|Entropy cone representations by graphs and manifolds do not supply a unique bulk.
+II VIII|Wilson-loop completeness statements have specified groups and a fixed lattice.
+I VII VIII|Homological codes on complexes supply a direct topological baseline.
+I IX|Diagonal slice rank provides a simpler comparison for the triangle test.
+III|Stochastic matrix roots are a classical problem. Distinguish fixed dimension from an encoded extension.
+II IV|Multiqutrit Clifford-cyclotomic gates suggest a class of arithmetic-preserving unitary operations.
+II III|Catalytic embeddings motivate precise distinctions among extensions, ancillas and recovery.
+VII VIII|Additive information distances provide an earlier latent-tree method for the arm example.
+IX|Huang’s draft on GFT linguistics. Compare sections 3.1–3.4 and 5.1–5.2 for grammar, recognition and histories.
+IX|Huang’s author manuscript already discusses dynamical systems and grammar translations. Scope comparison only.
+VIII IX|Huang’s weighted complex compression objective differs from a cost for a placed tensor representation.
+IX|Synchronized tuples have established grammar models. Used for the three-copy example.
+IX|Semiring parsing separates the choice of aggregation from the derivational structure.
+IX|A practical tensor approach to approximate parsing predates the proposal.
+IX|Tree automata and low-rank approximation provide the tree-Hankel comparison.
+IX|Parity in formal-language operations is an established mathematical topic.
+I IX|Weighted automata over principal ideal domains provide prior art beyond field coefficients.
+I VII|The formalized finite Euclidean result has a narrower scope than an infinite-dimensional extension.
+I II IV|The Comparator scope note explicitly excludes general tensor inequalities and the adelic Hodge comparison.
+II|Distinguish the reported formalized exact stabilizer result from conditional approximation results.
+II IX|Correlation complexity requires an explicit communication or preparation model.
+I|An independent statement-level verification record illustrates the limits of a formalization claim.
+I II VII|The four-qutrit example is an established absolutely maximally entangled state support.
+VII VIII|The hidden-relation test overlaps with searches by subspace queries over finite fields.
+IV VI VIII|Markovian holonomy fields offer an independent setting for consistency under changes of graph.
