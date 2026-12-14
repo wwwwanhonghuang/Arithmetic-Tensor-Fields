@@ -1,0 +1,10 @@
+paper,working_topic,input,observation,comparison,excluded_inference
+I,Mathematical foundations of arithmetic tensor fields,Finite typed diagrams with local coefficients,Full boundary tensor and its residues,Ordinary contraction and change of coefficients,General stability for arbitrary overlapping codes
+II,Arithmetic constraints on physical realizability,Allowed operations and an integral boundary basis,Specified probabilities and resource cost,Equivalent preparations with different arithmetic requirements,Invariance under every unitary basis change
+III,Arithmetic refinement and continuous dynamics,A stochastic kernel and equal repeated substeps,Decoded transition or complete encoded return,Exact refinement and joint real and modular precision,Existence of a compatible continuum limit
+IV,Renormalization and universality,Compatible scale maps and a retained observable family,Coarse probabilities and residue defects,One scale and successive coarse graining,Universality from a single closed family
+V,Group field theory and spin foams,Colored propagators and interaction vertices at fixed order,Boundary amplitude with diagram coefficients,Individual terms and their weighted sum,Diagram counts alone determine amplitudes
+VI,Background-independent spacetime dynamics,A family of refinements and relabelings,An embedded amplitude or relational observable,Two paths to a common refinement,Relabeling alone establishes background independence
+VII,Emergent geometry from tensor relations,Marked cycles and external placements,Cut ranks and measured correlations,Placement-dependent costs and inferred lengths,Equivalence of auxiliary positions and physical geometry
+VIII,Identifiability and microscopic reconstruction,Allowed interiors and an observation protocol,Equivalence classes of data,Fixed boundary probes and additional coordinates,Unique recovery of an unrestricted interior
+IX,Arithmetic tensor methods for formal and computational language,Bounded ordered derivations,Acceptance counts parity or interpreted scores,Single-string recognition and the full output table,Parser complexity or human semantics from wire cost alone
