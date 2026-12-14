@@ -6,6 +6,7 @@ import io
 import re
 import sys
 from hashlib import sha256
+import fitz
 sys.dont_write_bytecode = True
 import build
 
@@ -39,11 +40,31 @@ NOTES={
     "VII-extra-2":"Written decision proof with exact integer tail certificates.",
 }
 LABEL=re.compile(r"\\newlabel\{review:([^}]+)\}\{\{([^}]+)\}\{(\d+)\}")
+HEADING = re.compile(r"(Theorem|Proposition|Lemma|Corollary) ([IVX]+\.(?:[A-Z]\.)?\d+)\.?")
+
 def labels(job):
-    aux=(build.OUT/job/(job+".aux")).read_text()
+    folder=build.OUT/job
+    aux=(folder/(job+".aux")).read_text()
     pairs=LABEL.findall(aux)
     assert len(pairs)==len({k for k,n,p in pairs})
-    return {k:(n,p) for k,n,p in pairs}
+    # A TeX label may remain on the preceding page when the heading moves.
+    # Match the bold heading, excluding references to it in running text.
+    printed={}
+    with fitz.open(folder/(job+".pdf")) as doc:
+        for page in doc:
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    for span in line["spans"]:
+                        if "Bold" not in span["font"]:
+                            continue
+                        m=HEADING.fullmatch(span["text"].strip())
+                        if m:
+                            assert m[2] not in printed, (job,m[2])
+                            printed[m[2]]=(m[1].lower(),page.number+1)
+    assert set(printed)=={n for k,n,p in pairs}, job
+    for key,number,page in pairs:
+        assert printed[number][1] in (int(page),int(page)+1), (job,key,page,printed[number])
+    return {k:(n,*printed[n]) for k,n,p in pairs}
 
 def old_path(f):
     for p in (HERE.parent/"07E/tex"/f.name, build.base.TEX/f.name,
@@ -90,14 +111,15 @@ def make():
             assert set(previous)<=set(rows), (k,set(previous)-set(rows))
             for title,(j,m,line,digest) in rows.items():
                 key=stem.replace("_","-")+"-"+str(j)
-                number,page=single[key]
+                number,kind,page=single[key]
+                assert m[1]==kind, key
                 seen.add(key)
                 assert number not in total
                 total.add(number)
                 book_page=""
                 if k!="IX":
-                    assert book[key][0]==number
-                    book_page=book[key][1]
+                    assert book[key][:2]==(number,kind)
+                    book_page=book[key][2]
                     included.add(key)
                 heading=m[2] or SHORT[key]
                 note=NOTES.get(key,"Written argument. See review for scope and tests.")

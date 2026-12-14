@@ -50,7 +50,7 @@ The last command includes the earlier evidence and negative controls. The eight 
 
 ## Rebuilding the editions
 
-Use XeLaTeX with the [project fonts and packages](../06/tex/format.tex), fvextra and longtable. The page comparison uses PyMuPDF 1.26.6. The new build uses the earlier [annotated listings](../07E/edition.py) and their archived code, preserving exact source line numbers. The review tests have their own source files.
+Use XeLaTeX with the [project fonts and packages](../06/tex/format.tex), fvextra and longtable. The index and page comparison use PyMuPDF 1.26.6. The new build uses the earlier [annotated listings](../07E/edition.py) and their archived code, preserving exact source line numbers. The review tests have their own source files.
 
 ```sh
 python3 rounds/07F/build.py -j 3
@@ -59,7 +59,7 @@ python3 rounds/07F/report.py
 python3 rounds/07F/check_layout.py --compare
 ```
 
-By default the build writes to `build/round07F`. Rebuilding the index reads the TeX label records in that directory. The comparison checks outlines, text, external link destinations and a rendering of every page at 72 dpi. Font or engine variation can change pagination and pixels. File identifiers and timestamps do not enter the comparison. For an edited edition, use the respective build commands with `--install`, and update the page and claim tables with `--record` after reviewing the changes.
+By default the build writes to `build/round07F`. The index matches TeX labels to the bold result headings in each rebuilt PDF. It takes the page number from the printed heading when a page break separates the label and heading. The comparison checks outlines, text, external link destinations and a rendering of every page at 72 dpi. Font or engine variation can change pagination and pixels. File identifiers and timestamps do not enter the comparison. For an edited edition, use the respective build commands with `--install`, and update the page and claim tables with `--record` after reviewing the changes.
 
 ## Editorial status
 
