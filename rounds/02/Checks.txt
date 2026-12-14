@@ -1,0 +1,8 @@
+Registers: 9 papers, 28 notation rows, 30 dependency records, acyclic.
+Lean inventory: 16 P00 declarations selected for axiom inspection.
+Status totals: [('conditional', 3), ('definition', 7), ('external', 2), ('formal-obligation', 5), ('lean-checked', 4), ('model-obligation', 9)]
+Finite calculus: 81 dimension profiles with moduli 2, 4, 8, 3 and 9.
+Normalization and forgotten matching labels: controls passed.
+Refinement: split, decoded and full return distinguished. Two-step reuse checked.
+Gauge model: 729 transformations. Orbit projector and 27-state propagator checked.
+Observation: the added coordinate separates both codes. Four grammar readings checked.

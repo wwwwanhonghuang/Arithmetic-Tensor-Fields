@@ -1,0 +1,29 @@
+symbol,meaning,domain,convention
+a b c,Boundary shapes,Finite ordered typed interfaces,Use the empty shape for a scalar end
+Ω(a),Complete label assignments,Finite nonempty set,Empty shape has one assignment
+x y z,Boundary assignments,Corresponding label sets,State their shape when ambiguous
+S,Ordinary scalar system,Nontrivial commutative semiring,Use addition for alternative histories
+R,Ring of integral coefficients,Specified arithmetic chart,Every required pairing must be defined over it
+Rₚ,Rationals integral at p,Localized rationals,Denominator prime to p
+p k,Prime and precision,Prime p and positive integer k,Default p equals 2
+ρₖ,Reduction map,Rₚ to integers modulo p to the k,Use field rank only at k equals 1
+σ,Ordinary evaluation,R to real or complex numbers,Specify the chosen embedding
+q,Alphabet size,Positive integer,Independent of the coefficient prime
+A B,Boundary tables,Output by input,Right factor acts first
+H,Presentation of a finite history,Typed open diagram,Full boundary retained until observation
+Φ,Family of local tensors,Chosen integral lattices in marked bases,Dependence on a field variable must be declared
+Z,Total mass or normalization factor,Scalar,Check unit condition at the point of division
+O,Observation protocol,Map from exact data to reported data,Includes any normalization and probes
+C,Boundary code,Subgroup or linear subspace of a label product,Declare the coefficient field of the indicator separately
+D Bₘ,Face and marked cycle maps,Linear maps over the ternary field,Index m here denotes markings
+J P,Ones matrix and projector,Three states,P equals J divided by three
+K(t),Equal-input transfer kernel,Column-stochastic when zero through one,Default K equals K of one seventh
+T,Repeated fine transition,Finite square table,Same T for all n substeps in a block
+E L,Encoding and left inverse,Compatible rectangular tables,LE equals identity
+n d,Step count and number of fine states,Positive integers,Specify extra resources separately
+i j,Resolutions in a directed order,Coarse to fine,Use compatible embeddings
+Γ cΓ,Diagram and its scalar coefficient,Specified family at fixed cutoff,Distinguish diagram count and weight
+r(U),Flattening rank,Separated subset U of the ports,Name the field
+ξ Δ,Placement and half-perimeter,Auxiliary Euclidean coordinates,Normalize distance scale
+M W,Alternative count and wire cost,One full boundary tensor,Account for shared choices
+ε,Ordinary error tolerance,Nonnegative real,Specify metric and normalization

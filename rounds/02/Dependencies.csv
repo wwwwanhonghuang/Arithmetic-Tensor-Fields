@@ -1,0 +1,31 @@
+id,status,requires,papers,meaning,discharge
+D01,definition,,I II III IV V VI VII VIII IX,Ordered finite boundaries and typed tables,Shape Idx Table
+D02,definition,D01,I II III IV V VI VII VIII IX,Nontrivial commutative semiring and finite evaluation,Ops Laws indices sumOver glue beside alternatives
+D03,definition,D02,I II III IV V VI VII VIII IX,Exact integral structure and coefficient maps,Preserves transport and explicit domains
+D04,definition,D03,I II III IV V VI VII VIII IX,Observation and resource comparison,SameObservation and specified admissible class
+D05,definition,D04,III IV VI,Split encodings and two return conditions,Split FullReturn DecodedReturn
+D06,definition,D04,I II VII IX,Placed networks and joint error constraints,Resource model and cost convention
+D07,definition,D02,IX,Bounded grammar histories and four readings,Port order and semantics declared
+L01,lean-checked,D02,I IX,Three semiring instances satisfy the recorded laws,natLaws existsLaws parityLaws
+L02,lean-checked,L01 D07,I IX,Counting cancellation and ordered table examples,twoInterpretations twoPaths disappears ordered
+L03,lean-checked,L01 D05,III IV,Split decoding succeeds while full return fails for one fixed encoding,splitWitness decodedWitness noFullWitness
+L04,lean-checked,D02,I III,Inherited transfer numerator and three-arm parity,Boundary.lean and pilotEntry
+F01,formal-obligation,D02,I II III IV V VI VII VIII IX,Enumeration has no repeats and covers each boundary assignment once,Proof for all shapes
+F02,formal-obligation,F01,I II III IV V VI VII VIII IX,Identity associativity interchange and explicit reindexing coherence,Proof for all models satisfying Laws
+F03,formal-obligation,F02 D03,I II III IV V VI VII VIII IX,Unital coefficient maps commute with finite evaluation,GluingLaw and induction over allowed syntax
+F04,formal-obligation,F03,I II III IV V VI VII VIII IX,Residues are well defined on localized fractions and compatible with unit division,Localization and quotient proof
+F05,formal-obligation,F02 D05,III IV VI,Split full return implies decoded return,Associative composition plus left inverse
+E01,external,,I VII,Exact Gaussian cut evaluation for abelian code indicators,Round 1 source 2 Appendix A
+E02,external,,I II IX,Planar two-error estimate for products of shared indices,Round 1 source 2 planar theorem and corollary
+M01,model-obligation,F04,I VII VIII,Ternary gauge model and its flat boundary code,Measure kernel cycle and multiplicity audit
+M02,model-obligation,D04 F04,II,Justified lattice and operationally invariant admissible comparison,State preparation symmetry and measurement audit
+M03,model-obligation,F04 F05,III,Finite refinement problem with specified return precision and resources,Encoder decoder substep and resource audit
+M04,model-obligation,D05 F04,IV,Compatible scale family with cumulative error accounting,Check scale maps and normalization at every level
+M05,model-obligation,F04,V VI,Diagrammatic coefficients from the specified finite field theory,Fix graph rules orientations weights and cutoff
+M06,model-obligation,M05 M04 F02,VI,Independence under stated changes of discrete presentation,Comparison maps and commutative diagrams
+M07,model-obligation,M01 D04,VII,Identification of a geometric quantity from boundary data,Specify scale placement and observable equivalence
+M08,model-obligation,D04 F03,VIII,Recoverable information for an observation protocol,Declare the interior class and indistinguishability relation
+M09,model-obligation,D07 F03,IX,Faithful ordered translation with resource accounting,History multiplicity order and evaluation audit
+X01,conditional,M01 E01 D06,I VII,Application of external exact code cost,Verify subgroup and placement assumptions
+X02,conditional,M09 E02 D06,IX,Application of external stability bound to a grammar table,Verify network compilation and both error assumptions
+X03,conditional,M02 E02 D06,II,Application of external stability bound to physical resources,Verify a resource-preserving realization map

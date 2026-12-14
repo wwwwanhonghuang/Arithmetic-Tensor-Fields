@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ATF.P00.natLaws' depends on axioms: [propext]
+'ATF.P00.Tests.existsLaws' does not depend on any axioms
+'ATF.P00.Tests.parityLaws' does not depend on any axioms
+'ATF.P00.Tests.twoInterpretations' does not depend on any axioms
+'ATF.P00.Tests.twoPaths' does not depend on any axioms
+'ATF.P00.Tests.emptyIsUnit' does not depend on any axioms
+'ATF.P00.Tests.orderSize' does not depend on any axioms
+'ATF.P00.Tests.twoCopies' depends on axioms: [propext]
+'ATF.P00.Tests.splitWitness' depends on axioms: [propext, Quot.sound]
+'ATF.P00.Tests.decodedWitness' depends on axioms: [propext, Quot.sound]
+'ATF.P00.Tests.noFullWitness' depends on axioms: [propext]
+'ATF.P00.Tests.disappears' does not depend on any axioms
+'ATF.P00.Tests.ordered' depends on axioms: [propext]
+'ATF.P00.Tests.decodedEntry' depends on axioms: [propext]
+'ATF.P00.Tests.fullEntry' depends on axioms: [propext]
+'ATF.P00.Tests.pilotEntry' depends on axioms: [propext]
+Rejected composition of two distinct two-label port types.
