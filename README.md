@@ -1,10 +1,10 @@
 # Arithmetic Tensor Fields and Quantum Spacetime
 
-*Physical Realizability, Refinement, and Reconstruction*
+*Physical Realizability and Reconstruction under Refinement*
 
-[Book manuscript, 339 pages](rounds/08/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [All nine standalone manuscripts](rounds/08/README.md) · [Result concordance](rounds/08/Results.csv) · [References](rounds/08/References.csv) · [BibTeX](rounds/08/Cite.bib)
+[Book manuscript, 336 pages](rounds/08/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [All nine standalone manuscripts](rounds/08/README.md) · [Result concordance](rounds/08/Results.csv) · [References](rounds/08/References.csv) · [BibTeX](rounds/08/Cite.bib)
 
-**Round 8.** The book integrates eight studies. The three foundational manuscripts are [Arithmetic Tensor Fields, Composition and the Cost of Preserving Observations](rounds/08/articles/Arithmetic_Tensor_Fields.pdf) (126 pages), [Arithmetic Tensor Fields, Group Field Theory and Quantum Spacetime](rounds/08/articles/Group_Field_Theory_and_Quantum_Spacetime.pdf) (136 pages) and [Arithmetic Tensor Fields for Formal and Computational Language](rounds/08/articles/Formal_and_Computational_Language.pdf) (133 pages). Each has its own mathematical, methods and calculation appendices.
+**Round 8, revised edition.** The book integrates eight studies. The three foundational manuscripts are [Arithmetic Tensor Fields and the Cost of Preserving Observations under Composition](rounds/08/articles/Arithmetic_Tensor_Fields.pdf) (125 pages), [Arithmetic Tensor Fields in a Finite Group Field Model of Quantum Spacetime](rounds/08/articles/Group_Field_Theory_and_Quantum_Spacetime.pdf) (135 pages) and [Arithmetic Tensor Fields for Formal and Computational Language](rounds/08/articles/Formal_and_Computational_Language.pdf) (132 pages). Each has its own mathematical, methods and calculation appendices.
 
 These are research drafts. The [edition guide](rounds/08/README.md) describes the evidence for 131 numbered results and identifies two limiting arguments awaiting specialist review. The [license for this edition](rounds/08/LICENSE.md) covers its original text and figures under CC BY-NC 4.0. The [MIT License](LICENSE) continues to apply to the software. Earlier permissions remain in effect. Please send corrections or discussion to [Wanhong Huang](mailto:huangwanhong@serendip.ngo).
 
@@ -63,7 +63,8 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7D](rounds/07D/README.md) | Attribution, physical interpretation, language experiments and three Lean modules | `round-07D` |
 | [Round 7E](rounds/07E/README.md) | Three long studies, six expanded technical appendices and a proof module on hidden durations | `round-07E` |
 | [Round 7F](rounds/07F/README.md) | Internal review, corrected manuscripts, result register, transfer roots and statistical tests | `round-07F` |
-| [Round 8](rounds/08/README.md) | Book and nine independent manuscripts, academic citations, result concordance and distribution archives | `round-08` |
+| [Round 8](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/28a6ad0e4eb055116c0076470d9698fda902ca83/rounds/08) | Book and nine independent manuscripts, academic citations, result concordance and distribution archives | `round-08` |
+| [Round 8A](rounds/08/README.md) | Revised headings, theorem names, prose, numbered figures and tables with verified page placement | `round-08A` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 

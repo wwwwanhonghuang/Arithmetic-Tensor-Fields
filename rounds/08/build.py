@@ -32,7 +32,7 @@ NAMES=dict(zip(["book",*PARTS],[
     "Subdivision_Tests","Distance_Recovery","Boundary_Probes","Formal_and_Computational_Language"],strict=True))
 TITLE={p:re.search(r"\\startstudy\{[IVX]+\}\{[^}]+\}\{([^}]+)\}",(TEX/(p+".tex")).read_text())[1] for p in PARTS}
 TITLE["book"]=review.base.TITLE
-SUBTITLE="Physical Realizability, Refinement, and Reconstruction"
+SUBTITLE="Physical Realizability and Reconstruction under Refinement"
 EDITION={"HuangGroupFields":"V","HuangLanguage":"IX","HuangBoundary":"VIII",
          "HuangScales":"IV","HuangDistances":"VII"}
 ALIASES={**review.ALIASES,"HuangGFT":"AX01","DittrichConsistency":"GR08"}
@@ -63,7 +63,10 @@ def annotated(stem,book):
         c=next(records)
         ref=c["reference"]
         assert c["kind"]==m[1]
-        heading=c["kind"].title()+" "+display(ref,book)+". "+c["heading_or_editorial_locator"]
+        # The visible optional title also supplies the bookmark and result register.
+        assert m[2]
+        c["heading_or_editorial_locator"]=m[2]
+        heading=c["kind"].title()+" "+display(ref,book)+". "+m[2]
         return m[0]+r"\resultmark{"+ref+"}{"+ref+"}{"+heading+"}"
     s=review.RESULT.sub(mark,raw)
     assert next(records,None) is None
@@ -80,18 +83,22 @@ def listings(p):
     for a,b in [("Paper IX |","Parsing |"),("Paper IX technical","Grammar model technical"),
                 ("All Paper IX appendix","All grammar appendix")]:
         s=s.replace(a,b)
-    return re.sub(r"\bPaper (IX|V|I)\b",lambda m:labels[m[1]],s)
+    s=re.sub(r"\bPaper (IX|V|I)\b",lambda m:labels[m[1]],s)
+    titles=iter((TEX/(p+"_listings.txt")).read_text().splitlines())
+    s=re.sub(r"\\section\{[^}]+\}",lambda m:r"\section{"+next(titles)+"}",s)
+    assert next(titles,None) is None
+    return s
 
 def study(p,book):
     chunks=[annotated(p,book)]
     def app(letter,name):
         return rf"\appendixhead{{{p}}}{{{letter}}}{{{name}}}"
     if p in LONG:
-        chunks.extend((app("A","Mathematical appendices"),annotated(p+"_math",book),
-                       app("B","Methods and verification"),annotated(p+"_methods",book),
-                       app("C","Reproducible calculations"),listings(p)))
+        chunks.extend((app("A","Mathematical Appendices"),annotated(p+"_math",book),
+                       app("B","Methods and Verification"),annotated(p+"_methods",book),
+                       app("C","Reproducible Calculations"),listings(p)))
     else:
-        chunks.extend((app("A","Technical appendix"),annotated(p+"_appendix",book),
+        chunks.extend((app("A","Technical Appendix"),annotated(p+"_appendix",book),
                        annotated(p+"_extra",book)))
         if p=="II":
             chunks.append(annotated("II_calibration",book))

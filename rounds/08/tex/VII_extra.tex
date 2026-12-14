@@ -1,11 +1,11 @@
-\section{Using the joint likelihood after arithmetic calibration}
+\section{Joint Likelihood under Arithmetic Calibration}
 
-\subsection{Two distinct decision problems}
+\subsection{Two Distinct Decision Problems}
 A laboratory has an ordered three-arm network. It trusts either a full table of six-bit residues or the three certified pair summaries. In addition it can repeat the physical experiment, receiving the three labels jointly on every repetition. Assume fresh independent draws from the same network. The arm lengths are positive integers, each pair distance is at most ten, and the one-step attenuation is exactly $1/7$. We ask for the least number of trials giving error at most $1/10$ for every permitted network. Denote the minima by $m_{\rm full}$ and $m_{\rm pairs}$.
 
 The earlier bounds used only pair indicators to make the final decision. If the raw observations are available one can use all 27 cells of each trial even when the calibration supplies only three pair summaries. This distinction is material. It is possible to certify a substantially narrower interval for the number of trials.
 
-\begin{proposition}[First certified intervals for six bits]
+\begin{proposition}[First Certified Intervals for Six Bits]
 For the experiment just specified,
 \begin{align}
  3983&\le m_{\rm full}\le 16800,\label{VII-new-full}\\
@@ -56,7 +56,6 @@ A further binary comparison is available when only the pair record is supplied. 
 \end{equation}
 The affinity multiplies for independent observations. For success at least $9/10$ one needs total variation at least $4/5$ and hence $A^{2m}\le9/25$. For each cell round the square root down to a multiple of $10^{-12}$ by integer square root. The sum gives $A\ge999896899509/10^{12}$. Raising this rational lower bound to the power $9908$ gives a value strictly above $9/25$. Thus 4,954 trials are insufficient for the pair-only problem.
 
-
 For the upper bounds enumerate the surviving class $\mathcal A$ of labeled preparations. For fixed true law $P$ and another candidate $Q$ in this class, a likelihood comparison can favor $Q$ only if the square root of its likelihood ratio is at least one. All cells have positive probability. By the expectation bound for a nonnegative variable and independence, the probability of this event is at most
 \begin{equation}
  \left(\sum_x\sqrt{P(x)Q(x)}\right)^m.
@@ -67,8 +66,10 @@ A finite certificate for $\rho$ avoids floating-point decisions. For every produ
 \begin{equation}
  \frac{1+\lfloor\sqrt{\lfloor10^{24}v\rfloor}\rfloor}{10^{12}} .
 \end{equation}
-Sum the rounded values over the 27 cells and maximize over within-class pairs. The full-table classes have only six unordered comparisons in total. For pair summaries the twelve classes of two and the one class of five give 22 comparisons. The resulting bounds are
-\begin{center}
+Sum the rounded values over the 27 cells and maximize over within-class pairs. The full-table classes have only six unordered comparisons in total. For pair summaries the twelve classes of two and the one class of five give 22 comparisons. Table~\ref{tab:VII-extra:1} gives the resulting bounds for each record.
+\begin{table}[t]
+\centering
+\caption{Bounds on sample size within each class of calibrated records.}\label{tab:VII-extra:1}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Record & $d$ & $\rho$ upper bound & Sufficient $m$\\
@@ -77,24 +78,24 @@ Full & 3 & $0.999797310279$ & 16,800\\
 Pairs & 4 & $0.999896899536$ & 35,800\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 For each displayed $m$, put $z=m(1-\rho)$ and sum $z^i/i!$ for $0\le i\le20$. The rational partial sum exceeds $10d$. This verifies the required risk. Ties may be resolved by any fixed ordering of the candidate list.
 \end{proof}
 
 The two upper bounds reflect different sets of possible comparisons. The class of five admitted by the pair summaries has a fifth preparation, $(5,5,5)$, that the full record excludes from the class containing $(1,1,1)$. Its sum of lengths differs by four modulo eight from the others. Besides removing that member, the full record resolves the twelve classes of two. Both the list of likelihood comparisons and the multiplicity penalty change. These upper estimates alone leave open whether the extra record strictly reduces the required sample size.
 
-\subsection{A check using the divergence bound}
+\subsection{Check Using the Divergence Bound}
 One can reproduce the earlier lower-bound method before using the recurrence. Summing the Pearson terms of the same two ordered laws at all 27 cells gives
 \begin{equation}
  \chi^2(P,Q)=\frac{819541648066657280000}{496493402443730508070527}.
 \end{equation}
 The least $j$ for which $(1+\chi^2)^j\ge89/25$ is 770. The denominator estimate based on the smallest possible cell gave 714. The exact likelihood calculation improves both by avoiding the passage through a second moment.
 
-\subsection{Strict separation at the same confidence}
+\subsection{Strict Separation at the Same Confidence}
 
 The worst-case correlation gap is identical for the two records. A decision based on samples faces a further constraint. Under a single preparation, the events of reporting three different alternatives are disjoint. All three errors together must fit inside the same risk budget. We exploit this fact at the extra member of the five-element class.
 
-\begin{theorem}[Six-bit trial counts]\label{VII-separate}
+\begin{theorem}[Six-Bit Trial Counts]\label{VII-separate}
 With ordered leaves, distance bound ten, the exact specified record and independent joint triples, the minimum trial counts for worst-case error at most $1/10$ obey
 \begin{equation}
  3983\le m_{\rm full}\le 8400<11601\le m_{\rm pairs}\le 16500 .
@@ -112,8 +113,11 @@ Report a singleton immediately. In the class of four, let $A_{ij}$ count agreeme
 \end{equation}
 Between $P_{ij}$ and $P_{ik}$ choose the law with the larger agreement count on its short pair. Break ties by fixed order. If one candidate wins all its comparisons, report it. Otherwise use a fixed candidate. Whenever the truth wins all three comparisons the report is correct.
 
-By symmetry three error probabilities suffice. For a single trial the following integer vectors give the probabilities of scores $0,1,2$ after division by their row sum. Write $I_{ij}=\one_{X_i=X_j}$. The entries follow by summing \eqref{VII-supp-law} over the indicated outcomes. For example the event of score two in the first two rows is agreement of all three labels.
-\begin{center}\small
+By symmetry three error probabilities suffice. For a single trial the integer vectors in Table~\ref{tab:VII-extra:2} give the probabilities of scores $0,1,2$ after division by their row sum. Write $I_{ij}=\one_{X_i=X_j}$. The entries follow by summing \eqref{VII-supp-law} over the indicated outcomes. For example the event of score two in the first two rows is agreement of all three labels.
+\begin{table}[t]
+\centering
+\caption{Single-trial integer weights for the three possible scores.}\label{tab:VII-extra:2}
+\small
 \begin{tabular}{@{}llrrr@{}}
 \toprule
 Law & Score & 0 & 1 & 2\\
@@ -123,7 +127,7 @@ $P_{12}$ & $I_{13}+I_{23}$ & 887779348 & 860876952 & 228670443\\
 $P_{12}$ & $1+I_{12}-I_{13}$ & 430438476 & 1089547391 & 457340876\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Counting a tie against the truth in the last comparison gives the following strict bounds, certified below.
 \begin{align}
  \Pr_{P_0}(B_{12}<5714)&<3238/10^5,\\
@@ -135,7 +139,7 @@ The union bound gives risk less than $\max(3\cdot3238,3313+2\cdot3193)/10^5<1/10
 \paragraph{Pair record, lower bound.}
 Suppose a rule meets the risk requirement at $m=11600$. Under $Q$ the sum of the probabilities of reporting the three $P_{ij}$ is at most $1/10$. One has probability at most $1/30$. Relabel leaves so that this report is $P_{12}$, and denote the event of that report by $E$. Under $P_{12}$ it must have probability at least $9/10$.
 
-Keep the supplied arithmetic string $(48,48,48)$ fixed throughout. We change only the ordinary sample law for the next comparison. The auxiliary laws need not themselves be admissible preparations. Let $Q^*$ be uniform on all 27 outcomes and put
+Keep the supplied arithmetic string $(48,48,48)$ fixed throughout. We change only the ordinary sample law for the next comparison. The argument also allows auxiliary laws outside the family of admissible preparations. Let $Q^*$ be uniform on all 27 outcomes and put
 \begin{equation}
  P^*(x)=\frac{1+7^{-2}h(x_1-x_2)}{27}.
 \end{equation}
@@ -169,16 +173,16 @@ For scores $0,1,2$ of weights $a,b,c$ with $a>0$, let $C_j$ be the coefficient o
 To compute the probability below an integer threshold $t$, sum $C_0,\ldots,C_{t-1}$ and divide by $(a+b+c)^m$. For the shifted score $1+I_{12}-I_{13}$ the threshold is $m+1$ to include every tie. Subtract the sum from the denominator for the opposite tail. The \href{\repo/blob/main/rounds/07F/checks/V_app_VII.py}{integer checks} test each division for zero remainder and compare by cross multiplication. The three full-record tails in the displayed order lie strictly between consecutive multiples of $10^{-5}$ with lower numerators $3237,3312,3192$. For the two reference tails at 3960 the lower numerators are $3393,89765$. For the two tails at 5612, in order of parameters $17/49,1/3$, they are $3215,3294$.
 \end{proof}
 
-The separation concerns independent repetitions at fixed six-bit calibration. It does not price the production of the certified table. Even at these fixed settings the two exact minima remain undetermined. The threshold with adversarial correlation errors and the decision problem for repeated triples consequently give different comparisons of the same records.
+The separation concerns independent repetitions at fixed six-bit calibration. Producing the certified table carries a separate cost. Even at these fixed settings the two exact minima remain undetermined. The threshold with adversarial correlation errors and the decision problem for repeated triples consequently give different comparisons of the same records.
 
-\section{The role of calibrated geometry}
+\section{Role of Calibrated Geometry}
 For three given positive distances the usual half-sums give a unique ordered triple of arm lengths if the triangle inequalities are strict and the perimeter is even. Boundary measurements can determine those three numbers while remaining insensitive to how one realizes the arms internally. Two changes illustrate different sources of ambiguity.
 
 Erase the detector names and keep the unordered triple of distances. Permuting detectors realizes every permutation of the three edges. The recovered arms are now an unordered multiset. Its orbit has size six for three distinct arms, three for a repeated pair and one for three equal lengths. More joint samples without persistent labels cannot recover the discarded assignment.
 
 Next retain the names and allow a different elementary attenuation. The full law on arms $(2,4,4)$ with multiplier $1/7$ per step agrees with that on $(1,2,2)$ with multiplier $1/49$. The equality holds on each arm conditional on the hidden trit and hence on every boundary cell, before arithmetic reduction. More generally the effective products of elementary attenuations can remain fixed under arbitrary decompositions of a path. Counting internal steps therefore needs an independent calibration.
 
-\subsection{The length information in an uncalibrated experiment}
+\subsection{Length Information in an Uncalibrated Experiment}
 The ambiguity of the last example admits an exact description. Suppose that the three detector names are fixed and that one unknown attenuation $0<a<1$ applies to all steps. Let $c_{ij}$ denote the probability of agreement between detectors $i,j$ and put
 \begin{equation}
  b_{ij}=-\log\big((3c_{ij}-1)/2\big),\qquad
@@ -192,9 +196,12 @@ Clear the denominators in $(1,u_2/u_1,u_3/u_1)$ and divide out the greatest comm
 \end{equation}
 gives the same effective multipliers for each positive integer $h$ with $h\max_{i<j}(v_i+v_j)\le D$. This argument assumes an exact star law. For arbitrary data one must still check the full table. A real attenuation may have no arithmetic reduction.
 
-For $v=(1,2,2)$ and $D=10$ we have $4h\le10$. The two calibrations above exhaust the ambiguity. Coprimality would select $h=1$. Independent calibration could identify the actual scale. The rational ratio condition is unstable under sampling error.
+For $v=(1,2,2)$ and $D=10$ we have $4h\le10$. The two calibrations above exhaust the ambiguity. Coprimality would select $h=1$. Independent calibration could identify the actual scale. The rational ratio condition is unstable under sampling error. Table~\ref{tab:VII-extra:3} summarizes the information needed to recover a length scale.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Identifiable distances under alternative calibration assumptions.}\label{tab:VII-extra:3}
+\small
 \begin{tabularx}{\linewidth}{@{}Y Y Y@{}}
 \toprule
 Information retained & Identifiable object under the star assumption & Additional evidence needed\\
@@ -205,6 +212,6 @@ Known effective attenuation products & End-to-end multipliers & Calibrated time 
 Six-bit residues only & A finite class in the given range & Samples or a stronger exact record if the class has several members\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 The \href{\repo/blob/main/rounds/07E/companions.py}{raw-label calculation} checks the two class lists and the equality before reduction. The likelihood arguments and the scale reconstruction lie outside the formal distance theorem.

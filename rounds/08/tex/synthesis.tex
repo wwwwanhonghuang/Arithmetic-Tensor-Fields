@@ -1,13 +1,14 @@
-The \href{\repo/tree/main/rounds/07F}{review and calculation files} document the experiments. The appendices include numbered excerpts from the formal sources and the numerical programs. Their locations are given relative to the project root. The accompanying proof audit checks the stated declarations in the pinned Lean environment and repeats the exported proofs with Lean and Nanoda. It does not certify every derivation in these manuscripts. The asymptotic estimates, interpretations of a laboratory operation and proposed extensions to a continuum theory require separate assessment.
+The \href{\repo/tree/main/rounds/07F}{review and calculation files} document the experiments. The appendices include numbered excerpts from the formal sources and the numerical programs. Their locations are given relative to the project root. The accompanying proof audit checks the stated declarations in the pinned Lean environment and repeats the exported proofs with Lean and Nanoda. The certificate covers the encoded statements. The asymptotic estimates, interpretations of a laboratory operation and proposed extensions to a continuum theory require separate assessment.
 
 An application to ordered grammars~\cite{HuangLanguage} follows the same order of inquiry. A grammar supplies a family of histories. The interpreter and the possible later uses specify which distinctions a representation is required to preserve. Count, shape and the answer to an indexed query need different preparations. Human judgments require independent observations even when every grammar calculation is exact.
 
 \clearpage
-{\sffamily\small\bfseries SYNTHESIS\hfill A COMPARISON ACROSS THE STUDIES}\par\hrule
-\section*{An experiment with an unrecorded choice}
-A useful way to read the results together is to imagine a second laboratory receiving a device from the first. The first laboratory reports the table it used to calibrate the device. The second laboratory wants to use that device in a new circuit. It can ask which hidden choices are independently redrawn, which are held fixed and which can be measured. These questions have distinct operational consequences even when the supplied table is exact.
+{\sffamily\small\bfseries SYNTHESIS\hfill COMPARISON OF EXPERIMENTS}\par\hrule
+\section*{Experiment with an Unrecorded Choice}
+A useful way to read the results together is to imagine a second laboratory receiving a device from the first. The first laboratory reports the table it used to calibrate the device. The second laboratory wants to use that device in a new circuit. It can ask which hidden choices are independently redrawn, which are held fixed and which can be measured. These questions have distinct operational consequences even when the supplied table is exact. The common duration in Figure~\ref{fig:synthesis:1} couples the two segments through a variable that the intermediate reading omits.
 
-\begin{center}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[box] (p) at (0,0) {source};
 \node[box] (a) at (3.4,0) {first segment};
@@ -20,10 +21,10 @@ A useful way to read the results together is to imagine a second laboratory rece
 \draw[flow] (t)--(a);
 \draw[flow] (t)--(b);
 \end{tikzpicture}
-\legend{Two segments can use the same duration without exposing it at their visible interface. Independent draws from the same duration law have the same single-segment reading.}
-\end{center}
+\caption{Shared duration across two successive segments. Independent draws from the same duration law have the same single-segment reading.}\label{fig:synthesis:1}
+\end{figure}
 
-A probe of the shared duration measures a variance after two uses (Section~\ref{sec:persistence}). Chapter~\ref{chapter:II} explains why a common cause can make joint readings informative when each separate reading is uniform. In Chapter~\ref{chapter:III} a readout that merges two fine states does not authorize a reset in the middle of the run. Chapter~\ref{chapter:IV} gives a sufficient compatibility condition that can be checked on actual encodings across levels. These examples describe different devices. In each, the calculation changes if the second laboratory discards the record of a choice and then draws it again.
+A probe of the shared duration measures a variance after two uses (Section~\ref{sec:persistence}). Chapter~\ref{chapter:II} explains why a common cause can make joint readings informative when each separate reading is uniform. Chapter~\ref{chapter:III} distinguishes the merger of two states at readout from a reset during the run. Chapter~\ref{chapter:IV} gives a sufficient compatibility condition that can be checked on actual encodings across levels. These examples describe different devices. In each, the calculation changes if the second laboratory discards the record of a choice and then draws it again.
 
 Conditioning changes a subdivision test (Chapter~\ref{chapter:VI}). The information supplied at calibration can change the required sample size (Chapter~\ref{chapter:VII}). An unmarked cycle can escape every accessible rank query (Chapter~\ref{chapter:VIII}). Theorem~\ref{continuation:criterion} supplies a common test. Replacing an interface is justified for a given class of continuations when every one of their readings descends to the proposed replacement. The information needed to establish this condition is part of the description of an experiment.
 

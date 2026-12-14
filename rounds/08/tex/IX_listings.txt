@@ -1,0 +1,11 @@
+Reproduction of the Calculations
+Optimal Storage for a Late Query
+Generation of Productions and Verification of Cuts
+Finite Implementation of the Periodic Filter
+Denominators in an Exact Implementation
+Tree Pairs with a Common Count
+Forest with Indexed Marks
+Marked Grammar and Its Finite Controls
+Transfer from One Letter to Ordered Trees
+Drift Bounds and Propagation of Congruence
+Rigidity of Two Incompatible Pairs

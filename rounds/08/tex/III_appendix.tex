@@ -1,7 +1,7 @@
-\section{Building the seven-state experiment at twelve subdivisions}\label{III-app}
+\section{Seven-State Construction at Twelve Subdivisions}\label{III-app}
 Suppose a detector distinguishes three outcomes and the laboratory can schedule readings at fine times twelve and twenty-four. How small can the internal state space be if a single rational stochastic matrix runs throughout the experiment? The construction below gives the entire transition rule using three small matrices. An additional test at time thirty-six exposes the information lost by the first two readings.
 
-\subsection{Preparing the experiment and counting dimensions}
+\subsection{Preparation and Dimension Count}
 Use column distributions and write $\one$ for a column of ones of the indicated dimension. Put
 \begin{equation}
  P=\one\one^\top/3,\qquad c=1/7,\qquad K=P+c(I-P).
@@ -21,7 +21,7 @@ $\sum_{i=0}^s A^iEu_i=0$ with $u_i\in U$, $u_s\ne0$, and $s\le2$. Choose one of 
 \end{equation}
 Cancelling the invertible factor yields a shorter nonzero relation. Thus $EU,AEU,A^2EU$ form a direct sum of dimension six in $V$. Adding the mass coordinate gives the lower bound seven. The observation at time twelve enters the polynomial evaluation even when the original question concerns time twenty-four.
 
-\subsection{Finding three independent auxiliary vectors}
+\subsection{Construction of Independent Auxiliary Vectors}
 A cyclic permutation of three coordinates returns to the identity after twelve powers. Sampling at that interval would repeatedly present the same vector for interpolation. To obtain three independent samples, work first in the binary field defined by $g=X^3+X+1$. Neither binary element is a root and a reducible cubic would have a linear factor. The class of $X$ therefore belongs to a multiplicative group of order seven and has order seven itself. In the ordered basis $1,X,X^2$ multiplication by $X$ has matrix $C$ below. Lift its entries to integers and set
 \begin{equation}
  C=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
@@ -35,7 +35,7 @@ Here $e_1,e_2,e_3$ are the standard auxiliary vectors. Reduction modulo two send
 \end{equation}
 The displayed determinant is one modulo two. Thus $\det M$ is a unit in $\Z_{(2)}$ and the adjugate formula keeps $\ell$ in that ring. In particular $\ell_1=1$ exactly because $v$ is the first column. The binary test ensures that division during interpolation introduces no factor two in the reduced denominators. Positivity will require a further check over the ordered rationals.
 
-\subsection{Turning an interpolated row into a detector}
+\subsection{Detector for the Interpolated Row}
 The equation $\ell B^{12j}v=c^j$ gives the desired three numbers. To read them by summing probabilities within a physical block, change coordinates using the matrices below.
 \begin{equation}
  \alpha=\tfrac15(1,2,2)^\top,\qquad
@@ -55,7 +55,7 @@ Order the seven fine states as a singleton followed by two blocks of three. The 
 \end{equation}
 The two terms have total masses $m$ and zero, respectively. Also $Tw=w$ and $TJ=JW$. For a coarse contrast $(-u-v',u,v')^\top$, the encoded tail is $(u\alpha,v'\alpha)^\top$. Equation \eqref{III-app-scalar} shows that the two decoded tail masses after $12j$ steps are $uc^j,v'c^j$. The singleton supplies their negative sum. Together with stationarity this proves all three identities on the entire coarse space.
 
-\subsection{Checking positivity and reconstructing the columns}
+\subsection{Positivity Test for the Reconstructed Columns}
 A compact numerical check uses $z=(I-F)\alpha/3$ and $H=F+z\one^\top$. The six bottom rows of $T$ have block form
 \begin{equation}
  \begin{pmatrix}
@@ -63,9 +63,11 @@ A compact numerical check uses $z=(I-F)\alpha/3$ and $H=F+z\one^\top$. The six b
  z&z\one^\top&H
  \end{pmatrix}.
 \end{equation}
-Complete every column by subtracting its bottom sum from one. The table gives the entries in millionths, rounded to the nearest integer. The first row is the completed singleton probability for each of the four column types. Exchanging the two blocks produces the last three columns.
+Complete every column by subtracting its bottom sum from one. Table~\ref{tab:III-appendix:1} gives the entries in millionths, rounded to the nearest integer. The first row is the completed singleton probability for each of the four column types. Exchanging the two blocks produces the last three columns.
 
-\begin{center}
+\begin{table}[t]
+\centering
+\caption{Transition columns in the seven-state construction, in millionths.}\label{tab:III-appendix:1}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Output & Singleton input & Block input 1 & Block input 2 & Block input 3\\
@@ -76,11 +78,11 @@ Second coordinate of block & 13613 & 45579 & 852984 & 56160\\
 Third coordinate of block & 19903 & 18082 & 34707 & 856738\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 For a block input the other block receives the same three entries as for a singleton input. To reproduce the check exactly, compute $B^{12}$ by squaring $B^6$, obtain $B^{24}$ by one more square, and solve $\ell M=(1,c,c^2)$ over fractions. Form $S,F,z,H$ in order. For each table value $r$ and corresponding exact entry $a/b$ with $b>0$, check $2|10^6a-rb|\le b$. Even the smallest displayed value, 964, then gives a strictly positive lower bound. Rounded columns may lose normalization in the last digit. Use the fractions throughout the power tests.
 
-\subsection{A third reading and the role of a clock}
+\subsection{Third Reading and the Role of a Clock}
 The same binary computation detects two different failures. Modulo two, \eqref{III-app-binary} gives $\ell=(1,0,0)$. At time twelve, $B^{12}v$ reduces to $(1,1,1)^\top$. Multiplying by $S$ gives
 \begin{equation}
  F^{12}\alpha-c\alpha\equiv (0,1,1)^\top \pmod2.

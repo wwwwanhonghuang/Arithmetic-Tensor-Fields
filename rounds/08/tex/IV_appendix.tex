@@ -1,9 +1,9 @@
-\section{Compatibility under an additional refinement}
+\section{Compatibility under an Additional Refinement}
 \label{IV-app-branch}
 
 A practical way to test a design for several resolutions is to freeze its first link. Can a second route to the same fine scale reproduce the probabilities already assigned to descendants? We give a positive link that fails this test at resolution twelve. We then construct a complete diagram through twelve with the very same transition at resolution two. The comparison locates the obstruction in the probabilities used by the encoder, even before one asks for compatible dynamics.
 
-\subsection{Recovering the columns from contrasts}
+\subsection{Column Recovery from Contrasts}
 
 We use $R=\Z_{(2)}$, the rationals with odd denominator in lowest terms. Positivity is tested in the real ordering. The stationary probability $w$ has $w_0=1/3$, and the remaining labels form one directed cycle. Write $i^+$ for the successor of $i$ and $f_i=e_i-e_0$. The column $w$ together with the $f_i$ forms a basis over $R$ since $w=e_0+\sum_{i>0}w_i f_i$. The rules $Tw=w$ and $Tf_i=p_i f_{i^+}$ therefore determine every entry. In particular,
 \begin{equation}
@@ -23,15 +23,17 @@ At resolution two let $w=(1,1,1)^{\mathsf T}/3$, $p_1=1/3$ and $p_2=3/7$. In ord
 \end{equation}
 The square fixes $w$ and multiplies each contrast by $p_1p_2=1/7$. This explains how a transition that distinguishes labels one and two can give a symmetric answer at unit time.
 
-\subsection{A complete test of one link}
+\subsection{Complete Test of One Link}
 
 Keep zero fixed. Replace each cycling label $i$ by $(i,0),(i,1)$ in that order. Let $E$ distribute its mass with probabilities $\theta=(5/9,4/9)$ and let $L$ add the masses of its two children. Take $w'=Ew$ and the four successive factors $c,p_1/c,c,p_2/c$ with $c=5/7$. The data entering \eqref{IV-app-columns} are
 \begin{equation}
  w'=\tfrac1{27}(9,5,4,5,4)^{\mathsf T},\qquad
  p'=(5/7,7/15,5/7,3/5).
 \end{equation}
-Every factor is a unit in $R$. Subtracting the transported mass from the stationary mass at each destination gives the following four checks.
-\begin{center}
+Every factor is a unit in $R$. Subtracting the transported mass from the stationary mass at each destination gives the four differences in Table~\ref{tab:IV-appendix:1}.
+\begin{table}[t]
+\centering
+\caption{Mass balance for the reset column at each departure.}\label{tab:IV-appendix:1}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Departure & Destination mass & Transported mass & Difference\\
@@ -42,7 +44,7 @@ $(2,0)$ & $4/27$ & $25/189$ & $1/63$\\
 $(2,1)$ & $5/27$ & $4/45$ & $13/135$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The reset column has $z_0=2143/2835$, leaving $118/2835$ after subtracting the largest factor. Thus even the smallest entry in each row is strictly positive. This split is a direct test of the equations, without imposing the sufficient search interval of the extension lemma. In fact $c^2=25/49$ lies between $3/7$ and $37/63$, and $\theta$ is the geometric split at $u=4/5>c$.
 
 The identity $LE=I$ follows by adding the two probabilities. In two steps, each contrast traverses one factor of each kind and returns to its initial offset. Consequently
@@ -54,11 +56,11 @@ Applying these formulas to the contrasts gives $T_4^2 E=ET_2$ and $LT_4^2=T_2L$ 
 
 For a control, keep the probabilities and replace $c$ by $7/9$ throughout the four factors. All three identities still hold. The smallest entry of row zero becomes $-134/11907$. This time $c^2=49/81>37/63$, outside the search interval. A program checking only the matrix products would accept a transition assigning negative mass to a possible outcome.
 
-\subsection{A necessary root for a second route}
+\subsection{Necessary Root for a Second Route}
 
 Suppose each link fixes zero and splits each cycling parent into consecutive children using the same positive probability vector for all parents on that link. The vector may vary from link to link. Descendants keep their prescribed order. Write $(a,b)$ for the split from two to four.
 
-\begin{proposition}[Test using a single pair of routes]
+\begin{proposition}[Two-Route Consistency Test]
 \label{IV-app-root}
 For any odd $s\ge3$, equality of the composed encoders along
 $2\to4\to4s$ and $2\to2s\to4s$ requires $b/a$ to be an $s$th power in $\Q$.
@@ -77,7 +79,7 @@ Our positive link has $b/a=4/5$. Its exponent at the prime five is $-1$, which e
 
 There is also a converse for the encoders alone. Fix $a,b\in R$ strictly positive with $a+b=1$ and suppose $b/a=q^s$ for a positive rational $q$. Use final weights proportional to $q^h$ for $0\le h<2s$. Grouping them into two blocks of length $s$ gives the prescribed masses $a,b$ and a common split within each block. Grouping them into $s$ pairs gives masses proportional to $1,q^2,\ldots,q^{2s-2}$ and a common binary split proportional to $(1,q)$. All normalized vectors lie in $R$. Indeed, exactly one of $a,b$ is odd in $R$ since they sum to one. Thus $q$ has nonzero valuation at two. For positive valuation every geometric denominator is odd. For negative valuation divide all the weights of each vector by its highest power of $q$ and apply the same argument to $1/q$. This converse supplies the two routes and their decoders. Realizing them by positive compatible transitions is a further requirement.
 
-\subsection{Building both routes before freezing the link}
+\subsection{Joint Construction of Compatible Refinement Routes}
 
 A constructive alternative starts with the upper bound on resolutions. Let $M$ run through the divisors of $N=6$, with resolution $2M$. Choose
 \begin{equation}

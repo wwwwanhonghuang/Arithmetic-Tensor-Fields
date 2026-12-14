@@ -14,7 +14,7 @@
 \newcommand{\headingprefix}{}
 \newcommand{\shortname}{Arithmetic Tensor Fields and Quantum Spacetime}
 \fancyfoot[C]{\small\thepage}
-\setlength{\parskip}{4pt plus .7pt minus .5pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus 1pt minus .5pt}\setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
 \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
@@ -22,13 +22,29 @@
 \setlist{leftmargin=1.6em,topsep=3pt,itemsep=2pt,parsep=0pt}
 \setcounter{secnumdepth}{2}\raggedbottom
 \widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
-\titleformat{\section}{\fontsize{16.8}{19.3}\selectfont\bfseries}{\thesection}{.58em}{}
-\titleformat{\subsection}{\fontsize{12}{14}\selectfont\bfseries}{\thesubsection}{.5em}{}
-\titlespacing*{\section}{0pt}{10pt plus 2pt}{3pt}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{2pt}
+\titleformat{\section}{\fontsize{13.5}{16.2}\selectfont\bfseries\raggedright}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\raggedright}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{1.9ex plus 1ex minus .3ex}{.75ex plus .3ex minus .1ex}
+\titlespacing*{\subsection}{0pt}{1.35ex plus .65ex minus .2ex}{.45ex plus .2ex minus .1ex}
+\usepackage{caption}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false,labelsep=period,skip=4pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{0}
+\setcounter{totalnumber}{1}
+\renewcommand{\topfraction}{.83}
+\renewcommand{\textfraction}{.12}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newtheoremstyle{atf}{6pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\newtheoremstyle{atf}{6pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \textbf{(#3)}}}
 \theoremstyle{atf}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -36,11 +52,17 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{corollary}[theorem]{Corollary}
+\BeforeBeginEnvironment{theorem}{\par\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{definition}{\par\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{example}{\par\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\par\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\par\Needspace{3\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\par\Needspace{3\baselineskip}}
 \renewcommand{\thetheorem}{\headingprefix\arabic{theorem}}
 \renewcommand{\theequation}{\headingprefix\arabic{equation}}
 \renewcommand{\thefigure}{\headingprefix\arabic{figure}}
 \renewcommand{\thetable}{\headingprefix\arabic{table}}
-\definecolor{contactink}{HTML}{834559}
+\definecolor{contactink}{HTML}{983765}
 \newcommand{\contact}{\href{mailto:huangwanhong@serendip.ngo}{\textcolor{contactink}{\ttfamily huangwanhong@serendip.ngo}}}
 \newcommand{\repo}{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields}
 \newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
@@ -55,12 +77,10 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\dd}{\mathrm d}
 \tikzset{every picture/.style={font=\small},pointnode/.style={circle,fill=black,inner sep=1.9pt},port/.style={circle,draw,fill=white,minimum size=7.5mm,inner sep=2pt},flow/.style={-{Stealth[length=2mm]},semithick},box/.style={draw,rounded corners=1.2pt,align=center,minimum height=8mm,inner sep=5pt},guide/.style={black!65,densely dashed}}
-\newenvironment{plate}{\begin{figure}[t]\centering}{\end{figure}}
-\newcommand{\legend}[1]{\par\vspace{3pt}\refstepcounter{figure}\begin{minipage}{.96\linewidth}\small\textbf{Figure \thefigure.} #1\end{minipage}\par}
 \newcommand{\parthead}[1]{\par\smallskip\textbf{#1.}\enspace}
 \usepackage{longtable,calc}
 \providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
 \newcommand{\evidence}[1]{\par\smallskip{\small\sffamily #1\par}}
 \usepackage{fvextra}
-\DefineVerbatimEnvironment{program}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true,breaksymbolleft={},numbers=left,numbersep=9pt,xleftmargin=25pt,baselinestretch=0.97}
+\DefineVerbatimEnvironment{program}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true,breaksymbolleft={},numbers=left,numbersep=9pt,xleftmargin=25pt,baselinestretch=0.985}
 \renewcommand{\theFancyVerbLine}{\textcolor{black!55}{\sffamily\scriptsize\arabic{FancyVerbLine}}}

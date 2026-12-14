@@ -47,10 +47,10 @@ b{font-style:italic;font-weight:normal}footer{margin-top:2rem;border-top:1px sol
 <header><nav>Wanhong Huang &ensp;·&ensp; Research manuscripts &ensp;·&ensp; 2026</nav>
 <h1>Arithmetic Tensor Fields</h1>
 <h2><a href="@BOOK@">Arithmetic Tensor Fields and Quantum Spacetime</a></h2>
-<p>Physical Realizability, Refinement, and Reconstruction &ensp;·&ensp; @PAGES@ pages</p>
+<p>Physical Realizability and Reconstruction under Refinement &ensp;·&ensp; @PAGES@ pages</p>
 <p>Select a manuscript title to open its PDF. The two right columns give the local result number
 and page in each edition. PDF viewers that ignore page links can use the printed numbers.
-The headings include editorial descriptions of untitled results.</p>
+Each heading matches the name printed with the statement.</p>
 <nav><a href="Cite.bib">BibTeX</a> &ensp;·&ensp; <a href="References.csv">References</a> &ensp;·&ensp;
 <a href="Results.csv">Evidence and source locations</a> &ensp;·&ensp; <a href="Pages.csv">Page counts</a></nav></header>
 <form id="search">

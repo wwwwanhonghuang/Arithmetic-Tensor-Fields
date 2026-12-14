@@ -17,7 +17,7 @@ SCOPES={
 Agreement under a specified refinement leaves open the emergence of a metric, a physical clock
 and a continuum law of gravity. The large-order and critical-cutoff arguments in
 Propositions~\ref{Vapp:asymptotic} and~\ref{Vapp:wall} remain candidates for specialist review.
-The comparisons do not select a preferred theory of quantum gravity.""",
+The comparison leaves the choice of a theory of quantum gravity open.""",
     "I": r"""The term \emph{arithmetic tensor field} names the finite construction defined here.
 Its mathematical costs count specific coordinates, indices or operations. A cost acquires
 physical meaning through an explicit preparation, measurement and resource model.
@@ -26,7 +26,7 @@ The proposed research programme sets out questions for testing these interpretat
     "II": r"""The bounds depend on the independence of the private random choices and on what the
 calibration record certifies. A residue supplied with a table contains information unavailable
 from a finite sample of arbitrary real frequencies. Laboratory use would require a source model,
-a calibration procedure and a test for drift. The classical bounds alone do not settle the
+a calibration procedure and a test for drift. A separate question concerns the
 resources needed by quantum devices.""",
     "III": r"""The state counts refer to an autonomous transition used repeatedly under fixed
 preparation and readout maps. A controller that selects a different transition at each step,

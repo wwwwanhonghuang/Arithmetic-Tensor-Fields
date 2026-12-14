@@ -10,7 +10,7 @@ There are several opportunities to lose information here. A grammar may identify
 
 This article studies three such operations. One can place a fragment into a larger expression, change the function applied to the completed expression, or ask for a local feature at a position revealed after compression. In each case we specify a family of legal inputs, the histories associated with each input, the allowed forms of representation and a way to check an answer. Quantitative conclusions will depend on all four choices.
 
-\subsection{The two readings of a rational score}
+\subsection{Two Readings of a Rational Score}
 
 Consider a word of $n$ clauses, each with two independent readings. The number of joint histories is $2^n$. A formatting device needs to know whether the clauses fill blocks of three with no remainder. Write $f_n=2^n$ for the count and $h_n=\one_{3\mid n}$ for the real target. Include the empty word, with its single empty derivation and completed block count zero. We will require a single scalar $u_n$ to carry both readings. For example,
 \begin{equation}\label{ix:exfirst}
@@ -19,11 +19,11 @@ Consider a word of $n$ clauses, each with two independent readings. The number o
 \end{equation}
 Here $\Ro$ consists of rationals with odd reduced denominator. The second test in \eqref{ix:exfirst} asks for the same remainder modulo sixteen after inverting that denominator. An exact fraction, or a certificate of its remainder, is available to the arithmetic observer. An ordinary real measurement would lose this information.
 
-At $n=3$ the real target is one and the required remainder is eight. The fraction $72/65$ has the required remainder but misses the real interval. The number one attains the real target and has the wrong remainder. The fraction $136/129$ has remainder eight and real error $7/129<1/16$. Such pointwise choices are easy. The main restriction is that one finite device must produce its answer at \emph{every} depth by repeated application of the same transition.
+At $n=3$ the real target is one and the required remainder is eight. The fraction $72/65$ has the required remainder and lies outside the real interval. The number one attains the real target and has the wrong remainder. The fraction $136/129$ has remainder eight and real error $7/129<1/16$. Such pointwise choices are easy. The main restriction is that one finite device must produce its answer at \emph{every} depth by repeated application of the same transition.
 
 For this example four rational coordinates suffice, and fewer cannot work. Moreover, if the binary length of the reduced output must grow sublinearly with $n$, the least width is seven. Thus the smaller number of coordinates can require longer and longer rational outputs. A bound on how much an observer can retain changes the preferred representation.
 
-\subsection{A model of generation and subsequent interpretation}
+\subsection{Model of Generation and Subsequent Interpretation}
 
 Huang’s proposal for group field-theoretical linguistics~\cite{AX01,AX02} invites an explanation of how a system can generate structures recursively and how other systems can interpret the results. A common set of histories is useful for this purpose. It allows two interpreters to agree on what was generated and disagree on what to extract from it. It also permits one to ask which properties of the generator can be reconstructed from the available answers.
 
@@ -31,9 +31,12 @@ An arithmetic tensor field in this paper consists of a compatible rule assigning
 
 The term arithmetic refers to a restriction on the representation of the answer. An integer program has well-defined reductions modulo powers of a prime. A rational program can still have integral completed readings at that prime even when intermediate operations involve division by it. Testing outputs alone permits those intermediate choices. Testing every intermediate table imposes a different condition. Our lower bounds state explicitly which convention is being used.
 
-\subsection{Resources and results}
+\subsection{Resource Assumptions and Principal Results}
 
-\begin{center}
+The resource charged in Table~\ref{tab:IX:1} depends on the later use of the representation.
+\begin{table}[t]
+\centering
+\caption{Representation costs by input and permitted continuation.}\label{tab:IX:1}
 \small
 \begin{tabularx}{\linewidth}{@{}p{.21\linewidth}YY@{}}
 \toprule
@@ -45,21 +48,21 @@ Three registers & Read any coefficient of the joint table & Sizes of pairwise in
 Compressed forest & Ask for a previously undisclosed position & Length of the fixed binary message\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 The choices in this table prevent several misleading comparisons. A large state dimension may be compatible with few bits for a state name. A short vector of rational entries may occupy substantial memory. A low-dimensional factorization of a finite block may fail to extend to a recursive device. The error on a prescribed set of trees can tend to zero while arbitrarily deep trees continue to distinguish the approximations.
 
 Our results use established constructions from weighted grammars, automata, arithmetic linear algebra and coding theory. The article investigates what follows when an observer requires both readings of a single output, when an interpretation is deferred, and when the cost of an exact representation is made explicit. The proofs of the general optimizations are mathematical arguments for review. Verification of particular algebraic steps and finite checks are recorded separately. We make no claim of priority for the underlying methods.
 
-\subsection{Organization}
+\subsection{Structure of the Argument}
 
 Section~\ref{ix:field} examines order, interpretation and recursion in the field proposal. Sections~\ref{ix:syntax} and \ref{ix:series} construct an ordered formal language and its generating functions. Sections~\ref{ix:contexts} and \ref{ix:residue} address the meaning of a state at an interface and the minimum number of arithmetic coordinates. Section~\ref{ix:simultaneous} compares a fixed real loss with uniform approximation at arbitrary depth. Section~\ref{ix:three} solves a joint representation problem for three outputs. Section~\ref{ix:comp} tests structural and attachment queries, and Section~\ref{ix:research} gives criteria for a computational and empirical research programme.
 
-\section{Generation and interpretation in a field description}\label{sec:IX:2}\label{ix:field}
+\section{Generation and Interpretation in a Field Description}\label{sec:IX:2}\label{ix:field}
 
 The earlier proposal for group field-theoretical linguistics~\cite{AX01} covers a wide range of linguistic, social and cognitive phenomena. We focus on three passages in the author-hosted text~\cite[Eqs. (22)--(23) and Sec. 5.1.1]{AX02}. They describe the generation of syntactic objects, allow the interpreter to differ from the generator and develop a recursive hierarchy. Each passage raises a separate question about the information needed to reproduce an observation. The following constructions specify answers for a finite grammar. The more general claims about language remain hypotheses.
 
-\subsection{Order in a symmetric state space}
+\subsection{Order in a Symmetric State Space}
 
 Consider a symmetric Fock space over a vector space with two orthonormal token modes $e_0,e_1$. The algebraic finite-particle subspace suffices. A creation operator inserts a vector and symmetrizes, with a scalar normalization depending on the current number of particles. Inserting the same two vectors in opposite orders gives
 \begin{equation}\label{ix:bose}
@@ -74,9 +77,10 @@ There are at least two concrete ways to supply the extra information. Introduce 
 \end{equation}
 where $\lambda$ is the empty word. Both conventions make a word recoverable. The second one avoids specifying a maximum number of positions in advance.
 
-A string does not identify a parse tree. Two ternary-length yields can place different constituents around the same prefix. To encode the tree in the first convention, attach a finite address in the child alphabet to every node and store a rule symbol there. The address set must be prefix closed. The root has empty address, and a node of arity $j$ must have exactly the extensions $1,\ldots,j$ as children. These local checks distinguish well-formed occupancies. They also state what extra relations turn token order into a recoverable hierarchy.
+A string can admit several parse trees. Two ternary-length yields can place different constituents around the same prefix. To encode the tree in the first convention, attach a finite address in the child alphabet to every node and store a rule symbol there. The address set must be prefix closed. The root has empty address, and a node of arity $j$ must have exactly the extensions $1,\ldots,j$ as children. These local checks distinguish well-formed occupancies. They also state what extra relations turn token order into a recoverable hierarchy. Figure~\ref{fig:IX:1} distinguishes direct interpretation of a state from interpretation through a total count.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[box] (raw) at (0,0) {ordered\\histories};
 \node[box] (states) at (5,0) {state with\\port labels};
@@ -89,14 +93,14 @@ A string does not identify a parse tree. Two ternary-length yields can place dif
 \draw[flow] (total)--node[above] {test positivity} (value2);
 \draw[guide] (total.north east)--node[pos=.56,sloped,above] {may fail} (value.south west);
 \end{tikzpicture}
-\legend{Two possible uses of one state for nonnegative history counts. The dashed route is available if the desired attachment answer is constant among observations with equal totals.}
-\end{plate}
+\caption{Two possible uses of one state for nonnegative history counts. The dashed route is available if the desired attachment answer is constant among observations with equal totals.}\label{fig:IX:1}
+\end{figure}
 
-\subsection{A test for the sufficiency of a representation}
+\subsection{Test for the Sufficiency of a Representation}
 
 Let $\mathcal H$ denote the admissible input histories or collections of histories. Write $E:\mathcal H\to U$ for a stored representation. An interpreter $I$ is a specified function on $\mathcal H$ with values in a set $Y$. Call $E$ sufficient for $I$ if a decoder $D_I$ exists on the image of $E$ with $D_I E=I$. No restriction on decoder computation is imposed in this definition.
 
-\begin{proposition}[Separation by an interpreter]\label{ix:fibertest}
+\begin{proposition}[Separation by an Interpreter]\label{ix:fibertest}
 A representation is sufficient for each interpreter in a family $\mathcal I$ if and only if for every $a,b\in\mathcal H$,
 \begin{equation}
  E(a)=E(b)\ \Longrightarrow\ I(a)=I(b)\quad(I\in\mathcal I).
@@ -111,7 +115,7 @@ At strict uniform tolerance one must bound the supremum of the fiber diameters s
 
 A user sometimes receives a representation together with side information. A listener may see a picture that distinguishes the intended referent of a phrase. If that picture is unavailable to the encoder and available to the decoder, sufficiency should be tested for $(E(a),\text{picture}(a))$. Erasing the second coordinate can make a correct interpreter appear impossible. Conversely, silently including the original sentence in a decoder's input can make the benefit of a compressed representation look larger than it is.
 
-\subsection{A quadratic interpreter and its assumptions}
+\subsection{Quadratic Interpreter and Its Assumptions}
 
 Huang’s interpretive construction~\cite[Eq. (23)]{AX02} suggests an observable associated with the interpreting system. In a finite version choose a nonzero vector $x$ of analysis amplitudes, an inner product and a Hermitian operator $B$. In an orthonormal basis write
 \begin{equation}\label{ix:quad}
@@ -141,7 +145,7 @@ The choice of normalization also has arithmetic consequences. For two possible n
 \end{equation}
 If both quotients are integral at $p$, a guarantee of $k$ equal digits in the quotients follows from $k+\nu_p(d)$ equal digits in the numerators. At $p=2$, counts $2$ and $10$ agree modulo eight, while their halves $1$ and $5$ disagree modulo eight. If the mass is estimated separately in each run, equality of the cross products to adequate precision replaces equality of raw numerators.
 
-\subsection{Recursion and a proposed field correspondence}
+\subsection{Recursion and a Proposed Field Correspondence}
 
 An integration-by-parts identity~\cite[Eq. (30)]{AX02} connects different correlation functions. Even a single real Gaussian variable $x$ with density proportional to $\exp(-x^2/2)$ exhibits this mechanism. The boundary term at infinity vanishes for a polynomial $P$. Integrating the derivative of $P(x)\exp(-x^2/2)$ gives
 \begin{equation}
@@ -154,13 +158,13 @@ Now restrict a matching by requiring that edges drawn above an ordered line neve
 
 An exact correspondence for more general generators would specify a boundary-preserving map between two classes of diagrams. It would transport rule weights and marks, account for the number of labeled representatives of a diagram with symmetries, and preserve the prescribed sum in each degree. If the comparison proceeds through an integral, one must also state the conditions that justify the integral identities or work explicitly with a formal series. In the next two sections we carry out the grammatical part of this construction. A derivation of its rule weights from a group field action remains a separate problem.
 
-\section{Ordered grammars and histories}\label{sec:IX:3}\label{ix:syntax}
+\section{Ordered Grammars and Histories}\label{sec:IX:3}\label{ix:syntax}
 
-\subsection{Syntax, yield and rule identity}
+\subsection{Rule Identity in Ordered Derivations}
 
 Let $\mathcal A$ be a finite ranked alphabet. Each $a\in\mathcal A$ has a nonnegative arity $d(a)$. A tree over $\mathcal A$ is an occurrence of a letter $a$ with an ordered list of $d(a)$ subtrees, each constructed by the same rule and with finitely many occurrences in all. Leaves have arity zero. We represent the address of a node by the sequence of child indices on the path to it. The observed tree may specify fewer distinctions than the full history of rule choices.
 
-\begin{definition}[Local rule system]
+\begin{definition}[Local Rule System]
 Fix a finite label set $Q$. At a letter $a$ of arity $d$, and for each $(q;q_1,\ldots,q_d)$ in $Q^{d+1}$, specify a finite set $R_a(q;q_1,\ldots,q_d)$ of rule identities. Each identity can carry a weight and a mark. A successful history on $t$ assigns a label to each node and one compatible rule identity at each occurrence. It also selects an allowed final rule at the root.
 \end{definition}
 
@@ -176,13 +180,13 @@ Specify in addition a terminal alphabet $\Sigma$ and a yield rule. A leaf can co
  \qquad
  \mathcal L_{\rm word}=\{y(t):t\in\mathcal L_{\rm tree}\}.
 \end{equation}
-The corresponding count on a string sums over successful histories on \emph{all} trees with that yield. This need not be a finite integer. A unary rule that transmits a single terminal unchanged can be wrapped around its leaf arbitrarily many times. Even when all rule sets are finite, no residue is defined for the resulting infinite count. We use ungraded string counts only when each string has finitely many successful histories. Otherwise we retain a size coordinate as in Section~\ref{ix:series} and test individual coefficients. A supplied parse fixes the outer tree and allows a finite sum on that tree.
+The corresponding count on a string sums over successful histories on \emph{all} trees with that yield. This count can be infinite. A unary rule that transmits a single terminal unchanged can be wrapped around its leaf arbitrarily many times. Even when all rule sets are finite, no residue is defined for the resulting infinite count. We use ungraded string counts only when each string has finitely many successful histories. Otherwise we retain a size coordinate as in Section~\ref{ix:series} and test individual coefficients. A supplied parse fixes the outer tree and allows a finite sum on that tree.
 
-\subsection{A finite serialization test}
+\subsection{Finite Serialization Test}
 
 Encode an ordered tree by visiting its root and then each child in sequence, recording the arity together with the letter. Encode a history by including the rule identity and the node label in each record and adding a final root annotation. A parser for this encoding maintains the ordered list of unfilled slots. Beginning with a single slot, it places the next record in the first unfilled slot, replaces it by the new child slots in order and stops when the list is empty.
 
-\begin{proposition}[Decoding ordered records]
+\begin{proposition}[Decoding Ordered Records]
 A nonempty sequence of node records of arities $d_1,\ldots,d_N$ has exactly one ordered tree with this traversal if
 \begin{equation}\label{ix:frontier}
  1+\sum_{i=1}^j(d_i-1)>0 \quad(0\le j<N),
@@ -196,7 +200,7 @@ The number of unfilled slots changes by $d_i-1$ at step $i$. The first condition
 
 For a binary fork $b$ and leaf $a$, the two records $bbaaa$ and $babaa$ both satisfy \eqref{ix:frontier}. They decode to $b(b(a,a),a)$ and $b(a,b(a,a))$ respectively. Erasing the letters $b$ before decoding gives the same sequence $aaa$. The distinction is recoverable from arities and order, without retaining the names assigned to intermediate nodes by the original implementation.
 
-\subsection{A compositional computation}
+\subsection{Compositional Computation}
 
 Work over a commutative semiring $K$, allowing addition over alternatives and multiplication over compatible choices. In the examples we use natural counts, Boolean operations, polynomials, residue classes or rational weights. Sum the marked rule weights to obtain the table
 \begin{equation}
@@ -211,7 +215,7 @@ Write $\ell_q$ for the sum over allowed final rules at label $q$. Define the sta
 \end{equation}
 A leaf has one empty tuple of input labels and an empty product of one. The formula implements a tensor contraction with the order fixed by the grammar. Each term specifies an assignment to the edges at the current node.
 
-\begin{proposition}[Independent substitution]
+\begin{proposition}[Independent Substitution]
 If every combination of child histories is admissible once the child labels and the local rule are fixed, and its weight is the product of those weights, \eqref{ix:inside} computes the sum over histories. Applying a homomorphism of coefficient semirings to the local tables and final vector commutes with the computation.
 \end{proposition}
 \begin{proof}
@@ -220,7 +224,7 @@ Partition the histories at the root by the labels of the children and the root r
 
 This is the semiring parsing principle~\cite{AX03}. On a fixed tree the same calculation is a sum of products of local factors in a graphical model. A more general grammar may generate a family of factor graphs~\cite{AX04}. The factorization in \eqref{ix:inside} uses the separator supplied by the current node label. If a constraint refers to an unrecorded label across two children, that separator must be enlarged or the contraction changed.
 
-\subsection{A shared computation and a shared random choice}
+\subsection{Shared Computations under a Common Random Choice}
 
 Suppose two subtrees are copies of a clause with two rules $N,V$, carrying variables $x,y$. A packed forest can store $P=x+y$ once and reuse it twice. If the occurrences are independently resolved, the result is $P^2$. If both must use the same local rule, the result is $x^2+y^2$. The mixed coefficient changes from two to zero. Setting $x=y=1$ gives four and two histories. At parity the totals agree. The full polynomials also agree in characteristic two because the mixed coefficient vanishes there.
 
@@ -228,15 +232,15 @@ The second convention has a direct implementation. Draw a single label $r\in\{N,
 
 For $m$ repetitions of the same independently ambiguous clause the polynomial becomes $(x+y)^m$. Under one common choice it is $x^m+y^m$. For a prime $p$ and $m=p^a$, reduction modulo $p$ identifies the two polynomials. Indeed, the middle binomial coefficients in the $p$th power are divisible by $p$. Iterating this identity gives equality for $p^a$. At $m=p$ the coefficient of $x^{p-1}y$ differs by exactly $p$, so a test modulo $p^2$ distinguishes the choices. A failure to distinguish the mechanisms at a prime says little about their agreement at the next precision.
 
-\subsection{Changing the rule presentation}
+\subsection{Variations in the Rule Presentation}
 
 A rule of positive weight $w$ can be replaced by two rules of weights $u,v$ with $u+v=w$. With the same mark on both, \eqref{ix:inside} gives the same weighted series for all trees. A new observer that counts successful histories with weight one sees a different series. Similarly, replacing one rule by a deterministic chain with a fresh intermediate sort leaves the yield and number of choices unchanged, while a degree measured in rule applications changes. A marked, graded language should specify which transformations of grammar count as presentation changes.
 
 For a controlled example, use a one-symbol input on which each occurrence admits either one lexical rule of weight two or two rules of weight one. The weighted count is $2^n$ in both cases. The unweighted history counts are $1$ and $2^n$. If two distinct surface forms receive identical latent probabilities because one has more derivations, evidence for one of the latent explanations requires an observation sensitive to rule identities. Reproducing the same distribution on strings cannot choose between the two presentations.
 
-\section{Generating functions for marked structures}\label{sec:IX:4}\label{ix:series}
+\section{Generating Functions for Marked Structures}\label{sec:IX:4}\label{ix:series}
 
-\subsection{A size variable and independent marks}
+\subsection{Size Variable and Independent Marks}
 
 The sum in \eqref{ix:inside} is finite for each input tree. To sum over different trees we first specify what a coefficient means. Give every node a positive integer size and let $s(t)$ be the sum of those sizes. Let $z$ count size while $u$ records a chosen grammatical feature such as use of a verb attachment. For each root label $q$ sum the weights of trees with that label:
 \begin{equation}
@@ -252,16 +256,16 @@ For a finite set of root labels these series obey the system
 \end{equation}
 Choosing a root partitions the trees, and assigning independent subtrees multiplies their series. The order of the tuple of child labels is retained even when multiplication of the generating functions commutes. For example, a root allowing either a noun then a verb or a verb then a noun has two ordered tuples even if they contribute the same product.
 
-\begin{proposition}[Coefficient determination]
+\begin{proposition}[Coefficient Determination]
 For positive sizes, \eqref{ix:rec} has a unique formal solution. Starting all series at zero and iterating the right side $n$ times fixes all coefficients of degree at most $n$.
 \end{proposition}
 \begin{proof}
 The constant terms vanish. Every coefficient of degree $j>0$ on the right side depends only on coefficients of smaller degree in the factors. Induction gives uniqueness, and summation over the finite trees supplies existence. After one iteration degree one is correct. If all degrees through $j$ are correct, the next iteration gives all degrees through $j+1$.
 \end{proof}
 
-Positive size is sufficient. It is possible to admit certain zero-size rules. For example, suppose that whenever a zero-size constructor with output $q$ uses a child $r$, a fixed integer rank of $r$ is strictly less than that of $q$. At a given degree compute the coefficients in increasing rank order. For positive-size terms all children have already been treated at smaller degree. For zero-size terms the children at the same degree have already been treated at smaller rank. This proves finiteness and determinacy by induction on degree and rank. By contrast, a single zero-size unary rule acting on a leaf of size one gives infinitely many trees of size one. Over natural counts the formal identity $G=z+G$ has no solution with finite coefficients. Changing the unary weight to $1/2$ yields the rational solution $G=2z$ under ordinary geometric summation. A termwise reduction modulo two would require division by two at each step and is undefined. Thus an operation that looks harmless at the level of the completed series can remove an intended arithmetic interpretation.
+Positive size is sufficient. It is possible to admit certain zero-size rules. For example, suppose that whenever a zero-size constructor with output $q$ uses a child $r$, a fixed integer rank of $r$ is strictly less than that of $q$. At a given degree compute the coefficients in increasing rank order. For positive-size terms all children have already been treated at smaller degree. For zero-size terms the children at the same degree have already been treated at smaller rank. This proves finiteness and determinacy by induction on degree and rank. A single zero-size unary rule acting on a leaf of size one gives infinitely many trees of size one. Over natural counts the formal identity $G=z+G$ has no solution with finite coefficients. Changing the unary weight to $1/2$ yields the rational solution $G=2z$ under ordinary geometric summation. A termwise reduction modulo two would require division by two at each step and is undefined. Thus an operation that looks harmless at the level of the completed series can remove an intended arithmetic interpretation.
 
-\subsection{A binary constructor and alternative leaf histories}
+\subsection{Binary Constructor and Alternative Leaf Histories}
 
 Start with one leaf and an ordered binary constructor, each of size one. Give the leaf two alternative histories with weights $1,u$ and the constructor weight one. The total series satisfies
 \begin{equation}\label{ix:cat}
@@ -277,9 +281,10 @@ The binomial expression follows by expanding the square root at zero. The recurr
  [z^{2j-1}u^i]F=c_j\binom ji,\qquad
  [z^{2j-1}]F(z,1)=c_j2^j .
 \end{equation}
-The first factor counts bracketing and the second chooses the marked leaves. At three leaves there are two bracketings and eight independent history choices per bracketing. If all leaves must share one history, the marked polynomial is $2(1+u^3)$ at this degree. If one bracketing is supplied as input, the independent polynomial is $(1+u)^3$. The three totals are $16,4,8$ respectively. Modulo eight the first and last agree. Coefficientwise marks distinguish them because the constant coefficients are two and one.
+The first factor counts bracketing and the second chooses the marked leaves. At three leaves there are two bracketings and eight independent history choices per bracketing. If all leaves must share one history, the marked polynomial is $2(1+u^3)$ at this degree. If one bracketing is supplied as input, the independent polynomial is $(1+u)^3$. The three totals are $16,4,8$ respectively. Modulo eight the first and last agree. Coefficientwise marks distinguish them because the constant coefficients are two and one. The heavy paths in Figure~\ref{fig:IX:2} identify the contribution of leftmost depth to the marked count.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \offset/\idx in {0/1,6.4/2}{
 \begin{scope}[xshift=\offset cm]
@@ -298,10 +303,10 @@ The first factor counts bracketing and the second chooses the marked leaves. At 
 \fi
 \end{scope}}
 \end{tikzpicture}
-\legend{The two terms of the size-five bracketing count. Heavy edges trace the path to the leftmost leaf. A mark on each such edge distinguishes the trees before any leaf history is assigned.}
-\end{plate}
+\caption{The two terms of the size-five bracketing count. Heavy edges trace the path to the leftmost leaf. A mark on each such edge distinguishes the trees before any leaf history is assigned.}\label{fig:IX:2}
+\end{figure}
 
-\subsection{A structural mark outside a local subtree}
+\subsection{Structural Mark outside a Local Subtree}
 
 Mark every edge on the path to the leftmost leaf by $v$. The mark depends on the surrounding path. It cannot be placed by multiplying the same factor at every branch. Let $D$ be the series with this distinguished path and $F$ the unmarked series in \eqref{ix:cat}. At a fork only the left child inherits the path. Hence
 \begin{equation}
@@ -322,18 +327,18 @@ To see the first equality, extract the coefficient by the formal residue of $U(x
 \end{equation}
 The negative binomial expansion gives \eqref{ix:pathcount}. This count will provide an independent check on the depth strata in the tree experiment.
 
-\subsection{Observable derivatives and conditional ratios}
+\subsection{Observable Derivatives and Conditional Ratios}
 
 If $P(u)=\sum_j a_ju^j$ has nonnegative integer coefficients and $P(1)>0$, a uniformly sampled history has marked count $J$ with
 \begin{equation}
  \E[J]=\frac{P'(1)}{P(1)},\qquad
  \E[J(J-1)]=\frac{P''(1)}{P(1)}.
 \end{equation}
-For $(1+u)^n$ the mean is $n/2$ and variance $n/4$. The numerator of the mean at $n\ge1$ is $n2^{n-1}$. At an odd $n$ the exact mean has denominator two, so it need not possess a residue at the same prime as the two integer counts. A cache that preserves numerator and denominator as integers can answer more questions than one that first forms the ratio and discards those integers.
+For $(1+u)^n$ the mean is $n/2$ and variance $n/4$. The numerator of the mean at $n\ge1$ is $n2^{n-1}$. For odd $n$ the exact mean has reduced denominator two, precluding its reduction at the prime two. A cache that preserves numerator and denominator as integers can answer more questions than one that first forms the ratio and discards those integers.
 
 For higher moments the ordinary derivative also contains a factorial. The coefficient of $v^r$ in $P(1+v)$ is $\sum_j\binom jr a_j$. This is defined over the integers and survives reduction at every prime. In particular the coefficient of $v^2$ for $P(u)=u^2$ is one although the ordinary second derivative reduces to zero modulo two. It is useful to choose the combinatorial mark before deciding which arithmetic map will be applied.
 
-\subsection{Formal recursion and analytic convergence}
+\subsection{Formal Recursion and Analytic Convergence}
 
 The proof of coefficient determination says nothing about evaluating $F$ at a real value of $z$. For a fixed nonnegative real $u$, the branch in \eqref{ix:cat} with zero constant term satisfies
 \begin{equation}
@@ -343,9 +348,9 @@ with the value at zero defined by continuity. The ratio of consecutive nonzero c
 
 One can also encounter ordinary radius zero. In the pairing model of Section~\ref{ix:field}, the coefficient for $2j$ labeled points is $(2j-1)(2j-3)\cdots1$. Consecutive coefficients in the pair-count variable have ratio $2j+1$. The ordinary generating function has radius zero. Dividing instead by $(2j)!$ changes the series to one with coefficients $1/(2^jj!)$. This is a change of the symmetry and size convention. Neither numerical convergence nor the arithmetic cost of the new series can be transferred to the original count without undoing that normalization.
 
-\section{Observations at an open fragment}\label{sec:IX:5}\label{ix:contexts}
+\section{Observations at an Open Fragment}\label{sec:IX:5}\label{ix:contexts}
 
-\subsection{Completions and equivalent fragments}
+\subsection{Completions and Equivalent Fragments}
 
 An expression under construction has two relevant boundaries. Its internal alternatives specify what can happen below the current root. Its open end specifies the later operations that can still make a distinction between those alternatives. For a single root the second boundary is represented by a context. A context $c$ is a legal ordered tree with one distinguished hole of the appropriate type. The identity context is the hole alone. Write $c[t]$ for insertion of $t$ and $c\circ d$ for insertion of the context $d$ into $c$. Composition is associative because it concatenates the paths to the successive holes, preserving every intervening side subtree.
 
@@ -358,9 +363,9 @@ Here $t,t'$ have the same root type. This is the sufficiency criterion of Propos
 
 Consequently the equivalence classes are states of a deterministic bottom-up device for the family. Its transition on a tuple of classes is the class of the corresponding constructor applied to any representatives. Its outputs come from the identity context. Conversely two trees assigned the same state by a deterministic device must agree after every further completion. Each step along the path from the hole sees the same child state and the same side subtrees. If there are finitely many classes, their number therefore gives the minimum size of the deterministic state set. When there are infinitely many classes no finite deterministic state set suffices.
 
-This argument assumes the contexts form the full family of allowed continuations. If a sample of contexts is used, one can compute the observed partition but its quotient transitions may be ambiguous. Suppose that two fragments have the same values on the sample and that applying a fixed constructor separates them on one sampled test. The proposed transition would then send one class to two classes. The offending constructor composed with the distinguishing test supplies a new context. This is a direct way to diagnose a failure of a conjectured finite representation.
+This argument assumes the contexts form the full family of allowed continuations. A sample of contexts determines the observed partition and can leave its quotient transitions ambiguous. Suppose that two fragments have the same values on the sample and that applying a fixed constructor separates them on one sampled test. The proposed transition would then send one class to two classes. The offending constructor composed with the distinguishing test supplies a new context. This is a direct way to diagnose a failure of a conjectured finite representation.
 
-\subsection{The distinction between a class count and a linear dimension}
+\subsection{Class Count and Linear Dimension}
 
 Consider the unary trees $a,Ua,U^2a,\ldots$ and the function $g(U^na)=n$ over $\Q$. The empty context distinguishes all inputs, so the deterministic state set is infinite if every state has a fixed readout. A rational linear device has initial state $(0,1)^\top$, update and output
 \begin{equation}
@@ -382,9 +387,9 @@ A linear device can combine the two tests in three coordinates. Put
  x(t)=\bigl(1,(-1)^{n(t)},(-1)^{d(t)}\bigr)^\top,\qquad
  B(x,y)=\bigl(x_0y_0,x_1y_1,-x_2y_0\bigr)^\top .
 \end{equation}
-The leaf vector is $(1,-1,1)^\top$. Over $\Q$, reading $(x_0+x_i)/2$ for $i=1,2$ gives the two indicators of even parity. The constant coordinate is needed by this bilinear realization to ignore the right subtree when computing the depth. Its value on a reachable state is one, but it participates in a homogeneous multiplication at every fork.
+The leaf vector is $(1,-1,1)^\top$. Over $\Q$, reading $(x_0+x_i)/2$ for $i=1,2$ gives the two indicators of even parity. The constant coordinate is needed by this bilinear realization to ignore the right subtree when computing the depth. Its value on each reachable state is one. It participates in a homogeneous multiplication at every fork.
 
-\begin{proposition}[Two parity observations]\label{ix:threeparity}
+\begin{proposition}[Two Parity Observations]\label{ix:threeparity}
 For exact rational readings of both even-parity indicators using a common leaf vector and a single bilinear fork, the least width is three.
 \end{proposition}
 \begin{proof}
@@ -393,19 +398,19 @@ The preceding construction gives the upper bound. Denote the two indicators by $
 
 This simultaneous observation problem differs from requiring one real interpretation together with a modular count. There the same final scalar faces both tests and all later continuations. We treat that requirement in Section~\ref{ix:comp}.
 
-\subsection{Linear combinations of fragments}
+\subsection{Linear Combinations of Fragments}
 
 Let $K$ be a commutative ring. Regard a finite formal sum $\sum_t a_t t$ as an input to the linear extension of all context evaluations. For a scalar series $g$ define the context column
 \begin{equation}
  h_t=(g(c[t]))_c,\qquad H_g(c,t)=h_t(c).
 \end{equation}
-The coefficients $a_t$ need not be nonnegative. Their use is a test of linear dependence among fragment states. A relation $\sum_t a_t h_t=0$ means that all completions agree on the corresponding zero combination. An implementation may use this relation to express one state by others when its coefficient is a unit.
+The coefficients $a_t$ may have either sign. Their use is a test of linear dependence among fragment states. A relation $\sum_t a_t h_t=0$ means that all completions agree on the corresponding zero combination. An implementation may use this relation to express one state by others when its coefficient is a unit.
 
-Suppose a constructor has $d$ ordered inputs. Hold all but one fixed and apply it to the relation. Every completed value remains zero by the definition of the columns. Next extend the fixed arguments linearly. Multilinearity preserves the relation. This gives a well-defined constructor on the column span, because changing the expression for any one argument has zero effect. A system of several outputs can be treated by indexing the rows by $(i,c)$.
+Suppose a constructor has $d$ ordered inputs. Choose one input, fix the other $d-1$ inputs and apply the resulting linear map to the relation. Every completed value remains zero by the definition of the columns. Next extend the fixed arguments linearly. Multilinearity preserves the relation. This gives a well-defined constructor on the column span, because changing the expression for any one argument has zero effect. A system of several outputs can be treated by indexing the rows by $(i,c)$.
 
 Over a field, finite rank of this tree Hankel matrix characterizes recognizability by a finite linear device and gives its minimum dimension. Kiefer, Marušić and Worrell~\cite[Theorem 2.4 and Remark 2.5]{LA01} discuss the tree and word forms and their earlier attributions. Aristote and Petrişan~\cite[Remark 25 and Theorem 26]{LA02} construct a context automaton in a categorical setting that includes modules. We use the same principle and ask what it costs to implement a module by free coordinates in a residue ring.
 
-\subsection{Finite tests and the effect of an unseen context}
+\subsection{Finite Tests and the Effect of an Unseen Context}
 
 Consider counts $4,2,1,0,0,\ldots$ on a unary chain, measured by the number of applications of its sole unary letter. The rows and columns indexed by depths $0,1$ and by depths $0,1,2$ give respectively
 \begin{equation}
@@ -416,17 +421,17 @@ The first matrix is the outer product $(2,1)^\top(2,1)$. The second has determin
 
 It also separates the scalar implementation of a recurrence from a finite matrix factorization over a ring. Over $\Q$ a one-dimensional state with multiplier $1/2$ and first output four realizes the observations at depths zero through two. It fails at depth three. Modulo four, a scalar transition acting on a completed value zero can never give two. The first matrix still has inner dimension one there. A cut factorization can include pairs of boundary vectors that no common scalar transition produces.
 
-\subsection{Several holes and correlated reuse}
+\subsection{Several Holes and Correlated Reuse}
 
 If a context has two independent holes, a linear device produces a bilinear function of their states. Replacing an argument by another with the same column preserves every such observation for legal side inputs. If the same tree is put in both holes and its two derivation occurrences are independent, using its already computed value in both places is valid. For the simpler operation of multiplying two scalar counts, this gives $f(t)^2$.
 
-A different operation identifies the \emph{history} chosen in the two occurrences. With weights $w_i$ the result can be $\sum_i w_i^2$, depending on how weights are assigned to the two uses. Lists of weights $(1,1)$ and $(2)$ give an equal scalar sum but sums of squares two and four. A column based only on the scalar sum cannot implement this test. An appropriate larger state could retain the individual alternative labels or moments. Such a replacement changes the allowed family of continuations and with it the minimization problem.
+A different operation identifies the \emph{history} chosen in the two occurrences. With weights $w_i$ the result can be $\sum_i w_i^2$, depending on how weights are assigned to the two uses. The lists $(1,1)$ and $(2)$ have equal scalar sums and respective sums of squares two and four. A column based only on the scalar sum cannot implement this test. An appropriate larger state could retain the individual alternative labels or moments. Such a replacement changes the allowed family of continuations and with it the minimization problem.
 
 One can diagnose this difference experimentally by fixing a total and moving weight between two alternatives while holding all declared one-hole observations constant. For instance, the list $(1+\theta,1-\theta)$ has sum two for every $|\theta|\le1$. The sum of its squared weights is $2+2\theta^2$. A downstream computation that changes with $\theta$ is reading information outside that scalar interface. A claim of exact cache sufficiency should therefore identify whether a repeated occurrence shares a choice, a pointer to a table of alternatives, or just a completed scalar.
 
-\section{Arithmetic representation at every context}\label{sec:IX:6}\label{ix:residue}
+\section{Arithmetic Representation at Every Context}\label{sec:IX:6}\label{ix:residue}
 
-\subsection{Free coordinates and observable modules}
+\subsection{Free Coordinates and Observable Modules}
 
 Fix a prime $p$, a precision $k\ge1$, the integer $m=p^k$ and the rings $R=\Z/m\Z$ and $D=\Z_{(p)}$. A rational $a/b$ in lowest terms belongs to $D$ if $p\nmid b$. Its residue is the element $ab^{-1}$ of $R$. The map $D\to R$ is surjective with kernel $mD$. The valuation $\nu_p$ detects this kernel by the inequality $\nu_p(x)\ge k$.
 
@@ -440,7 +445,7 @@ Set $\mu(M)=+\infty$ for a module without finitely many generators. The dependen
 
 If $L$ is the span of any lifts of a basis of $M/pM$, then $M=L+pM$. Iterating this identity gives $M=L+p^kM=L$. Every generating list maps onto a spanning list of the quotient, so $\mu(M)$ is the least generator count. The quotient is computed \emph{inside} the observable module. For $R=\Z/4\Z$ the ideal $2R$ has two elements, with $2(2R)=0$. Its quotient by its own double is one-dimensional over $\F_2$, although reducing every entry of the ideal modulo two gives zero.
 
-\begin{theorem}[A common arithmetic width]\label{ix:width}
+\begin{theorem}[Common Arithmetic Width]\label{ix:width}
 The following minima are both equal to $b(g)$.
 \begin{enumerate}
 \item The width of an $R$-device giving $g(t)\bmod m$ on every tree.
@@ -459,7 +464,7 @@ For a rational device let $W$ be the $\Q$-linear span of its completed columns $
 
 The comparison with localization for word automata in~\cite[Proposition 15 and Corollary 16]{LA03} is helpful. Here it is the lattice of completed readings that has been embedded. A rational factor at an internal edge can fail to reduce in the proposed basis. For example, multiplying all states at a unary interface by $1/p$ and compensating by $p$ in the readout preserves every completed score. The proof never asks for the residue of the rescaled state. Many denominators can be introduced this way without improving the lower bound.
 
-\subsection{A full state space from finitely many questions}
+\subsection{Full State Space from Finitely Many Questions}
 
 The module definition contains infinitely many coordinates. Once a finite $R$-realization of width $r$ is known, a finite calculation can recover $b(g)$. This observation also gives a way to audit any proposed experimental window of contexts.
 
@@ -471,7 +476,7 @@ To see the last assertion, restrict the full observation vectors to the selected
 
 A certificate may list the trees and contexts, the complete finite observation block and the coefficients expressing each candidate successor in the respective spans. A verifier recomputes the candidate successors before accepting those coefficients. A list of observed ranks alone omits the closure checks. The finite bounds here assume a known realization. An arbitrary integer-valued oracle can agree with a finite device throughout a chosen test and differ elsewhere.
 
-\subsection{Behavior across precisions}
+\subsection{Behavior across Precisions}
 
 A fixed integer block $H$ has integer Smith factors $s_1,\ldots,s_j$ different from zero. For $e_i=\nu_p(s_i)$ its column module modulo $p^k$ has one cyclic summand $p^{e_i}R$ for each $e_i<k$. Its minimal width and the logarithm of its cardinality are
 \begin{equation}\label{ix:costcompare}
@@ -480,8 +485,10 @@ A fixed integer block $H$ has integer Smith factors $s_1,\ldots,s_j$ different f
 \end{equation}
 These quantities agree at $k=1$ and usually differ at higher precision. The first counts free slots. The second controls how many different vectors can be named using an arbitrary code for the whole image. The correspondence between Smith factors and inner rank for a finite matrix over a residue ring is treated in~\cite[Lemmas 2.1--2.2]{LA04}.
 
-For a concrete example take $p=2$ and $H=\diag(1,2,8)$. The rows are three tests and the columns three possible inputs. Such a block can be obtained by a grammar with three leaves and three unary tests, assigning the indicated multiplicities at the corresponding leaf and zero elsewhere. The nonzero diagonals become visible at precisions one, two and four.
-\begin{center}
+For a concrete example take $p=2$ and $H=\diag(1,2,8)$. The rows are three tests and the columns three possible inputs. Such a block can be obtained by a grammar with three leaves and three unary tests, assigning the indicated multiplicities at the corresponding leaf and zero elsewhere. The nonzero diagonals become visible at precisions one, two and four. Table~\ref{tab:IX:2} gives the extra storage required by a free representation at each precision.
+\begin{table}[t]
+\centering
+\caption{Modular widths and storage costs for the three diagonal tests.}\label{tab:IX:2}
 \small
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
@@ -493,10 +500,10 @@ $k$ & $b_k$ & $\log_2|\im H\bmod 2^k|$ & Bits for $b_k$ slots & Excess bits\\\mi
 5 & 3 & 11 & 15 & 4\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 In this experiment the image consists of all $R$-linear combinations of the three columns. If only the three individual trees may ever be transmitted, a name for one of them can require much less space. The resource in \eqref{ix:costcompare} explicitly allows the module of linear combinations. A decoder for an arbitrary image code also needs a way to act on that code at a later fork.
 
-\subsection{Unary shifts and finite stopping}
+\subsection{Unary Shifts and Finite Stopping}
 
 On chains indexed by depth from zero the context columns are the translates $S^j g$, where $(Sg)_n=g_{n+1}$. Since $R$ is finite, any finitely generated module $M_g$ is a finite set. The orbit $g,Sg,S^2g,\ldots$ then repeats, so the residue sequence is eventually periodic. The converse holds because eventual periodicity leaves only finitely many distinct translates. This argument is useful when a known grammar gives an explicit preperiod and period.
 
@@ -504,11 +511,11 @@ For a sequence given by an integer exponential sum, $g_n=\sum_{i=1}^j a_i b_i^n$
 
 The familiar finite problem of synthesizing a short recurrence modulo a composite integer is discussed in~\cite[Sections 2--4]{LA06}. The next sections add a requirement that one common rational implementation also approximate an independent interpretation in real distance. A finite horizon no longer determines the optimum without further control on growth.
 
-\section{Real accuracy and arithmetic agreement}\label{sec:IX:7}\label{ix:simultaneous}
+\section{Real Accuracy and Arithmetic Agreement}\label{sec:IX:7}\label{ix:simultaneous}
 
 The arithmetic device in Theorem~\ref{ix:width} can be lifted by taking arbitrary integer representatives of its transition tables. In real distance these choices may produce unsatisfactory answers even on the first few trees. We now add a real criterion. There are three cases to distinguish. One can ask for a good approximation of a single matrix, a common recursive implementation with low loss on finitely many trees, or uniform control on trees of arbitrary depth. We begin with the first because it exposes the difference between an infimum and a realizable minimum.
 
-\subsection{The price of a fixed matrix}
+\subsection{Price of a Fixed Matrix}
 
 Take any finite integer observation block $H$. Allow a single rational factorization $Z=AB$ of inner dimension at most $r$, with arbitrary coefficient heights and $Z-H\in p^k\Z_{(p)}$ entrywise. Let $b_k$ count the nonzero Smith factors of $H$ with valuation below $k$, and let $\sigma_i$ be the singular values in decreasing order. The exact infimum is
 \begin{equation}
@@ -518,19 +525,19 @@ Take any finite integer observation block $H$. Allow a single rational factoriza
  \sum_{i>r}\sigma_i^2 & r\ge b_k.
  \end{cases}
 \end{equation}
-Apply integral unimodular changes to expose Smith form in the arithmetic test. Divide each row of the visible principal minor by its diagonal factor. The result reduces to the identity modulo $p$, forcing rank at least $b_k$. Conversely keep the visible Smith terms and undo the changes, obtaining an integer product with the required residues. Pad to $r$ coordinates. Perform the real singular-value truncation in the \textbf{original} coordinates, since the Smith changes need not preserve Euclidean distances. Pair each real factor entry $a$ with its integer counterpart $u$. For positive $q$ prime to $p$, take an integer numerator nearest to $qa$ in the class $qu$ modulo $p^k$. The resulting fraction differs from $a$ by at most $p^k/(2q)$ and has the prescribed residue. The products converge to the real truncation. The Eckart--Young theorem~\cite{LA05} supplies the converse bound.
+Apply integral unimodular changes to expose Smith form in the arithmetic test. Divide each row of the visible principal minor by its diagonal factor. The result reduces to the identity modulo $p$, forcing rank at least $b_k$. Conversely keep the visible Smith terms and undo the changes, obtaining an integer product with the required residues. Pad to $r$ coordinates. Perform the real singular-value truncation in the \textbf{original} coordinates, since the Smith changes can alter Euclidean distances. Pair each real factor entry $a$ with its integer counterpart $u$. For positive $q$ prime to $p$, take an integer numerator nearest to $qa$ in the class $qu$ modulo $p^k$. The resulting fraction differs from $a$ by at most $p^k/(2q)$ and has the prescribed residue. The products converge to the real truncation. The Eckart--Young theorem~\cite{LA05} supplies the converse bound.
 
-At a strict singular-value gap the real best approximation is unique. Attainment then requires that matrix to be rational and congruent. At ties check the entire minimizing family. For $p=2$ and $k=r=1$, the matrix with rows $(3,1),(1,3)$ has best product $2J$, where $J$ is the all-ones matrix. Parity excludes this product. The admissible products $(2+1/q)J$ for odd $q$ give squared error $4+4/q^2$. For a contrasting case the rows $(11,2),(2,14)$ give the decomposition $3uu^\top+2vv^\top$ with $u=(1,2)^\top$, $v=(-2,1)^\top$. Orthogonality gives singular values 15 and 10. Keeping the first term meets parity and attains squared error 100. Both blocks can be generated by two nullary symbols and two unary contexts, with entry multiplicities assigned to their four combinations. A finite factorization need not respect repeated occurrences of the same tree or admit consistent extensions to larger contexts.
+At a strict singular-value gap the real best approximation is unique. Attainment then requires that matrix to be rational and congruent. At ties check the entire minimizing family. For $p=2$ and $k=r=1$, the matrix with rows $(3,1),(1,3)$ has best product $2J$, where $J$ is the all-ones matrix. Parity excludes this product. The admissible products $(2+1/q)J$ for odd $q$ give squared error $4+4/q^2$. For a contrasting case the rows $(11,2),(2,14)$ give the decomposition $3uu^\top+2vv^\top$ with $u=(1,2)^\top$, $v=(-2,1)^\top$. Orthogonality gives singular values 15 and 10. Keeping the first term meets parity and attains squared error 100. Both blocks can be generated by two nullary symbols and two unary contexts, with entry multiplicities assigned to their four combinations. A finite factorization can assign different values to repeated occurrences of a tree or fail to extend consistently to larger contexts.
 
-\subsection{Reuse and real loss on a finite set}
+\subsection{Reuse and Real Loss on a Finite Set}
 
-\textbf{Corollary.} Fix a finite set $F$ of complete trees and a continuous real-valued loss on their score vector. Above or at the threshold $r=b$ of the context module, the infimum of this loss over rational $r$-coordinate reusable devices satisfying the congruences on \textbf{all} trees equals the infimum over unconstrained real $r$-coordinate devices of the same signature. Below the threshold the admissible family is empty. This assumes unconstrained multilinear tables and unbounded heights.
+\textbf{Corollary (Continuous Loss on a Finite Forest).} Fix a finite set $F$ of complete trees and a continuous real-valued loss on their score vector. Above or at the threshold $r=b$ of the context module, the infimum of this loss over rational $r$-coordinate reusable devices satisfying the congruences on \textbf{all} trees equals the infimum over unconstrained real $r$-coordinate devices of the same signature. Below the threshold the admissible family is empty. This assumes unconstrained multilinear tables and unbounded heights.
 
 Indeed pad a residue realization with zero coordinates. For any real candidate, approximate each leaf, constructor and readout coefficient by a fraction with denominator prime to $p$ in the prescribed residue class as in the proof for one cut. Every tree then has the prescribed residue by induction. Each fixed tree score is polynomial in finitely many entries. Thus all scores on $F$ converge jointly, and continuity gives the upper bound. Every rational device is a real device, yielding the lower bound. This argument allows arbitrary depths for congruence. It supplies no uniform real approximation at unbounded depth, and no singular-value formula for the optimum of the recursive problem.
 
 For a concrete failure of uniformity, let the target residues be the constant one modulo two on a unary chain. Set the leaf and readout to one. The multiplier $1+2/q$ for odd $q$ preserves every residue and converges to the real multiplier one on each fixed depth. At depth $q$ the gap is at least two by the binomial expansion. Separately, fixing the real target multiplier to zero permits a sequence of odd reciprocal multipliers converging uniformly on positive depths. The depth behavior depends on the real dynamics.
 
-\subsection{A quantitative estimate on a bounded set of inputs}
+\subsection{Quantitative Estimate on a Bounded Set of Inputs}
 
 A convergence argument based on finitely many polynomial evaluations becomes more useful if it specifies the precision required of each parameter. Let a target device have $r\ge1$ coordinates, coefficients of absolute value at most $M\ge1$, and output $H(t)$. Include all final readout coefficients in this bound. Suppose $t$ has $s$ nodes. A complete label assignment gives a product of $s+1$ coefficients, one for each node and one for the final readout. There are $r^s$ assignments. When every coefficient changes by at most $\delta\le1$, telescoping the products gives
 \begin{equation}\label{ix:windowerr}
@@ -544,7 +551,7 @@ guarantees uniform error below $\eta$ on every tree of size at most $s_{\max}$, 
 
 The estimate depends on the number of nodes. A binary tree of depth at most $h$ can have $2^{h+1}-1$ nodes, while a comb of that depth has only $2h+1$. A test varying depth while silently changing the number of nodes can give a misleading account of numerical sensitivity. The paired comparisons in Section~\ref{ix:comp} hold the number of leaves and hence the number of nodes fixed within each pair.
 
-\subsection{Uniform approximation with a stable transition}
+\subsection{Uniform Approximation with a Stable Transition}
 
 A stronger assumption allows a uniform estimate without an input cutoff. Suppose a unary target has the form $\ell A^nv$ and $\|A\|_\infty\le a<1$ in the matrix norm induced by the maximum vector norm. Fix $a<b<1$. For sufficiently accurate entrywise approximations $\widetilde A$, one has $\|\widetilde A\|_\infty\le b$. For $n\ge1$,
 \begin{equation}
@@ -561,13 +568,13 @@ The inequality uses $\|A^j\|_\infty\le1$ and a geometric sum. The difference due
 \end{equation}
 Combining the two estimates shows that approximating the lifted parameters in their residue classes preserves uniform real accuracy. This applies at any width for which a residue implementation can be padded to the target width.
 
-The hypotheses matter. Nonzero periodic answers cannot be obtained from a transition with powers tending to zero. Stable approximation of a unary weighted automaton under a Hankel norm~\cite[Sections 4.1--4.2]{LA07} and approximation of strongly convergent tree series~\cite[Theorems 2--3]{LA08} address related but different conditions. Even the squared sum of a nonzero pulse over its one infinite ray diverges. We next consider an exact optimization with a strict supremum loss on such a ray.
+The hypotheses matter. Nonzero periodic answers cannot be obtained from a transition with powers tending to zero. Related criteria include stable approximation of a unary weighted automaton under a Hankel norm~\cite[Sections 4.1--4.2]{LA07} and approximation of strongly convergent tree series~\cite[Theorems 2--3]{LA08}. Even the squared sum of a nonzero pulse over its one infinite ray diverges. We next consider an exact optimization with a strict supremum loss on such a ray.
 
-\subsection{A periodic target and a sequence of integer counts}
+\subsection{Periodic Targets with Integer Counts}
 
 Imagine independently ambiguous clauses, each allowing a noun and a verb reading. The history polynomial on $n$ clauses is $(1+z)^n$. Evaluation at one gives the integer sequence $f_n=2^n$. A second observer checks that the last block has been filled, with block size $L$. Its target is the periodic pulse $h_n=\one_{L\mid n}$. The empty sequence is a legal input. Both observers must accept one rational answer, with the arithmetic check acting on the exact representation of that answer. A rounded decimal by itself is inadequate for this purpose.
 
-The argument applies to more general input sequences. We keep $m=p^k$, $D=\Z_{(p)}$ and the forward shift $S$ from Section~\ref{ix:residue}. For a scalar sequence $g$, $b(g)$ is the least number of generators of the $R$-module of its translates modulo $m$. For an arbitrary sequence specified only by finite samples, that number need not be identifiable. The following minimum is a statement about the full input specification.
+The argument applies to more general input sequences. We keep $m=p^k$, $D=\Z_{(p)}$ and the forward shift $S$ from Section~\ref{ix:residue}. For a scalar sequence $g$, $b(g)$ is the least number of generators of the $R$-module of its translates modulo $m$. A finite sample of an arbitrary sequence may leave that number undetermined. The following minimum is a statement about the full input specification.
 
 Let $f_n$ be any integer sequence, $h_n$ any real $L$-periodic sequence and $\varepsilon>0$. Charge the dimension $d$ of a \textbf{single} rational representation
 \begin{equation}
@@ -575,7 +582,7 @@ u_n=\ell A^n v,\qquad n\ge0,
 \end{equation}
 where $A$ is a fixed $d$ by $d$ rational matrix. Require $u_n-f_n\in mD$ for all $n$ and $\sup_{n\ge0}|u_n-h_n|<\varepsilon$. No bound is placed on stored heights and no sign restrictions are imposed. For a polynomial $q$, $q(S)$ acts by a finite linear combination of shifts.
 
-\begin{theorem}[Periodic interpretation]\label{ix:periodic} The least dimension is
+\begin{theorem}[Periodic Interpretation]\label{ix:periodic} The least dimension is
 \begin{equation}
 \boxed{\displaystyle
  \min_{q}\bigl(\deg q+b(q(S)f)\bigr)}
@@ -607,7 +614,7 @@ Here the subscript on $a_j$ denotes a polynomial coefficient. Choose the two err
 
 \textbf{A quantitative choice.} Set $C=1+\sum_{i<s}|q_i|$. If the initial errors are at most $\eta$ and the innovation bound above holds, the first $L$ errors are at most $C^L\eta$ by induction. A common denominator $Q$ prime to $p$ with $Q\ge m/(2\eta)$ suffices for rounding the initial values. The readout denominator must separately meet the innovation bound. These estimates control stored parameters. The exact denominator of a computed output can grow with depth.
 
-\subsection{Consequences and counterexamples}
+\subsection{Scope of the Periodicity Criterion}
 
 \textbf{Pulse interpreter.} If $h_n=\mathbf1_{L\mid n}$ and $0<\varepsilon\le1/L$, a feasible periodic $y$ has rank $L$ on the block $(y_{i+j})_{0\le i,j<L}$. After a column permutation it differs from the identity by a matrix of maximum absolute row sum strictly below one. Hence no recurrence of order below $L$ annihilates $y$. The exact cost becomes
 \begin{equation}
@@ -617,11 +624,11 @@ For $f_n=a^n$ with integer $a\ge1$, the difference series is $(a^L-1)a^n$. Its r
 
 \textbf{Strictness of the tolerance.} At $L=2$ the pulse block is $(1,0)$. The kernels of $X-1$ and $X+1$ both have distance $1/2$ from this target. For $a=2$ and $p=2$, the dimensions for strict tolerances $\varepsilon\le1/2$, $1/2<\varepsilon\le1$ and $\varepsilon>1$ are respectively three, two and one. For a non-strict tolerance the construction would require a separate attainment test.
 
-\textbf{Finite horizons can mislead.} At $a=2$, $p=2$, $L=1$ a one-coordinate model $u_n=(1+1/Q)^n$ with $Q\equiv1\bmod m$ has the right residues and converges to one on every fixed finite window as $Q\to\infty$. A scalar model $c\alpha^n$ must have $c\equiv1$ and $\alpha\equiv2\bmod m$. Thus $|\alpha|\ne1$. The uniform error is at least one and equals one for $c=1,\alpha=2/(1+m)$. With two coordinates, let $x=1-1/Q$ and use $u_n=x+(1-x)\alpha^n$. The uniform error is $1/Q$ and every arithmetic test still passes. At zero tolerance the desired constant score fails already at $n=1$.
+\textbf{Limits of Finite Horizons.} At $a=2$, $p=2$, $L=1$ a one-coordinate model $u_n=(1+1/Q)^n$ with $Q\equiv1\bmod m$ has the right residues and converges to one on every fixed finite window as $Q\to\infty$. A scalar model $c\alpha^n$ must have $c\equiv1$ and $\alpha\equiv2\bmod m$. Thus $|\alpha|\ne1$. The uniform error is at least one and equals one for $c=1,\alpha=2/(1+m)$. With two coordinates, let $x=1-1/Q$ and use $u_n=x+(1-x)\alpha^n$. The uniform error is $1/Q$ and every arithmetic test still passes. At zero tolerance the desired constant score fails already at $n=1$.
 
 \textbf{Nonfree arithmetic correction.} Take two disjoint derivation families with $f_n=2^n+4^n$. At $L=2$ their difference is $3\cdot2^n+15\cdot4^n$. Modulo four its leading Hankel block is $\left(\begin{smallmatrix}2&2\\2&0\end{smallmatrix}\right)$. Its image requires two generators even though all entries vanish at parity. Two exponential terms give the matching upper bound. The pulse costs four coordinates at precision two.
 
-\subsection{Branching and the scope of a repeated context}
+\subsection{Branching and the Scope of a Repeated Context}
 
 A finite rational device makes $M_f$ finitely generated by the lattice argument above. For any fixed one-hole context $C$ in a tree grammar, write $T$ for the induced transition on $M_f$. Suppose a real target takes values in $[0,1]$ and satisfies $h(C^n[t])=\mathbf1_{L\mid n}$ on some ray. Any uniform approximation of error below $1/L$ satisfying the residue tests everywhere requires at least
 \begin{equation}
@@ -633,29 +640,29 @@ If $h$ itself has an $L$-coordinate rational realization with completed scores i
 
 For a concrete branching test concatenate clauses along any ordered binary tree. Count histories separately per tree. The multiplicity is $2^n$ at $n$ leaves. The interpreter keeps the leaf count modulo $L$ by cyclic convolution on $L$ states. A context appending one leaf multiplies multiplicity by two, so at $p=2$ the difference multiplier $2^L-1$ is a unit. For $k\ge2$, $b(f)=1$ and the cost is $L+1$. The ray starts at a tree with $L$ leaves. At $k=1$ the arithmetic series on nonempty trees vanishes and the cost drops to $L$. Including an empty clause sequence as a separate legal leaf would change that conclusion. Reuse of a latent attachment decision at several leaves also changes the count.
 
-\subsection{A full binary tree extension}
+\subsection{Full Binary Tree Extension}
 
 Suppose every ordered full binary tree with $n\ge1$ leaves has the same prescribed count $f_n$ and the same periodic real target $h_n$, independent of shape. Allow one leaf and one ordered binary constructor. Apply Theorem~\ref{ix:periodic} to the shifted sequences $F_j=f_{j+1}$ and $H_j=h_{j+1}$ for $j\ge0$. The resulting unary minimum is also the exact tree minimum at every strict tolerance.
 
 A tree device restricts to the comb obtained by repeatedly appending a leaf on the right. This gives the unary lower bound. Conversely let $u_j=\ell A^j v$ realize a feasible unary approximation of positive dimension $d$. Use the rational algebra $\Q[X]/(P)$, with $P$ the characteristic polynomial of $A$. The leaf has state 1. Combine children $x,y$ by $Xxy\bmod P$. Read the basis element $X^i$ as $\ell A^iv$ for $0\le i<d$. Cayley–Hamilton makes this prescription consistent on every power. A tree with $n$ leaves has state $X^{n-1}\bmod P$ by induction. It gives the required rational output independently of shape. The zero device handles dimension zero. The construction relies on the freedom of rational internal tables. Queries that distinguish the two attachments of a particular phrase or mark the left and right branches differently require additional analysis.
 
-\textbf{Reducing the search.} For monic divisors $q$ and $q'=qr$ of $X^L-1$ with $\deg r=t$, the map $r(S)$ sends $M_{q(S)f}$ onto $M_{q'(S)f}$. Its kernel embeds by its first $t$ entries in $R^t$ since the recurrence is monic. The kernel therefore needs at most $t$ generators. Lifting generators of the image gives
+\textbf{Reduction of the Search Space.} For monic divisors $q$ and $q'=qr$ of $X^L-1$ with $\deg r=t$, the map $r(S)$ sends $M_{q(S)f}$ onto $M_{q'(S)f}$. Its kernel embeds by its first $t$ entries in $R^t$ since the recurrence is monic. The kernel therefore needs at most $t$ generators. Lifting generators of the image gives
 \begin{equation}
  b(q(S)f)-t\ \le\ b(q'(S)f)\ \le\ b(q(S)f)
 \end{equation}
 in the finite case. A finite image also implies a finite source. The objective in Theorem~\ref{ix:periodic} cannot decrease on passing from $q$ to a multiple, so inclusion-minimal eligible divisors suffice.
 
-\subsection{A concrete choice of divisor}
+\subsection{Concrete Choice of Divisor}
 
 Theorem~\ref{ix:periodic} separates two decisions. A factor of $X^L-1$ must reproduce the periodic information within tolerance. The remaining arithmetic cost is computed \emph{after} applying this factor to the counts. The rational factorization is essential, even when two factors have identical reductions modulo $p$.
 
 Take $L=4$ and $h=(1,0,-1,0)$ extended periodically. Its translate span over $\Q$ has dimension two. Its least monic annihilator is $X^2+1$. Fix $0<\varepsilon\le1/2$. Every $4$-periodic $y$ within the strict tolerance has $y_0-y_2>1$. A divisor of $X^4-1$ missing $X^2+1$ divides $X^2-1$ and would force $y_0=y_2$. Thus $X^2+1$ is the unique inclusion-minimal eligible divisor. A negative target here is a signed reading on four phases, such as the difference of indicators for phases zero and two.
 
-For $f_n=3^n$, the filtered sequence is $10\cdot3^n$. Its residue width is zero precisely when $p^k\mid10$, and otherwise it is one. The resulting joint width is two at $p=2$ or $5$ and $k=1$, and three at every other prime power. At $p=2$ the spectral factor reduces to $(X+1)^2$. Performing a search over individual roots after reduction would not identify the signed periodic component in characteristic zero.
+For $f_n=3^n$, the filtered sequence is $10\cdot3^n$. Its residue width is zero precisely when $p^k\mid10$, and otherwise it is one. The resulting joint width is two at $p=2$ or $5$ and $k=1$, and three at every other prime power. At $p=2$ the spectral factor reduces to $(X+1)^2$. Identifying the signed periodic component in characteristic zero requires information beyond the individual roots after reduction.
 
-At an eligible divisor $q$, the feasible target $y$ itself can be checked in finite dimensions by writing the $L$ cyclic linear equations $q(S)y=0$ and minimizing a common bound on all $|y_i-h_i|$. A feasible value strictly below $\varepsilon$ gives the slack for the construction. Equality to $\varepsilon$ fails the eligibility test. Selection over the divisors remains finite even when the orbit of $f$ is specified by a separate argument. The averaging step in the proof is a simple subsequence calculation on the bounded scalar output. It does not assume boundedness of every state coordinate. For a broader treatment of averages on bounded linear orbits see~\cite{LA09}.
+At an eligible divisor $q$, the feasible target $y$ itself can be checked in finite dimensions by writing the $L$ cyclic linear equations $q(S)y=0$ and minimizing a common bound on all $|y_i-h_i|$. A feasible value strictly below $\varepsilon$ gives the slack for the construction. Equality to $\varepsilon$ fails the eligibility test. Selection over the divisors remains finite even when the orbit of $f$ is specified by a separate argument. The averaging step in the proof is a simple subsequence calculation on the bounded scalar output. The state coordinates themselves may be unbounded. For a broader treatment of averages on bounded linear orbits see~\cite{LA09}.
 
-\subsection{Minimum width and denominator growth}
+\subsection{Denominator Growth at Minimum Width}
 
 Let $f_n=2^n$, $m=2^k$, $k\ge1$, $h_n=\mathbf1_{L\mid n}$, $L\ge1$, and $0<\varepsilon\le1/L$. Include $n=0$. For a reduced fraction $r=a/b$, $b>0$, write $\operatorname{den}(r)=b$ and let $H(r)=\log_2\max(|a|,b)$. Bounded real outputs satisfy $H(r)=\log_2 b+O(1)$.
 
@@ -679,7 +686,7 @@ The first coefficient vanishes modulo $m$, the second term supplies $2^n$, and t
 
 A related constraint applies to the stored transition. Its trace is $\alpha+\mathbf1_{L=1}$. Thus $b$ divides the least common multiple of the diagonal denominators in every rational basis. Storing each entry separately requires at least $\log_2 b_*$ bits for those denominators in total. This counts ordinary binary encodings of reduced fractions. It gives no lower bound for all symbolic encodings.
 
-\begin{lemma}[Bounded rational outputs]\label{ix:slowperiod}
+\begin{lemma}[Bounded Rational Outputs]\label{ix:slowperiod}
 If a bounded rational sequence $u_n$ has rational generating function over $\Q$ and $H(u_n)=o(n)$, it is eventually periodic.
 \end{lemma}
 \begin{proof}
@@ -702,7 +709,7 @@ Extend the eventual period $T$ of $u$ back to index zero to obtain $c$. Every $c
 
 Conversely take the periodic part $(1-1/Q)h_n$ and append the first $k$ values of $\alpha^n/Q$ from the preceding construction, using zero thereafter. A nilpotent shift of width $k$ supplies this correction. All tests pass and the outputs take finitely many values. The minimum under sublinear output height is exactly $L+k$.
 
-\subsection{Output costs on all tree shapes}
+\subsection{Output Costs on All Tree Shapes}
 
 For ordered full binary trees with one leaf symbol, count leaves starting at one. The comb transfer identifies the unary index with the leaf count minus one. A comb that repeatedly appends a leaf realizes the unary transition $x\mapsto B(x,v)$. In reverse, choose a linear section of the map $p\mapsto p(A)v$ on its image, extend that section to a linear map $g$ from the state space to rational polynomials, and define $B(x,y)=A g(x)(A)y$. For reachable powers the result is $B(A^i v,A^j v)=A^{i+j+1}v$. Thus every shape with the same leaf count gets the same score.
 
@@ -712,7 +719,7 @@ For $n$ leaves prescribe the residue $2^n\bmod 2^k$ and the pulse $\mathbf1_{L\m
 
 The \href{\repo/blob/main/rounds/07D/height_test.py}{height calculation} checks both constructions for $L\in\{1,2,3,5,8,16\}$, $k=1,\ldots,10$ and $0\le n\le128$. Its 7,740 paired comparisons count index triples. A larger state space here buys a uniform bound on the length of the transmitted rational. The amount of memory required for an actual parser also depends on how many states must be live at once.
 
-\subsection{A finite search under a sublinear output bound}
+\subsection{Finite Search under a Sublinear Output Bound}
 
 The pulse example raises a more general question. Must one look for a different tradeoff at every possible rate of sublinear growth? For rational unary devices with bounded real readings the answer can be given in terms of an eventual period. We state the following deduction separately because its use of a height theorem is additional to the ordinary divisor argument. The optimization and the consequences for tree shapes below are written proofs outside the formal verification record.
 
@@ -725,7 +732,7 @@ Let $\mathcal P$ be the family of all periodic rational sequences $c$ with value
 \end{equation}
 For periodic $c$ write $\delta(c)$ for the dimension of the $\Q$-span of its shifts, with $\delta(0)=0$. Equivalently $\delta(c)$ is the degree of its least monic annihilator. Indeed, the first dependence among successive shifts expresses the highest shift in terms of earlier ones. Shifting that relation recursively expresses every later shift in the same span. The least annihilator divides $X^V-1$ for any period $V$ by polynomial division.
 
-\begin{theorem}[A periodic tail and an initial correction]\label{ix:tailminimum}
+\begin{theorem}[Periodic Tails with an Initial Correction]\label{ix:tailminimum}
 Among rational unary devices satisfying the residue and tolerance tests of Theorem~\ref{ix:periodic} together with $H(u_n)=o(n)$, the minimum width is
 \begin{equation}\label{ix:periodictail}
  J+\min_{c\in\mathcal P}\delta(c).
@@ -753,7 +760,7 @@ The tests can be carried out separately. If they both succeed, let $c_0$ witness
 
 The length $M'$ in this search can be much greater than the resulting width. The finite bound concerns decidability. For a residue sequence with a large prime-power period it may be preferable to test the required cyclotomic factors directly. Section~\ref{ix:slowshape} uses this method.
 
-\subsection{A residue oscillation with a constant real target}
+\subsection{Residue Oscillation with a Constant Real Target}
 
 Take $r_n=3^n\bmod 8$, $h_n=1$ and $0<\varepsilon<1/2$. The periodic residue pattern is $1,3$, with $J=0$. A two-cycle with readings $1$ and $1+2/Q$ for large $Q\equiv1\bmod8$ passes both tests. A periodic rational sequence of width one must be constant or alternate with a sign, unless it vanishes identically. A constant fails the two residues, and an alternating sign cannot approximate the positive target. Thus two is the minimum. A single coordinate carrying a phase label and a lookup table could instead represent the two values through a nonlinear update. This possibility is excluded by the linear specification.
 
@@ -761,11 +768,11 @@ For $r_n=2^n\bmod 8$ and the same real target, the eventual residues are zero an
 
 A useful consequence of Theorem~\ref{ix:tailminimum} is that the optimum under sublinear height is achieved with bounded height. For unary systems of this kind the intermediate allowance of a slowly growing number of output bits gives no further reduction in state dimension. This is an assertion about reduced final scalars. It gives no bound of the same size for the largest intermediate integer in a chosen implementation. On trees the argument applies separately to each fixed repeated context. Uniformity over unrelated shapes needs further work.
 
-\section{A grammar with three ordered outputs}\label{sec:IX:8}\label{ix:three}
+\section{Grammar with Three Ordered Outputs}\label{sec:IX:8}\label{ix:three}
 
 A second experiment changes the object that has to be represented. A grammar generates three records together, and the observer may request any entry of the joint table. All possible triples at a fixed length are present in the specification, including the triples with zero coefficient. A state in a serial recognizer and an index shared by two tensor factors play different roles here. We will give separate costs for the two representations.
 
-\subsection{A synchronous marked history}
+\subsection{Synchronous Marked History}
 
 At a single step the grammar can prepend zero to every register, prepend one to every register, or prepend one with a mark to every register. A mark belongs to the common rule occurrence. It is counted once even though the three strings all receive the bit. The empty derivation supplies an empty string at each of the three ports.
 
@@ -774,9 +781,10 @@ Let $\Sigma=\{0,1\}$ and let $V$ be the free $\Q$-vector space with basis $e_u$ 
  G(z)=L_0^{\otimes 3}+L_1^{\otimes 3}+z L_1^{\otimes 3},\qquad
  F_n(z)=G(z)^n e_\lambda^{\otimes 3}.
 \end{equation}
-We extend scalars to $\Q[z]$ in \eqref{ix:operator}. The three summands have three rule identities. The last rule leaves a mark on a one-position. One may replace it by a transition through a separately named symbol if a grammar formalism identifies duplicate productions. The supplied depth $n$ counts completed prefix operations. Each rule consumes one triple and emits one triple. No other histories are summed.
+We extend scalars to $\Q[z]$ in \eqref{ix:operator}. The three summands have three rule identities. The last rule leaves a mark on a one-position. One may replace it by a transition through a separately named symbol if a grammar formalism identifies duplicate productions. The supplied depth $n$ counts completed prefix operations. Each rule consumes one triple and emits one triple. No other histories are summed. The parallel arcs in Figure~\ref{fig:IX:3} record distinct rule identities even for identical output bits.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[box] (v) at (0,0) {$\lambda$};
 \node[box] (a) at (3,0) {$1$};
@@ -788,10 +796,10 @@ We extend scalars to $\Q[z]$ in \eqref{ix:operator}. The three summands have thr
 \draw[flow] (a.east) -- node[above] {$0$} (b.west);
 \node[align=center] at (12,0) {$1+2z+z^2$\\four histories};
 \end{tikzpicture}
-\legend{Each box abbreviates an equal triple. The two arcs carrying the same bit differ by a mark. At the middle step the rule prepends a zero to all three words. Keeping both arcs preserves the polynomial of marks.}
-\end{plate}
+\caption{Marked transitions for equal triples. Each box abbreviates an equal triple. The two arcs carrying the same bit differ by a mark. At the middle step the rule prepends a zero to all three words. Keeping both arcs preserves the polynomial of marks.}\label{fig:IX:3}
+\end{figure}
 
-\begin{proposition}\label{ix:enumeration}
+\begin{proposition}[Generating Polynomial for Equal Triples]\label{ix:enumeration}
 For $u\in\Sigma^n$ write $s(u)$ for its number of ones. The equal-triple grammar has the expansion
 \begin{equation}\label{ix:poly}
  F_n(z)=\sum_{u\in\Sigma^n}(1+z)^{s(u)}e_u^{\otimes 3}.
@@ -802,12 +810,12 @@ At $z=1$, let $T=F_n(1)$ and $d_u=2^{s(u)}$. The support has size $N=2^n$, the t
 Read a word from right to left. Each zero forces a rule. At each one choose whether to mark its position. This gives a bijection of histories with pairs consisting of a word and a subset of its one-positions. The coefficient of $z^j$ counts the subsets of size $j$. At $z=1$ the sums of the coefficients and their squares follow from $(1+2)^n$ and $(1+4)^n$.
 \end{proof}
 
-\parthead{An explicit interpreter}
-For the word $101$ the polynomial is $1+2z+z^2$. Evaluation at zero selects the unmarked history. At one it counts all four. At minus one it computes the excess of even over odd numbers of marks, here zero. A two-state interpreter keeps a parity bit, toggling on a marked rule. Applied to a vector of even and odd counts, an unmarked step acts by the identity $I$ and a marked step by the exchange matrix $P$. Starting at $(1,0)^\top$, the word $101$ gives $(I+P)^2(1,0)^\top=(2,2)^\top$. Arbitrary real-valued readouts can be applied to this pair. For this fixed grammar the total $d$ actually determines the pair. It is $(0,0)$ off support, $(1,0)$ when $d=1$, and $(d/2,d/2)$ otherwise, by toggling the mark at a fixed one-position. The distinction becomes unidentifiable when the marking convention is unknown. Erase the marks on the second one-rule but keep its identity distinct. Every count at every word remains the same. The interpreter now returns $(4,0)$ for $101$, although previously it returned $(2,2)$.
+\parthead{Explicit Interpreter}
+For the word $101$ the polynomial is $1+2z+z^2$. Evaluation at zero selects the unmarked history. At one it counts all four. At minus one it computes the excess of even over odd numbers of marks, here zero. A two-state interpreter keeps a parity bit, toggling on a marked rule. Applied to a vector of even and odd counts, an unmarked step acts by the identity $I$ and a marked step by the exchange matrix $P$. Starting at $(1,0)^\top$, the word $101$ gives $(I+P)^2(1,0)^\top=(2,2)^\top$. Arbitrary real-valued readouts can be applied to this pair. For this fixed grammar the total $d$ actually determines the pair. It is $(0,0)$ off support, $(1,0)$ when $d=1$, and $(d/2,d/2)$ otherwise, by toggling the mark at a fixed one-position. The distinction becomes unidentifiable when the marking convention is unknown. Erase the marks on the second one-rule and retain its distinct identity. Every count at every word remains the same. The interpreter now returns $(4,0)$ for $101$, although previously it returned $(2,2)$.
 
-Even the meaning of zero depends on the observation. For $101$, parity of the \emph{total} is zero, the signed excess is zero, and the language membership bit is one. For the all-zero word the total is odd. At precision $k$ a nonzero count $2^{s(u)}$ becomes zero modulo $2^k$ exactly when $s(u)\ge k$. These are precise interpretations in the sense of functions of histories. They do not model how human readers attach meanings to utterances.
+Even the meaning of zero depends on the observation. For $101$, parity of the \emph{total} is zero, the signed excess is zero, and the language membership bit is one. For the all-zero word the total is odd. At precision $k$ a nonzero count $2^{s(u)}$ becomes zero modulo $2^k$ exactly when $s(u)\ge k$. These are precise interpretations in the sense of functions of histories. A model of how human readers interpret utterances would require linguistic evidence.
 
-\subsection{An observer selecting a marked sector}
+\subsection{Selection of a Marked Sector}
 
 The total in \eqref{ix:poly} adds all mark counts. A different observer may select exactly $j$ marked positions. For any nonnegative integer $j$ the coefficient table then has diagonal entries
 \begin{equation}
@@ -819,13 +827,13 @@ There is a direct identity for the number of successful marked histories at a gi
 \begin{equation}
  \sum_{u\in\Sigma^n} d_{u,j}=\binom{n}{j}2^{n-j}\qquad(0\le j\le n).
 \end{equation}
-Suppose the serial recognizer has to count in one such sector. The survivor set modulo $2^k$ is now determined by the valuation of a binomial coefficient. At $j=1$ the surviving words are those with $s(u)$ not divisible by $2^k$. At $j=0$ every word survives. Thus the unmarked sector is already a much larger support test at parity than the entire history count.
+Suppose the serial recognizer has to count in one such sector. The survivor set modulo $2^k$ is now determined by the valuation of a binomial coefficient. At $j=1$ the surviving words have $s(u)\bmod 2^k\ne0$. At $j=0$ every word survives. Thus the unmarked sector is already a much larger support test at parity than the entire history count.
 
-The order of feature extraction and reduction matters. If a device first retains the complete polynomial modulo two, each of its coefficients is still available. If it first substitutes $z=1$ and then retains the scalar modulo two, the information about those coefficients has been summed away. For $s(u)=2$, reduction of the full polynomial gives $1+z^2$ whereas reduction of the total gives zero. This is a direct failure of the sufficiency test on the family of marked sectors. For example, the zero polynomial of a rejected string has the same total residue but different constant coefficient.
+The order of feature extraction and reduction matters. If a device first retains the complete polynomial modulo two, each of its coefficients is still available. If it first substitutes $z=1$ and then retains the scalar modulo two, the information about those coefficients has been summed away. For $s(u)=2$, reduction of the full polynomial gives $1+z^2$ whereas reduction of the total gives zero. This is a direct failure of the sufficiency test on the family of marked sectors. For example, the zero polynomial of a rejected string has the same total residue and a different constant coefficient.
 
 An alternative to storing coefficients is to sample the polynomial at many values of $z$. Over a field with at least $n+1$ elements, $n+1$ distinct samples identify a polynomial of degree at most $n$. The Vandermonde determinant is a product of nonzero pairwise differences and is invertible. Over $\Z/2^k\Z$ an invertible evaluation matrix of this form with three distinct samples is impossible. Two samples have the same parity, so their difference fails to be a unit. More strongly, the nonzero polynomial $2^{k-1}z(z-1)$ vanishes at every integer argument modulo $2^k$. This is an obstruction for arbitrary coefficient vectors. A promised family of much smaller size can still be identified by some of its special evaluations.
 
-\subsection{Structured knowledge and what has been compressed}
+\subsection{Recoverable Structure after Compression}
 
 For the specific grammar a large part of the polynomial can be reconstructed if one is given the original word and the rule table. One counts the ones and raises $1+z$ to that power. Storing the word itself or keeping the grammar available at query time is an additional source of information. A lower bound for a decoder that sees only the scalar total cannot be used to rule out that reconstruction.
 
@@ -835,13 +843,13 @@ A query for \emph{where} a mark could have been placed needs position informatio
 \end{equation}
 At the all-zero input the derivative with respect to $x_i$ is the bit $u_i$. Thus the complete vector of such derivatives distinguishes $2^n$ words even over the two-element field. A cache that answers all indexed derivatives exactly with no access to the original word requires at least $n$ bits, and the word supplies a matching encoding. For fixed $n$ the common-variable polynomial takes only $n+1$ possible values over the integers. The exact total $2^{s(u)}$ on an accepted word recovers this polynomial by reading its exponent. The earlier loss of a coefficient after evaluating at one and reducing modulo two concerns a reduced total. Even the full common-variable polynomial cannot identify the order of the ones. A representation can be sufficient for a count of marks and insufficient for their locations even when all counts are known exactly.
 
-\subsection{Computational presentations of the same grammar}
+\subsection{Computational Presentations of the Same Grammar}
 Synchronous tuple production belongs to the setting of multiple context-free grammars~\cite{SekiMCFG}. Here a single nonterminal of fan-out three takes the empty triple or prefixes the same terminal to its three components. The start rule concatenates the components with two separators. Retaining alternative identities fits the semiring approach to parsing~\cite{AX03}. A local factor for the chosen rule and its three prefix relations also gives a finite factor graph expansion~\cite{AX04}. Counting modulo two has an independent language-theoretic interpretation~\cite{BakinovaGF}. These formalisms distinguish the input convention from the choice of coefficient operations.
 
-\parthead{A single query}
+\parthead{Single Query}
 With random access, compare the three blocks position by position. A mismatch returns zero. Otherwise accumulate $s(u)$ in a binary counter. The query uses $O(n)$ bit comparisons and $O(\log(n+1))$ working bits for indices and the counter. The exponent specifies the exact answer. Printing it in binary takes at most $n+1$ digits. A synchronous reader of aligned triples can do this in one pass. Aggregation over all words is also direct, since replacing the three rule choices by their scalar weights gives the total $(2+z)^n$.
 
-\begin{proposition}\label{ix:automaton}
+\begin{proposition}[Serial Representation on a Promised Length]\label{ix:automaton}
 Fix $n\ge1$. For serialized strings $u\#v\#w$ with $n$ bits per block, any rational weighted automaton returning the exact multiplicity has dimension at least $2^n$. Every deterministic automaton for the corresponding support has at least $2^n$ states, even if inputs of other lengths are unconstrained.
 \end{proposition}
 \begin{proof}
@@ -849,7 +857,7 @@ Let a dimension-$D$ representation assign $\alpha^\top M_{a_1}\cdots M_{a_\ell}\
 \end{proof}
 The cut argument uses the linear representation of weighted automata~\cite{KieferNotes,LiAutomata}. Reducing the count table modulo two leaves this cut matrix of rank one. The support matrix over the same field still has full rank. Proposition~\ref{ix:automaton} concerns states or linear dimension. Naming a deterministic state takes $\lceil\bits D\rceil$ bits, so the separated prefixes require at least $n$ bits there. A rational forward vector has $D$ coefficients whose encoding cost also depends on their magnitudes and denominators.
 
-\subsection{Exact width for a fixed-length serialized language}
+\subsection{Exact Width for a Fixed-Length Serialized Language}
 
 Imposing rejection of every string outside the fixed-length language gives a sharper result. It distinguishes the cost of comparing two given records from the cost of keeping track of the position in a stream. Let $\Gamma=\{0,1,\#\}$ and fix $n\ge1$. For an arbitrary integer weight $d_u$ on each $u\in\{0,1\}^n$, define $g$ on $\Gamma^*$ by
 \begin{equation}
@@ -859,7 +867,7 @@ A linear automaton has one transition for each symbol, an initial vector and a f
 
 Let $A$ be the set of words with $d_u\not\equiv0\bmod p^k$. Write $P_i(A)$ and $S_i(A)$ for its sets of prefixes and suffixes of length $i$, including the empty word at length zero if $A$ is nonempty. The following formula applies also to zero width when $A$ is empty.
 
-\begin{theorem}[Serial width with rejection]\label{ix:fullserial}
+\begin{theorem}[Serial Width with Rejection]\label{ix:fullserial}
 For a rational automaton agreeing with $g$ modulo $p^k$ on every string, the minimum dimension is
 \begin{equation}\label{ix:serialcost}
  \sum_{i=0}^n |P_i(A)| +(n+1)|A|+\sum_{i=0}^n |S_i(A)|.
@@ -880,11 +888,11 @@ For the total over all marks $d_u=2^{s(u)}$ at $p=2$, the prefix and suffix coun
 \end{equation}
 At parity $D_{n,1}=3n+3$ because only $0^n$ survives. At $k\ge n+1$ all words survive and $D_{n,k}=(n+5)2^n-2$. The higher value also holds for exact support as a rational zero-one output. A deterministic finite automaton with a required transition on every input may need a separate rejecting state. The linear machine uses the zero vector for that purpose.
 
-The count just obtained changes even among coefficient queries on the same grammar. At $n=2$, parity of the full multiplicity leaves one word, $00$, giving nine coordinates. Parity of the coefficient of $z$ leaves $01$ and $10$. Both nonempty prefix and suffix lists have sizes two at lengths one and two. The cost is $2(1+2+2)+3\cdot2=16$. The coefficient of $z^0$ leaves all four words and costs $26$. For a reader receiving the aligned triples simultaneously these prices do not apply. Such a reader can verify equality at each position with no memory of an earlier block.
+The count just obtained changes even among coefficient queries on the same grammar. At $n=2$, parity of the full multiplicity leaves one word, $00$, giving nine coordinates. Parity of the coefficient of $z$ leaves $01$ and $10$. Both nonempty prefix and suffix lists have sizes two at lengths one and two. The cost is $2(1+2+2)+3\cdot2=16$. The coefficient of $z^0$ leaves all four words and costs $26$. A reader receiving aligned triples simultaneously faces a different cost problem. Such a reader can verify equality at each position with no memory of an earlier block.
 
 There is a corresponding all-length distinction. If the same serial device must compute the exact count at every length, the prefix bound of Proposition~\ref{ix:automaton} rules out any fixed finite dimension. For congruence at fixed $k$ and a grammar allowing all lengths, the same cut gives $B(n,k)$ independent outputs. This already diverges with $n$ when $k\ge2$. At $k=1$, the surviving words are strings of zeros. A serial automaton must still check that the three lengths agree. Cutting after $0^i\#$ against a suffix $0^j\#0^j$ for $i,j=1,\ldots,M$ produces an identity matrix of arbitrary size even at parity. Thus allowing the input length itself to vary restores an obstruction that is invisible in the cut at a single fixed length.
 
-\subsection{A joint approximation problem}
+\subsection{Joint Approximation Problem}
 The tensor resource questions studied by OpenAI~\cite{OAIeuclidean,OAIarithmetic} motivate a model with explicit geometry, map class and error convention. Fix integers $n,k\ge1$. Place the three word registers at the vertices of a unit equilateral triangle. An alternative $j$ supplies three pairwise indices of positive integer sizes $a_j,b_j,c_j$. Suppressing the subscript on sizes, its output has the form
 \begin{equation}\label{ix:network}
  Z_j(u,v,w)=\sum_{i=1}^{a}\sum_{t=1}^{b}\sum_{\ell=1}^{c}
@@ -895,9 +903,9 @@ The factors are arbitrary rational tables. Sum $m\ge1$ alternatives. We charge t
  Z=\sum_{j=1}^m Z_j,\qquad
  C=\max_{j}\bits(a_j b_j c_j)+\tfrac32\bits m.
 \end{equation}
-These real logarithms are idealized index costs. The contraction sums over the choices. The charge does not prescribe a bit-level transmission protocol. There are no auxiliary sites. Local storage, the sizes of rational coefficients, preparation time and decoding time are free. These choices are part of the problem.
+These real logarithms are idealized index costs. The contraction sums over the choices. A bit-level transmission protocol requires further specification. There are no auxiliary sites. Local storage, the sizes of rational coefficients, preparation time and decoding time are free. These choices are part of the problem.
 
-\begin{definition}
+\begin{definition}[Joint Real and Arithmetic Feasibility]
 Write $\Ro$ for the rational numbers with odd reduced denominator. A feasible table at tolerance $\varepsilon\ge0$ and precision $k$ satisfies
 \begin{equation}\label{ix:joint}
  \norm{T-Z}_F^2\le\varepsilon^2 5^n,\qquad
@@ -915,8 +923,8 @@ A slice is a one-register vector times a matrix on the remaining two registers. 
 \end{equation}
 Write $r=\lfloor 2^{2C/3}\rfloor$. Either of the next two arguments allows the orientations to vary.
 
-\subsection{Two lower bounds on the number of slices}
-\begin{lemma}[Arithmetic visibility]\label{ix:ar}
+\subsection{Two Lower Bounds on the Number of Slices}
+\begin{lemma}[Arithmetic Visibility]\label{ix:ar}
 Under the congruence in \eqref{ix:joint}, every decomposition of $Z$ into rational slices has at least
 \begin{equation}\label{ix:B}
  B=B(n,k)=\sum_{0\le t\le n,\ t<k}\binom nt
@@ -932,7 +940,7 @@ Contract the first register against $h$. The surviving matrix has rank at most $
 \end{proof}
 The elimination step is the reason the bound applies to unrestricted rational factors. A direct reduction of the original diagonal modulo two would detect just one word. The argument refines the diagonal slice obstruction familiar over fields~\cite{Tao} by keeping the valuations until after contraction.
 
-\begin{lemma}[Weighted real error]\label{ix:real}
+\begin{lemma}[Weighted Real Error]\label{ix:real}
 Let $T=\sum_u d_u e_u^{\otimes3}$ for arbitrary real weights. Denote by $E_j$ the sum of the smallest $\max(N-j,0)$ numbers in the list $(d_u^2)_u$. For any real sum $Z$ of at most $r$ slices,
 \begin{equation}\label{ix:realineq}
  \norm{T-Z}_F^2\ge E_r .
@@ -959,10 +967,10 @@ Thus the diagonal of the positive contraction $A^\top M A$ has entries $p_u\in[0
 For the last inequality move mass to the cheapest coordinates, each of capacity one. Keeping the $r$ largest absolute weights, or all weights if $r\ge N$, attains the stated error.
 \end{proof}
 
-\subsection{The exact finite charge}
+\subsection{Exact Finite Charge}
 Return to $d_u=2^{s(u)}$. The smallest weight is one, occurring at the single word $o=0^n$. This uniqueness resolves an endpoint that the two inequalities alone leave open.
 
-\begin{theorem}\label{ix:finite}
+\begin{theorem}[Minimum Network Charge at Fixed Length]\label{ix:finite}
 With variable $m$, the minimum charge in \eqref{ix:cost} under \eqref{ix:joint} equals $\tfrac32\bits R$, where
 \begin{equation}\label{ix:R}
  R=\begin{cases}
@@ -988,14 +996,14 @@ Pair corresponding scalar coefficients $a,b$ in the two lists and replace each p
 The numerator in the fraction is the least nonnegative residue. Each new coefficient is congruent to $b$ and tends to $a$ as $q$ increases in this progression. Sums and products preserve these congruences. The real error tends to $\sqrt{E_R}$, strictly below the allowed norm. A finite $q$ suffices and \eqref{ix:cost} gives the claimed charge.
 \end{proof}
 
-\parthead{A denominator estimate}
+\parthead{Denominator Estimate}
 For $q\ge2^k$ all new factors have absolute value at most $2^n+1$. Telescope the difference of each triple product, replacing one factor at a time. The Frobenius distance to the real truncation is at most
 \begin{equation}\label{ix:q}
  3R N^{3/2}(2^n+1)^2\,2^k/q .
 \end{equation}
 Requiring \eqref{ix:q} to be smaller than $\varepsilon 5^{n/2}-\sqrt{E_R}$ gives a constructive choice when $R<N$. In the opposite direction the common denominator of the output divides $q^3$, so the squared error at $R<N$ exceeds or equals $E_R+2/q^3$ by \eqref{ix:gap}. The sufficient choice can be expensive in bits. Introducing a coefficient cost would change the optimization.
 
-\begin{example}[The threshold at one bit]\label{ix:one}
+\begin{example}[Threshold at One Bit]\label{ix:one}
 For $n=k=1$ the two diagonal weights are $1,2$. A real product supported on the second entry has squared error one. At this exact budget the joint problem has $R=2$, with cost $3/2$ bits. One alternative alone cannot attain that charge, since its integer wire product would have to be $2^{3/2}$. For every budget strictly above one, $R=1$ suffices. For example take the product
 \begin{equation}\label{ix:product}
  (q^{-1}e_0+2e_1)\otimes(q^{-1}e_0+(1+q^{-1})e_1)^{\otimes2}
@@ -1003,7 +1011,7 @@ For $n=k=1$ the two diagonal weights are $1,2$. A real product supported on the 
 with $q$ odd and large. It reduces to $e_0^{\otimes3}$ modulo two and tends to $2e_1^{\otimes3}$ over the reals.
 \end{example}
 
-\begin{example}[Sixteen words]
+\begin{example}[Sixteen Words]
 At depth four the five distinct squared weights are $256$, $64$, $16$, $4$ and $1$. Their multiplicities are $1,4,6,4,1$. The corresponding tails at $j=0,1,5,11,15,16$ are $625,369,113,17,1,0$ respectively. At a squared budget of $113$ the real minimum with a weak inequality is five. The joint requirement gives
 \begin{equation}\label{ix:n4}
 \begin{array}{c|rrrrr}
@@ -1015,10 +1023,10 @@ At depth four the five distinct squared weights are $256$, $64$, $16$, $4$ and $
 The sixth real term makes room for lifting the arithmetic record. At three bits the arithmetic constraint alone requires at least eleven slices. A single network alternative can contribute several slices.
 \end{example}
 
-\subsection{Asymptotic cost and a single network}
+\subsection{Asymptotic Cost and a Single Network}
 Let $h(p)=-p\bits p-(1-p)\bits(1-p)$ with $0\bits0=0$. For a given sequence $k_n\ge1$ call a sequence admissible if the congruence holds for every $n$ and $\norm{T-Z}_F/5^{n/2}$ tends to zero. We optimize over all such sequences, allowing the speed of convergence to vary.
 
-\begin{theorem}\label{ix:rate}
+\begin{theorem}[Rate under a Linear Precision Schedule]\label{ix:rate}
 If $k_n/n\to\alpha\ge0$, the infimum of $\limsup C_n/n$ over admissible sequences is
 \begin{equation}\label{ix:formula}
  \rho(\alpha)=\tfrac32\max\{h(4/5),h(\min(\alpha,1/2))\}.
@@ -1026,7 +1034,9 @@ If $k_n/n\to\alpha\ge0$, the infimum of $\limsup C_n/n$ over admissible sequence
 The rate is attained even under the additional constraint $m=1$ at every depth.
 \end{theorem}
 
-\begin{plate}
+The two transition points in Figure~\ref{fig:IX:4} mark changes in the active exponential constraint.
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=12.4cm,y=3.9cm]
 \draw[->] (0,.96) -- (0,1.65) node[above] {bits per position};
 \draw[->] (0,.96) -- (.86,.96) node[right] {$\alpha$};
@@ -1042,8 +1052,8 @@ The rate is attained even under the additional constraint $m=1$ at every depth.
 \node at (.39,1.16) {visibility};
 \node at (.66,1.34) {full rate};
 \end{tikzpicture}
-\legend{Optimal rate with freely vanishing error. At $1/5$ the exponential number of visible words catches up with the real requirement. At $1/2$ the number reaches the full exponential rate. Many individual counts still vanish modulo $2^k$ there.}
-\end{plate}
+\caption{Optimal rate with freely vanishing error. At $1/5$ the exponential number of visible words catches up with the real requirement. At $1/2$ the number reaches the full exponential rate. Many individual counts still vanish modulo $2^k$ there.}\label{fig:IX:4}
+\end{figure}
 
 \begin{proof}
 In \eqref{ix:B} a largest summand occurs at $t=\min(k_n-1,\lfloor n/2\rfloor)$. Bounding the sum between this term and $n+1$ times this term and using Stirling's formula gives
@@ -1075,12 +1085,12 @@ Minimality in \eqref{ix:size} gives $d=\sqrt{(\bits M)/2}+O(1)$. Thus $\bits L=d
 
 The two breakpoints follow from the symmetry and monotonicity of binary entropy on the lower half of its domain. The real energy is concentrated around $4n/5$ ones, even though the rate starts increasing at $k_n/n=1/5$. The earlier transition reflects the number of low-weight words needed for congruence. At a fixed depth their set can be almost disjoint from the words carrying most of the squared mass. A prescribed exponentially small tolerance could require retaining other layers as well.
 
-\subsection{An exact small instance}
+\subsection{Exact Small Instance}
 The same grammar exhibits three scales. A single aligned triple admits an elementary comparison. A serial exact representation pays in linear dimension across a cut. The charged triangle pays for the joint distribution of coefficients across three registers. None of the last two bounds implies a lower bound of the same magnitude for the running time of a parser on one input.
 
 Enumerate all $3^4$ rule histories at depth four, retaining their bit strings and marks. Accumulate the natural-number counts before taking residues. Compare the resulting $16^3$ table with the diagonal formula and \eqref{ix:n4}. For the first two precisions, apply \eqref{ix:lift} to five- and six-product constructions with $q\equiv1\bmod 2^k$. Order words with equal real weight by increasing binary value, and the visible words in increasing binary order. Record the error, the number of residue disagreements, and the bit size of the largest coefficient. With five products the squared error approaches the budget from above and remains at least $2/q^3$ above it. With six products and $q=65$ the squared errors are approximately $97.6328$ and $101.9790$ for $k=1,2$ respectively. Every residue is correct. Checking the residual with exact integer numerators distinguishes a limiting value from attainment.
 
-\subsection{Reading the grammar through a sampled history}
+\subsection{Interpretation of a Sampled Grammar History}
 
 The squared norm in \eqref{ix:joint} gives weight $4^{s(u)}$ to a word when evaluating the loss of an omitted term. A parser sampling uniformly from successful histories instead gives probability $2^{s(u)}/3^n$. Thus a different observer changes which region of the table has to be retained. We can compare the two choices exactly for a restricted family of implementations.
 
@@ -1091,7 +1101,7 @@ Let $A$ be a nonempty set of retained words. Keep their original diagonal counts
 \end{equation}
 The total variation distance is $\TV(P,P_A)=\tfrac12\sum_u|P(u)-P_A(u)|$. Let $V_k=\{u:s(u)<k\}$ be the visible set for binary precision $k$.
 
-\begin{proposition}[A normalized table obtained by deletion]\label{ix:tv}
+\begin{proposition}[Normalization after Deletion]\label{ix:tv}
 The conditions $P_A(u)-P(u)\in2^k\Ro$ for every $u$ hold precisely when $V_k\subseteq A$. In this case the retained raw counts also agree with every required residue. For every nonempty $A$,
 \begin{equation}
  \TV(P,P_A)=P(A^{\rm c}).
@@ -1104,7 +1114,7 @@ If a visible word is erased, its original probability has valuation below $k$, c
 
 For $n=4$, $k=2$, the visible set contains $0000$ and the four words with one one. Its total weight is nine. The unique word with four ones has weight sixteen. Filling a sixth slot with that word gives retained mass $25/81$. The total variation distance is $56/81$. The six-product mixed approximation in the preceding section meets a squared Frobenius budget of $113$ without imposing such a deletion constraint. A count of six retained words and a count of six unrestricted products describe different feasible sets. Even in a model that restricts both objectives to deletions their tolerances have different meanings.
 
-\begin{corollary}[An entropy rate for retained histories]\label{ix:tvrate}
+\begin{corollary}[Entropy Rate for Retained Histories]\label{ix:tvrate}
 Let $k_n/n\to\alpha\ge0$. Among nonempty sets $A_n$ passing the arithmetic test of Proposition~\ref{ix:tv} with total variation tending to zero at a freely chosen speed, the minimum of $\limsup n^{-1}\bits|A_n|$ is
 \begin{equation}
  \max\{h(2/3),h(\min(\alpha,1/2))\}.
@@ -1118,7 +1128,7 @@ This rate starts increasing at $\alpha=1/3$. The cost in \eqref{ix:formula} star
 
 For example, the uniform distribution on the $2^n$ accepted words charges loss $1-|A|/2^n$ for erasing $A^{\rm c}$. A vanishing error then forces $\bits|A|/n\to1$ even without residues. A user who always queries the all-zero word could be served by a singleton in the absence of other tests. It is therefore insufficient to say that a method preserves almost all of a language without specifying the distribution or measure used in that statement.
 
-\subsection{Signs, coefficient cost and a nonnegative factorization}
+\subsection{Coefficient Costs under a Nonnegative Factorization}
 
 The construction of \eqref{ix:lift} admits a useful additional constraint. The two lists before lifting have nonnegative integer coefficients because each is a sum of diagonal products with nonnegative weights, together with zero padding. A least nonnegative remainder divided by $q>0$ preserves nonnegativity when added to the real-list coefficient. Thus the finite optimum of Theorem~\ref{ix:finite} remains valid when every local factor must be a nonnegative rational. A constraint requiring each local table to sum to one is stronger. The construction has no such guarantee.
 
@@ -1126,17 +1136,17 @@ For the two prescribed lists the lifting achieves the required arithmetic readin
 \begin{equation}
  3RN\,\left\lceil\bits(q2^n+2^k)\right\rceil
 \end{equation}
-bits. One can reduce this length by coding the sparse patterns of the two original lists. Each real or arithmetic product has at most three nonzero coordinates when the vectors are listed separately. A pair of nonzero product terms can be named by two word indices, their weights being determined by the words. A padded arithmetic zero can be represented by a flag. Given the lifting convention and $q$, at most $R(2n+1)$ bits suffice to name the two lists in a fixed ordering, using a dummy index for each zero. If the tie-breaking convention and selection thresholds are public, even those lists could be regenerated rather than transmitted.
+bits. One can reduce this length by coding the sparse patterns of the two original lists. Each real or arithmetic product has at most three nonzero coordinates when the vectors are listed separately. A pair of nonzero product terms can be named by two word indices, their weights being determined by the words. A padded arithmetic zero can be represented by a flag. Given the lifting convention and $q$, at most $R(2n+1)$ bits suffice to name the two lists in a fixed ordering, using a dummy index for each zero. With public tie-breaking rules and selection thresholds, a receiver could regenerate even those lists locally.
 
-These different encodings compute the same table. The reach of the lower bound in \eqref{ix:charge} is therefore specific. It constrains local product representations using the given index geometry. It does not estimate the shortest description of an algorithm for a known regular language. In computational work the relevant comparison might instead be an update that must work with a bounded number of stored bits for each incoming fragment, or a decoder with a strict time limit. The next experiments fix the input and observation order before measuring such losses.
+These different encodings compute the same table. The reach of the lower bound in \eqref{ix:charge} is therefore specific. It constrains local product representations using the given index geometry. The shortest algorithmic description of a known regular language is a separate complexity measure. In computational work the relevant comparison might instead be an update that must work with a bounded number of stored bits for each incoming fragment, or a decoder with a strict time limit. The next experiments fix the input and observation order before measuring such losses.
 
-\section{Computational language experiments}\label{sec:IX:9}\label{ix:comp}
+\section{Computational Language Experiments}\label{sec:IX:9}\label{ix:comp}
 
-We turn from the representation of a table at one length to the information retained by a parser used repeatedly. There are two experiments. In the first, a supplied tree can be of arbitrary finite depth but the interpreter is known in advance. Changing the interpreter changes the least admissible width. In the second, the encoder knows the grammar and the input cues but learns only later which attachment will be queried. The relevant resource becomes a number of bits per input.
+We turn from the representation of a table at one length to the information retained by a parser used repeatedly. There are two experiments. In the first, the interpreter is known in advance and the supplied tree can have arbitrary finite depth. Changing the interpreter changes the least admissible width. In the second, the encoder receives the grammar and input cues before learning which attachment will be queried. The relevant resource becomes a number of bits per input.
 
-The computations use constructed inputs with exact targets. There is no training on labeled human judgments. In particular, a difference in accuracy here can be interpreted as the effect of an information restriction under a fully specified evaluation. It does not estimate a difference between two populations of language users.
+The computations use constructed inputs with exact targets. There is no training on labeled human judgments. In particular, a difference in accuracy here can be interpreted as the effect of an information restriction under a fully specified evaluation. A comparison between populations of language users would require observations from each population.
 
-\subsection{Leaf count and embedding depth}
+\subsection{Leaf Count and Embedding Depth}
 
 An input is a particular full ordered binary tree with a single leaf symbol $a$. A fork combines its children in order. Each leaf admits three independent histories with identical visible yield. Forks have a single rule. A tree with $n$ leaves therefore has $f=3^n$ histories. A count sums the hidden choices on the given tree. Distinct bracketings stay distinct inputs.
 
@@ -1148,9 +1158,9 @@ A width-$r$ device uses a rational leaf vector $v$, a fixed ordered bilinear ope
 \end{equation}
 Here $k\ge1$ and the localization consists of rationals with odd reduced denominator. The residue observer has access to the exact output. Choosing three histories avoids the eventual zero residue of $2^n$ at fixed binary precision.
 
-\subsection{Exact widths for the two interpreters}
+\subsection{Exact Widths for the Two Interpreters}
 
-\begin{proposition}[Two binary tree questions]\label{ix:widths} On all finite trees, the least widths for these particular simultaneous tests are
+\begin{proposition}[Two Binary Tree Observables]\label{ix:widths} On all finite trees, the least widths for these particular simultaneous tests are
 \begin{equation}
 \begin{array}{c|rrrr}
 \text{Interpreter} & k=1& k=2 & k=3& k\ge4\\ \hline
@@ -1170,21 +1180,23 @@ Since $Q\equiv1\pmod{2^k}$, the required residue follows. Since $0<w<1$, the abs
 
 \textbf{Lower bounds.} Write $A_y x=B(x,y)$ for a reachable right sibling $y$ and $A=A_v$. Let $E$ have columns $v,Av$ and let $F$ have rows $\ell,\ell A$. The matrix $FE$ is entrywise within $1/16$ of the identity for $S$, or the exchange matrix for $C$. Both neighborhoods consist of invertible matrices by strict row dominance after permuting columns. Hence width at least two is necessary.
 
-Suppose the width is two, so both $E$ and $F$ are invertible. For $S$ choose any two reachable right siblings $y,z$ and put $P=A_yA_z$. Every application of $P$ adds two left edges. For $C$ take $P=A^2$, adding two leaves. In each case every $FP^jE$ stays within the same entrywise neighborhood for $j\ge0$. It follows that $P^j$ is bounded. The averages $W_N=N^{-1}\sum_{j=0}^{N-1}P^j$ have a convergent subsequence over the reals. Its limit $W$ is invertible because $FWE$ lies in the corresponding closed neighborhood, still strictly dominant after the same permutation. But $(P-I)W_N=(P^N-I)/N\to0$. Thus $P=I$.
+Suppose the width is two, so both $E$ and $F$ are invertible. For $S$ choose any two reachable right siblings $y,z$ and put $P=A_yA_z$. Every application of $P$ adds two left edges. For $C$ take $P=A^2$, adding two leaves. In each case every $FP^jE$ stays within the same entrywise neighborhood for $j\ge0$. It follows that $P^j$ is bounded. The averages $W_N=N^{-1}\sum_{j=0}^{N-1}P^j$ have a convergent subsequence over the reals. Its limit $W$ is invertible because $FWE$ lies in the corresponding closed neighborhood, still strictly dominant after the same permutation. The identity $(P-I)W_N=(P^N-I)/N\to0$ follows by telescoping. Thus $P=I$.
 
 For $C$, the leaf and its extension by two right leaves must give the same output. Their multiplicities 3 and 27 differ modulo 16. For $S$, taking $z=v$ gives $A_y A=I$ for every reachable $y$, hence $A_y=A$ because $A^2=I$. The right sibling can then be replaced by any other without changing the state. The trees $(aa)$ and $(a(aa))$ have multiplicities 9 and 27, different modulo four. These contradictions prove the table.
 
 \end{proof}
 
-\textbf{Why varying the right sibling matters.} On a comb formed by repeatedly appending a single leaf, the first leaf is at depth $n-1$. In that restricted family the two interpreters are complements. A device could therefore use the leaf-count parity automaton with a different readout. Using $x_0/65+67x_1/65$ gives values near zero on even lengths and near one on odd lengths. The residues modulo eight are one and three, respectively, since $65$ is one modulo eight. The relevant issue is whether one can change the sibling without changing the structural target. In the unrestricted grammar that operation forces $A_y$ to be independent of $y$ at width two, so it prevents the residue from tracking a change in sibling size.
+\textbf{Role of the Right Sibling.} On a comb formed by repeatedly appending a single leaf, the first leaf is at depth $n-1$. In that restricted family the two interpreters are complements. A device could therefore use the leaf-count parity automaton with a different readout. Using $x_0/65+67x_1/65$ gives values near zero on even lengths and near one on odd lengths. The residues modulo eight are one and three, respectively, since $65$ is one modulo eight. The relevant issue is whether one can change the sibling without changing the structural target. In the unrestricted grammar that operation forces $A_y$ to be independent of $y$ at width two, so it prevents the residue from tracking a change in sibling size.
 
-\subsection{A matched test of the interpreters}
+\subsection{Matched Test of the Interpreters}
 
 Enumerate every ordered context with $q=2,\ldots,10$ leaves before insertion. Replace its leftmost leaf by each three-leaf bracketing. The resulting pair has the same yield, number of histories, total height, unordered shape and unchanged rightmost path. Its leftmost depths are $d+2,d+1$ where $d$ is the insertion depth. Collapsing the fixed three-leaf subtree recovers the context uniquely. No tree appears twice. The number of contexts at each $q$ is the Catalan number $\binom{2q-2}{q-1}/q$. An independent depth check counts the ordered forest of the $d$ right siblings with $m=q-1$ leaves. Its size is $d\binom{2m-d}{m}/(2m-d)$, obtained by extracting $[x^m]T(x)^d$ from $T=x+T^2$.
 
-The devices have fixed tables and use no fitting or labels from the reference or challenge sets. For $k=4$ the \href{\repo/blob/main/rounds/07D/tree_experiment.py}{tree experiment} compares a postorder evaluator with a direct scan of the parentheses and a separate enumeration of three choices per leaf. The reference region has $n\le8$ and $d\le2$. The challenges increase size, embedding depth, or both. Depth refers to the insertion site. Total heights overlap across splits.
+The devices have fixed tables and use no fitting or labels from the reference or challenge sets. For $k=4$ the \href{\repo/blob/main/rounds/07D/tree_experiment.py}{tree experiment} compares a postorder evaluator with a direct scan of the parentheses and a separate enumeration of three choices per leaf. The reference region has $n\le8$ and $d\le2$. The challenges increase size, embedding depth, or both. Depth refers to the insertion site. Total heights overlap across splits. Table~\ref{tab:IX:3} groups the outcomes by the construction of the test pairs.
 
-\begin{center}
+\begin{table}[t]
+\centering
+\caption{Test outcomes for paired trees by size and insertion depth.}\label{tab:IX:3}
 \small
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
@@ -1197,18 +1209,18 @@ Both & 2,787 & 5,574 & 5,574 & 2,787 & 1,904 & 2,787 & 2,002 & 2,787 \\
 Total & 6,917 & 13,834 & 13,834 & 6,917 & 6,024 & 6,917 & 4,905 & 6,917 \\
 \bottomrule
 \end{tabular}
-\end{center}
-Entries in the six right columns count trees passing both tests against $S$. The count device passes all 13,834 on its own target. Against $S$ any score constant on a pair passes at most one, since the two tolerance intervals are disjoint. Count and opposite-path devices attain this ceiling. A local rule sees the bracketing but ignores the enclosing path, passing both members exactly when $d$ is even. These three controls use the same residue correction. Rounding $u$ to the nearest integer recovers every real label but passes the residue test only for a positive label at $4\mid n$. The damped coordinate $w$ alone preserves all residues and passes only the zero targets in this sample.
+\end{table}
+Entries in the six right columns count trees passing both tests against $S$. The count device passes all 13,834 on its own target. Against $S$ any score constant on a pair passes at most one, since the two tolerance intervals are disjoint. Count and opposite-path devices attain this ceiling. A local rule using the bracketing alone passes both members exactly when $d$ is even. These three controls use the same residue correction. Rounding $u$ to the nearest integer recovers every real label. The rounded value passes the residue test only for a positive label at $4\mid n$. The damped coordinate $w$ alone preserves all residues and passes only the zero targets in this sample.
 
 At four bits each full output has reduced denominator $17^{n+1}$, reaching 54 bits at twelve leaves. The numerator modulo 17 is $3^n$, so cancellation cannot remove that growth. This is an implementation cost for the displayed construction.
 
-\subsection{A uniform bound on exact output growth}\label{ix:slowshape}
+\subsection{Uniform Bound on Exact Output Growth}\label{ix:slowshape}
 
-The preceding three-coordinate construction records the multiplicity in a scalar that decays in ordinary size but whose denominator grows exponentially with the number of leaves. Allowing such growth was essential to its low width. We now give a separate written argument for the two minima when
+The preceding three-coordinate construction records the multiplicity in a scalar of decreasing magnitude. Its denominator grows exponentially with the number of leaves. Allowing such growth was essential to its low width. We now give a separate written argument for the two minima when
 \begin{equation}\label{ix:subl}
  \max_{t:n(t)=n} H(u(t))=o(n).
 \end{equation}
-The devices retain the original specification, with one rational leaf vector, one bilinear fork and one linear readout. Only the exact final scalars are subject to \eqref{ix:subl}. The tolerance is still $1/16$. The formal results on width two used above do not include the following height argument.
+The devices retain the original specification, with one rational leaf vector, one bilinear fork and one linear readout. Only the exact final scalars are subject to \eqref{ix:subl}. The tolerance is still $1/16$. The height argument below supplements the formal results on width two.
 
 For $k\ge1$ let $T_k$ denote the multiplicative order of $3$ modulo $2^k$. We will use the formula
 \begin{equation}\label{ix:order}
@@ -1218,11 +1230,11 @@ Indeed, for any odd $s\ge1$, $a=3^s$ is three modulo eight. Therefore $\nu_2(a-1
 \begin{equation}\label{ix:evenpower}
  \nu_2(a^{2^j}-1)=j+2\quad(j\ge1),
 \end{equation}
-since $a^{2^j}+1$ has valuation one for $j\ge1$. Taking an odd power of an odd number does not change the valuation of its difference from one, because the corresponding geometric sum is odd. These identities give \eqref{ix:order} for $a=3$ and for every $a=3^s$ with odd $s$.
+since $a^{2^j}+1$ has valuation one for $j\ge1$. An odd power of an odd number preserves the valuation of its difference from one because the corresponding geometric sum is odd. These identities give \eqref{ix:order} for $a=3$ and for every $a=3^s$ with odd $s$.
 
-The critical point is that the period alone need not force the full state dimension of a linear realization. For example, the sequence $1,0,-1,0$ repeated has period four and rational width two. The next argument uses the congruences at all positions of the period to control which frequencies must occur.
+The period alone can leave the dimension of a linear realization undetermined. For example, the sequence $1,0,-1,0$ repeated has period four and rational width two. The next argument uses the congruences at all positions of the period to control which frequencies must occur.
 
-\begin{lemma}[Rational oscillations of an odd stride]\label{ix:oscillations}
+\begin{lemma}[Rational Oscillations of an Odd Stride]\label{ix:oscillations}
 Let $k\ge3$, $T=T_k=2^r$, and let $a=3^s$ for some positive odd $s$. Suppose a rational periodic sequence $c$ has odd denominators and
 \begin{equation}
  c_j\equiv b a^j\pmod{2^k}\quad(j\ge0)
@@ -1252,7 +1264,7 @@ On the frequency $\zeta$ the sum of the powers $\zeta^{jd}$ vanishes unless $\ze
 All quotients here are integer geometric sums computed before reduction. The valuation of the right side is $1+k-3=k-2$ for $h=1$ and $(h+1)+k-(h+2)=k-1$ for $h\ge2$. Consequently $D_h\ne0$ for every $h$. There is at least one nonzero frequency of each order $2^h$. Since the annihilator is rational, it must have every primitive root of each of these orders as a zero. Together with the constant mode this gives all $T$ roots, including $T-1$ different from one.
 \end{proof}
 
-\begin{theorem}[Width with sublinear output height]\label{ix:heightshape}
+\begin{theorem}[Width with Sublinear Output Height]\label{ix:heightshape}
 For the grammar with three independent histories per leaf, the simultaneous real and residue tests under \eqref{ix:subl} have the exact minima
 \begin{equation}\label{ix:sharpwidth}
  d_C(k)=\max(2,T_k),\qquad d_S(k)=T_k+1 .
@@ -1295,9 +1307,12 @@ There must also be at least two dimensions at eigenvalue one. Every entry of $FP
 has coefficient of $(1-z)^{-1}$ equal to its period mean. Indeed a finite prefix contributes a polynomial and a period of length $w$ contributes a shifted polynomial divided by $1-z^w$. On the generalized eigenspaces away from one the inverse is regular at $z=1$. The coefficient of $(1-z)^{-1}$ in the remaining part has the form $F\Pi K\Pi E$ for a linear map $K$ on the generalized eigenspace. Its rank is at most $\rank\Pi$. Thus $\rank\Pi\ge2$. Adding the two lower estimates gives $(T-1)+2=T+1$, as required.
 \end{proof}
 
-\subsection{Interpretation of the two width regimes}
+\subsection{Interpretation of the Two Width Regimes}
 
-\begin{center}
+Table~\ref{tab:IX:4} compares the two interpreters under each restriction on output height.
+\begin{table}[t]
+\centering
+\caption{Minimum widths for two tree interpreters under output height constraints.}\label{tab:IX:4}
 \small
 \begin{tabular}{@{}r r rr rr@{}}
 \toprule
@@ -1313,15 +1328,15 @@ $k$ & $T_k$ & Count & Structure & Count & Structure\\\midrule
 7 & 32 & 3 & 3 & 32 & 33\\
 8 & 64 & 3 & 3 & 64 & 65\\\bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 At $k=4$ the unrestricted widths coincide. A comparison of state dimensions alone would therefore report no difference between the two questions at that precision. When outputs of sublinear height are required, the structural device needs one additional coordinate. At $k=8$ the same absolute difference remains, while the total dimension required by either implementation is far larger. The obstruction comes from the long period forced on exact residues of a bounded rational signal.
 
-The cyclic upper constructions also illustrate the limits of state dimension as a memory measure. Reachable states in the structural implementation have the form of a basis vector and a sign. A program can store an index in $\{0,\ldots,T-1\}$ and one extra bit. Each concatenation updates the index by modular addition and the sign by a flip of the left child's sign. A separate readout uses the stored table of fractions. The lower bound in \eqref{ix:sharpwidth} concerns linear coordinates with bilinear combination and a linear readout. It does not force an implementation to store the full vector at each tree node. Choosing between a large static table and a formula for its entries introduces a further cost.
+The cyclic upper constructions also illustrate the limits of state dimension as a memory measure. Reachable states in the structural implementation have the form of a basis vector and a sign. A program can store an index in $\{0,\ldots,T-1\}$ and one extra bit. Each concatenation updates the index by modular addition and the sign by a flip of the left child's sign. A separate readout uses the stored table of fractions. The lower bound in \eqref{ix:sharpwidth} concerns linear coordinates with bilinear combination and a linear readout. The space needed to store the vector at a tree node depends on the implementation. Choosing between a large static table and a formula for its entries introduces a further cost.
 
 For example, choose $Q'=1+2^{k+6}$ and let $z_i$ be a centered representative of $3^i\bmod 2^k$ divided by $Q'$. Then $|z_i|\le 2^{k-1}/Q'<1/32$. The state index gives the exponent for repeated squaring modulo $2^k$, without computing $3^i$ in the integers. The static choice of $z_i$ in the linear representation can therefore be implemented by a short algorithm at the expense of arithmetic work during decoding. An experiment concerned with actual memory should report how the table is represented.
 
-\subsection{A sharp denominator rate at width three}\label{ix:width3slope}
+\subsection{Sharp Denominator Rate at Width Three}\label{ix:width3slope}
 
 One can make a further comparison while keeping the minimum unrestricted width. At precision four the three-coordinate construction in the tree experiment uses an output denominator $17^{n+1}$. Its growth rate is a property of that implementation. In the count experiment a smaller denominator rate is possible even at the same width. The following written argument determines both optima. The structural lower bound uses a second family of contexts to distinguish the two costs.
 
@@ -1336,7 +1351,7 @@ All denominators are measured after reduction. Since the scores are uniformly bo
  2^{r-2}+1,&r\ge4.
  \end{cases}
 \end{equation}
-\begin{proposition}[Output growth at the minimum unrestricted width]\label{ix:den3}
+\begin{proposition}[Output Growth at the Minimum Unrestricted Width]\label{ix:den3}
 For $k\ge4$ the exact rates are
 \begin{equation}
  \gamma_C(k)=\bits B_{k-3},\qquad
@@ -1414,7 +1429,7 @@ has strict error below $1/16$. The two parity coordinates for $S$ supply both $S
 
 At $k=4$ the rates are both $\bits3$. At $k=5$ the count rate remains $\bits3$ while the structural rate increases to $\bits5$. The two rates differ for every $k\ge5$, although the minimum unrestricted dimension is three for both queries. For large $k$ the difference tends to two denominator bits per leaf. This comparison uses the full ordered grammar. On the single comb formed by repeatedly appending one leaf the structural target is just the other phase of the alternating count target. The count construction with exchanged real phases then gives the smaller rate.
 
-\begin{example}[A finite test that misses interaction between the two subspaces]\label{ix:shearexample}
+\begin{example}[Finite Test of Coupled Subspaces]\label{ix:shearexample}
 Take $k=4$, $a=-1/5$, $Q=65\,537$ and $\delta=16/Q$. Use a leaf $(1,1,1)$, parameters $\eta,\theta\in\{0,\delta\}$ and the following fork and score.
 \begin{equation}
  \begin{aligned}
@@ -1434,7 +1449,7 @@ When $\eta=\theta=\delta$, the one-leaf transition is still $\diag(1,-1,a)$, so 
 Repeated application starting at $(1,1,0)^\top$ makes the score unbounded. For each fixed number of repetitions the score is a limit of legal tree scores by \eqref{ix:siblingprojection}. Hence some finite tree fails the real test. Taking larger $Q\equiv1\bmod16$ and resetting $\delta=16/Q$ makes the same device family pass any prescribed finite window, while the two-way interaction still rules out uniform accuracy. The \href{\repo/blob/main/rounds/07F/checks/IX_II.py}{finite controls} evaluate all three nontrivial parameter choices on every shape through seven leaves and check the projected change exactly.
 \end{example}
 
-\subsection{A numerical comparison at fixed width}
+\subsection{Numerical Comparison at Fixed Width}
 
 One can compare the constructions without waiting for an asymptotic regime. Set $k=4$ and use $\alpha=1/3$ in the structural upper bound. This choice is congruent to $3$ modulo eight since $1-9=-8$. The auxiliary sequence simplifies to
 \begin{equation}
@@ -1444,9 +1459,10 @@ At $n\ge1$ it is between three and four, and its exact residue modulo sixteen is
 \begin{equation}\label{ix:slopeformula}
  u(t)=\frac{64h(t)+4-3^{1-n(t)}}{65}.
 \end{equation}
-Its error is strictly below $4/65<1/16$. The denominator divides $65\cdot3^{n-1}$. For $n\ge2$ the numerator after clearing $3^{n-1}$ is congruent to $-1$ modulo three. The denominator consequently retains all $n-1$ factors of three. This gives the exact slope in Proposition~\ref{ix:den3} at four bits, by a single pair of tables differing only in the chosen parity computation.
+Its error is strictly below $4/65<1/16$. The denominator divides $65\cdot3^{n-1}$. For $n\ge2$ the numerator after clearing $3^{n-1}$ is congruent to $-1$ modulo three. The denominator consequently retains all $n-1$ factors of three. This gives the exact slope in Proposition~\ref{ix:den3} at four bits, by a single pair of tables differing only in the chosen parity computation. Figure~\ref{fig:IX:5} compares this slope with the denominator growth of the multiplicative construction.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=.44cm,y=.018cm]
 \draw[->] (0,0)--(28,0) node[right] {$n$};
 \draw[->] (0,0)--(0,252) node[above] {bits};
@@ -1461,20 +1477,20 @@ Its error is strictly below $4/65<1/16$. The denominator divides $65\cdot3^{n-1}
 \node[anchor=west] at (5,164) {Dashed\quad $(n-1)\log_2 3+\log_2 65$};
 \node[anchor=west] at (5,134) {Dotted\quad $(n-1)\log_2 3$};
 \end{tikzpicture}
-\legend{Logarithms of output denominators at precision four. The original multiplicative construction follows the solid line. The denominator of \eqref{ix:slopeformula} lies between the other two lines. Each binary length is the integer part of its logarithm plus one.}
-\end{plate}
+\caption{Logarithms of output denominators at precision four. The original multiplicative construction follows the solid line. The denominator of \eqref{ix:slopeformula} lies between the other two lines. Each binary length is the integer part of its logarithm plus one.}\label{fig:IX:5}
+\end{figure}
 
 At twelve leaves the new denominator uses at most 24 bits because $65\cdot3^{11}=11{,}514{,}555$. The earlier implementation takes 54 bits at the same size. These figures concern the final scalar only. The new construction uses subtraction and therefore depends on the availability of signed rational operations. If every factor must be nonnegative, its immediate implementation no longer belongs to the specified class. This distinction is separate from the nonnegative factorization of the three-record table in Section~\ref{ix:three}.
 
-\subsection{Checks at finite lengths and their scope}
+\subsection{Checks at Finite Lengths and Their Scope}
 
 The accompanying \href{\repo/blob/main/rounds/07E/IX_controls.py}{finite controls} compare the full serial cost with direct elimination of the Hankel blocks. They include the total count and all fixed mark sectors for lengths one through five and precisions one through $n+1$. There are 110 cases. The block calculation creates the rows and columns by cutting every complete string with identical records, including those whose selected sector has zero weight. It eliminates entries by a pivot of minimum valuation. Prefix and suffix counting uses the retained support only. The agreement of these two computations tests both rejection outside the support and the treatment of terms divisible by the modulus.
 
 For the sampling criterion, every nonempty deletion set at lengths one through four is tested for precisions one through $n+1$. Each test uses the rational differences of the two normalized probabilities. It clears the denominators and accounts for the full valuation of the retained mass even when that mass is even. The result is compared with the simpler visible-set condition. Across the 328,746 comparisons the maximal retained mass at a fixed cardinality also agrees with the forced set followed by the largest optional counts.
 
-For the structural calculation, the program first finds the least period by direct iteration modulo $2^k$ for $1\le k\le10$. For $3\le k\le10$ it tests the differences \eqref{ix:freqtest} on four odd strides and four odd prefactors. The 576 nonconstant probes check the valuation formulas on their finite ranges. A separate control tests the cyclic upper readouts at every phase and both possible structural signs. The proof for arbitrary $k$ still uses the rational frequency argument. In particular, checking that the count itself has a long period does not give an independent proof of its necessary linear dimension.
+For the structural calculation, the program first finds the least period by direct iteration modulo $2^k$ for $1\le k\le10$. For $3\le k\le10$ it tests the differences \eqref{ix:freqtest} on four odd strides and four odd prefactors. The 576 nonconstant probes check the valuation formulas on their finite ranges. A separate control tests the cyclic upper readouts at every phase and both possible structural signs. The proof for arbitrary $k$ still uses the rational frequency argument. The period of the count and its necessary linear dimension require separate proofs.
 
-\subsection{A query revealed after compression}
+\subsection{Queries after Compression}
 
 Use the template “I saw the student with a telescope.” A controlled grammar permits the final phrase to modify either the noun or the verb. Each port $i$ has a binary cue $x_i$ that is available during encoding. For cue zero the rule identities are $N_1,N_2,V_1$. For cue one they are $N_1,V_1,V_2$. Every rule at a given port has the same surface yield. The cue is side information about the allowed rule set. It cannot be inferred from an unchanging string alone.
 
@@ -1490,15 +1506,17 @@ The parity of $V_i$ recovers $1-x_i$. Thus $n$ bits suffice for all indexed quer
 
 Putting all $z_i=z$ preserves the entire histogram of the number of verb attachments. It depends only on $w=\sum_i x_i$. Its derivative at one recovers $w$ since $P'_x(1)=(n+w)3^{n-1}$ after identification of the variables. The histograms for masks $01$ and $10$ therefore coincide, while the first indexed query distinguishes them. For uniform masks, a decoder given only this histogram should predict the majority cue of the mask at every index.
 
-\subsection{A matched bit budget}
+\subsection{Matched Bit Budget}
 
 Let masks and query positions be independent and uniform. Any random coins of the protocol are independent of this pair. For an integer $r\ge1$ and $n=2^r-1$ put $B=n-r$. Any deterministic decoder for a fixed-length $B$-bit message specifies at most $2^B$ binary response vectors. At most that many masks can have zero Hamming loss. Each remaining mask incurs at least one error across its $n$ possible queries. The minimum average error is therefore at least
 \begin{equation}
 \frac{2^n-2^B}{n2^n}=\frac1{n+1}.
 \end{equation}
-Randomization cannot beat the bound because fixing all random coins reduces the scheme to a deterministic one. Equality follows from the classical binary Hamming code. See Hamming~\cite{AX05} and Ghorpade~\cite{AX06} (Example 8.10). The parity-check columns enumerate the nonzero $r$-bit labels. If the input syndrome is nonzero, flip its indicated bit. Send the $B$ data bits of this corrected word. The decoder fills in the parity positions. Every mask is now at distance at most one from the decoded response vector, and each codeword is unchanged. Here the code is used for lossy storage of an uncorrupted mask.
+Randomization cannot beat the bound because fixing all random coins reduces the scheme to a deterministic one. Equality follows from the classical binary Hamming code. See Hamming~\cite{AX05} and Ghorpade~\cite{AX06} (Example 8.10). The parity-check columns enumerate the nonzero $r$-bit labels. If the input syndrome is nonzero, flip its indicated bit. Send the $B$ data bits of this corrected word. The decoder fills in the parity positions. Every mask is now at distance at most one from the decoded response vector, and each codeword is unchanged. Here the code is used for lossy storage of an uncorrupted mask. Table~\ref{tab:IX:5} compares the resulting Hamming code with the prefix code and three reference encodings.
 
-\begin{center}
+\begin{table}[t]
+\centering
+\caption{Reconstruction errors under alternative encodings of the mask.}\label{tab:IX:5}
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
@@ -1508,7 +1526,7 @@ Ports & Budget $B$ & Total alone & Histogram & First $B$ bits & Hamming & All po
 15 & 11 & $1/2$ & $1619/4096$ & $2/15$ & $1/16$ & 0\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Only the prefix and Hamming columns use the same budget $B$. The other columns use zero, $r$ and $n$ bits respectively for the varying information when $n$ is known. In particular the histogram exceeds the one-bit budget at length three. Storing raw integer coefficients would cost more than storing their index among the $n+1$ possible histograms. The fixed encoder, decoder and grammar are shared. The budget excludes their descriptions and temporary working memory.
 
 The \href{\repo/blob/main/rounds/07D/attachment.py}{executable calculation} checks all 492,440 mask–position queries across the three lengths. At lengths three and seven it independently enumerates every rule history for every mask, including repeated attachment labels. At fifteen ports it compares the packed recurrence with the direct marginal formula on all masks. Additional modular evaluations use all masks at three and seven and every 257th mask at fifteen. The complete grid measures this finite loss exactly. It supplies no sampling confidence interval.
@@ -1523,9 +1541,9 @@ The ranking can reverse if the query distribution changes. Let the first positio
 \end{equation}
 where the $\epsilon_i$ are independent fair signs. This follows by subtracting half the absolute difference from the mean of the two losses. Adding a position to $D$ weakly increases the absolute expectation, since averaging $|x+p_i|$ and $|x-p_i|$ gives at least $|x|$. Complementary answer vectors are therefore optimal. Averaging the eight sign patterns gives $(1+\sum_i|1-2p_i|)/4=\max(1/2,p_*)$ for the expectation. The minimum loss is $\min(1/4,(1-p_*)/2)$. Randomization cannot improve this minimum. The script checks every pair of answer vectors on 231 probability triples with denominator dividing twenty.
 
-\subsection{The cost of changing what a correct prediction means}
+\subsection{Cost of a Change in the Prediction Target}
 
-In the attachment experiment the deterministic target is the majority class of a port. A generated history supplies a second label, the actual attachment selected on that run. The two criteria are related, but perfect accuracy on the first criterion still leaves randomness in the second.
+In the attachment experiment the deterministic target is the majority class of a port. A generated history supplies a second label, the actual attachment selected on that run. Perfect accuracy on the first criterion still leaves randomness in the second.
 
 Let $X$ denote the cue mask, $I$ the queried port and $Y$ the binary verb indicator of a uniformly selected local rule at that port. Sample a history uniformly given the mask, independently of the query and of the encoder and decoder coins. In particular a request cannot select a site using the unreported choice at that site. Then
 \begin{equation}
@@ -1550,9 +1568,9 @@ Because the two possible conditional probabilities at the cue level are $1/3$ an
 \end{equation}
 This formula splits irreducible uncertainty in the chosen rule from uncertainty introduced by the stored message. It allows one to assess a new decoder on a fixed message without attributing its avoidable error to compression.
 
-For the three-position majority code with uniform masks and queries, a majority-one message leaves four masks possible. At any selected position three of these have cue one. Thus $\theta=3/4$ for this message and $1/4$ for a majority-zero message. The optimal probability reports are $7/12$ and $5/12$. The minimal squared risk is $2/9+1/48=35/144$. The prefix code instead reveals the first position exactly and leaves both other positions completely uncertain. With a uniform query its minimal squared risk is $2/9+1/54=13/54$. The latter is \emph{smaller} than $35/144$. The prefix code loses in binary accuracy under the same query law but wins under this probabilistic score.
+For the three-position majority code with uniform masks and queries, a majority-one message leaves four masks possible. At any selected position three of these have cue one. Thus $\theta=3/4$ for this message and $1/4$ for a majority-zero message. The optimal probability reports are $7/12$ and $5/12$. The minimal squared risk is $2/9+1/48=35/144$. The prefix code instead reveals the first position exactly and leaves both other positions completely uncertain. With a uniform query its minimal squared risk is $2/9+1/54=13/54$. The latter is \emph{smaller} than $35/144$. Under the same query law the prefix code trades lower binary accuracy for a better probabilistic score.
 
-\begin{proposition}[Optimal one-bit message under squared loss]\label{ix:binaryfourier}
+\begin{proposition}[Optimal One-Bit Message under Squared Loss]\label{ix:binaryfourier}
 Suppose the $n$ cues are independent fair bits and the query is uniform and independent of the cues. The encoder sends one bit before the query. For squared error on the random attachment $Y$, saving any single cue is optimal, with risk
 \begin{equation}\label{ix:qopt}
  \frac29+\frac{n-1}{36n}.
@@ -1574,21 +1592,21 @@ The finite control program checks all 256 one-bit encoders on three positions fo
 
 The conclusion also extends to independent queries of prescribed probabilities $p_i$. In the last inequality weight each squared coefficient by $p_i$. The sum is at most $\max_i p_i$, attained by retaining a most frequently queried cue. The optimal squared risk becomes $2/9+(1-\max_i p_i)/36$. For three positions and no query probability greater than one half, a majority message remains optimal for the earlier binary loss. The two optimizations expose a genuine dependence on the loss, even when the training distribution, grammar and bit budget are fixed.
 
-\subsection{Reliability of a perfectly recovered statistic}
+\subsection{Reliability of a Perfectly Recovered Statistic}
 
 The synthetic grammar assigns its majority by giving one class two rule identities. A change to the rule presentation can change this majority without changing a single visible word. Suppose we split each noun rule into three rules of one third of its original weight. Weighted inference with the original attachments aggregated has the same total weight at each port as before. Unweighted counting gives the noun attachment at least three histories at each port and the verb attachment at most two. Its majority is always the noun.
 
 This example supplies a test for any proposed semantic interpretation of multiplicity. If a distinction in rule identity reflects an independently justified linguistic event, then preserving its count may be essential. If the identity is introduced by implementation details, a readout invariant to weight-preserving rule splitting may be more appropriate. The two requirements are incompatible on the constructed pair of presentations. Stating which transformations preserve the object of study is part of defining the observer.
 
-In particular the bit-optimality results concern the prescribed finite grammar. They do not show that a natural-language interpreter should assign equal prior weight to every derivation. Neither do they identify a parser's latent histories with a listener's cognitive states. Those further interpretations require evidence that can distinguish the competing assignments.
+In particular the bit-optimality results concern the prescribed finite grammar. The prior weights of real derivations and the relation of a parser's histories to cognitive states require independent evidence. A test of either interpretation would need to distinguish competing assignments.
 
-\section{A research programme for computational language}\label{sec:IX:10}\label{ix:research}
+\section{Research Programme for Computational Language}\label{sec:IX:10}\label{ix:research}
 
 The mathematical problems in this article admit controlled changes of generator, representation and interpreter. Applications to language require decisions about which of these objects can be observed independently. A parse forest can supply a reference for storage fidelity. It cannot, by itself, supply a reference for the appropriateness of its own analyses. Conversely, an annotated head can assess one attachment decision without determining the number or weights of the histories that led to it.
 
 We propose three connected studies. The first would test preservation of a computation on new inputs. The second would ask whether the preserved quantities improve an independently defined linguistic task. The third would test whether a field description puts useful restrictions on the permitted grammar or observable. Each study can give a negative answer even when an earlier one succeeds.
 
-\subsection{Study one. A change of the requested continuation}
+\subsection{Sensitivity to the Requested Continuation}
 
 A parser often receives an unfinished expression, computes a state, and later sees material that selects among the available continuations. For example, after the fragment “the student with the telescope” a speaker can continue “was absent” or “I saw yesterday was absent.” The two continuations introduce different structural environments. A test of memory about the fragment itself should distinguish changes in its external environment from changes in the internal analyses admitted by a new pass of the parser.
 
@@ -1604,7 +1622,7 @@ When insertion is illegal the experiment should declare whether the entry is a r
 
 For instance, suppose one interpreter returns total count and another returns the number of instrument attachments. Two fragments yield the columns $(3,1)^\top$ and $(3,2)^\top$ in one environment. The first row alone has rank one. The two-row determinant is three, so at every binary precision the joint block requires two coordinates. At ternary precision one digit the first row vanishes and one coordinate suffices for this block. At two ternary digits the second Smith factor three reappears. A system that fails only the second question at binary precision may have been calibrated on an observation family too weak to identify the required state. A test set with both questions and a complete row table would reveal that failure.
 
-\subsection{Coverage, errors and counterexamples}
+\subsection{Coverage and Error Analysis}
 
 For each stream item record the size of the full forest, the size and bit length of its boundary record, the compressed length and the future question. In addition to the average error, record the smallest incorrect extension by length and the earliest operation after which the reference and candidate no longer admit the same continuations. The first failure can separate a defective table from an insufficient observation model.
 
@@ -1614,13 +1632,13 @@ If the candidate admits exact arithmetic checks, compute three distinct discrepa
  B_i=\one_{\{|u_i-s_i|\ge\varepsilon\}},\qquad
  J_i=\max(A_i,B_i).
 \end{equation}
-The sample means of $A_i,B_i,J_i$ distinguish the two objectives. Their overlap is also recoverable since $A_iB_i=A_i+B_i-J_i$. For a fixed representation on a finite exhaustive test, the maximum real discrepancy and minimum valuation determine whether \emph{every} case passes any new pair of thresholds. They do not determine a joint error rate. For that purpose retain both numbers per item, or a joint frequency table. Two systems with the same marginal failure counts can fail on disjoint items or on exactly the same items.
+The sample means of $A_i,B_i,J_i$ distinguish the two objectives. Their overlap is also recoverable since $A_iB_i=A_i+B_i-J_i$. For a fixed representation on a finite exhaustive test, the maximum real discrepancy and minimum valuation determine whether \emph{every} case passes any new pair of thresholds. The joint error rate requires more information. For that purpose retain both numbers per item, or a joint frequency table. Two systems with the same marginal failure counts can fail on disjoint items or on exactly the same items.
 
 A decoder may abstain or produce a malformed value. Report the fraction of such events. For a total decision requirement count them as failures. If abstentions are allowed, predeclare their cost and report error among the attempted cases alongside coverage. Comparing a parser on the examples it can answer with another parser on all examples confounds selection with fidelity.
 
-A finite passing set cannot give a universal bound for a general learned parser. For two given residue devices of Section~\ref{ix:residue}, form their direct sum with the difference readout. If that row vanishes on generators of the closed reachable span, the residue outputs agree on all trees. Checking the rank of the reference alone would not certify a competing implementation. This residue test gives no uniform real guarantee. Without such a certificate, a failed test is often the more informative result. A single pair with identical messages and incompatible required answers proves insufficiency for the prescribed decoder interface. A change of training seed cannot remove that deterministic collision without changing the messages or the information available to the decoder.
+A finite passing set cannot give a universal bound for a general learned parser. For two given residue devices of Section~\ref{ix:residue}, form their direct sum with the difference readout. If that row vanishes on generators of the closed reachable span, the residue outputs agree on all trees. Certification of a competing implementation requires a check of its behavior beyond the reference rank. This residue test gives no uniform real guarantee. Without such a certificate, a failed test is often the more informative result. A single pair with identical messages and incompatible required answers proves insufficiency for the prescribed decoder interface. A change of training seed cannot remove that deterministic collision without changing the messages or the information available to the decoder.
 
-\subsection{Study two. Interpretation against independent evidence}
+\subsection{Independent Evidence for the Interpretation}
 
 The classical task in Ratnaparkhi, Reynar and Roukos~\cite{AX07} concerns an annotated attachment. Blackmore and Stone~\cite{AX08} examine disambiguation in grounded descriptions. These tasks motivate a separate test of whether saving alternatives helps downstream decisions. Their annotations cannot directly validate a stipulated count of derivation histories.
 
@@ -1633,17 +1651,17 @@ The classical task in Ratnaparkhi, Reynar and Roukos~\cite{AX07} concerns an ann
 
 \end{enumerate}
 
-\subsection{A possible annotation and evaluation design}
+\subsection{Annotation and Evaluation Design}
 
-For a first comparison use records with one identifiable prepositional phrase, a verb candidate, a noun candidate and sufficient context to describe the intended relation. Assign the annotation before showing any candidate probabilities to the annotators. Keep an explicit field for other heads and another for cases in which the context does not resolve the attachment. If the available resource already fixes a single head, retain its convention and separately inspect a sample for alternative legitimate analyses. Two syntactic representations can disagree about head names while assigning the same thematic role. State the mapping from each representation to the evaluated label.
+For a first comparison use records with one identifiable prepositional phrase, a verb candidate, a noun candidate and sufficient context to describe the intended relation. Assign the annotation before showing any candidate probabilities to the annotators. Keep separate fields for other heads and for attachments left unresolved by the context. If the available resource already fixes a single head, retain its convention and separately inspect a sample for alternative legitimate analyses. Two syntactic representations can disagree about head names while assigning the same thematic role. State the mapping from each representation to the evaluated label.
 
 A second pass can ask a different question about the same item. In the telescope example, first ask which syntactic head receives the phrase. Then ask whether the telescope was used for seeing. The second judgment can depend on information absent from the first. For instance, a story may say that a student was carrying a telescope and the observer was using another optical instrument. A syntactic model that preserves an inventory of available noun and verb attachments still needs some representation of the story to address that question. A contrast between the two decisions helps locate the information that a purely structural cache fails to supply.
 
-When several annotators may answer, retain their individual labels where consent and the data release permit. Define whether the target is a majority answer, the empirical distribution of judgments or performance against a randomly selected annotation. The quantitative difference between these objectives was demonstrated in Section~\ref{ix:comp}. A model assigning probability one to a majority label may score well on accuracy but poorly against the observed distribution. Report agreement among annotators separately from agreement with a parser.
+When several annotators may answer, retain their individual labels where consent and the data release permit. Define whether the target is a majority answer, the empirical distribution of judgments or performance against a randomly selected annotation. The quantitative difference between these objectives was demonstrated in Section~\ref{ix:comp}. Assigning probability one to the majority label can yield high accuracy and a poor fit to the observed distribution. Report agreement among annotators separately from agreement with a parser.
 
 The loss for a probability report $q_i$ on a binary reference label $y_i$ can be the squared discrepancy $(q_i-y_i)^2$. A logarithmic loss can supplement it if the handling of zero reported probabilities is declared. Changing the clipping threshold after inspecting held-out errors changes the measurement. For a categorical reference, keep the full reported distribution and specify a loss accepting the same labels for every system.
 
-\subsection{The execution budget}
+\subsection{Execution Budget}
 
 A summary used in a parser has at least three kinds of expense. The decoder and any shared dictionaries are installed once. A message is produced for each item or chart entry. The computation producing and consuming those messages uses working storage and time even when little information is finally transmitted. A comparison should list each quantity in its own unit before reporting a combined cost.
 
@@ -1657,7 +1675,7 @@ For exact fractions, report the numerator and denominator bit lengths after redu
 
 One option is to compare all systems at a sequence of storage budgets, using the same release of the data at each point. Another is to fix an error tolerance and find the least budget among a finite set of available implementations. In the second case a measured minimum is conditional on that set. A proof of a universal minimum requires a lower bound for every admitted competitor, as in the exact arithmetic examples. For variable length codes the error guarantee must specify whether the budget holds on each item, on average or with high probability.
 
-\subsection{A paired contrast and sensitivity to the query distribution}
+\subsection{Paired Contrast and Sensitivity to the Query Distribution}
 
 Let $A$ and $B$ be systems run on the same examples. For a fixed label or reference distribution let $L_{iA},L_{iB}$ be their losses. If each document $d$ has $n_d$ eligible queries, define
 \begin{equation}
@@ -1677,7 +1695,7 @@ To prove the inequality subtract $\min_j d_j$ from every term and use the fact t
 
 The synthetic prefix and majority codes provide a simple check of such reweighting. Against the majority label at the first position, storing the first bit gives loss zero and majority gives loss $1/4$. At either remaining position the corresponding losses are $1/2$ and $1/4$. If the first position is requested with probability $s$, their overall difference is $(1-2s)/4$. A fixed code can therefore reverse its ranking without any change in the underlying language generator.
 
-\subsection{Study three. A field model with independently testable content}
+\subsection{Independent Tests of a Linguistic Field Model}
 
 The finite constructions borrow the distinction between a generating system and an interpretive observable from the earlier group field proposal. The simple examples can also be formulated entirely using weighted grammars. To assess a stronger field hypothesis one needs a restriction on the diagram weights, allowable gluing, induced symmetries or set of observable answers that rules out some otherwise admissible grammars.
 
@@ -1693,11 +1711,11 @@ This is a deliberately small example of a restriction that can fail. Estimating 
 
 The same idea applies to a proposed group action on boundary labels. Let a group element $g$ act by a permutation $P_g$ on a finite label set. If the local arrays are equivariant under this action and every internal edge is summed with an invariant pairing, simultaneous transformation of the open boundary leaves the contraction equivariant. The proof replaces each internal label by its unique inverse image under the permutation. Thus an invariance claim for a completed scalar can be checked on matched transformed inputs if the final observation is also invariant. An arbitrary exchange of syntactic children generally changes a word. A symmetry proposed for an internal relabeling should therefore be tested separately from a permutation of ordered syntactic ports.
 
-\subsection{Identifying a proposed observable}
+\subsection{Identification of a Proposed Observable}
 
 A second question concerns the interpretation side of the field description. Suppose the admissible observations have the form \eqref{ix:quad} in a known finite basis, and a set of normalized preparations $x_i$ is available. Write $\rho_i=x_ix_i^*$ and let the observed scalar be $y_i$. Under the model, $y_i=\tr(B\rho_i)$ for a common Hermitian $B$. The family of all such matrices is a real vector space with inner product $\langle A,B\rangle=\tr(AB)$. If a solution exists, every solution is the sum of one solution and an element orthogonal to the span of the tested $\rho_i$.
 
-\begin{proposition}[Identifiability of a new reading]\label{ix:newreading}
+\begin{proposition}[Identifiability of a New Reading]\label{ix:newreading}
 In this unconstrained Hermitian model with exactly compatible observations, the reading on a new density matrix $\rho$ is fixed by the data if and only if $\rho$ lies in the real span of the tested $\rho_i$.
 \end{proposition}
 \begin{proof}
@@ -1706,14 +1724,14 @@ If $\rho=\sum_i a_i\rho_i$, linearity gives $\tr(B\rho)=\sum_i a_i y_i$. Otherwi
 
 For two analysis labels, testing the two basis projections determines only the diagonal entries. An equal real superposition tests the real part of the off-diagonal entry. An equal superposition with relative phase $i$ tests its imaginary part. Restricting the preparation family to real vectors makes the imaginary part inaccessible by this procedure. Extra constraints on $B$, such as a positivity bound, can narrow the set of admissible solutions. If the preparations are also unknown, the problem has a change-of-basis ambiguity even with many scalar observations. A common unitary transformation of the operator and every preparation preserves the entire table.
 
-The abstract calculation proposes a design requirement for studying semantics. An empirical counterpart would need independently justified preparations and a defensible interpretation of the intervention that changes them. A sentence pair differing in one word need not implement the controlled change of a single amplitude in a fixed basis. Without such a link, a fit to the scalar data cannot establish a physical or cognitive realization of the proposed operator.
+The abstract calculation proposes a design requirement for studying semantics. An empirical counterpart would need independently justified preparations and a defensible interpretation of the intervention that changes them. A one-word change between sentences may affect several amplitudes in a fixed basis. Without such a link, a fit to the scalar data cannot establish a physical or cognitive realization of the proposed operator.
 
-\subsection{Conclusions and unresolved costs}
+\subsection{Conclusions and Unresolved Costs}
 
 An arithmetic tensor field provides a language for describing which computations can be joined and which records remain available after a join. In the grammar examples its value lies in the explicit interface. The same generated structure can be observed through a count, a mark, a grammatical context or a query revealed after storage. Treating those choices separately leads to different minima.
 
 The serial result shows how a change in presentation changes a lower bound even when the grammar is fixed. The periodic result shows how an exact residue may survive in a scalar converging in ordinary distance to a different interpretation. The shape experiment isolates the cost of allowing independent changes of a sibling subtree. The height analysis shows that a small number of rational coordinates can carry a large cost in the output itself. At five bits of precision the two tree questions both require three coordinates. The least possible logarithmic denominator growth per leaf is $\bits3$ for the count question and $\bits5$ for the structural one. Finally, the attachment experiment distinguishes accuracy on a majority label from prediction of a sampled history. A single statement that a representation preserves meaning would collapse these different tests into one.
 
-Several mathematical questions remain. For general branching grammars a characterization of uniform simultaneous approximation would have to account for the interaction of several repeated contexts that need not commute. Bounding the height of every intermediate state can be more restrictive than bounding the final answer. The optimal width under such a condition is not determined by the present proofs. In the three-register problem, charging exact local description length in addition to the wire sizes would change the admissible tradeoffs. For learned grammars, estimating how these restrictions affect an independently evaluated task remains an empirical question.
+Several mathematical questions remain. For general branching grammars, uniform simultaneous approximation must account for interactions among potentially noncommuting repeated contexts. Bounding the height of every intermediate state can be more restrictive than bounding the final answer. The optimal width under this condition remains open. In the three-register problem, charging exact local description length in addition to the wire sizes would change the admissible tradeoffs. For learned grammars, estimating how these restrictions affect an independently evaluated task remains an empirical question.
 
 The mathematical appendices work out an agreement constraint between adjacent clauses, finite certificates for context modules, tied real optima, and stricter network error schedules. The methods and verification material distinguishes analytical claims from finite experiments and selected machine-checked steps. In particular, the periodic-tail, sublinear-height, width-three denominator, serial-width and probability-loss arguments are written deductions. None of the synthetic comparisons supplies evidence about the behavior of a human subject or a corpus of naturally occurring utterances.

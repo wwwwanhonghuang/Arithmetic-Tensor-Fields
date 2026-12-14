@@ -1,5 +1,5 @@
-\startstudy{V}{Finite Group Fields and Quantum Spacetime}{Arithmetic Tensor Fields, Group Field Theory and Quantum Spacetime}{
-We study which properties of a field propagator survive the generation, summation and refinement of histories in a finite group field model. Four complex Gaussian fields with a ternary translation constraint generate colored diagrams through a tetrahedral interaction. Each connected marked diagram has a common matrix factor modulo sixteen. The full coefficient at every order has rank nine modulo two. The melonic sum at second order vanishes modulo two. Removing histories with a singular color-zero link at third order changes a normalized coefficient at its seventh digit. The unmodified positive density at nonzero conjugate coupling gives infinite mass. A radial quartic subtraction has a sharp stabilizing threshold.\par The normalized first interacting coefficient defines a reversible discrete transfer on nine positions but admits no homogeneous continuous Markov interpolation on those positions. On the nine orbits the bare transfer admits an exact rational stochastic subdivision precisely at factors dividing six. Every nontrivial such root breaks translation symmetry on the quotient. We derive a two-adic return law, classify the changes visible on a boundary when a line is subdivided and compare quantum channels with the same classical response.\par For independent identically distributed Weyl errors of odd-denominator rational law with the given position marginal, the observable arithmetic profile has a three-parameter representation. Restricted measurements can leave every such profile possible. A reference system, a reflection test and coarse graining of a diffusion process identify additional data needed for a physical reconstruction. The conclusions concern finite gauge-invariant observables and their extensions. A limit yielding gravitational dynamics remains an open problem.}
+\startstudy{V}{Finite Group Fields and Quantum Spacetime}{Arithmetic Tensor Fields in a Finite Group Field Model of Quantum Spacetime}{
+We study which properties of a field propagator survive the generation, summation and refinement of histories in a finite group field model. Four complex Gaussian fields with a ternary translation constraint generate colored diagrams through a tetrahedral interaction. Each connected marked diagram has a common matrix factor modulo sixteen. The full coefficient at every order has rank nine modulo two. The melonic sum at second order vanishes modulo two. Removing histories with a singular color-zero link at third order changes a normalized coefficient at its seventh digit. The unmodified positive density at nonzero conjugate coupling gives infinite mass. A radial quartic subtraction has a sharp stabilizing threshold.\par The normalized first interacting coefficient defines a reversible discrete transfer on nine positions. We prove an obstruction to homogeneous continuous Markov interpolation on those positions. On the nine orbits the bare transfer admits an exact rational stochastic subdivision precisely at factors dividing six. Every nontrivial such root breaks translation symmetry on the quotient. We derive a two-adic return law, classify the changes visible on a boundary when a line is subdivided and compare quantum channels with the same classical response.\par For independent identically distributed Weyl errors of odd-denominator rational law with the given position marginal, the observable arithmetic profile has a three-parameter representation. Restricted measurements can leave every such profile possible. A reference system, a reflection test and coarse graining of a diffusion process identify additional data needed for a physical reconstruction. The conclusions concern finite gauge-invariant observables and their extensions. A limit yielding gravitational dynamics remains an open problem.}
 \terms{arithmetic tensor fields, group field theory, quantum spacetime, refinement, quantum channels}
 
 \section{Introduction}\label{sec:V:1}
@@ -12,15 +12,15 @@ We use a finite abelian group so that the representation labels are explicit. Fi
 
 There are two independent mechanisms. Closed strands give an affine counting problem over the label field. The orbit sizes of marked contractions give an integer graph weight after the expansion factorials are canceled. The first mechanism relates every graph to the same matrix. The second decides whether those matrices cancel in the sum. We derive the formal coefficients before comparing convergence of the series in two coefficient systems.
 
-\subsection{A replacement problem in field theory}
+\subsection{Replacement Problem in Field Theory}
 
 A source prepares a state at one open end of a diagram. At another open end a detector registers labels. A model for the experiment gives a response to each allowed choice of source and detector. To regard two descriptions of a fluctuating complex as interchangeable, one needs a map between their questions as well as between their states. A map can identify a coarse event with the union of fine events projecting to it. It can also transport a test operator into a larger system. The two uses agree on a specified diagonal algebra when measurement probabilities are transported correctly. They can differ on the rest of the operator algebra.
 
 Here the smallest useful example has nine physical position labels. For a single step a transition from the origin back to the origin has probability $43/343$. A set of nine numbers determines the translation-invariant kernel. No choice of the initial position allows an observer restricted to subsequent position measurements to distinguish two different coherent implementations constructed below. Allowing the observer to prepare and read one superposition can make the implementations perfectly distinguishable. Even a complete table of position histories at every positive number of steps leaves this freedom.
 
-There is another ambiguity. If a comparison transports exactly calculated rational responses into residues, it can certify information about the sums that no ordinary sampling experiment with a fixed budget can recover uniformly. Conversely, a strong congruence need not preserve a real correlation. In our model one normalized correlation at the first interacting order falls by a factor of about $10^{-8}$ while its ratio to the bare value agrees with one modulo sixteen. A physical interpretation requires an account of which quantities are calculated from a specified dynamics and which must be inferred from data.
+There is another ambiguity. If a comparison transports exactly calculated rational responses into residues, it can certify information about the sums that no ordinary sampling experiment with a fixed budget can recover uniformly. A strong congruence can coexist with a change in a real correlation. In our model one normalized correlation at the first interacting order falls by a factor of about $10^{-8}$ while its ratio to the bare value agrees with one modulo sixteen. A physical interpretation requires an account of which quantities are calculated from a specified dynamics and which must be inferred from data.
 
-\begin{definition}[Retained experiment]\label{V-retained}
+\begin{definition}[Retained Experiment]\label{V-retained}
 For each presentation $X$ let $\mathcal O_X$ be a family of observables on which a functional $F_X$ is defined. For every allowed change $X\to Y$ let $i_{XY}$ send a retained question on $X$ to the corresponding question on $Y$. A comparison rule specifies the value space and a relation $\sim$ there. Retention on this move means
 \begin{equation}
  F_Y(i_{XY}A)\sim F_X(A)\quad\text{for every retained }A\in\mathcal O_X.
@@ -31,15 +31,16 @@ When moves can be composed, require $i_{YZ}i_{XY}=i_{XZ}$ on the stated domain. 
 
 Exact equality, congruence at fixed modulus, and a bound on the statistical distance of two response laws give different versions of \eqref{V-retain}. The first two relations are transitive. Two successive errors at most $\epsilon$ in a metric give a bound of $2\epsilon$ by the triangle inequality, provided all the comparisons are defined for the transported questions. Repeated comparison to a changing observable can invalidate even this bound. If the second move permits only position questions, for example, a phase question from the first presentation may have no image.
 
-\subsection{Scope of the field construction}
+\subsection{Scope of the Field Construction}
 
 In the present use of the term, an arithmetic tensor field assigns compatible finite arrays to the local occurrences of a typed diagram and specifies coefficient systems in which the same contractions are evaluated. Sharing a label requires a rule for summing over it. Summing over fields additionally requires a measure or a formal prescription for moments. The field in the group field theory sense below is a fluctuating variable with several arguments. We apply arithmetic tests to the coefficients obtained after taking moments of these variables. A sample of a complex Gaussian field has no canonical reduction to a residue class.
 
 A useful starting point is the expression of field correlation functions as sums over complexes with specified boundary and symmetry weights~\cite{GR01}. The ordering of the arguments, the color pairing and the translation projector follow familiar group field constructions~\cite{GR02}. The gauge transform on finite labels and the dual face variables have a direct precedent in finite spin foam models~\cite{GR04}. These antecedents locate the origin of the sum over complexes. Our specific question concerns the precision retained by its marked, normalized response, including the choice of apparatus.
 
-Three types of independence enter separately. First, a diagram has no chosen coordinates for its vertices in an ambient spacetime. Relabeling an internal vertex leaves its amplitude invariant. Second, one can require compatibility of retained observables under specified changes in the decomposition into cells. Third, one could require independence of a preferred geometric background in an effective spacetime theory. The second property needs a family of comparison maps and a law for the weights~\cite{GR08,GR09}. The third needs an identification of the geometric observables, physical equivalences and any remaining scales. A proof for a family of bivalent insertions addresses part of the second requirement.
+Three types of independence enter separately. First, a diagram has no chosen coordinates for its vertices in an ambient spacetime. Relabeling an internal vertex leaves its amplitude invariant. Second, one can require compatibility of retained observables under specified changes in the decomposition into cells. Third, one could require independence of a preferred geometric background in an effective spacetime theory. The second property needs a family of comparison maps and a law for the weights~\cite{GR08,GR09}. The third needs an identification of the geometric observables, physical equivalences and any remaining scales. A proof for a family of bivalent insertions addresses part of the second requirement. The dashed arrows in Figure~\ref{fig:V:1} distinguish the experimental choices that enter after the complex has been generated.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[box,minimum width=3.7cm] (g) at (0,2) {Gaussian moments\\and local pairing};
 \node[box,minimum width=3.7cm] (a) at (5.15,2) {Connected boundary\\coefficients $A_n$};
@@ -53,10 +54,10 @@ Three types of independence enter separately. First, a diagram has no chosen coo
 \draw[flow,dashed] (b)--node[pos=.5,right]{\footnotesize choice}(r);
 \draw[flow,dashed] (g)--node[pos=.5,right]{\footnotesize choice}(p);
 \end{tikzpicture}
-\legend{Data needed to test an operation on the generated complexes. The dashed arrows introduce physical or procedural choices. The same upper row admits several coherent experiments in the lower row.}
-\end{plate}
+\caption{Data needed to test an operation on the generated complexes. The dashed arrows introduce physical or procedural choices. Several coherent experiments in the lower row share the same upper row.}\label{fig:V:1}
+\end{figure}
 
-\subsection{Main results and order of argument}
+\subsection{Structure of the Argument}
 
 We begin with a regulated Gaussian measure and a marked observable. We specify the cell attachments of the first two orders and distinguish the cost of the gauge-projected vertex from the rank of a propagator. The connected expansion then gives a common factor modulo sixteen, using both the parity of strand lengths and the cardinality of ternary affine fibers. The next comparison retains or discards graph types. At the second order it yields exactly seven and three digits of agreement for two normalized sums. These are arithmetic tests of truncation in a system with four colors and a fixed group.
 
@@ -66,13 +67,13 @@ The final part treats subdivision first on a line and then in a complex with int
 
 \section{Quantum Field Observables and the Gaussian Measure}\label{sec:V:2}\label{V-meas}
 
-\subsection{Four operations on a network}
+\subsection{Four Operations on a Network}
 
 Let an internal index $a$ range over a finite set $A$ of size $d$. We distinguish a counting contraction $\sum_a f(a)g(a)$ from an average $d^{-1}\sum_a f(a)g(a)$. In a field integral the covariance can itself contain an average. Inserting a second factor $1/d$ at every index join changes the amplitude. If all diagrams in a class use the same number of joins, one common factor can cancel in normalization. Across classes with different numbers of joins it reweights the ensemble.
 
 The third operation is projection. A finite group acting by permutations on labels gives an average of the corresponding matrices. Projection can eliminate whole sectors of a tensor before contraction. The fourth operation is evaluation of a normalized functional. A positive observable on a Hilbert space is read against a state of trace one. At the classical level a nonnegative matrix with a common positive column sum can be divided by this scalar to obtain a stochastic transition. The stochastic rule specifies a law on label observations. Extension to coherent states requires another choice. We keep the four operations visible in the formulas so that none can be absorbed into the propagator without recording its cost.
 
-\subsection{Local coefficient ring and precision}
+\subsection{Local Coefficient Ring and Precision}
 
 The numerical comparison uses the ring
 \begin{equation}
@@ -84,11 +85,11 @@ For $k\ge1$ the map $\rho_k:R\to\Z/2^k\Z$ sends $a/b$ to $ab^{-1}$ modulo $2^k$.
 \end{equation}
 equals the greatest $k\ge0$ at which all residues agree, allowing infinity. The convention $k=0$ makes a one-element output ring and records that even parity failed. Integral pre- and postcomposition cannot decrease this minimum because each resulting entry is a sum of integral multiples of the old differences. Invertible changes with integral inverses preserve it by applying the same argument in both directions.
 
-An ordinary real comparison might use the total variation distance between two output distributions, or the operator norm of the difference of two fixed operators. These norms have their own conditions for contractivity. For $a,b>0$, the real difference between $1/a$ and $1/b$ can be tiny while the binary difference remains visible. For example $1/(4j+1)$ and $1/(4j+3)$ tend to zero as $j$ increases, but their difference has valuation one for every $j$. Conversely $1/(2^k+1)$ agrees with one modulo $2^k$ and tends to zero in ordinary magnitude.
+An ordinary real comparison might use the total variation distance between two output distributions, or the operator norm of the difference of two fixed operators. These norms have their own conditions for contractivity. For $a,b>0$, the real difference between $1/a$ and $1/b$ can be tiny while the binary difference remains visible. For example $1/(4j+1)$ and $1/(4j+3)$ tend to zero as $j$ increases. Their difference has valuation one for every $j$. Conversely $1/(2^k+1)$ agrees with one modulo $2^k$ and tends to zero in ordinary magnitude.
 
-One advantage of $R$ is that averaging over a group of odd order is allowed. There is no distinguished physical importance assigned to the prime two. Changing primes changes both the admissible denominators and the orders of the units. Reduction at three of a ternary average would require a new coefficient analysis. The parity of a graph count would also lose its present role. Throughout this paper “through $k$ bits” refers to $\rho_k$ of an exact rational quantity. It does not describe the accuracy of a measuring device.
+One advantage of $R$ is that averaging over a group of odd order is allowed. There is no distinguished physical importance assigned to the prime two. Changing primes changes both the admissible denominators and the orders of the units. Reduction at three of a ternary average would require a new coefficient analysis. The parity of a graph count would also lose its present role. Throughout this paper “through $k$ bits” refers to $\rho_k$ of an exact rational quantity. Instrument accuracy requires a separate error model.
 
-\subsection{The bare kernel}
+\subsection{Bare Kernel}
 
 Let $G=\Z/3\Z=\F_3$ and $X=G^3$. In the raw label basis write $J$ for the three-by-three all-ones matrix. Define
 \begin{align}
@@ -104,7 +105,7 @@ For $i=0,1,2,3$ take independent centered circular complex Gaussian fields $\phi
 \end{equation}
 One can construct the measure from independent complex Gaussian coordinates in the nine-dimensional eigenbasis with variances given by \eqref{V-cov}. The singularity of the covariance on the raw space therefore causes no inverse ambiguity. All index contractions use counting measure.
 
-\subsection{Normalization on the invariant space}
+\subsection{Normalization on the Invariant Space}
 
 Let $\mathcal H=P\C^X$ with the counting inner product
 $\langle f,g\rangle=\sum_x\overline{f(x)}g(x)$. An orthonormal basis has vectors
@@ -138,7 +139,7 @@ There is a second exact description. Introduce independent formal sources $J_{ik
 \end{equation}
 Equality holds coefficientwise by \eqref{V-polar}. A marked insertion is obtained by differentiating with respect to sources and setting them to zero. Every derivative at fixed degree involves only finitely many powers of the Gaussian exponent. A formal interaction can be inserted by applying the corresponding polynomial in derivatives before the sources are set to zero. At no point does this computation require sampling an interacting field.
 
-\subsection{Heat time and normalization on a line}
+\subsection{Heat Time and Normalization on a Line}
 
 The finite covariance has a diffusion representation. Put $U=J/3$ for the one-slot averaging matrix, now reserving $J$ for the matrix of ones, and let $W=I-U$. For $\tau\ge0$ set
 \begin{equation}
@@ -149,9 +150,11 @@ The product property $K_\tau K_\sigma=K_{\tau+\sigma}$ and commutation with $P$ 
 
 For the raw position labels, $C_\tau$ is a stochastic matrix. Acting on a label drawn from one translation orbit projects its distribution onto orbit averages even at $\tau=0$. Consequently raw positions within an orbit cannot be distinguished by any subsequent use of this matrix. One must decide whether a probe resolving those positions is part of a gauge-fixed description or involves extra reference data. We return to this distinction when we construct a shift of a physical reference system.
 
-\subsection{The tetrahedral interaction and the marked observable}
+\subsection{Tetrahedral Interaction and the Marked Observable}
 
-\begin{plate}
+Figure~\ref{fig:V:2} traces the shared field arguments through the first connected contraction.
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \begin{scope}
 \node[port] (a) at (0,0){0};\node[port] (b) at (3.6,0){1};
@@ -170,8 +173,8 @@ For the raw position labels, $C_\tau$ is a stochastic matrix. Acting on a label 
 \node at (1.4,-1.45){$V$};\node at (4.3,-1.45){$\overline V$};
 \end{scope}
 \end{tikzpicture}
-\legend{Left, the six shared labels of one interaction. Each numbered field meets three others. Right, the connected first-order contraction, with two external marks of color zero. A strand of type $(0,1)$ traverses three propagators, while the closed $(1,2)$ strand traverses two.}
-\end{plate}
+\caption{Shared labels and the first connected contraction. On the left, the six shared labels of one interaction. Each numbered field meets three others. Right, the connected first-order contraction, with two external marks of color zero. A strand of type $(0,1)$ traverses three propagators, while the closed $(1,2)$ strand traverses two.}\label{fig:V:2}
+\end{figure}
 
 Let $g_{ji}=g_{ij}$ and list the other colors in increasing order in every tuple. Use the holomorphic interaction
 \begin{equation}
@@ -186,33 +189,34 @@ For independent formal parameters $u,v$ define the marked function
 \end{equation}
 Color balance forces equal numbers of vertices of each kind. The vacuum series has constant term one. Equation \eqref{V-series} is defined by finite Gaussian moments at each order. The external propagators are retained, and $A_0=C$. We will prove that the literal exponential with nonzero conjugate couplings has infinite mass.
 
-\subsection{Connectedness and external legs}
+\subsection{Connectedness and External Legs}
 
 Let $\mathcal Z(J,\bar J;u,v)$ be the formal generating series obtained by including the sources in the interacting numerator before inserting the two marks. Differentiating its formal logarithm twice yields the two-point expectation less the product of one-point expectations. Each one-point expectation vanishes. In the numerator of a one-point function with a color-zero mark the other colors force equal numbers of vertices of both kinds, and color zero then has an unmatched field. Thus differentiating the logarithm gives exactly the response in \eqref{V-series}.
 
 The two-point function includes the two external propagators whenever the marks meet interaction vertices. One could instead amputate these legs on the invariant space by acting with $C_{\mathcal H}^{-1}$ at each end. Such a convention is meaningful for $n\ge1$. Both maps are integral at two. For example $K^{-1}=U+7W$ has integer entries and $(K^{-1})^{\otimes3}$ commutes with the gauge projector. Amputation preserves the precision of a comparison if applied to both sides on the invariant space. It changes the real eigenvalues and may destroy entrywise positivity. Hence our stochastic normalizations continue to use the unamputated response.
 
-\begin{example}[A calibrated distinction]
+\begin{example}[Calibration of Coherent and Classical Responses]
 At order zero, $C$ is a covariance as well as a stochastic matrix. For a normalized mode $e_k$, its Gaussian interpretation gives $\E_0|\xi_{ik}|^2=\lambda_k$. In the position experiment, preparing a normalized nonnegative perturbation of a uniform distribution along a real combination of $e_k$ and $e_{-k}$ gives damping by $\lambda_k$. A coherent interpretation might instead use $C$ as one Kraus operator of a filter. It obeys $C^\dagger C\le I$. A unit eigenvector with eigenvalue $\lambda_k$ then passes the filter with probability $\lambda_k^2$. The missing effect $I-C^\dagger C$ must be retained as a second outcome. These are three different experiments even on the same mode.
 \end{example}
 
-\section{From Colored Fields to Cell Complexes}\label{sec:V:3}\label{V-graph}
+\section{Cell Complexes Generated by Colored Fields}\label{sec:V:3}\label{V-graph}
 
-\subsection{Attachments determined by the interaction}
+\subsection{Attachment Rules for the Interaction}
 
-Represent a copy of $V$ by a positive vertex with four incident half-lines, and a copy of $\overline V$ by a negative vertex. A half-line has a color $i\in\{0,1,2,3\}$. Its three slots are indexed by the other three colors. At a vertex, slot $j$ of half-line $i$ and slot $i$ of half-line $j$ read the same summation variable. A contraction pairs a positive half-line with a negative half-line of the same color and connects corresponding slots. The covariance weights the two triples at the ends of this line. It need not identify the individual entries. The strand records which argument at one end is paired with which argument at the other.
+Represent a copy of $V$ by a positive vertex with four incident half-lines, and a copy of $\overline V$ by a negative vertex. A half-line has a color $i\in\{0,1,2,3\}$. Its three slots are indexed by the other three colors. At a vertex, slot $j$ of half-line $i$ and slot $i$ of half-line $j$ read the same summation variable. A contraction pairs a positive half-line with a negative half-line of the same color and connects corresponding slots. The covariance weights the two triples at the ends of this line. Paired entries may take different values. The strand records which argument at one end is paired with which argument at the other.
 
 For each pair $\{i,j\}$ one can follow the strand without consulting the rest of the graph. Every internal vertex in the two-color subgraph is bivalent there. A component is therefore a closed cycle or an interval ending at marks. Each closed component specifies the attaching word of a two-cell, with the signs fixed by the direction of traversal relative to chosen edge orientations. An interval gives an open face whose remaining boundary data are exposed. One can close each such interval with an additional boundary edge carrying the endpoint difference. This is a useful convention in the abelian model, where holonomy along a path is an oriented sum.
 
-\begin{definition}[Marked colored complex]
+\begin{definition}[Marked Colored Complex]
 The vertices of the one-skeleton are the positive and negative interaction vertices together with two ordered external marks. Its edges are all propagators, including the two ending at marks for a connected graph of positive order. For every cyclic two-color component attach a disk along its alternating walk. For every open component adjoin its own closing edge between the marks and attach the disk along the resulting walk. The three closing edges and their endpoints form the distinguished boundary graph. The two-cell data include the color pair and the length in propagators, which excludes a closing edge.
 \end{definition}
 
-This definition is combinatorial. A choice of orientations permits incidence arithmetic but need not describe a causal relation. A diagram of order zero is a single propagator between the marks and still has three open strands. An external line at a positive order belongs to three open strands. Internal lines may belong to closed strands alone. A test that records only the ordinary underlying graph with its edge multiplicities can omit the pairing information at a vertex. Reconstructing the colored cell attachments then requires additional data.
+This definition is combinatorial. Orientations specify the incidence arithmetic. A causal interpretation requires further structure. A diagram of order zero is a single propagator between the marks and still has three open strands. An external line at a positive order belongs to three open strands. Internal lines may belong to closed strands alone. A test that records only the ordinary underlying graph with its edge multiplicities can omit the pairing information at a vertex. Reconstructing the colored cell attachments then requires additional data.
 
-At positive order a second construction assigns a tetrahedron to every interaction. Label its corners by the four colors and its triangular faces by the color of the opposite corner. The variable $g_{ij}$ belongs to the edge shared by faces $i$ and $j$. A propagator of color $i$ identifies the two faces with that label and matches their three edge types by color. The marked ends leave two faces exposed. With opposite orientation on the two classes of tetrahedra, every internal face gluing reverses its induced orientation. The closed strands give the cycles of tetrahedra around the internal edges of this construction. This dual description follows the colored simplicial pattern of Baratin and collaborators~\cite{GR02} and the assembly of complexes from boundary data discussed by Oriti, Ryan and Thürigen~\cite{OritiRyanThurigen}. The arithmetic calculation requires the marked complex and can be performed without any assumption on the regularity of tetrahedral vertex links.
+At positive order a second construction assigns a tetrahedron to every interaction. Label its corners by the four colors and its triangular faces by the color of the opposite corner. The variable $g_{ij}$ belongs to the edge shared by faces $i$ and $j$. A propagator of color $i$ identifies the two faces with that label and matches their three edge types by color. The marked ends leave two faces exposed. With opposite orientation on the two classes of tetrahedra, every internal face gluing reverses its induced orientation. The closed strands give the cycles of tetrahedra around the internal edges of this construction. This dual description follows the colored simplicial pattern of Baratin and collaborators~\cite{GR02} and the assembly of complexes from boundary data discussed by Oriti, Ryan and Thürigen~\cite{OritiRyanThurigen}. The arithmetic calculation requires the marked complex and can be performed without any assumption on the regularity of tetrahedral vertex links. The two strand walks in Figure~\ref{fig:V:3} distinguish externally marked paths from closed cycles.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \y/\name in {2.6/A,0/B}{
 \node[pointnode] (p\name) at (0,\y) {};
@@ -241,10 +245,10 @@ At positive order a second construction assigns a tetrahedron to every interacti
 \node at (2.5,-.9) {Closed face $(1,2)$};
 \end{scope}
 \end{tikzpicture}
-\legend{An order-two graph exchanging partners in color one. A crossing without a dot does not join lines. On the right, traversal orders for an open face and a closed face. The right-hand dots index occurrences along the walk, regardless of the sign of the interaction.}
-\end{plate}
+\caption{An order-two graph exchanging partners in color one. Only dotted crossings join lines. On the right, traversal orders for an open face and a closed face. The right-hand dots index occurrences along the walk, regardless of the sign of the interaction.}\label{fig:V:3}
+\end{figure}
 
-\subsection{Two orders with explicit incidence data}
+\subsection{Incidence Data at the First Two Orders}
 
 At order one there is one positive vertex $A$ and one negative vertex $\overline A$. The ordered marks are an antiholomorphic mark $x$ and a holomorphic mark $y$. They meet $A$ and $\overline A$ respectively. The other three colors run from $A$ to $\overline A$. The open routes $x,A,\overline A,y$ have length three, one for each of the three choices of middle color. Every pair of different middle colors gives a distinct closed face of length two. With the internal lines directed from $A$ to $\overline A$, a closed incidence column for a pair $(i,j)$ is $e_i-e_j$, where $e_j$ denotes the unit vector on a line. Thus the three columns span a plane. The open faces add prescribed loads to the three internal lines and both external lines. These loads have zero sum on the internal lines whenever the three external momenta add to zero. The closed columns can cancel every such load, with one free ternary variable.
 
@@ -253,9 +257,12 @@ At order two, name the vertices meeting the marks $A$ and $\overline A$ and the 
  x\longrightarrow A\longrightarrow \overline B\longrightarrow B
  \longrightarrow \overline A\longrightarrow y.
 \end{equation}
-There is then no other component for that pair. For two nonzero colors the relative matching is either the identity, giving two cycles of length two, or a transposition, giving one cycle of length four. In particular when just color one crosses, the $(1,2)$ cycle reads $A,\overline B,B,\overline A,A$, in that order. The signs of its four traversals alternate relative to a common orientation of all internal lines from positive to negative.
+There is then no other component for that pair. For two nonzero colors the relative matching is either the identity, giving two cycles of length two, or a transposition, giving one cycle of length four. In particular when just color one crosses, the $(1,2)$ cycle reads $A,\overline B,B,\overline A,A$, in that order. The signs of its four traversals alternate relative to a common orientation of all internal lines from positive to negative. The counts in Table~\ref{tab:V:1} separate the open lengths from the two possible closed lengths.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Open paths and closed cycles of the connected second-order types.}\label{tab:V:1}
+\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Crossed colors & Types & Open lengths & Closed length 2 & Closed length 4 & Total slots\\
@@ -265,10 +272,10 @@ Two & 3 & $5,5,3$ & 3 & 2 & 27\\
 Three & 1 & $5,5,5$ & 6 & 0 & 27\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The count of slots checks the convention for external legs. Each of the nine propagators contributes three. At order $n$ the same check gives $3(4n+1)$ traversals, since a color other than zero has $n$ lines and color zero has $n+1$. Omitting the two external lines at positive order would remove six traversals and change all three external spectral weights.
 
-\subsection{Links and a singular history}
+\subsection{Vertex Links in a Singular History}
 
 A condition on the geometry can now be imposed and tested independently of the group sum. Consider the link of a tetrahedral corner of color zero. Intersect its incident tetrahedra with small triangles transverse to that corner. Gluing these triangles along their sides uses just the matchings of colors one, two and three. A connected component of this three-color graph with $2r$ vertices has $2r$ triangles in the link, $3r$ identified sides and one link vertex per two-color cycle within this component. If there are $c$ such cycles the Euler characteristic is
 \begin{equation}
@@ -280,11 +287,11 @@ At order one the answer is $3-1=2$. At order two a component with both pairs joi
 
 At order three label both sets of three vertices by $\F_3$. Take the nonzero matchings to send index $j$ respectively to $j,j+1,j+2$. Use identity matching for color zero except at index zero where the marks replace the pair. The union of colors one and two is a cycle through all six vertices, hence the graph is connected. Every pair of nonzero colors has exactly one cycle because their relative permutation is a nontrivial translation. Here $c=3$ and $r=3$. The link has Euler characteristic zero and cannot be a two-sphere. The identified corner has a singular neighborhood in the tetrahedral realization. This history has nonzero amplitude since the assignment with all momenta zero contributes to its zero mode.
 
-A condition requiring regular interior links would remove at least this history. It would alter the counting problem in the connected expansion. Consequently a proof for every generated diagram remains available for the diagrams that pass a link test, but a proof using the parity of the number of diagrams must be repeated for the restricted class. Other colors and boundary links would require their own tests before one could assert that the retained complexes are manifolds.
+A condition requiring regular interior links would remove at least this history. It would alter the counting problem in the connected expansion. A proof for each generated diagram also applies to every diagram that passes a link test. Arguments about the parity of the number of diagrams require a new count in the restricted class. Other colors and boundary links would require their own tests before one could assert that the retained complexes are manifolds.
 
-\section{Gauge Projection, Tensor Cost and Boundary Correlations}\label{sec:V:4}\label{V-rank}
+\section{Cost of Gauge Projection for Boundary Correlations}\label{sec:V:4}\label{V-rank}
 
-\subsection{The unconstrained vertex}
+\subsection{Unconstrained Vertex}
 
 The interaction can be isolated before any propagator is attached. Its four factors correspond to the four colors, each with $27$ coordinate vectors. At the two ends of edge $ij$ the same ternary number occurs. With the natural identification of coefficients and vectors in these bases, the tensor is
 \begin{equation}
@@ -296,13 +303,13 @@ Define $R_A(T)$ as the least number of such four-site products in the given free
 
 An additional question concerns the role of an external geometry. The construction of a price for shared labels in Euclidean tensor geometry uses specified positions of the sites~\cite{RA01,RA02,RA06}. No vertices of the present diagrams have been assigned such positions. One can supply positions to ask about the cost of a particular realization of a correlation. Recovering a geometry in which those correlation costs would represent physical lengths is a separate inverse problem.
 
-\subsection{The projected tensor in charge coordinates}
+\subsection{Projected Tensor in Charge Coordinates}
 
 Since every field satisfies $P\phi_i=\phi_i$ and $P^\top=P$, the vertex evaluated on the allowed fields can be replaced by
 \begin{equation}
  S=(P\otimes P\otimes P\otimes P)T .
 \end{equation}
-The projection acts independently at the four sites. Its range over $R$ admits one orbit indicator for each of nine orbits. Inclusion into the raw basis and evaluation at one representative per orbit are mutually inverse on this range. The same holds after reduction at two. Consequently restricting to the orbit coordinates preserves the four-site cost of $S$. By contrast, identifying a normalized complex orbit vector with its coordinate in a unit basis introduces a square root of three. We use orbit indicators or unnormalized characters when the coefficient system matters.
+The projection acts independently at the four sites. Its range over $R$ admits one orbit indicator for each of nine orbits. Inclusion into the raw basis and evaluation at one representative per orbit are mutually inverse on this range. The same holds after reduction at two. Consequently restricting to the orbit coordinates preserves the four-site cost of $S$. Expressing a normalized complex orbit vector in a unit basis introduces a square root of three. We use orbit indicators or unnormalized characters when the coefficient system matters.
 
 In the orthonormal Fourier basis on a complex slot a shared label forces the two momenta to be opposite, since
 \begin{equation}
@@ -322,16 +329,16 @@ The local projector eliminates a triple unless the outgoing sum is zero. This is
 \end{equation}
 A row is written in its own order of other colors. Conversely these rows meet all the constraints. The complex Fourier expansion of $S$ has one unit coefficient for each of the 27 flows and no other entries. This is compatible with the holomorphic field convention. Exchanging the Fourier transform for its inverse reverses all momentum signs, permuting the same set of flows.
 
-Any pair of sites sees all but one edge. Conservation at either endpoint of the missing edge recovers its label. Thus every pair of rows determines the entire assignment. On a two-against-two cut the 27 products are matrix units with mutually distinct row indices and mutually distinct column indices. The matrix rank equals 27 and the expansion itself gives the matching upper bound on four-site rank. For $n$ copies grouped by site the same proof uses $\F_3^n$ and $27^n$ flows.
+Any pair of sites sees five of the six edges. Conservation at either endpoint of the missing edge recovers its label. Thus every pair of rows determines the entire assignment. On a two-against-two cut the 27 products are matrix units with mutually distinct row indices and mutually distinct column indices. The matrix rank equals 27 and the expansion itself gives the matching upper bound on four-site rank. For $n$ copies grouped by site the same proof uses $\F_3^n$ and $27^n$ flows.
 
-\begin{proposition}[The projected vertex over splitting fields]
+\begin{proposition}[Projected Vertex over Splitting Fields]
 For $n\ge1$ and $K=\C$ or $\F_4$, one has $R_K(S^{\otimes n})=27^n$, with copies grouped by site. Every cut isolating a single site has rank $9^n$.
 \end{proposition}
 \begin{proof}
 The balanced cuts and upper bound were just computed. Unnormalized transforms with inverse divisor a power of three give the same nonzero support over $\F_4$ because a nontrivial cube root of unity exists there. A fixed site has nine possible rows, each realized by three flows. The remaining sites determine the row, so these nine slices have disjoint nonempty supports. Tensoring gives $9^n$.
 \end{proof}
 
-\subsection{The binary obstruction}
+\subsection{Binary Obstruction}
 
 For $A=\F_2$, $A=\Z/2^k\Z$ with $k\ge1$, or $A=R$, the four-site calculation is different. Reduction of a putative decomposition gives a binary decomposition of no greater length. In the other direction one can descend a Fourier decomposition in the free quadratic extension with $\omega^2+\omega+1=0$ by combining the two flows $f,-f$. For $g=3^n$ and $D=g^3$, the estimates needed here are
 \begin{align}
@@ -357,7 +364,7 @@ The zero flow descends at cost one. A triangle flow has one inactive site and it
 \end{equation}
 The lower bound $D$ in \eqref{V-rank-many} follows by reduction to the binary field and extension of matrix rank to the splitting field. Taking $n$th roots proves a rate of 27. Optimizing an individual orbit gives no matching lower bound for the sum of different orbits. We leave the unrestricted single-copy optimum open.
 
-\subsection{Correlations of the normalized vertex}
+\subsection{Correlations of the Normalized Vertex}
 
 Consider a hypothetical coherent preparation proportional to the projected vertex. This preparation is useful for identifying the observables contained in a tensor even though it is additional data for the field integral. In complex charge coordinates its unit vector is
 \begin{equation}
@@ -375,7 +382,7 @@ Measuring site three in a Fourier basis on this three-dimensional support leaves
 
 The vertex calculation fixes the admissible rows at one interaction. To compute an order of the two-point function we sum over identifications between many such interactions. Each graph has a factor from labeling its vertices and a factor from assigning momenta to its strands. Distinct graphs may have identical numerical amplitudes, so collecting identical numerical values before accounting for the symmetry factor can give an incorrect parity.
 
-\subsection{Formal division and a recurrence}
+\subsection{Recurrence from Formal Division}
 
 Let $t=uv$, let $D_n$ denote the coefficient of $t^n$ in the vacuum denominator and $N_n$ the corresponding matrix in the marked numerator of \eqref{V-series}. The expansion rule gives
 \begin{align}
@@ -390,10 +397,10 @@ The coefficient $D_0$ equals one. This recursion in characteristic zero proves e
 \end{equation}
 The negative term subtracts the part containing a disconnected first-order vacuum component. One must account for a marked component with two disconnected vacuum pieces as well. The $D_1^2 C$ term is forced by the first subtraction. The following combinatorial proof of the recursion will eliminate subtraction before any reduction modulo powers of two.
 
-\subsection{Marked components and combinatorial weights}
+\subsection{Marked Components and Combinatorial Weights}
 A pairing at order $n$ joins $n$ labeled holomorphic vertices to $n$ labeled conjugate vertices, together with the two ordered external marks of color zero. Each internal vertex has one half-line of each color. The component meeting a mark has the same number of both types of internal vertex, by counting color one. Color zero balance then places the other mark in that component. This remains true if the external marks contract directly.
 
-\begin{lemma}[Cancellation before reduction]
+\begin{lemma}[Cancellation before Reduction]
 In \eqref{V-series}, $A_n$ is the sum over connected marked graph types with coefficient one per type before evaluating the stranded amplitudes. In particular, its entries belong to $R$.
 \end{lemma}
 \begin{proof}
@@ -404,12 +411,12 @@ A color-preserving automorphism fixing an ordered mark fixes its neighbor. The u
 
 Canceling the factorials before reduction is essential for this argument. At $n=2$ the factor $1/4$ alone has no reduction at two. Reducing an uncollected exponential expansion would lose the very cancellation on which the next result relies.
 
-\subsection{The arithmetic of strands}
+\subsection{Arithmetic of Strands}
 Write $\chi_k(x)=\exp(2\pi i k\cdot x/3)$ for a character on $X$ and $e_k=\chi_k/\sqrt{27}$ for its unit vector. Each of the three slots supplies a normalization $3^{-1/2}$. Write $s(k)$ for the number of nonzero components of a triple. The allowed triples satisfy $k_1+k_2+k_3=0$ in $G$. On these modes the eigenvalue of $C$ is $7^{-s(k)}$.
 
 For a connected diagram $\Gamma$, a strand follows a fixed pair of colors through successive propagators. Choose one sign convention on each closed strand. Let $f$ count closed strands and let $r$ be the rank over $\F_3$ of the map taking their momentum variables to the three-momentum sums on the propagators, with open momenta set to zero. The incidence rank in the linearized power counting formula~\cite{GR03} is a useful comparison. Here the label field matters, since reducing an integer incidence matrix modulo three can lower its rank.
 
-\begin{theorem}[Common matrix factor]
+\begin{theorem}[Common Matrix Factor]
 For any such diagram, with the stated ordering and measure, its two-point amplitude satisfies
 \begin{equation}
  A_\Gamma\equiv3^{f-r}C\pmod{16R}. \label{V-common}
@@ -431,8 +438,8 @@ For an extension $a$, let $L(a)$ be the sum of the lengths of all strands with n
 Finally pair the inverse Fourier terms for $k$ and $-k$. Negating all momenta preserves the eigenvalue. The two phases add to 2 or $-1$, and the zero mode contributes once. The only inverse normalization is $1/27$, a unit in $R$. This establishes the entrywise result in the raw basis without reducing complex phases.
 \end{proof}
 
-\subsection{The full connected coefficient}
-\begin{theorem}[Residue rank]
+\subsection{Full Connected Coefficient}
+\begin{theorem}[Residue Rank]
 Let $b_n=\sum_{\Gamma}3^{f(\Gamma)-r(\Gamma)}$ over all connected types at order $n$. Then $b_n$ is odd,
 \begin{equation}
  A_n\equiv b_n C\pmod{16R},\qquad
@@ -452,9 +459,9 @@ Modulo two the second factor is $1+t$ and the right side is 1. Every $a_n$ is od
 
 The matrices $A_n$ are nonnegative by the connected expansion in the raw basis. Their real ranks are also nine, since all allowed eigenvalues are positive. The arithmetic content lies in preservation of the same matrix factor through four digits, and in the survival of these nine directions after summing a full order.
 
-\subsection{Dependence on the local spectrum}
+\subsection{Dependence on the Local Spectrum}
 
-The common factor computation exposes the role of the number seven. Keep the incidence rules but replace the local kernel by $U+\zeta W$, with $\zeta\in R$ an odd unit. Every nonzero strand now carries $\zeta$ per traversal. For an assignment with external momentum $k$ the exponent of $\zeta$ is $s(k)+2j$ for an integer $j\ge0$. Consequently the same argument gives, for the modified covariance $C(\zeta)$ and the corresponding connected coefficient,
+The common factor computation exposes the role of the number seven. Keep the incidence rules and replace the local kernel by $U+\zeta W$, with $\zeta\in R$ an odd unit. Every nonzero strand now carries $\zeta$ per traversal. For an assignment with external momentum $k$ the exponent of $\zeta$ is $s(k)+2j$ for an integer $j\ge0$. Consequently the same argument gives, for the modified covariance $C(\zeta)$ and the corresponding connected coefficient,
 \begin{equation}
  A_n(\zeta)-b_n C(\zeta)\in (\zeta^2-1)R^{X\times X}.
  \label{V-unitfamily}
@@ -474,7 +481,7 @@ This perturbation tests part of the interpretation of the four-digit theorem. Th
 
 \section{Selection of Histories and Observable Normalization}\label{sec:V:6}\label{V-ensemble}
 
-\subsection{Weights on the space of marked diagrams}
+\subsection{Weights on the Space of Marked Diagrams}
 
 For a finite family $\mathcal G$ of connected marked graphs, give each graph a real nonnegative rational weight $w_\Gamma$ in $R$ and suppose at least one weight is positive. The zero-mode eigenvalue $d_\Gamma$ is positive by the zero assignment. Writing $B_\Gamma=A_\Gamma/d_\Gamma$, the normalized response is
 \begin{equation}
@@ -482,16 +489,19 @@ For a finite family $\mathcal G$ of connected marked graphs, give each graph a r
  \sum_{\Gamma\in\mathcal G}\frac{w_\Gamma d_\Gamma}{\sum_{\Gamma'}w_{\Gamma'}d_{\Gamma'}}B_\Gamma .
  \label{V-law}
 \end{equation}
-Thus a flat weight in the sum of amplitudes need not mean a uniform draw of a graph before running its individual normalized experiment. The zero-mode factors intervene. A protocol drawing a graph with probabilities proportional to $w_\Gamma$ and then applying $B_\Gamma$ produces a different mixture in general.
+Flat weights in the amplitude sum may induce a nonuniform draw over the separately normalized graph experiments. The zero-mode factors intervene. A protocol drawing a graph with probabilities proportional to $w_\Gamma$ and then applying $B_\Gamma$ produces a different mixture in general.
 
 If $w_\Gamma$ can be signed, $\sum_\Gamma w_\Gamma A_\Gamma$ is still defined algebraically. Normalization requires a nonzero common column sum. To interpret the result as a stochastic law one must separately verify entrywise nonnegativity after division. Our arithmetic comparisons can handle signs even when this physical interpretation fails.
 
 Let $b_{\mathcal G}=\sum_{\Gamma}w_\Gamma 3^{f_\Gamma-r_\Gamma}$. Then the unnormalized sum agrees with $b_{\mathcal G}C$ modulo sixteen. If the sum of the $w_\Gamma$ is odd, so is $b_{\mathcal G}$ and the actual divisor in \eqref{V-law}. In this case $B_{\mathcal G,w}$ agrees with $C$ modulo sixteen. An even sum of weights leaves at least two possibilities. Every numerator entry and the divisor may share extra powers of two, or some quotient entries may require even denominators. One needs to recompute the valuation of both sides of the normalization.
 
-\subsection{An order-two comparison}
+\subsection{Order-Two Comparison}
 
-Put $z=1/7$. At order one write $a=q_{12}$. The other two internal pair momenta are $k_1-a,k_2+a$. Each nonzero internal momentum contributes two powers of $z$ and each nonzero external momentum contributes three. Summation over $a\in\F_3$ gives the first column of eigenvalues. The second is obtained by enumerating the seven connected types.
-\begin{center}\small
+Put $z=1/7$. At order one write $a=q_{12}$. The other two internal pair momenta are $k_1-a,k_2+a$. Each nonzero internal momentum contributes two powers of $z$ and each nonzero external momentum contributes three. Summation over $a\in\F_3$ gives the first column of eigenvalues. The second is obtained by enumerating the seven connected types. Table~\ref{tab:V:2} groups the eigenvalues by a representative of each mode.
+\begin{table}[t]
+\centering
+\caption{Eigenvalues of the first two connected orders by mode.}\label{tab:V:2}
+\small
 \begin{tabular}{@{}lcl@{}}
 \toprule
 Mode & $\lambda_1$ & $\lambda_2$\\
@@ -501,7 +511,7 @@ $012$ & $z^8+z^{10}+z^{12}$ & $z^8+8z^{14}+7z^{16}+12z^{18}+6z^{20}+11z^{22}$\\
 $111$ & $3z^{13}$ & $6z^{19}+6z^{21}+33z^{23}$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Their multiplicities under permutations and simultaneous negation are 1, 6 and 2. At order two fix the vertex at each external mark. Color zero pairs the remaining two vertices. Each other color either swaps the partner labels or preserves them. At least one swap is necessary for connectivity. One or three swaps give the four diagrams with a three-line elementary melon. Two swaps give the other three. At zero momentum these classes admit nine and three assignments per graph respectively, giving
 \begin{equation}
  b_2=4\cdot9+3\cdot3=45 .
@@ -510,7 +520,7 @@ The full coefficient agrees with $13C$ modulo sixteen. Its melonic subsum agrees
 
 For the all-order statement take the rooted recursive melonic family~\cite{BonzomCritical}. It contains the bare line. Otherwise the first pair encountered from the incoming mark has three recursively decorated lines of the other colors between its vertices and one decorated continuation of the incoming color. These four positions are distinguished by color. To recover the pair, delete the first vertex, leaving the three interior branches with an exposed end each. On simple paths from these ends to the outgoing mark, the first common vertex is the far member of the pair. Indeed the branches have disjoint interiors and reach the continuation only through this member. Removing it separates the four smaller diagrams, allowing empty interiors for bare lines. Thus $F=1+tF^4$ for the rooted count series. In characteristic two this becomes $F=1+tF(t^4)$. The odd coefficients occur exactly at $n=(4^j-1)/3$, $j\ge0$. Since the factor for each graph is odd, the restricted coefficient vanishes modulo two at all other orders. Mixing orders can have a similar effect. The sum $A_0+A_1$ vanishes modulo two even though both individual orders have rank nine.
 
-\subsection{A boundary measurement for a truncation}
+\subsection{Boundary Measurement for a Truncation}
 There is a direct check of the change of ensemble at order two. On the raw labels take a delta input at $000$ and sum the outputs on its translation orbit $O=\{000,111,222\}$. Denote this linear functional by
 \begin{equation}
  L_O(A)=\sum_{y\in O} A[y,000].
@@ -519,8 +529,7 @@ Modulo two, $L_O(C)=1$ because the column of $P$ is uniform on $O$ and three is 
 
 For a check through four digits, $K$ has column $(3,2,2)^\top/7$ at input zero. Hence $L_O(C)=(3^3+2^3+2^3)/7^3=43/343$. The orbit sum commutes with the translation average. Its residue modulo sixteen is 13. Multiplying by 45 or by 36 gives, respectively, 9 or 4 modulo sixteen. All these tests can be implemented with sums of rational coefficients in the original basis, without adjoining any roots of unity.
 
-
-\subsection{Normalization of the restricted sum}
+\subsection{Normalization of the Restricted Sum}
 One can do the divisibility test explicitly. With the same mode order as in the table, summing the four melonic graphs gives
 \begin{align}
  \mu_0 &=4+10z^6+10z^{12}+6z^{14}+6z^{16},\\
@@ -537,13 +546,13 @@ At $z=1/7$, clearing odd denominators gives
 \end{equation}
 Thus the two normalized differences have valuations four and three. For the full second order the displayed spectra give nine and seven. The paired inverse transform preserves the lower bounds. In each case the vector $\psi=\chi_{111}+\chi_{222}$, with entries two and minus one, detects the smaller valuation. The restricted and full normalized matrices therefore preserve exactly three and seven bits respectively.
 
-\subsection{Selecting histories by the topology of one link}
+\subsection{Selection by the Topology of a Single Link}
 
-The singular link in Section~\ref{V-graph} permits a second test of selection. We can now calculate the entire contribution of its class at order three. The rule in this test examines the links of corners of color zero. It does not test singularities at other colors or identify the topology of the whole complex.
+The singular link in Section~\ref{V-graph} permits a second test of selection. We can now calculate the entire contribution of its class at order three. The rule in this test examines the links of corners of color zero. Singularities at other colors and the topology of the whole complex require additional tests.
 
 Temporarily match the two external ends by a color-zero edge and label both sets of $n$ interactions so that this matching is the identity and the distinguished edge has index zero. Let $\pi_1,\pi_2,\pi_3$ be the other three matchings, read from the positive side. Suppose each relative permutation $\pi_i^{-1}\pi_j$, $1\le i<j\le3$, is a single cycle of length $n$. Denote this condition by $\mathcal T_n$. Then every pair of nonzero colors traces one cycle through all $2n$ interactions. The three-color link is connected, with three vertices in its triangular presentation. Its Euler characteristic is $3-n$. The corresponding genus is $(n-1)/2$. In particular $\mathcal T_n$ cannot occur at even $n$, consistent with the permutation signs. Two relative permutations of even cycle length would be odd, and their product with one inverted would be even, contradicting the third requirement.
 
-\begin{proposition}[Spectrum for a three-cycle link]\label{V-topological}
+\begin{proposition}[Spectrum for a Three-Cycle Link]\label{V-topological}
 For any marked diagram satisfying $\mathcal T_n$, the three eigenvalue representatives at fixed $z$ are
 \begin{align}
  d_{\mathcal T_n}&=1+2z^{6n},\\
@@ -562,18 +571,21 @@ There are many such singular histories. For any odd prime $n$ choose $\pi_1$ arb
  \#\{\text{marked types satisfying }\mathcal T_n\}\ \ge\
  \frac{n!\,(n-1)!\,(n-2)}{(n-1)!}=n!(n-2).
 \end{equation}
-This lower bound tends to infinity along the primes. It does not imply that the fraction of such graphs in the whole ensemble stays large. At $n=3$ the bound is exact since the only distinct nontrivial three-cycles are powers of each other. In that order every singular color-zero link must use all three pairs and have precisely three cycles. To see this, components of one or two pairs have spherical links by the earlier calculation. A component with three pairs has at least three cycles, Euler characteristic at least zero and hence positive genus only at equality. Thus this selection removes six types and leaves 91 of the 97 connected marked types.
+This lower bound tends to infinity along the primes. The limiting fraction of such graphs in the whole ensemble remains a separate question. At $n=3$ the bound is exact since the only distinct nontrivial three-cycles are powers of each other. In that order every singular color-zero link must use all three pairs and have precisely three cycles. To see this, components of one or two pairs have spherical links by the earlier calculation. A component with three pairs has at least three cycles, Euler characteristic at least zero and hence positive genus only at equality. Thus this selection removes six types and leaves 91 of the 97 connected marked types.
 
-\subsection{A finite precision test of the topology selection}
+\subsection{Finite Precision Test of the Topology Selection}
 
 For order three take the full coefficient and the sum left after those six types are removed. Write the two eigenvalues at each $k$ as $z^{s(k)}F_k$ and $z^{s(k)}F_k'$. Proposition~\ref{V-topological} gives $F_k'=F_k-6H_k$ with
 \begin{equation}
  H_0=1+2T^9,\qquad H_{012}=T^9+T^{12}+T^{15},\qquad
  H_{111}=3T^{15},\qquad T=z^2 .
 \end{equation}
-The full $F_k$ is the sum of $T^j$ over all marked types and assignments with $2j=\ell-s(k)$, where $\ell$ is the total number of active slots. To make the numerical comparison reproducible independently of a polynomial interpolation, the following rows give the nonzero coefficient range of this count. The omitted degrees $1,2,4,5$ and all degrees above 15 have zero count in all three rows.
+The full $F_k$ is the sum of $T^j$ over all marked types and assignments with $2j=\ell-s(k)$, where $\ell$ is the total number of active slots. Table~\ref{tab:V:3} gives the coefficient counts for direct comparison with polynomial interpolation. The omitted degrees $1,2,4,5$ and all degrees above 15 have zero count in all three rows.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Coefficients of the third-order count by mode and exponent.}\label{tab:V:3}
+\small
 \begin{tabular}{@{}lrrrrrrrrrrrr@{}}
 \toprule
 $j$ &0&3&6&7&8&9&10&11&12&13&14&15\\\midrule
@@ -582,11 +594,14 @@ $012$ &0&7&22&7&5&118&95&156&169&159&100&197\\
 $111$ &0&0&0&0&6&0&0&51&48&189&150&591\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 One route to the table enumerates all triples of permutations of three indices, tests transitivity and keeps one representative up to simultaneous exchange of the two nonzero indices. For each representative impose the incidence equations on the two-color cycles, cutting the three cycles through the distinguished edge at the prescribed external row. Sum $T^j$ over the affine solution set. The independent occupation-number expansion in the appendices checks these coefficients. Every row has sum $1035$ at $T=1$ as required by the common extension count.
 
-At $z=1/7$, $T\equiv209\bmod256$. Evaluating the table and dividing by the two odd zero modes gives
-\begin{center}\small
+At $z=1/7$, $T\equiv209\bmod256$. Evaluation and division by the two odd zero modes give the residues in Table~\ref{tab:V:4}.
+\begin{table}[t]
+\centering
+\caption{Normalization of the full and restricted mode sums modulo 256.}\label{tab:V:4}
+\small
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Mode & $F_k$ & $H_k$ & $F_k'$ & $F_k/F_0$ & $F_k'/F_0'$\\\midrule
@@ -595,12 +610,12 @@ $012$ &75&67&185&161&33\\
 $111$ &59&147&201&113&177\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 All entries in this table are residues modulo 256. The difference between the last two columns has valuation seven on $012$ and six on $111$. The factors removed from these modes are odd units. Color symmetry supplies the other nonzero modes, and paired Fourier inversion preserves the minimum. The normalized responses therefore agree through precisely six bits. Both still agree with the bare covariance through precisely four bits. Measuring only their respective accuracies relative to the bare kernel would have missed the effect of the selection. Comparing the two directly reveals it.
 
 This example concerns a choice of histories with a topological interpretation. It is distinct from the selection by elementary melons and from the insertion of a line at a specified location. In particular the oddness of the surviving order-three count maintains the common factor through four bits. The test uses no conjecture on the behavior of that parity at later orders.
 
-\subsection{An ordinary correlation and its arithmetic ratio}
+\subsection{Ordinary Correlation and Its Arithmetic Ratio}
 
 A normalized comparison can be run on the full first order. Send in a small real modulation of the uniform distribution by the character pair $111,222$. Their sum takes the value two when the three labels add to zero and minus one otherwise. A positive input results by multiplying the uniform density by one plus this sum times a number in $(0,1)$. The output modulation is multiplied by $z^3$ for the bare line and by $3z^{13}/(1+2z^6)$ for the first connected order after division by its column sum. The ratio
 \begin{equation}
@@ -608,13 +623,13 @@ A normalized comparison can be run on the full first order. Send in a small real
 \end{equation}
 is less than $1.1\cdot10^{-8}$ in ordinary magnitude. In $\Ro$ it agrees with one modulo sixteen. The two calibrated tests can thus give very different assessments of how much of a given correlation survives. This calculation uses a stochastic normalization of a nonnegative matrix derived from the field integral. It leaves the choice of a physical preparation open.
 
-\section{Convergence, Stability and Reconstruction}\label{sec:V:7}\label{V-stability}
+\section{Stability of the Field Sum and Limits of Reconstruction}\label{sec:V:7}\label{V-stability}
 
-\subsection{Convergence questions for a finite field}
+\subsection{Convergence of Finite Field Integrals}
 
 There are finitely many integration coordinates, yet the field amplitudes in those coordinates range over all of $\C$. A regulator on the number of modes controls one source of divergence. It leaves growth at large field amplitude and growth in the number of perturbative diagrams as separate issues. We analyze three objects. The first is the positive density one obtains by taking conjugate couplings in the exponential. The second is the real series of connected coefficients. The third is the same formal series evaluated in the completion of $R$ at two.
 
-\begin{theorem}[Instability of the unmodified interaction]
+\begin{theorem}[Instability of the Unmodified Interaction]
 For every complex $u\ne0$,
 \begin{equation}
  \int_{\mathcal H^4}\exp\!\left(uV+\bar u\,\overline V\right)\dd\mu_0=+\infty .
@@ -631,9 +646,9 @@ For $\phi=r\xi$ in the corresponding cone, holomorphic homogeneity gives $V(\phi
 This integral diverges. All factors in the integrand of the original integral are positive, so the cone proves the assertion.
 \end{proof}
 
-The obstruction persists for arbitrarily small nonzero coupling. Reversing the sign of the interaction rotates the favorable field phase and leaves the proof intact. An imaginary oscillatory prescription would require a different relation between the two coefficients and would lose the interpretation as a positive density. An integral with a finite amplitude cutoff is a well-defined object, but the limit of the normalized ratio of two cutoff integrals requires its own analysis. Dividing two formally divergent integrals is no construction of the desired probability measure.
+The obstruction persists for arbitrarily small nonzero coupling. Reversing the sign of the interaction rotates the favorable field phase and leaves the proof intact. An imaginary oscillatory prescription would require a different relation between the two coefficients and would lose the interpretation as a positive density. A finite amplitude cutoff defines the integral. Convergence of a ratio of two cutoff integrals requires a separate argument. Dividing two formally divergent integrals is no construction of the desired probability measure.
 
-\subsection{An explicit stable alteration and its cost}
+\subsection{Cost of a Stabilizing Modification}
 
 A finite example helps determine how strongly the obstruction constrains the programme. Write $r^2=\sum_i\norm{\phi_i}^2$. The tetrahedral contraction obeys the sharp estimate
 \begin{equation}
@@ -653,10 +668,10 @@ The derivative follows by dominated convergence since the difference quotient of
 
 A coupling-dependent restriction of the integration region offers a different comparison. One can let the region expand as the coupling tends to zero and ask for agreement of each fixed coefficient in an asymptotic expansion. A construction in the appendices addresses that local question. It entails no convergence of the original power series. The distinction matters in comparison with constructive group field models. Freidel and Louapre~\cite{GR10} modify the interaction to obtain positivity and a summability result. Magnen and collaborators~\cite{GR11} analyze a regularized model and a free energy per degree of freedom in a cutoff-dependent regime. The present radial estimate applies only to this finite model and establishes no analogous uniform bound as the number of modes increases.
 
-\subsection{Convergence of the order sum}
+\subsection{Convergence of the Order Sum}
 Write $t=uv$ in \eqref{V-series}, and $d_n=\lambda_n(0)$. We distinguish normalization of the whole series from normalization at each order.
 
-\begin{theorem}\label{V-series-test}
+\begin{theorem}[Convergence of the Order Sum]\label{V-series-test}
 The real series $\sum_{n\ge0}t^nd_n$ has radius zero. For $0\ne t\in2R$ and $m=\nu_2(t)$, define
 \begin{equation}
  \mathcal B(t)=\frac{\sum_{n\ge0}t^n A_n}{\sum_{n\ge0}t^n d_n}.
@@ -677,9 +692,9 @@ The numerator divided by sixteen is odd. A unit entry of $\psi$ detects failure 
 \end{proof}
 This constructs an inverse limit of finite arithmetic readings. It gives no positive real probability measure for nonzero interaction and makes no assertion about analytic continuation or other summation procedures.
 
-\subsection{A time reflection test on a selected transfer experiment}
+\subsection{Time Reflection Test on a Selected Transfer Experiment}
 
-A positive covariance at a single scale is compatible with several continuations to a family of Euclidean times. Only some of those families satisfy a positivity condition for reflection. We formulate a finite sufficient construction and a counterexample. The test concerns a specified family of times. It uses the idea of reflection positivity reviewed by Jaffe and Ritter~\cite{JaffeRitter}. It does not impose the remaining hypotheses for reconstruction of a relativistic quantum field theory.
+A positive covariance at a single scale is compatible with several continuations to a family of Euclidean times. Only some of those families satisfy a positivity condition for reflection. We formulate a finite sufficient construction and a counterexample. The test concerns a specified family of times. It uses the idea of reflection positivity reviewed by Jaffe and Ritter~\cite{JaffeRitter}. Reconstruction of a relativistic quantum field theory requires further hypotheses.
 
 Let $B$ be a real symmetric stochastic matrix on a finite set of size $d$, with nonnegative entries. Symmetry makes the uniform distribution stationary and the process reversible. Use the stationary law on a path from $-N$ to $N$ with this transfer at every step. For a function $F$ of positions at nonnegative times, let $\Theta F$ be its complex conjugate on the reflected path. Conditional on the central position the two half-paths are independent and the past has the transition law of the reflected future. Hence
 \begin{equation}
@@ -700,9 +715,9 @@ The matrices $B_n$ furnish positive examples. They are symmetric by simultaneous
 \begin{equation}
  H_n=-a^{-1}\log(B_n|_{\mathcal H}),\qquad a>0.
 \end{equation}
-It is self-adjoint and nonnegative. Exponentiating it gives $B_n^m$ at positive integer multiples $ma$ of the chosen Euclidean spacing and a unitary group at imaginary time. The spacing $a$ is a parameter of this extension. A nonnegative self-adjoint generator need not have nonpositive off-diagonal entries in the position basis, so intermediate Euclidean times have no automatic stochastic interpretation. For the bare transfer the displayed heat semigroup supplies one directly.
+It is self-adjoint and nonnegative. Exponentiating it gives $B_n^m$ at positive integer multiples $ma$ of the chosen Euclidean spacing and a unitary group at imaginary time. The spacing $a$ is a parameter of this extension. A nonnegative self-adjoint generator may have positive off-diagonal entries in the position basis. A stochastic interpretation at intermediate Euclidean times requires an additional sign condition. For the bare transfer the displayed heat semigroup supplies one directly.
 
-\subsection{Limits on reconstruction from the order index}
+\subsection{Limits on Reconstruction from the Order Index}
 
 A different proposal would identify perturbative order with the number of elapsed time steps. It would assign $B_j$ itself to separation $j$ without taking powers of a selected $B$. On the orbit space $B_0$ is already a nonidentity covariance. We therefore test the sequence as correlations, allowing the initial amplitude of a mode to differ from one. Even testing one scalar correlation gives a restriction. If $b_j=\langle w,T^j w\rangle$ for one self-adjoint $T$, the matrix $(b_{i+j})_{0\le i,j\le N}$ is the Gram matrix of $T^i w$. Positivity of every such matrix is necessary. For a positive contraction representing Euclidean evolution the shifted matrix $(b_{i+j+1})$ is also positive and the sequence is decreasing.
 
@@ -723,11 +738,11 @@ has first and second moments $a,b$. A diagonal positive contraction with these t
 
 There is a stronger obstruction for the unnormalized sequence at zero momentum. Any representation $d_n=\langle w,T^n w\rangle$ by a bounded self-adjoint transfer would give $d_n\le\norm{w}^2\norm{T}^n$. The factorial lower bound precludes this. The distinction between the normalized and unnormalized sequences prevents a failure of a semigroup identity from being mistaken for a failure of reflection positivity in every possible extension.
 
-\subsection{Positivity does not select a coherent channel}
+\subsection{Ambiguity of Coherent Channels under Positivity}
 
-The two reflection tests above construct a transfer from an already specified Euclidean path law. They do not supply an environment for a real-time quantum operation. To see the missing choice even in the bare case, take the real spectrum $\{1,z^2,z^3\}$ on the invariant space and form the unitary generated by its negative logarithm. At a period $2\pi/\log 7$ in dimensionless units all eigenphases return to one. At that parameter a preparation in an orbit position basis vector is recovered with certainty. The single Euclidean step gives a nontrivial distribution on all positions. Treating the latter as a classical response and extending it to a quantum channel thus imposes a different experiment. In particular a statistical conclusion about the channels in the next section is conditional on this latter choice.
+The two reflection tests above construct a transfer from an already specified Euclidean path law. A real-time quantum operation would also require an environment. To see the missing choice even in the bare case, take the real spectrum $\{1,z^2,z^3\}$ on the invariant space and form the unitary generated by its negative logarithm. At a period $2\pi/\log 7$ in dimensionless units all eigenphases return to one. At that parameter a preparation in an orbit position basis vector is recovered with certainty. The single Euclidean step gives a nontrivial distribution on all positions. Treating the latter as a classical response and extending it to a quantum channel thus imposes a different experiment. In particular a statistical conclusion about the channels in the next section is conditional on this latter choice.
 
-\subsection{Embedding a normalized order into a continuous Markov process}\label{V-emb}
+\subsection{Continuous Markov Interpolation of a Normalized Order}\label{V-emb}
 
 The distinction between a positive transfer and a stochastic interpolation can be settled exactly in this example. Work on the nine translation orbits, identifying an orbit with $x=(x_1-x_3,x_2-x_3)\in H=\F_3^2$ using the original triple on the right. For this calculation $x$ denotes a quotient coordinate. Write $\ell(x)=x_1+x_2$, the sum of the original three components. The generator of a time-homogeneous continuous Markov process on these nine labels is a real matrix $L$ with nonnegative off-diagonal entries and zero column sums, in the convention that $e^{tL}$ acts on columns of probabilities. We ask for $e^L=B$ on precisely these nine labels. Any positive time interval can be absorbed into $L$. If this equation has a solution, each $e^{tL}$ for $t\ge0$ is stochastic. Indeed $L+\lambda I$ is entrywise nonnegative at large enough $\lambda$, and $e^{tL}$ is a positive scalar times its nonnegative exponential. Column sums follow from the exponential series.
 
@@ -745,7 +760,7 @@ The subscripts count active slots in the original triples. For an orbit-stochast
 \end{equation}
 This includes the bare and normalized first-order responses. The multiplicities of the nonconstant modes are six and two.
 
-\begin{theorem}[Homogeneous Markov interpolation]\label{V-embtest}
+\begin{theorem}[Homogeneous Markov Interpolation]\label{V-embtest}
 A real Markov generator on the nine observed labels with $e^L=B$ exists exactly when
 \begin{equation}
  r_2^3\le r_3^2 .
@@ -756,7 +771,7 @@ When it exists there is a symmetric translation-invariant choice.
 \begin{proof}
 Put $\alpha=-\log r_2$ and $\beta=-\log r_3$. For sufficiency take $L=-\alpha\Pi_2-\beta\Pi_3$. Its exponential and column sums are fixed by the projection relations. At $y\ne x$ with $\ell(y)=\ell(x)$ the rate is $(3\alpha-2\beta)/9$. For the remaining pairs it is $\beta/9$. These are nonnegative under \eqref{V-embcond}.
 
-For necessity the case $r_2=r_3$ already satisfies \eqref{V-embcond}. Otherwise $L$ commutes with $B=e^L$, hence preserves every eigenspace of $B$. On a real invariant subspace of dimension $d$ where $B$ acts as $rI$, the identity $\det(e^A)=e^{\tr A}$ applied to the restricted generator gives $\tr A=d\log r$. This equality uses the real trace and does not require a choice of logarithm of a complex eigenvalue of $L$. In particular,
+For necessity the case $r_2=r_3$ already satisfies \eqref{V-embcond}. Otherwise $L$ commutes with $B=e^L$, hence preserves every eigenspace of $B$. On a real invariant subspace of dimension $d$ where $B$ acts as $rI$, the identity $\det(e^A)=e^{\tr A}$ applied to the restricted generator gives $\tr A=d\log r$. This equality uses the real trace and avoids any choice of logarithm for a complex eigenvalue of $L$. In particular,
 \begin{equation}
  -\tr L=6\alpha+2\beta,\qquad -\tr(\Pi_3 L)=2\beta .
 \end{equation}
@@ -777,7 +792,7 @@ The bare heat process lies on the boundary $r_2^3=r_3^2$. Its generator has no d
 \end{equation}
 The denominator is less than $27/49$ while the numerator exceeds one. Thus $B_1$ passes the reflection tests for the discrete stationary chain, yet no homogeneous continuous Markov interpolation on its nine position labels exists. This exclusion allows nonreversible generators. It leaves open an extension with hidden labels, memory or a time-dependent law. It also leaves the finite self-adjoint construction of $H_1$ intact. A spectral evolution on a Hilbert space and a family of classical stochastic transitions have different sign requirements.
 
-\subsection{Restoring interpolation while preserving prescribed residues}
+\subsection{Interpolation with Prescribed Residues}
 
 Let $c\in(0,1]$. After the first normalized step retain its output with probability $c$, and with probability $1-c$ replace that output by a uniform label independent of the input. The resulting transfer is
 \begin{equation}
@@ -795,13 +810,13 @@ Fix any binary precision $k\ge1$. Choosing
 \end{equation}
 with $j$ sufficiently large puts $c$ below $c_*$ and makes $c$ congruent to one modulo $2^k$. All entries of $B^{[c]}$ then agree with those of $B_1$ at the prescribed precision. Every integral contraction of these entries, including every fixed finite path of repeated uses, agrees at the same precision. A rule inspecting only these residues cannot decide whether a homogeneous continuous Markov interpolation exists. This construction changes the alternative as the precision changes. It gives no pair of distinct rational kernels agreeing to every precision simultaneously.
 
-One can quantify the cost in a finite calibration. Suppose a real experiment locates both positive eigenvalues in intervals $r_i\in[l_i,u_i]\subset(0,1)$ and independently supports the stated spectral structure. The strict inequality $l_2^3>u_3^2$ excludes such an interpolation throughout those intervals. The opposite comparison $u_2^3\le l_3^2$ guarantees existence for each admissible kernel. If neither inequality holds the separate intervals do not settle the test. Joint estimates, or an observable resolving the rates within a level set of $\ell$, can supply more information. A small real uncertainty near the boundary cannot be substituted for an exact statement at equality.
+One can quantify the cost in a finite calibration. Suppose a real experiment locates both positive eigenvalues in intervals $r_i\in[l_i,u_i]\subset(0,1)$ and independently supports the stated spectral structure. The strict inequality $l_2^3>u_3^2$ excludes such an interpolation throughout those intervals. The opposite comparison $u_2^3\le l_3^2$ guarantees existence for each admissible kernel. If both inequalities fail, the separate intervals leave the test inconclusive. Joint estimates, or an observable resolving the rates within a level set of $\ell$, can supply more information. A small real uncertainty near the boundary cannot be substituted for an exact statement at equality.
 
 These calculations illustrate one way an arithmetic test can be used in the presence of a physical constraint. First determine the class of models consistent with the exact partial data. Next impose positivity or a specified dynamical law on that whole class. If both passing and failing examples survive, the experiment needs a further measurement. In the present case a single precision, even when combined with arbitrary reuse at that precision, leaves the continuous Markov question unresolved.
 
 \section{Coherent Boundary Probes and Measurement Costs}\label{sec:V:8}\label{V-coherent}
 
-\subsection{An operational extension of a classical response}
+\subsection{Operational Extension of a Classical Response}
 
 The normalized position experiment specifies the chance of reading label $y$ for each input label $x$. We now allow a density matrix for the input, a reference system left unchanged by the experiment, and a positive operator-valued measurement for the output. A device implements a linear map $\Phi$ that takes states to states and remains positive when tensored with the identity on any finite reference. Trace preservation means that no conditioning on an unrecorded outcome occurs. These assumptions may be imposed on an auxiliary laboratory realization. A Euclidean covariance by itself supplies none of the laboratory operations.
 
@@ -817,9 +832,9 @@ For the Hermiticity-preserving difference of two channels write the operational 
 \end{equation}
 over input states with a reference, using the trace norm $\norm{A}_1=\tr\sqrt{A^\dagger A}$. Convexity allows restriction to pure inputs and the Schmidt expansion then bounds the required reference dimension by the input dimension. The distance is at most two. For a fixed output pair $\rho_0,\rho_1$ with equal prior probabilities, choosing the positive spectral subspace of $\rho_1-\rho_0$ as the event for device one gives success $1/2+\norm{\rho_1-\rho_0}_1/4$. Indeed the trace of the positive part is half the trace norm. No effect between zero and the identity can exceed this trace. This identifies the operational scale of the distances below.
 
-The freedom to implement a given classical process coherently is well established. For instance, Korzekwa and collaborators~\cite[Proposition 22]{Korzekwa} exhibit perfect distinguishability for implementations with a common bistochastic action. Here we keep a particular gauge quotient fixed across all depths and ask what this freedom does to a subdivision test. Agreement at one step does not settle the arithmetic of powers.
+The freedom to implement a given classical process coherently is well established. For instance, Korzekwa and collaborators~\cite[Proposition 22]{Korzekwa} exhibit perfect distinguishability for implementations with a common bistochastic action. Here we keep a particular gauge quotient fixed across all depths and ask what this freedom does to a subdivision test. Agreement at one step leaves the arithmetic of powers open.
 
-\subsection{Gauge quotient}
+\subsection{Gauge Quotient}
 
 Write \(X=\mathbb F_3^3\), \(H=X/\langle(1,1,1)\rangle\) and represent each class by \(h=(x_1-x_3,x_2-x_3)\). The isometry from \(\mathbb C^H\) to the invariant subspace of \(\mathbb C^X\) sends a label to the uniform unit vector on the corresponding three-element orbit. For the bare covariance \(C=PK^{\otimes3}\) with \(K=(I+2J)/7\) and \(J\) the all-ones matrix, the quotient matrix is convolution by the probability law
 
@@ -834,7 +849,7 @@ p(h)=3C[(h_1,h_2,0),000]=\frac1{343}
 
 Indeed the input and output orbit sums give nine equal matrix entries divided by three from the two unit vectors. Summing the products of the local numerators \(3,2,2\) over the three shifts gives \(27+8+8\), \(18+12+8\) and \(12+12+12\) in the three cases. The normalization is \(43+6\cdot38+2\cdot36=343\). Since \(C\) vanishes on the orthogonal complement and is constant on orbit pairs, \(p^{*m}(h)=3C^m[(h_1,h_2,0),000]\) for \(m\ge1\). The factor three is a unit for the binary precision test.
 
-\subsection{Three compatible quantum devices}
+\subsection{Three Compatible Quantum Devices}
 
 Take the nine-dimensional Hilbert space with position basis \(|x\rangle\), \(x\in H\). Put \(U_h|x\rangle=|x+h\rangle\), \(\omega=\exp(2\pi i/3)\) and \(Z|x\rangle=\omega^{x_1+x_2}|x\rangle\). The phase is well defined because \(x_1+x_2\) in quotient coordinates is the sum of the three original coordinates modulo three. Let \(D\) erase off-diagonal entries in the position basis. Consider
 
@@ -845,7 +860,7 @@ M=Q\circ D,\qquad \Psi(\rho)=ZQ(\rho)Z^\dagger .
 
 All three maps are completely positive and trace preserving by their unitary or projective constructions. The second device measures position and prepares a random shifted label. Every position-basis preparation and readout gives the transition \(p(y-x)\), including after any number of steps with \(p\) replaced by its convolution power. Intermediate position measurements also give identical joint path probabilities. The phase device preserves this equivalence even though off-diagonal matrix units carry a nontrivial factor.
 
-\textbf{Proposition.} Use the diamond norm with maximum channel distance two. For every \(m\ge1\),
+\textbf{Proposition (Diamond Distance of the Boundary Channels).} Use the diamond norm with maximum channel distance two. For every \(m\ge1\),
 
 \begin{equation}
 \|Q^m-M^m\|_\diamond=16/9,\qquad
@@ -857,7 +872,7 @@ All three maps are completely positive and trace preserving by their unitary or 
 
 Each shift commutes with \(Z\) up to a scalar that cancels in conjugation. Therefore \(\Psi^m=\operatorname{Ad}_{Z^m}Q^m\). When \(3\mid m\) the channels coincide. Otherwise the character sum vanishes, so \(Z^m|+\rangle\) is orthogonal to \(|+\rangle\). These outputs attain the maximum distance. This argument makes no assumption about the ability to realize the preparations in a gravitational system.
 
-\subsection{A measurable difference in arithmetic consistency}
+\subsection{Measurable Difference in Arithmetic Consistency}
 
 Specify the matrix units \(E_{xy}=|x\rangle\langle y|\) and the coefficient ring \(S=\mathbb Z_{(2)}[\omega]\), where \(\mathbb Z_{(2)}\) denotes odd-denominator rationals. Reduce the entries of these superoperators modulo \(2^kS\). For integers \(m,k\ge1\),
 
@@ -874,7 +889,7 @@ For the second condition use \(\sigma\) as input and \(Z\sigma Z^\dagger\) as th
 
 Tripling passes the classical four-bit test and fails the coherent one-bit test for \(\Psi\). Thirteen steps satisfy both requirements through five bits, since \(\nu_2(7^{12}-1)=5\). This pair supplies a positive control and a negative control on the same field data. The equality of position statistics alone cannot select which subdivision criterion the physical theory should use.
 
-\subsection{The Weyl covariance assumption}
+\subsection{Weyl Covariance Assumption}
 
 Keep \(H=\mathbb F_3^2\). In this subsection \(V=H\oplus H\) denotes phase space, while a mode label \(z\) denotes an element of \(V\). Use the position basis of \(\mathbb C^H\). Put \(\omega=\exp(2\pi i/3)\) and \begin{equation}
 W_{(a,b)}|x\rangle=\omega^{b\cdot x}|x+a\rangle,\qquad
@@ -892,7 +907,7 @@ We impose \(\mu(w)\in R=\mathbb Z_{(2)}\), the rationals with odd denominator. E
 
 The position transition is \(p(a)=\sum_b\mu(a,b)\). Fix the law of the bare covariance on the quotient of three labels under simultaneous translation. For \(a=(a_1,a_2)\) its numerator over 343 is 43, 38 or 36 according as \((a_1,a_2,0)\) has one, two or three distinct entries. This law results by taking three independent shifts with probabilities \((3,2,2)/7\) and subtracting the third shift from the first two. Its nonconstant Fourier values are \(7^{-2}\) and \(7^{-3}\). Indeed the character indexed by \(v\) sees the three coordinates \((v_1,v_2,-v_1-v_2)\), each nonzero coordinate supplying \(1/7\). Thus \(\lambda_{(0,v)}\) is fixed. Every other Fourier coefficient concerns a coherence. All lifts have identical position histories when the system is prepared and read in the position basis, including experiments that measure position at intervening steps.
 
-\subsection{Classification of all subdivision depths}
+\subsection{Classification of All Subdivision Depths}
 
 For \(m>1\), define \(h_\Phi(m)\) to be the greatest \(k\ge0\) for which \(\Phi^m\equiv\Phi\bmod 2^k S\). Value zero means failure at parity. The identity subdivision \(m=1\) has infinite precision. Put \begin{equation}
 \begin{aligned}
@@ -902,7 +917,7 @@ B&=\min_{\nu(\lambda_z)=0}\big(\nu(\lambda_z^6-1)-1\big).
 \end{aligned}\label{V-weyl-2}
 \end{equation} An empty minimum is infinity. Here \(C\) denotes a ceiling, distinct from the covariance in the field model. We have \(T\in\{1,3\}\), \(C\in\{1,2,\ldots,\infty\}\) and \(B\in\{1,2,3\}\).
 
-\textbf{Profile theorem.} Put \(n=m-1>0\). Then \begin{equation}
+\textbf{Theorem (Arithmetic Return Profile).} Put \(n=m-1>0\). Then \begin{equation}
  h_\Phi(m)=
  \begin{cases}
  0 & T\nmid n,\\
@@ -926,7 +941,7 @@ For the three preceding devices, the shift channel \(Q\) and position-dephased c
  \label{V-weyl-5}
 \end{equation} It attains the lower bound on orthogonal labels. The upper bound is the triangle inequality applied to the conjugations. Thus the earlier \(16/9\) distance compares a point mass and a uniform distribution on nine phases. The distance two occurs when two phase labels differ with certainty, and zero when they coincide. These calculations confirm the earlier formulas for the powers.
 
-\subsection{Reconstruction by three exact depth queries}
+\subsection{Reconstruction by Three Exact Depth Queries}
 
 Write \(h=h_\Phi\) locally in this reconstruction. The complete function has canonical parameters \(T,g,C\), with \(g=h(7)\). Indeed \(h(2)>0\) exactly when \(T=1\), while \(C=\sup_{m>1}h(m)\) by taking \(m-1\) divisible by three and progressively higher powers of two. Since \(g=\min(C,B+1)\), the branch with \(T\mid(m-1)\) and \(m-1\) even becomes
 
@@ -936,13 +951,13 @@ Write \(h=h_\Phi\) locally in this reconstruction. The complete function has can
 
 This identifies exactly the information lost when the ceiling masks an offset. Suppose the weights have a common odd denominator at most \(D\). Let \(L=\lfloor\log_2 D\rfloor\), \(J=\max(1,L)\). Each numerator coordinate of a mode in the basis \(1,\omega\) is a difference of two integer masses, hence has magnitude at most \(D\). Every finite ceiling is at most \(L\). At depth \(1+3\cdot2^J\) the uncapped branch is at least \(J+1\). The answer therefore identifies every finite ceiling and exceeds \(L\) precisely for the infinite one. Three exact precision queries suffice under this promise. Their depths and their sampling costs should be recorded separately. Without a denominator bound the constructions below allow two finite ceilings above all the uncapped values of any preassigned finite depth list.
 
-\subsection{Selection by commuting measurements}
+\subsection{Selection by Commuting Measurements}
 
-The finite phase-space bases have a classical precedent~\cite{QU03}. Eigenbasis tomography of cyclic Weyl channels~\cite{QU04} and the stabilizer covering approach for qubit channels~\cite{QU05} address related measurement counts and access models. Our question concerns identification of a coarser arithmetic invariant. Full tomography is sufficient, but a lower bound for tomography alone would leave this question open.
+The finite phase-space bases have a classical precedent~\cite{QU03}. Eigenbasis tomography of cyclic Weyl channels~\cite{QU04} and the stabilizer covering approach for qubit channels~\cite{QU05} address related measurement counts and access models. Our question concerns identification of a coarser arithmetic invariant. Full tomography suffices. A lower bound specific to the requested observation requires a separate argument.
 
 In one setting choose a maximal isotropic plane \(L\le V\) for the bracket, prepare a particular simultaneous eigenvector of \(W_z\) for \(z\in L\), and measure in the same joint basis after a chosen positive power. The nine commuting Weyl matrices are independent, so simultaneous diagonalization spans the whole algebra of diagonal matrices in that basis. The eigenlines have dimension one. An error \(W_w\) permutes those lines with relative character \(\omega^{-[w,z]}\), \(z\in L\). The measured probabilities are exactly the masses of the cosets \(w+L\), since \(L^\perp=L\). Weighting them by the conjugate relative character \(\omega^{[w,z]}\) recovers \(\lambda_z\) for \(z\in L\) at one use, with the sign fixed by \eqref{V-weyl-1}. The divisor nine is a unit. At depth \(m\) these same settings read the powers \(\lambda_z^m\).
 
-\textbf{Selection theorem.} Counting the position basis as one setting, ten such settings determine the whole channel at one step. They also suffice modulo every \(2^k\). For every collection of at most nine such settings containing position there is a single collection of exact observed probabilities at all depths compatible with every triple \((T,B,C)\). The lower bound concerns independent runs with a common preparation and measurement basis in each setting, without interleaved coherent controls. Position counts as one of ten, leaving nine additional settings when its law is supplied. It does not include the entangled Bell experiment.
+\textbf{Theorem (Measurement Settings for Channel Recovery).} Counting the position basis as one setting, ten such settings determine the whole channel at one step. They also suffice modulo every \(2^k\). For every collection of at most nine such settings containing position there is a single collection of exact observed probabilities at all depths compatible with every triple \((T,B,C)\). The lower bound concerns independent runs with a common preparation and measurement basis in each setting, without interleaved coherent controls. Position counts as one of ten, leaving nine additional settings when its law is supplied. The entangled Bell experiment uses a separate measurement protocol.
 
 \textbf{Upper bound.} Use \(L_\infty=\{(0,v)\}\) and the nine graphs \((u,M_{s,t}u)\) of \begin{equation}
  M_{s,t}=\begin{pmatrix}s&t\\t&-s\end{pmatrix},\qquad s,t\in\mathbb F_3 .
@@ -961,7 +976,7 @@ At a fixed \(m>1\), let \(h(m)=\nu_2(7^{m-1}-1)\) be the maximum position precis
 
 \textbf{Randomized choices.} There are 36 conjugate pairs outside the position plane. Eight further planes can reach at most 32. On the baseline transcript, at least one fixed pair is omitted with probability at least \(1/9\) over random choices and sampled replies. Modify just that pair to have equal real Fourier coefficients \(2^C/q\) as in \eqref{V-weyl-6}, with \(q\) sufficiently large and odd. All covered modes except this pair are unchanged. This gives different profiles with arbitrarily many distinct finite ceilings \(C\). Couple each protocol to its baseline run until the first use of the selected pair. On the omission event all replies agree throughout. Under a uniform prior on \(J\) different ceilings the success probability for identifying the full profile is at most \(8/9+1/(9J)\). Letting \(J\) grow bounds the worst-case success by \(8/9\) for this class of randomized protocols.
 
-\subsection{A single measurement without an entangled input}
+\subsection{Single Measurement with an Unentangled Input}
 
 The displaced parity construction below uses the phase-point basis of Gross~\cite{QU06} and the affine measurement principle of Appleby~\cite{QU07}. The cost of ten settings depends on the projective readout restriction. Permit an 81-outcome positive operator-valued measurement (POVM) on the nine-dimensional system. Put \(A|x\rangle=|-x\rangle\), \(A_w=W_w A W_w^\dagger\), \(t=1/11\) and \begin{equation}
  \rho=(1-t)I/9+tA,\qquad E_w=W_w\rho W_w^\dagger/9 .
@@ -969,7 +984,7 @@ The displaced parity construction below uses the phase-point basis of Gross~\cit
  r_w=\operatorname{tr}(E_w\Phi(\rho))=(1-t^2)/81+t^2\mu(w).
 \end{equation} The multiplier \(1/121\) is a unit at two, so the affine readout recovers every digit without loss. For ordinary frequencies it attenuates differences by a factor of 121. It costs more outcomes per setting than a joint eigenbasis. The choice of an odd-denominator contrast makes explicit the differing sensitivities of ordinary and modular tests.
 
-\subsection{An omitted setting with an exact decision rule}
+\subsection{Omitted Setting with an Exact Decision Rule}
 
 Omit the horizontal plane \(v=0\) in the spread of labels \(z=(u,v)\). Compare two prescribed devices with fresh independent errors. Set \(q=33\) and
 
@@ -978,26 +993,30 @@ Omit the horizontal plane \(v=0\) in the spread of labels \(z=(u,v)\). Compare t
  \mu_1(a,b)=\mu_0(a,b)+\frac{3\mathbf1_{b_1=1}-1}{81q}.
 \end{equation}
 
-Both laws are positive and each row retains its sum. Character orthogonality changes just the mode \(z=((1,0),0)\) to \(\omega/q\) and its negative to the conjugate. Every retained plane has identical probabilities at every depth. Tripling gives \(h_\Phi(3)=4\) and \(0\) respectively. For a third law replace the perturbation by \(4(3\mathbf1_{b_1=0}-1)/(81q)\). A modular calculation gives a common denominator of 916839 and the following precision queries by modular exponentiation.
+Both laws are positive and each row retains its sum. Character orthogonality changes just the mode \(z=((1,0),0)\) to \(\omega/q\) and its negative to the conjugate. Every retained plane has identical probabilities at every depth. Tripling gives \(h_\Phi(3)=4\) and \(0\) respectively. For a third law replace the perturbation by \(4(3\mathbf1_{b_1=0}-1)/(81q)\). Modular exponentiation with common denominator 916839 gives the return precisions in Table~\ref{tab:V:5}.
 
-\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+\begin{table}[t]
+\centering
+\caption{Arithmetic return precision for three channel laws at selected depths.}\label{tab:V:5}
+\small\begin{tabular}{@{}lcccc@{}}\toprule
 Law & Depth 2 & Depth 7 & Depth 1,572,865 & Ceiling\\ \midrule
 Baseline & 1 & 4 & 22 & Infinite\\
 Phase perturbation & 0 & 4 & 22 & Infinite\\
 Real perturbation & 1 & 2 & 2 & 2\\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}
+\end{table}
 
 Return to the first two devices. Prepare the uniform superposition and read the phase increment in the Fourier basis at one use. Count outcomes with first coordinate one. This event has probabilities \(1/3\) and \(35/99\). With 8192 independent trials choose the second device for counts at least 2814. Exact binomial sums give false-positive probability 0.02631881 and false-negative probability 0.02784567, rounded. These are calculated operating characteristics for two known laws and ideal preparations and readout. They supply a target for a blinded experiment. Deviations on the nine retained settings would challenge the assumed model or calibration.
 
-\subsection{Statistical limits of discrimination}
+\subsection{Statistical Limits of Discrimination}
 
 For this pair the diamond distance equals the label distance \(\|\mu_1-\mu_0\|_1=4/99\). Sacchi~\cite{QU08} gives the orthogonal-unitary discrimination result. With equal priors the best single-use success is \(101/198\). For \(N\) independent calls, Zhuang and Pirandola~\cite{QU09} reduce jointly telecovariant adaptive discrimination to a Choi-state test. Here the entire strategy can be simulated given the error labels. Bell probes recover them. Consequently the optimal success is \(1/2+\|\mu_1^{\otimes N}-\mu_0^{\otimes N}\|_1/4\).
 
 Write \(x=\sum_w(\mu_1(w)-\mu_0(w))^2/\mu_0(w)=1193983/648600777\). Cauchy--Schwarz bounds the product distance by \(\sqrt{(1+x)^N-1}\) because the second moment of the likelihood ratio multiplies across calls. Optimal success is below 0.613 at 100 calls. The bound rules out 75 percent success through 376 calls, and leaves the exact threshold unsettled.
 
-\subsection{Precision in ordinary experiments}
+\subsection{Precision in Ordinary Experiments}
 
-\textbf{Density theorem.} Fix the bare position law and any triple in \eqref{V-weyl-2}. Rational lifts with that triple are dense for diamond distance among all Weyl lifts of the same marginal, including lifts with arbitrary real probabilities. Consequently no finite number of uses of an otherwise unspecified device can give a uniformly reliable decision between two distinct profiles with a success guarantee strictly above chance.
+\textbf{Theorem (Density of Rational Channel Laws).} Fix the bare position law and any triple in \eqref{V-weyl-2}. Rational lifts with that triple are dense for diamond distance among all Weyl lifts of the same marginal, including lifts with arbitrary real probabilities. Consequently no finite number of uses of an otherwise unspecified device can give a uniformly reliable decision between two distinct profiles with a success guarantee strictly above chance.
 
 \textbf{Proof.} First construct a rational lift with the target triple and no zero Fourier coefficients. Use \eqref{V-weyl-6} with position alone prescribed, replacing every still-zero hidden coefficient by \(1/q\), in conjugate pairs. Take \(q\) larger if needed for positivity. These additional modes have trivial residue order and offset at least four. If \(C=\infty\), this replacement includes the pair \(y,-y\). There are now no vanishing eigenvalues to which a small modular perturbation could assign a new finite ceiling.
 
@@ -1007,7 +1026,7 @@ For a fixed budget of \(N\) uses, two candidates can be chosen at distance less 
 
 For example, if every weight has a known common odd denominator \(D\), a Bell experiment can reconstruct that finite list with high probability. Round each empirical frequency to the nearest multiple of \(1/D\). For \(N\) independent trials, each frequency has variance at most \(1/(4N)\). Chebyshev\textquotesingle s inequality followed by a union bound gives error probability at most \(81D^2/N\). This elementary sufficient bound illustrates why a height budget affects an operational interpretation.
 
-\subsection{Failure outside the symmetry hypothesis}
+\subsection{Scope of the Symmetry Hypothesis}
 
 The phase \(U|x\rangle=\omega^{x_1^2}|x\rangle\) gives an especially simple negative control. Compare \(\Gamma=Q\circ\operatorname{Ad}_U\) with \(\Gamma'=Q\circ D_1\), where \(D_1\) dephases the first position coordinate and leaves the second untouched. The diagonal entries evolve by \(p\) in either device. Their single-use probabilities in the Bell basis also coincide. Indeed the expansion of \(U\) in diagonal Weyl operators has three nonzero coefficients at phase labels \((j,0)\), each of squared modulus \(1/3\). This follows by squaring the three-term sums \begin{equation}
  \frac13\sum_{s\in\mathbb F_3}\omega^{s^2-js},\qquad j\in\mathbb F_3 .
@@ -1015,11 +1034,11 @@ The phase \(U|x\rangle=\omega^{x_1^2}|x\rangle\) gives an especially simple nega
 
 The bare shift law reduces to the point mass at zero modulo two, so \(Q\equiv I\). Hence \(\Gamma^3\equiv I\), whereas \(\Gamma\not\equiv I\) on \(|1,0\rangle\langle0,0|\). The second device is a Weyl mixture with Fourier coefficients equal to visible position values or zero. It passes the tripling test through exactly four digits. Thus the same position record and one-use Bell data can give opposite conclusions even at parity outside the selected family.
 
-A second limitation is independence between steps. Drawing a Weyl label once and keeping it for three calls gives the identity in the absence of interventions since \(3w=0\). Redrawing an independent label each time gives the convolution cube. A one-use channel specification alone does not impose fresh environments.
+A second limitation is independence between steps. Drawing a Weyl label once and keeping it for three calls gives the identity in the absence of interventions since \(3w=0\). Redrawing an independent label each time gives the convolution cube. Fresh environments require an assumption about repeated use.
 
-\section{Subdivision, Incidence and Reference Readings}\label{sec:V:9}\label{V-refine}
+\section{Reference Measurements under Subdivision}\label{sec:V:9}\label{V-refine}
 
-\subsection{Comparison maps for a line}
+\subsection{Comparison Maps for a Line}
 
 We now return from the additional coherent structures to the classical boundary kernel of the field calculation. The covariance is again denoted by $C$ and $z=1/7$. For $d$ successive lines let $F_d$ act on any $R$-valued function of $d+1$ positions by
 \begin{equation}
@@ -1028,7 +1047,7 @@ We now return from the additional coherent structures to the classical boundary 
 \end{equation}
 This uses a uniform initial position. The factor $1/27$ is invertible for the arithmetic test. Replacing each interval by $m$ lines retains $x_0,x_m,\dots,x_{md}$. The associated map on functions $i_{d,md}$ is pullback along this restriction. Pullbacks compose, and summing the omitted labels replaces $C$ by $C^m$. Thus agreement at precision $k$ follows from the entrywise test on $C^m-C$. Conversely, testing the indicator of the first two retained positions at arbitrary prescribed labels recovers each entry times $1/27$ because all later transitions sum to one.
 
-\begin{proposition}[Precision of the bare line]
+\begin{proposition}[Precision of the Bare Line]
 For $m>1$ the largest passing precision is
 \begin{equation}
  h(m)=\nu_2(7^{m-1}-1)=
@@ -1043,9 +1062,10 @@ For $m>1$ the largest passing precision is
 A nonconstant active eigenvalue is $z^s$ with $s=2$ or $3$. Its difference after substitution is $z^s(z^{s(m-1)}-1)$. All differences contain the factor $z^{m-1}-1$ and equality of valuations holds at $s=3$ by oddness of the geometric sum. The raw integral eigenvector $x\mapsto3\one_{x_1+x_2+x_3=0}-1$ has a unit entry. Paired Fourier inversion preserves the bound in the other direction. For an odd exponent $a$, the factors $7^a-1$ and $7^a+1$ have valuations one and three respectively by odd geometric factorization. Doubling the exponent gives valuation four for the difference from one. Each subsequent doubling adds exactly one since the new base is one modulo eight.
 \end{proof}
 
-Thus a tripling passes through four bits. Two triplings in succession, tested directly from the initial to the final scale, pass through six. This gain does not increase the precision of either intermediate comparison. At any fixed precision the set of admissible factors contains the identity and is closed under multiplication by the identity $ms-1=s(m-1)+(s-1)$. The resulting set of comparisons may omit many refinements that are important for a physical proposal.
+Thus a tripling passes through four bits. Two triplings in succession, tested directly from the initial to the final scale, pass through six. Both intermediate comparisons retain their original precision. At any fixed precision the set of admissible factors contains the identity and is closed under multiplication by the identity $ms-1=s(m-1)+(s-1)$. The resulting set of comparisons may omit many refinements that are important for a physical proposal. The two routes in Figure~\ref{fig:V:4} retain the same endpoints at different intermediate resolutions.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \foreach \y/\step/\lab in {2.4/9/{d=1},1.2/3/{d=3},0/1/{d=9}}{
 \node[left] at (-.45,\y){$\lab$};
@@ -1059,18 +1079,18 @@ Thus a tripling passes through four bits. Two triplings in succession, tested di
 \draw[flow] (9.6,1.12)--node[right]{4 bits}(9.6,0);
 \draw[flow] (11,2.4)--node[right]{6 bits}(11,0);
 \end{tikzpicture}
-\legend{Composition of the position maps for a nested refinement. Precision labels refer to comparison on all the earlier positions at each step. Only the endpoints are retained in the direct test.}
-\end{plate}
+\caption{Composition of the position maps for a nested refinement. Precision labels refer to comparison on all the earlier positions at each step. Only the endpoints are retained in the direct test.}\label{fig:V:4}
+\end{figure}
 
-\subsection{Changing the weight with resolution}
+\subsection{Resolution Dependence of the Weight}
 
 One alternative holds the total heat time fixed. A duration $\tau=\log 7$ divided into $m$ equal parts uses $K_{\tau/m}$ on each new line. The real product returns exactly to the original kernel. Its nonconstant one-slot eigenvalue $7^{-1/m}$ is irrational for $m>1$. Taking the valuation at seven of a hypothetical rational $m$th root would give an integer multiplied by $m$ equal to $-1$. The real prescription therefore leaves the selected coefficient ring.
 
-\subsection{An exact stochastic subdivision that breaks a symmetry}
+\subsection{Symmetry of Stochastic Subdivisions}
 
 One can instead require a common rational stochastic transition on the original states and allow it to couple the coordinates. A matrix root can act nontrivially inside a repeated eigenspace, a distinction relevant to stochastic roots in general~\cite{HighamLin}. Here the choice of symmetry at intermediate times decides existence.
 
-\begin{theorem}[Rational stochastic roots of the bare transfer]\label{roots:bare}\label{V-sixth}
+\begin{theorem}[Rational Stochastic Roots of the Bare Transfer]\label{roots:bare}\label{V-sixth}
 For a positive integer $m$, the bare covariance on the 27 labels admits a rational stochastic $m$th root if and only if $m\mid6$. The same statement holds for its nine-state orbit transfer $C_H$. In both cases the roots can be strictly positive and doubly stochastic with odd denominators. For $m>1$ no rational root on $H$ commutes with all translations of $H$.
 \end{theorem}
 \begin{proof}
@@ -1114,9 +1134,9 @@ The \href{\repo/blob/main/rounds/07F/Review7F/Sixth.lean}{integer certificate} c
 
 The symmetry lost here is translation on the quotient. Averaging over simultaneous shifts of all three raw labels is retained. A measurement at an intermediate step can test the difference by translating its preparation and its final effect together. Requiring an exact return at a specified finite subdivision imposes much less than a homogeneous continuous evolution. Moreover the constructed sixth root itself cannot be a real exponential. On the six-cycle it has a simple negative eigenvalue $-7^{-1/3}$, distinct from the negative eigenvalue on the two group contrasts. Any real logarithm would commute with the root and preserve that real line, where an exponential has positive sign.
 
-\subsection{Simultaneous approximation with one common slot parameter}
+\subsection{Simultaneous Approximation with One Common Slot Parameter}
 
-\begin{proposition}[Simultaneous approximate time splitting]
+\begin{proposition}[Simultaneous Approximate Time Splitting]
 Replace $z$ in each of $m>1$ equal steps by a common $a\in R\cap(0,1)$. At any fixed binary precision $k\ge2$ and ordinary tolerance $\epsilon>0$ there exists such an $a$ with $|a-7^{-1/m}|<\epsilon$ and the product kernel agreeing with the original one modulo $2^k$ if and only if $m$ is odd.
 \end{proposition}
 \begin{proof}
@@ -1124,13 +1144,13 @@ Agreement of the active modes requires $(a^m)^s\equiv z^s$ for $s=2,3$. The firs
 
 For arbitrarily large odd $D$ choose an integer $j\equiv Db\bmod 2^k$ nearest to $D7^{-1/m}$ within that residue class. Then $a=j/D$ has the specified residue and ordinary error at most $2^{k-1}/D$. Large enough $D$ ensures $0<a<1$ and gives the requested tolerance. Fourier inversion with unit denominators proves entrywise agreement.
 \end{proof}
-For $a,r\in[0,1]$, $|a^l-r^l|\le l|a-r|$. Hence the final ordinary operator norm error is bounded by $3m\epsilon$ on taking $r=7^{-1/m}$. This construction approximates a prescribed split by tuning the individual kernel. It differs from a subdivision at fixed local weight, where the total time grows. It also leaves the denominator budget free. A family of independently chosen approximants need not furnish compatible data for intermediate moves.
+For $a,r\in[0,1]$, $|a^l-r^l|\le l|a-r|$. Hence the final ordinary operator norm error is bounded by $3m\epsilon$ on taking $r=7^{-1/m}$. This construction approximates a prescribed split by tuning the individual kernel. It differs from a subdivision at fixed local weight, where the total time grows. It also leaves the denominator budget free. Independently chosen approximants may give incompatible data for intermediate moves.
 
-\subsection{From paths to changes of faces}
+\subsection{Refinement of Paths and Faces}
 
 A basic consistency test for a face transfer is that the assigned subface operators compose to the coarse one. Such comparisons underlie subdivision of Yang--Mills measures on surfaces~\cite{GR05} and operator assignments on split spin foams~\cite{GR06}. We use the finite abelian transform~\cite{GR04} to identify what a boundary retains when the new weights change. All interior averages below are uniform. In particular an additional free variable on a new edge contributes one, whereas a new free variable at a counting contraction would contribute three.
 
-\subsection{An explicit comparison of cells}
+\subsection{Explicit Comparison of Cells}
 
 Write \(G=\mathbb F_3\), \(R=\mathbb Z_{(2)}\), \(z=1/7\) and \(\nu=\nu_2\), with \(\nu(0)=\infty\). Give a finite oriented two-dimensional cell complex an exposed subgraph. Assign \(G\)-valued variables to its edges. A gauge transformation adds the difference of a vertex function at the ends of each edge. The oriented sum \(u_f\) around a face is invariant. Give face \(f\) the weight
 
@@ -1138,7 +1158,7 @@ Write \(G=\mathbb F_3\), \(R=\mathbb Z_{(2)}\), \(z=1/7\) and \(\nu=\nu_2\), wit
  W_{z^{a_f}}(u_f)=1+z^{a_f}(3\mathbf1_{u_f=0}-1),\qquad a_f\in\mathbb N_{>0}.
 \end{equation}
 
-The integers \(a_f\) are weights in the exponent. A geometric interpretation as areas would be an extra modeling choice. Multiply the face weights and average every unexposed edge with normalized counting measure. Denote the resulting function of the exposed labels by \(Z_a\). Averaging rather than summing makes a new unconstrained ternary variable contribute one. Products and averages used here preserve \(R\).
+The integers \(a_f\) are weights in the exponent. A geometric interpretation as areas would be an extra modeling choice. Multiply the face weights and average every unexposed edge with normalized counting measure. Denote the resulting function of the exposed labels by \(Z_a\). Averaging gives each new unconstrained ternary variable a factor of one. Products and averages used here preserve \(R\).
 
 Refine a disk face by inserting a diagonal. Keep its old rim fixed and average the diagonal \(s\). A direct calculation gives
 
@@ -1148,7 +1168,7 @@ Refine a disk face by inserting a diagonal. Keep its old rim fixed and average t
 
 More generally tile the disk by coherently oriented faces with a connected dual graph, using each new interior edge twice in opposite orientations. Assign a Fourier label to each small face. The weight has coefficients \((1,t,t)\) at labels \((0,1,-1)\) for parameter \(t\). Each interior edge average enforces equality of the adjacent labels. One label remains, with the product parameter. If a rim edge is itself split, retain its sum and average the extra independent labels. This gives the same calculation. These comparison maps compose by finite averaging. Thus splitting the old exponent additively gives exact agreement, while putting one unit on every tile replaces the old exponent by the tile count. The latter change generally affects the boundary.
 
-\subsection{The first binary digit detectable at the boundary}
+\subsection{First Binary Digit Detectable at the Boundary}
 
 Let \(D\) be the oriented edge-by-face incidence matrix over \(G\). Split its rows into unexposed and exposed edges. Define
 
@@ -1165,7 +1185,7 @@ Thus \(L\) consists of conserved face momenta and \(H\) consists of the closed t
 
 A minimum over the empty set is infinite. A class is called critical here if its valuation is \(h<\infty\). For a boundary function, precision means the minimum valuation of its pointwise difference from the comparison function.
 
-\textbf{Proposition.} If \(h=\infty\), then \(Z_{a'}=Z_a\). Otherwise the precision is at least \(h\). It equals \(h\) exactly when at least one critical functional vanishes identically on \(H\). In particular if \(H=0\), testing all the grouped exponent differences gives the exact answer at every precision. The first-digit criterion still holds for the laws normalized by total boundary mass. It need not predict any later digit after the first one is lost from view.
+\textbf{Proposition (Precision of a Weight Change).} If \(h=\infty\), then \(Z_{a'}=Z_a\). Otherwise the precision is at least \(h\). It equals \(h\) exactly when at least one critical functional vanishes identically on \(H\). In particular if \(H=0\), testing all the grouped exponent differences gives the exact answer at every precision. The first-digit criterion still holds for the laws normalized by total boundary mass. Later digits require fresh tests after the first discrepancy.
 
 \textbf{Proof.} The Fourier coefficient of \(Z_a\) at \(b\in\pi L\) is
 
@@ -1193,7 +1213,7 @@ where \(J\) is all ones. A row has \(3^{r-1}\) ones and distinct rows overlap in
 
 An explicit consequence is that if all closed modes have been excluded, the only allowed exponent changes at precision \(k\) are totals divisible by \(\operatorname{ord}_{2^k}(7)\) in each class. If all interior face labels are measured separately in the Fourier expansion, every summand is accessible and projective inversion on \(L\) restores the exact test. This enlarged observation rule would require separate physical justification.
 
-\subsection{A cylinder and the effect of enlarging the apparatus}
+\subsection{Enlarged Apparatus on a Cylinder}
 
 Take a graph times an interval. Each edge sweeps out a rectangular face, and vertical edges carry the shifts averaged at the vertices. The two copies of the graph are exposed. There are no closed two-cycles. Here \(L\) is the circulation space of the graph and \(\pi\) records each circulation with opposite signs on the two copies. The density \(Z_a\) divided by \(3^{|E|}\) is a column-stochastic transfer matrix, by summing over the upper copy of the graph.
 
@@ -1201,7 +1221,7 @@ For three parallel edges oriented alike, the difference of the two vertical shif
 
 With just two parallel edges the coordinates are proportional. Replacing both side faces by two tiles each changes the grouped total by two and passes through four bits. Add an untouched third side face, keeping the same vertical shifts as the other two. The three-edge comparison \((1,1,1)\to(2,2,1)\) now passes just one bit. The added face accesses a variable previously summed out. Attaching an integral tensor solely at the already exposed labels would preserve the four-bit agreement. This distinction prevents an erroneous inference of compositional consistency.
 
-\subsection{A closed sector with an arbitrarily large effect}
+\subsection{Contribution of a Closed Sector}
 
 Glue \(b\ge2\) disks along the same circle. Attach a collar to that circle and expose the other end. This is a branched two-complex. One can use a single loop for each rim and one joining edge on the collar. In the abelian holonomy its two traversals cancel. The common inner rim has holonomy \(s\). Refine one of the disks into \(m>1\) faces of unit exponent. With outer holonomy \(u\) the new boundary profile is
 
@@ -1219,20 +1239,24 @@ For the normalized law write \(r_m\) for the ratio of either nonzero entry to th
 
 The difference of the last fractions at \(m\) and \(1\) has numerator \(3(z-z^m)\) over a unit. Since \(1+2r_m\) and \(1+2r_1\) are units, the difference between the normalized nonzero entries \(r_m/(1+2r_m)\) and \(r_1/(1+2r_1)\) has valuation exactly \(h(m)+b-1\). The zero entry changes at one digit higher. The collar preserves this minimum. Increasing the number of sheets can therefore mask any prescribed finite number of additional digits in a normalized boundary experiment.
 
-\subsection{A direct test inside a connected Wick graph}
+\subsection{Direct Test Inside a Connected Wick Graph}
 
-The face model also describes a Wick amplitude. Condition on one common shift for each propagator. Its three slots have kernels \(K\). At a vertex, the two slots carrying the same strand label are summed against each other. Along an open strand of length \(a\) this composes to \(W_{z^a}/3\) at the oriented endpoint difference corrected by the shifts. Around a closed strand the trace gives \(W_{z^a}\) at the oriented sum of shifts. Averaging the shifts imposes the same incidence constraints as in the Fourier proof. The open strands contribute three factors of \(1/3\) in the raw kernel, canceled in the spectral coefficients. Independent tilings of individual strands need not arise from Wick contractions. A bivalent subdivision of one whole line, as in the line comparison above, increases the exponents of its three strands simultaneously.
+The face model also describes a Wick amplitude. Condition on one common shift for each propagator. Its three slots have kernels \(K\). At a vertex, the two slots carrying the same strand label are summed against each other. Along an open strand of length \(a\) this composes to \(W_{z^a}/3\) at the oriented endpoint difference corrected by the shifts. Around a closed strand the trace gives \(W_{z^a}\) at the oriented sum of shifts. Averaging the shifts imposes the same incidence constraints as in the Fourier proof. The open strands contribute three factors of \(1/3\) in the raw kernel, canceled in the spectral coefficients. Independent strand tilings may violate the incidence conditions for a Wick contraction. A bivalent subdivision of one whole line, as in the line comparison above, increases the exponents of its three strands simultaneously.
 
 For the incidence description regard the marks as boundary vertices. Close each open strand by an exposed edge between the marks, oriented to give the endpoint difference \(u_j=y_j-x_j\) minus the signed sum of shifts along the strand. The shifts are the unexposed variables. The raw kernel is \(3^{-3}Z_a(u)\), so the exposed-edge digit test is the raw-kernel test, and normalizing the constant Fourier coefficient is total-mass normalization. If a shared rim edge is split, retain its total signed label and use that same subdivision at every incident face.
 
-\textbf{Fixed diagram.} Take two holomorphic vertices \(A,B\) and their conjugate partners. Color one crosses between partners. Colors two and three run straight. Color zero runs straight at \(B\), while \(A\) and its partner meet the external marks through two color-zero propagators. All propagators initially carry the bare covariance. This is one connected diagram of order two. For \(m>1\) replace a selected line by \(m\) bare propagators and retain the two external marks.
+\textbf{Fixed diagram.} Take two holomorphic vertices \(A,B\) and their conjugate partners. Color one crosses between partners. Colors two and three run straight. Color zero runs straight at \(B\), while \(A\) and its partner meet the external marks through two color-zero propagators. All propagators initially carry the bare covariance. This is one connected diagram of order two. For \(m>1\) replace a selected line by \(m\) bare propagators and retain the two external marks. The location of the selected line determines the precision in Table~\ref{tab:V:6}.
 
-\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+\begin{table}[t]
+\centering
+\caption{Precision after a single line substitution in a fixed diagram.}\label{tab:V:6}
+\small\begin{tabular}{@{}lcc@{}}\toprule
 Selected line & Raw boundary precision & After normalization \\
 \midrule
 An external line & \(h(m)\) & \(h(m)\) \\
 Color two at \(B\) & \(h(m)+1\) & \(h(m)+4\) \\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}
+\end{table}
 
 \textbf{Proof.} The four rows at one vertex, ordered by color, can be parameterized as
 
@@ -1267,17 +1291,21 @@ vanishes at both \(T=1\) and \(Y=1\). It is divisible by \((T-1)(Y-1)\) in the i
 
 At tripling, the four-bit isolated comparison becomes five bits on the raw interior response and eight on its normalized response. A test on a fixed diagram therefore cannot establish the isolated propagator precision or the precision of a sum over graph types. A claim about quantum gravity would additionally require a physical state, causal interpretation and a controlled limit.
 
-\subsection{Classification of a single line in a marked graph}
+\subsection{Classification of a Single Line in a Marked Graph}
 
-Write \(z=1/7\), \(T=z^2\), \(Y=z^{m-1}\) and \(h=\nu_2(Y-1)=h(m)\). Let \(P=\{(a,b,c)\in\mathbb F_3^3:a+b+c=0\}\). Let \(L\) be the linear space of momentum assignments satisfying all strand, vertex and propagator constraints with arbitrary allowed external momentum \(k\in P\). Write \(H\) for its subspace at \(k=0\). Define \(H_e\subseteq P\) by restricting assignments in \(H\) to the three slots on \(e\). This local space decides the exact raw precision and controls the normalized one.
+Write \(z=1/7\), \(T=z^2\), \(Y=z^{m-1}\) and \(h=\nu_2(Y-1)=h(m)\). Let \(P=\{(a,b,c)\in\mathbb F_3^3:a+b+c=0\}\). Let \(L\) be the linear space of momentum assignments satisfying all strand, vertex and propagator constraints with arbitrary allowed external momentum \(k\in P\). Write \(H\) for its subspace at \(k=0\). Define \(H_e\subseteq P\) by restricting assignments in \(H\) to the three slots on \(e\). This local space decides the exact raw precision and controls the normalized one. Table~\ref{tab:V:7} classifies both readings by the projected subspace.
 
-\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+\begin{table}[t]
+\centering
+\caption{Boundary precision by the local space of admissible slot assignments.}\label{tab:V:7}
+\small\begin{tabular}{@{}lcc@{}}\toprule
 \(H_e\) & Raw precision & Zero-mode normalized precision \\
 \midrule
 Zero or coordinate-zero line & \(h\) & \(h\) \\
 The line spanned by \((1,1,1)\) & \(h+1\) & \(\ge\min(2h,h+4)\), equal to \(2h\) if \(h<4\) \\
 The plane \(P\) & \(h+1\) & At least \(h+4\) \\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}
+\end{table}
 
 These exhaust the linear possibilities because the three coordinate-zero lines and the constant line are the four lines of \(P\). A sixth-order example in the appendices realizes the exceptional constant line. The order-two graph just analyzed realizes the full plane. An external propagator has \(H_e=0\). Any propagator on an open strand has at least one slot fixed at zero when \(k=0\).
 
@@ -1309,7 +1337,7 @@ For \(H_e=\langle(1,1,1)\rangle\), the zero coset has polynomial \(N(1+2Y^3)\). 
  D_k(1,Y)=3N^2(3Y^2-1-2Y^3)=-3N^2(Y-1)^2(2Y+1)
 \end{equation} of valuation \(2h\). It vanishes on the zero coset. Comparison with the \(h+4\) correction proves the remaining bounds. This also explains why extrapolating the full-plane cancellation to every closed sector would require an additional argument.
 
-\subsection{The exceptional line at order six}
+\subsection{Exceptional Line at Order Six}
 
 At order six let color zero be matched identically except for the ordered marks at index zero. Number the positive and negative vertices from zero to five. From a negative index the three lists of positive neighbors, respectively for colors one, two and three, are
 \begin{equation}
@@ -1317,11 +1345,11 @@ At order six let color zero be matched identically except for the ordered marks 
 \end{equation}
 Select the internal color-zero line at index five. Solving the incidence equations with $k=(u,v,-u-v)$ leaves three independent ternary variables. The selected row has first two entries $u+v-J,-J-v$ for one of the free variables $J$, and its last entry is fixed by conservation. At $u=v=0$ these three entries agree. Thus the exceptional constant line occurs.
 
-The polynomial calculation in the appendices gives the normalized precision $2h$ when $h<5$, eleven at $h=5$, and $h+5$ for $h>5$. In particular the raw and normalized pairs for doubling, tripling and a fivefold insertion are $(2,2),(5,8),(6,11)$. The doubling result shows that a rule assuming a full projected plane for every closed sector would overstate the precision. It would predict at least five bits instead of two. The dependence on the selected embedding is present within the very same field model.
+The polynomial calculation in the appendices gives the normalized precision $2h$ when $h<5$, eleven at $h=5$, and $h+5$ for $h>5$. In particular the raw and normalized pairs for doubling, tripling and a fivefold insertion are $(2,2),(5,8),(6,11)$. The doubling result shows that a rule assuming a full projected plane for every closed sector would overstate the precision. Its prediction of at least five bits exceeds the observed two. The dependence on the selected embedding is present within the very same field model.
 
-\subsection{A finite sum with a common replacement rule}
+\subsection{Finite Sum with a Common Replacement Rule}
 
-\textbf{Proposition.} Consider a finite collection of marked diagrams. In each choose one line, insert the same factor \(m>1\) and keep the same graph weight \(w_i\in R\) before and after the move. Compare the two sums after dividing each by its own zero mode. Use a common boundary \(P_3=\{k\in\mathbb F_3^3:\sum k_j=0\}\) and the fixed-diagram Fourier reduction just proved. It concerns a single simultaneous assignment of moves.
+\textbf{Proposition (Common Subdivision of a Finite Diagram Sum).} Consider a finite collection of marked diagrams. In each choose one line, insert the same factor \(m>1\) and keep the same graph weight \(w_i\in R\) before and after the move. Compare the two sums after dividing each by its own zero mode. Use a common boundary \(P_3=\{k\in\mathbb F_3^3:\sum k_j=0\}\) and the fixed-diagram Fourier reduction just proved. It concerns a single simultaneous assignment of moves.
 
 Put \(z=1/7\), \(T=z^2\), \(Y=z^{m-1}\) and \(h=\nu_2(Y-1)\). After removing the common external unit \(z^{s(k)}\) with \(s\) the Hamming weight, write the summed mode as
 
@@ -1330,15 +1358,19 @@ Put \(z=1/7\), \(T=z^2\), \(Y=z^{m-1}\) and \(h=\nu_2(Y-1)\). After removing the
  F_{i,k}(T,Y)=\sum_{x\in L_{i,k}}T^{(\ell_i(x)-s(k))/2}Y^{r_i(x)}.
 \end{equation}
 
-Here \(L_{i,k}\) is the assignment fiber, \(\ell_i\) counts all active slots and \(r_i\) counts active slots on the selected line. The old value uses \(Y=1\). Write \(H_i\) for the projected zero-boundary row space on that line. The row runs over a coset of \(H_i\) with multiplicity \(N_i=|L_{i,0}|/|H_i|\). Assume \(D=\sum_i w_i |L_{i,0}|\) is odd. Both zero modes are then odd because \(T,Y\) are odd units. Define \(\delta_{i,k}\) as the sum of \(Y^{s(a)}\) over the coset at \(k\) minus its sum over \(H_i\). It vanishes on the zero coset. The other possibilities are as follows.
+Here \(L_{i,k}\) is the assignment fiber, \(\ell_i\) counts all active slots and \(r_i\) counts active slots on the selected line. The old value uses \(Y=1\). Write \(H_i\) for the projected zero-boundary row space on that line. The row runs over a coset of \(H_i\) with multiplicity \(N_i=|L_{i,0}|/|H_i|\). Assume \(D=\sum_i w_i |L_{i,0}|\) is odd. Both zero modes are then odd because \(T,Y\) are odd units. Define \(\delta_{i,k}\) as the sum of \(Y^{s(a)}\) over the coset at \(k\) minus its sum over \(H_i\). It vanishes on the zero coset. Table~\ref{tab:V:8} lists the remaining cosets by row space.
 
-\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+\begin{table}[t]
+\centering
+\caption{Differences of weight sums for nonzero cosets of each row space.}\label{tab:V:8}
+\small\begin{tabular}{@{}lc@{}}\toprule
 Row space & Difference for a nonzero coset\\ \midrule
 Zero subspace, singleton row \(a\) & \(Y^{s(a)}-1\)\\
 A coordinate-zero line & \(Y^3-1\)\\
 The constant line & \(-(Y-1)^2(2Y+1)\)\\
 Full plane & No nonzero coset\\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}
+\end{table}
 
 The cross product that tests agreement satisfies
 
@@ -1353,15 +1385,19 @@ The cross product that tests agreement satisfies
 
 The right side gives the exact depth whenever its minimum valuation is below \(h+4\). Otherwise it gives a lower bound. With full planes alone the bound is \(h+4\). With full planes and constant lines the bound is \(\min(2h,h+4)\). At \(h<4\) equality with \(2h\) holds precisely when at some \(k\) the sum of \(w_iN_i\) over constant lines translated off zero is odd. These statements allow cancellation. Even total mass requires a separate analysis of the denominators.
 
-\subsection{A reproducible experiment at order two}
+\subsection{Reproducible Experiment at Order Two}
 
-The seven marked types correspond to the seven nonempty subsets of the three colors that exchange partners. Set all weights to one. At the positive vertex away from the mark choose one of four colors in each type. There are \(4^7=16{,}384\) placements. The resulting count is over declared choices of lines, with no probability interpretation. The zero-mode count at \((T,Y)=(1,1)\) is \(D=45\).
+The seven marked types correspond to the seven nonempty subsets of the three colors that exchange partners. Set all weights to one. At the positive vertex away from the mark choose one of four colors in each type. There are \(4^7=16{,}384\) placements. The resulting count is over declared choices of lines, with no probability interpretation. The zero-mode count at \((T,Y)=(1,1)\) is \(D=45\). Table~\ref{tab:V:9} groups the placements by depth and the parity of the subdivision factor.
 
-\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+\begin{table}[t]
+\centering
+\caption{Distribution of precision over all 16,384 line placements.}\label{tab:V:9}
+\small\begin{tabular}{@{}lccc@{}}\toprule
 Subdivision factor & Depth \(h\) & Depth \(h+1\) & Depth \(h+2\)\\ \midrule
 Even & 14,336 & 1,616 & 432\\
 Odd, greater than one & 14,336 & 1,568 & 480\\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}
+\end{table}
 
 \textbf{Computer-assisted deduction.} Divide the congruence by \(D(Y-1)\) and reduce modulo eight. The remaining polynomial on the right depends only on \(Y\equiv-1\) for even \(m\) and \(Y\equiv1\) for odd \(m\). For each parity the finite enumeration finds a nonzero component modulo eight at every placement. Hence the first three possible depths exhaust the experiment. This parity argument extends the counts beyond the tested factors.
 
@@ -1369,7 +1405,7 @@ There is a short check on the first count. Put \(e_j(k)=\mathbf1_{k_j\ne0}\) for
 
 An independent calculation enumerates the strand assignments, evaluates the cross products directly modulo \(2^{32}\) at factors 2, 3 and 5, and checks a second count using four projective representatives. It also checks 312 signed weight choices per factor using four row classes, with an order-six parametrization for the constant line. An even-mass control must be excluded. In total the enumeration checks 50,088 mixtures at nine modes each. A discrepancy at any mode falsifies the proposed congruence for those inputs. A placement with depth at least \(h+3\) would falsify the table. The calculation leaves open arbitrary compatible moves, changing graph weights and normalization after an infinite sum.
 
-\subsection{A reference system coupled to the propagating label}\label{V-clock}
+\subsection{Reference System Coupled to the Propagating Label}\label{V-clock}
 
 A comparison at fixed retained position is different from a comparison conditional on a reference reading. A measurement of a clock requires a model of the clock, including its resolution and its correlations with the observed system. The relational observables of Marchetti and Wilson-Ewing~\cite{GR12} use reference fields and measurement effects. We consider a finite model with an explicit reference update, so that the conditional law and its divisors can be calculated. This model is an addition to the original group field. A dynamical derivation of its coupling from a field action remains open.
 
@@ -1380,7 +1416,7 @@ Use the quotient position $x\in\F_3^2$ and a ternary reference $c\in\F_3$. At ea
 \end{equation}
 For fixed $a,\eta$ this is an invertible translation, so the convex mixture can also be implemented by quantum shifts on the $27$ joint labels. The calculation below uses the diagonal readout of these labels. A basis state for the reference and the measured phases below specify a classical conditional experiment, without any test of coherence. The system marginal is unchanged from the bare position process. The coupling alters the joint record without applying feedback from the reference to the system.
 
-Start at $(0,0)$ and denote the total position shift after $m$ uses by $x$. The final reference reading is $m+\ell(x)+\sum_{j=1}^m\eta_j$. The deterministic term winds modulo three. Hence the reference does not distinguish every pair of elapsed step counts. A comparison at the same reading can refer to the same nominal phase while the resolution has degraded. Write $t=7^{-m}$, $s=c-m$ in $\F_3$, and $w_t(u)=1+t(3\one_{u=0}-1)$. The shift law has three classes,
+Start at $(0,0)$ and denote the total position shift after $m$ uses by $x$. The final reference reading is $m+\ell(x)+\sum_{j=1}^m\eta_j$. The deterministic term winds modulo three. Distinct elapsed step counts can therefore give the same reference reading. A comparison at the same reading can refer to the same nominal phase while the resolution has degraded. Write $t=7^{-m}$, $s=c-m$ in $\F_3$, and $w_t(u)=1+t(3\one_{u=0}-1)$. The shift law has three classes,
 \begin{equation}
  p_m(x)=\frac19
  \begin{cases}
@@ -1399,7 +1435,7 @@ To obtain this expression, take the transform of the bare law to the $m$th power
 \end{align}
 The reference has positive probability at every reading in the ordinary experiment. The denominator in the last expression can still have a high valuation at two.
 
-\begin{theorem}[Resolved and unresolved reference phases]
+\begin{theorem}[Resolved and Unresolved Reference Phases]
 Take $m>1$ with $m\equiv1\bmod6$. Compare the $m$-step and one-step laws at the common reading $c=1$. All conditional probabilities belong to $R$. Their minimum difference valuation is exactly $h(m)+2$, where $h$ is given by \eqref{V-bare}. At either other reading and either of these lengths, the conditional probability at $x=0$ has valuation $-4$.
 \end{theorem}
 \begin{proof}
@@ -1418,7 +1454,7 @@ At seven steps the unconditioned position comparison passes through four digits 
 
 The reference resolution also has an ordinary interpretation. The difference between the probability of the nominal reading and either other reading is $t^4$. It decreases exponentially with length, tending to zero while compatible subsequences can return to high binary precision. A clock that cannot discriminate two proposed histories at the available sample size cannot supply that discrimination merely because a residue of an exact model coefficient is known. A comparison of conditioned outcomes should include the reference probabilities themselves.
 
-\subsection{What the reference measures}
+\subsection{Observable Content of the Reference System}
 
 There is a simple test for an overly strong interpretation of \eqref{V-clock-update}. Change joint coordinates to $\tilde c=c-\ell(x)$. The update becomes $\tilde c\mapsto\tilde c+1+\eta$, independent of the position shift. Reading $\tilde c$ would give an independent clock with exactly the unconditioned position law after selection. This alternative readout uses both subsystems. Reading $c$ alone couples the selection to the observed displacement. The difference is experimentally meaningful only after the allowed observables have been fixed. The finite model demonstrates correlations and a cost of conditioning. It has no irreducible backreaction or proof of an emergent time parameter.
 
@@ -1426,7 +1462,7 @@ A stronger model would allow $p$ itself to depend on the reference field or on i
 
 \section{Quantum Spacetime and Tests of Geometric Reconstruction}\label{sec:V:10}\label{V-space}
 
-\subsection{Geometric data attached to a generated history}
+\subsection{Geometric Data Attached to a Generated History}
 
 A field integral supplies weights and a space of combinatorial histories. A proposed geometrical interpretation must also specify a map from those histories to measured quantities. For the colored diagrams consider three choices. One may measure the transport of the ternary variables across the exposed boundary, the propagation of an auxiliary walker on the graph of interactions, or an observable of a proposed metric on a tetrahedral realization. Each construction has an input space, a rule for identifying outcomes and a different limit problem. The calculations in this section test relations among them.
 
@@ -1454,7 +1490,7 @@ For a path of $m$ bare lines, $\lambda_s=z^{sm}$ and $D_s=m$ for both $s=2,3$. O
 
 At the first normalized connected order a common heat time would require $r_2^3=r_3^2$. Equation~\eqref{V-ratio} excludes this, and the stronger interpolation obstruction of Theorem~\ref{V-embtest} rules out any homogeneous continuous Markov process on the same nine labels. Both eigenvalues are positive. The obstruction comes from their joint scaling. The earlier common congruence through four binary digits survives this failure of a simple effective geometry. A larger family of systems or a different observation map could fit more data. Each proposed extension must predict observables beyond those used to fit it.
 
-\subsection{Diffusion on the label space}
+\subsection{Diffusion on the Label Space}
 
 For a finite heat semigroup with self-adjoint positive semidefinite generator $L$ and matrices $e^{-\sigma L}$ on $d$ configurations write
 \begin{equation}
@@ -1476,7 +1512,7 @@ In particular $d_L$ tends to zero both as $\sigma\downarrow0$ and as $\sigma\to\
 
 The vanishing of the two endpoint exponents has a general finite explanation. For a positive semidefinite generator with at least one zero eigenvalue the heat trace is a finite sum $\sum_i e^{-\sigma\lambda_i}$ of positive terms. Its scaled negative logarithmic derivative in \eqref{V-spectral} is twice $\sigma$ times a weighted mean of the eigenvalues. At zero the mean is bounded. At large $\sigma$ the numerator decays at least as a constant times the exponential of minus the smallest positive eigenvalue times $\sigma$, while the denominator remains at least the multiplicity of zero. If all eigenvalues vanish the exponent is zero throughout. A finite peak cannot identify a scaling dimension without an argument about an intermediate regime.
 
-\subsection{Diffusion on the graph and a loss of boundary information}
+\subsection{Boundary Information Loss under Graph Diffusion}
 
 To separate the role of the graph from that of the group, close the two exterior marks into a single color-zero line and forget the distinguished line for the diffusion experiment. Each signed interaction vertex now has degree four, counting edges with multiplicity. Let $D_\Gamma$ be the normalized adjacency matrix of this closed graph. A rate-one continuous-time walker uses generator $L_\Gamma=I-D_\Gamma$. Its kernel is nonnegative and stochastic, since
 \begin{equation}
@@ -1497,9 +1533,10 @@ The original boundary experiment distinguishes the two cases. At zero boundary m
  d_{\rm one}&=1+2z^6+2z^{12}+2z^{14}+2z^{16},\\
  d_{\rm three}&=1+4z^6+4z^{12}.
 \end{align}
-For the first formula sum the nine powers $T^q$ at $k=0$ in the single-swap calculation. For three crossings the two positive vertices can each use a free internal parameter at fixed zero row, since the three nonzero colors cross together. Each vertex contributes $1+2z^6$, giving the square in the second formula. For $0<z<1$ the difference $d_{\rm three}-d_{\rm one}=2z^6(1+z^6-z^8-z^{10})$ is positive, by grouping $1-z^8$ and $z^6(1-z^4)$. The same entire return curve for the closed graph can therefore accompany different open amplitudes. This is a direct negative control on reconstructing a particular marked history using only the diffusion curve.
+For the first formula sum the nine powers $T^q$ at $k=0$ in the single-swap calculation. For three crossings the two positive vertices can each use a free internal parameter at fixed zero row, since the three nonzero colors cross together. Each vertex contributes $1+2z^6$, giving the square in the second formula. For $0<z<1$ the difference $d_{\rm three}-d_{\rm one}=2z^6(1+z^6-z^8-z^{10})$ is positive, by grouping $1-z^8$ and $z^6(1-z^4)$. The same entire return curve for the closed graph can therefore accompany different open amplitudes. This is a direct negative control on reconstructing a particular marked history using only the diffusion curve. The marked edge in Figure~\ref{fig:V:5} identifies the information lost on closing the graph.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \off/\wide/\slim/\name in {0/2.2/.6/one,7/.6/2.2/three}{
 \begin{scope}[shift={(\off,0)}]
@@ -1516,10 +1553,10 @@ For the first formula sum the nine powers $T^q$ at $k=0$ in the single-swap calc
 \node at (2,-.7){\name\ crossed};
 \end{scope}}
 \end{tikzpicture}
-\legend{Closing the two marks produces an edge in the top horizontal bundle, circled. Thick lines denote three parallel edges and thin lines one. Forgetting the distinguished edge and swapping the negative vertices identifies the closed graphs. Reopening the specified edge does not commute with that swap.}
-\end{plate}
+\caption{Closure of a marked history. The circled edge in the top horizontal bundle joins the two marks. Thick lines denote three parallel edges and thin lines one. Forgetting the distinguished edge and swapping the negative vertices identifies the closed graphs. The order of reopening and swapping affects the marked graph.}\label{fig:V:5}
+\end{figure}
 
-\subsection{A controlled scaling example}
+\subsection{Controlled Scaling Example}
 
 A positive control can be obtained without assuming any large-order phase for the group field. Consider the cycle on $N$ vertices with the same rate-one rule and equal probability of either neighbor. Its return probability is
 \begin{equation}
@@ -1543,7 +1580,7 @@ After multiplication by $\sqrt\sigma$ both error bounds are $O(\sqrt\sigma/N)$, 
 
 These controls test the measurement procedure. A method unable to recover the cycle exponent on growing intervals is unreliable for detecting an exponent of a more complicated ensemble. A method claiming a nonzero asymptotic plateau on the fixed nine-label heat kernel confuses a crossover with a scaling limit. Neither control supplies an exponent for the ensemble \eqref{V-pi}.
 
-\subsection{Coarse graining and dynamically sufficient observables}
+\subsection{Coarse Graining and Dynamically Sufficient Observables}
 
 For a finite graph process one can also test a proposed coarse variable without taking any large-size limit. Suppose the microscopic kernel $K$ is column-stochastic on a finite set and $R_*$ records a partition of that set, so $(R_*p)(B)=\sum_{x\in B}p(x)$. There is a stochastic kernel $\bar K$ on the blocks satisfying $R_* K=\bar K R_*$ exactly when
 \begin{equation}
@@ -1564,11 +1601,13 @@ bounds the operator norm by $m\delta$, since stochastic matrices have induced on
 
 \section{Research Programme for Field Dynamics and Geometry}\label{sec:V:11}\label{V-programme}
 
-\subsection{A hierarchy of claims}
+\subsection{Evidence Requirements for Physical Interpretation}
 
-The proposed use of arithmetic tensor fields in quantum spacetime research is to test replacements of local and collective dynamics against a declared set of boundary questions. One can do this before assuming that any of the microscopic variables has a metric interpretation. In the finite model a calculation can exclude a proposed effective propagator, an overrestrictive diagram family or an inference about coherence from classical data. A constructive spacetime claim needs additional evidence. We organize these requirements by the experiment that could expose a failure.
+The proposed use of arithmetic tensor fields in quantum spacetime research is to test replacements of local and collective dynamics against a declared set of boundary questions. One can do this before assuming that any of the microscopic variables has a metric interpretation. In the finite model a calculation can exclude a proposed effective propagator, an overrestrictive diagram family or an inference about coherence from classical data. A constructive spacetime claim needs additional evidence. Table~\ref{tab:V:10} pairs the required data with an experimental test of each inference.
 
-\begin{center}
+\begin{table}[t]
+\centering
+\caption{Data and rejection criteria for proposed spacetime interpretations.}\label{tab:V:10}
 \small
 \begin{tabularx}{\linewidth}{@{}p{.22\linewidth}YY@{}}
 \toprule
@@ -1580,11 +1619,11 @@ Geometric refinement & Comparison maps, physical units, reference effects and re
 Continuum dynamics & Convergent observables, state, generator and error estimates & A persistent scaling defect or failure of the necessary positivity conditions\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 Each test can be passed for accidental reasons. For example, a constant probe passes every trace-preserving operation, a link test on one eigenvector can miss a negative eigenvalue elsewhere, and a return-probability curve can be invariant under moving the distinguished mark. Positive and negative controls are therefore part of the proposed protocol.
 
-\subsection{An experiment on truncating the field sum}
+\subsection{Truncation Experiment for the Field Sum}
 
 Choose a fixed order $n$ before inspecting the amplitudes. Specify a selection rule based on the combinatorial type, such as the presence of an elementary melon, a topological condition on links or an upper bound on the number of cycles. Assign the same normalization convention to the proposed approximation and to the reference coefficient. Archive the unnormalized response, its zero-mode divisor and the normalized spectrum separately. At low orders compute each entry by both a graph enumeration and an independent expansion of Gaussian moments. The coefficient comparison in the appendices gives a template for the latter.
 
@@ -1602,11 +1641,11 @@ A count of discarded types alone gives no useful bound without information about
  d_\Gamma\le\sum_{j<l}N_j z^j+
  \left(3^{f_\Gamma-r_\Gamma}-\sum_{j<l}N_j\right)z^l .
 \end{equation}
-These bounds rely on positivity and $0<z<1$. They do not extend by the same argument to amplitudes with complex signs or to an infinitely divergent mixture.
+These bounds rely on positivity and $0<z<1$. Amplitudes with complex signs and divergent mixtures require separate estimates.
 
-\subsection{An experiment on the source of quantum dynamics}
+\subsection{Experimental Distinction between Sources of Quantum Dynamics}
 
-A physical model can choose a channel in at least two distinct ways. It can specify the coupled system and environment, evolve them, and trace out the environment. Or it can try to reconstruct a time evolution from a family of Euclidean correlations. In the first approach the required inputs include the environment state at every run and the operations permitted on that state. In the second they include a reflection, a time axis, a state functional and a domain of fields. The finite path construction supplies a consistency check on the second approach, but a positive transfer on a single label space leaves the rest of a field algebra undetermined.
+A physical model can choose a channel in at least two distinct ways. It can specify the coupled system and environment, evolve them, and trace out the environment. Or it can try to reconstruct a time evolution from a family of Euclidean correlations. In the first approach the required inputs include the environment state at every run and the operations permitted on that state. In the second they include a reflection, a time axis, a state functional and a domain of fields. The finite path construction supplies a consistency check on the second approach. A positive transfer on a single label space leaves the rest of the field algebra undetermined.
 
 A concrete laboratory comparison would begin with the position transitions and two further checks. The first tests the preparation and recovery of the uniform superposition. The second checks whether a random error is retained through several calls by comparing a direct three-use experiment with the prediction from independently measured single-use errors. Use position basis inputs for one block of trials and coherent probes for another, keeping the device preparation procedure fixed. A model assuming independent Weyl errors should predict every block from the same law. Reject that specification if no such law is compatible with the measured confidence regions, including known calibration errors.
 
@@ -1614,7 +1653,7 @@ For an elementary error guarantee, suppose $s$ observed events each have $N$ ind
 
 A higher standard would derive the preparation itself from the permitted field observables. One would need an encoding of the density matrices into boundary conditions, a rule for joining preparations to histories, a positive normalized response on all accessible states and a mechanism for fresh environments. The scalar gauge covariance gives no specification of these data. A preparation involving a phase reference is an additional physical resource even when the relevant vector is easy to write in a chosen mathematical basis.
 
-\subsection{A controlled continuum proposal}
+\subsection{Controlled Continuum Proposal}
 
 Let $j$ index a family of regulated experiments with increasing numbers of cells. A candidate reconstruction supplies a normed space of coarse questions $\mathcal A$, linear maps $I_j$ to the observables of the $j$th experiment and normalized linear functionals $F_j$ with scalar values in $\R$ or $\C$. A useful sufficient condition for a scalar limit on this class is
 \begin{equation}
@@ -1626,9 +1665,9 @@ Telescoping and rescaling bound the discrepancy at any $A$ by $\norm{A}$ times t
 
 One should repeat the comparison along different families of refinements. If two families have a common finer comparison on which the two transported questions coincide and both approximation errors vanish, their limits agree. If no such comparison is supplied, agreement along one sequence can depend on the sequence itself. Operator spin foam splitting conditions~\cite{GR06}, cylindrical consistency of amplitudes~\cite{GR08} and push-forward consistency of measures~\cite{GR09} present related requirements at different levels of structure. An assertion about background independence must also specify the relevant symmetries of a proposed physical theory.
 
-The arithmetic counterpart of \eqref{V-cauchy} has a different sufficient condition. If successive comparisons on a fixed set of integral questions agree through $k_j$ bits and $k_j\to\infty$, every finite residue eventually stabilizes, without summing a sequence of real bounds. The resulting compatible residues define an element in the completion for each question. This limit alone need not represent a real probability, much less a positive state on an observable algebra. A claim of simultaneous reconstruction needs a map into both coefficient systems and estimates in each.
+The arithmetic counterpart of \eqref{V-cauchy} has a different sufficient condition. If successive comparisons on a fixed set of integral questions agree through $k_j$ bits and $k_j\to\infty$, every finite residue eventually stabilizes, without summing a sequence of real bounds. The resulting compatible residues define an element in the completion for each question. Interpreting this limit as a real probability requires further conditions. A positive state on an observable algebra imposes additional requirements. A claim of simultaneous reconstruction needs a map into both coefficient systems and estimates in each.
 
-To investigate geometry one can add a scale assignment $a_j$, marked probes at prescribed physical separation, and a reconstruction of volume from independently calibrated observables. Require $a_j\to0$ while the number of cells in a fixed physical region grows. Compare different marker placements yielding the same proposed separation, and repeat the measurement for several probe species. If the same distance assignment fits one family of eigenmodes but gives systematically incompatible lengths on another, the assumed common propagation law has failed. If a return exponent appears stable, its scale interval should separate from both the microscopic jump time and the finite-volume mixing time. The cycle control gives an example where both separations are explicit.
+To investigate geometry one can add a scale assignment $a_j$, marked probes at prescribed physical separation, and a reconstruction of volume from independently calibrated observables. Require $a_j\to0$ while the number of cells in a fixed physical region grows. Compare different marker placements yielding the same proposed separation, and repeat the measurement for several probe species. Systematically incompatible lengths across two families of eigenmodes would rule out the assumed common propagation law. If a return exponent appears stable, its scale interval should separate from both the microscopic jump time and the finite-volume mixing time. The cycle control gives an example where both separations are explicit.
 
 An effective dynamics would require still more. Suppose $T_j$ transports a retained state over a specified time interval and the physical time step is $\Delta_j$. On a common domain one might test convergence of $(T_j-I)/\Delta_j$ after the chosen projection and embedding. Such a test needs normalization at zero time, a domain stable under evolution and estimates controlling repeated steps. A discrete error that is small in one use can remain finite after $1/\Delta_j$ uses. For the stochastic comparison above, an intertwining error $o(\Delta_j)$ is sufficient for the accumulated error to vanish on fixed time intervals. A continuum generator, even when obtained, would still require an identification of its physical degrees of freedom and a comparison with independent gravitational or matter observables.
 

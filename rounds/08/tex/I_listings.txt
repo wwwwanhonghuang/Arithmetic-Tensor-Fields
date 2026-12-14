@@ -1,0 +1,11 @@
+Reproduction of the Calculations
+Affine Observations at Two Kinds of Precision
+Gauge Boundary with Missing Rows
+Compatibility of Free State Representations
+Joint Interval and Circle Test
+Cost of an Affine Readout
+Numerical Tests of Integral Constructions
+Projection Onto a Reachable State Space
+Comparison across Generated Trees
+Finite Windows with an Explicit Derivative Test
+Degree Obstruction from Sampled Traces

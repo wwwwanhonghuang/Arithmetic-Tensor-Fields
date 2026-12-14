@@ -1,11 +1,11 @@
-title,pdf,pages,front,main,technical,calculations,references,results,entries,citations,returns,book_start,book_end
-Arithmetic Tensor Fields and Quantum Spacetime,Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf,339,2,150,125,58,4,85,73,130,128,,
-"Arithmetic Tensor Fields, Composition and the Cost of Preserving Observations",articles/Arithmetic_Tensor_Fields.pdf,126,2,54,42,26,2,30,32,43,40,4,126
-Shared Randomness and Arithmetic Precision in Three-Detector Experiments,articles/Shared_Randomness.pdf,16,2,6,7,0,1,3,7,7,7,127,139
-Hidden State Dimension under Repeated Stochastic Refinement,articles/Hidden_State_Dimension.pdf,15,2,7,5,0,1,3,4,4,4,140,151
-"Compatible Markov Refinement, Continuous Time and the Arithmetic Cost of Coarse Graining",articles/Compatible_Markov_Refinement.pdf,15,2,7,5,0,1,5,5,5,5,152,162
-"Arithmetic Tensor Fields, Group Field Theory and Quantum Spacetime",articles/Group_Field_Theory_and_Quantum_Spacetime.pdf,136,2,54,46,32,2,27,39,61,61,163,294
-Subdivision Tests for Discrete Dynamics in a Finite Group Field Model,articles/Subdivision_Tests.pdf,15,2,6,6,0,1,5,5,7,6,295,306
-Arithmetic Precision and Distance Recovery on a Calibrated Three-Arm Network,articles/Distance_Recovery.pdf,17,2,5,9,0,1,7,3,3,3,307,320
-Boundary Probes and the Reconstruction of Microscopic Relations,articles/Boundary_Probes.pdf,14,2,6,5,0,1,5,4,7,7,321,332
-Arithmetic Tensor Fields for Formal and Computational Language,articles/Formal_and_Computational_Language.pdf,133,2,58,42,29,2,46,28,48,47,,
+title,pdf,pages,front,main,technical,calculations,references,figures,tables,blocks,results,entries,citations,returns,book_start,book_end
+Arithmetic Tensor Fields and Quantum Spacetime,Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf,336,2,148,123,59,4,24,72,101,85,73,130,128,,
+Arithmetic Tensor Fields and the Cost of Preserving Observations under Composition,articles/Arithmetic_Tensor_Fields.pdf,125,2,54,41,26,2,9,19,39,30,32,43,40,4,124
+Shared Randomness and Arithmetic Precision in Three-Detector Experiments,articles/Shared_Randomness.pdf,16,2,6,7,0,1,1,6,3,3,7,7,7,125,137
+Hidden State Dimension under Repeated Stochastic Refinement,articles/Hidden_State_Dimension.pdf,15,2,7,5,0,1,1,5,4,3,4,4,4,138,149
+Compatible Markov Refinement and the Arithmetic Cost of Coarse Graining,articles/Compatible_Markov_Refinement.pdf,15,2,7,5,0,1,1,2,5,5,5,5,5,150,160
+Arithmetic Tensor Fields in a Finite Group Field Model of Quantum Spacetime,articles/Group_Field_Theory_and_Quantum_Spacetime.pdf,135,2,53,45,33,2,8,23,32,27,39,61,61,161,292
+Subdivision Tests for Discrete Dynamics in a Finite Group Field Model,articles/Subdivision_Tests.pdf,15,2,6,6,0,1,1,5,5,5,5,7,6,293,304
+Arithmetic Precision and Distance Recovery on a Calibrated Three-Arm Network,articles/Distance_Recovery.pdf,17,2,5,9,0,1,1,7,7,7,3,3,3,305,318
+Boundary Probes and the Reconstruction of Microscopic Relations,articles/Boundary_Probes.pdf,14,2,6,5,0,1,1,4,6,5,4,7,7,319,329
+Arithmetic Tensor Fields for Formal and Computational Language,articles/Formal_and_Computational_Language.pdf,132,2,57,42,29,2,7,22,52,46,28,48,46,,

@@ -7,16 +7,17 @@ If two detectors are connected by a known attenuation mechanism, their correlati
 
 Additive distances in latent tree models are classical~\cite{ChoiLatent}. The character coordinates used below are a special case of group-based models~\cite{Banos}. The question here is about the combination of two kinds of imperfect information. One observation has a bounded numerical error. The other is exact in a finite quotient, and therefore has a periodic ambiguity. We ask for recovery on every admissible tree and for every allowed error, including an adversarial error at a midpoint.
 
-We distinguish two geometric inputs. A placement used to price a tensor network in Euclidean tensor geometry~\cite{OAIeuclidean} is supplied by the designer. Here an integer path length is inferred from a response function. Even a correct inference of that length does not supply a physical unit or an embedding.
+We distinguish two geometric inputs. A placement used to price a tensor network in Euclidean tensor geometry~\cite{OAIeuclidean} is supplied by the designer. Here an integer path length is inferred from a response function. Converting that length into physical units or an embedding requires further calibration.
 
-\section{A calibrated experiment}\label{sec:VII:2}
+\section{Calibrated Experiment}\label{sec:VII:2}
 A center $S$ is uniform in $G=\Z/3\Z$. For $i=1,2,3$ an independent arm conditional on $S$ transmits to $X_i$ through $\ell_i\ge1$ integer steps. One step retains the input with probability $3/7$ and sends it to either other label with probability $2/7$. Leaves are ordered. Fix an integer $D\ge2$ and require
 \begin{equation}
  d_{ij}=\ell_i+\ell_j\le D,\qquad s=\ell_1+\ell_2+\ell_3.
 \end{equation}
-Write $P_\ell$ for the joint boundary law. Two arms meet only at $S$. We infer lengths within this family, leaving the star topology fixed.
+Write $P_\ell$ for the joint boundary law. Two arms meet only at $S$. We infer lengths within this family, leaving the star topology fixed. Figure~\ref{fig:VII:1} separates calibrated entries from correlations estimated by repetition.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \node[port,fill=black!8] (s) at (0,0){$S$};
 \node[port] (x) at (-2.2,1.45){$X_1$};
@@ -29,8 +30,8 @@ Write $P_\ell$ for the joint boundary law. Two arms meet only at $S$. We infer l
 \node[box,text width=59mm] at (6.45,.9){Real record\\$y_{ij}$ within $\varepsilon$ of $7^{-d_{ij}}$};
 \node[box,text width=59mm] at (6.45,-.85){Arithmetic record\\$P_{ij}(0,1)$ modulo $2^k$};
 \end{tikzpicture}
-\legend{Three marginal entries can be supplied by a certified preparation description. The correlations may be estimated on independent repetitions of the same preparation. These two errors have different meanings.}
-\end{plate}
+\caption{Calibrated three-arm network. The preparation record supplies three marginal entries. The correlations may be estimated on independent repetitions of the same preparation. These two errors have different meanings.}\label{fig:VII:1}
+\end{figure}
 
 Let $\chi(x)=\exp(2\pi i x/3)$. The conditional mean of $\chi$ after one step is $\chi$ of the input times $1/7$. Hence
 \begin{equation}
@@ -38,9 +39,9 @@ Let $\chi(x)=\exp(2\pi i x/3)$. The conditional mean of $\chi$ after one step is
 \end{equation}
 In the ordinary observation we receive three real values $y_{ij}$ with $|y_{ij}-7^{-d_{ij}}|\le\varepsilon$, $\varepsilon\ge0$. Every vector of errors within that box is admitted. The arithmetic observation is either the entire table $P_\ell$ reduced entrywise modulo $2^k$, $k\ge1$, or the three reduced marginal entries $P_{ij}(0,1)$. These are rational probabilities with odd denominators. An auditor with access to the exact channels can compute the record. The decoder receives just the specified residue values. An enumeration of paths, denominators or other metadata might reveal the lengths separately and is withheld.
 
-\section{The fibers of the arithmetic observation}\label{sec:VII:3}
+\section{Fibers of the Arithmetic Observation}\label{sec:VII:3}
 Put $h(x)=3\one_{x=0}-1$ on $G$ and let $p_k$ denote the multiplicative order of seven modulo $2^k$.
-\begin{proposition}[Classification]
+\begin{proposition}[Classification of the Calibration Records]
 The full residue tables agree if and only if the three lengths agree coordinatewise modulo $p_k$. The three marginal entries agree if and only if the three pair distances agree coordinatewise modulo $p_k$, where
 \begin{equation}
  p_1=1,\qquad p_k=2^{\max(1,k-3)}\quad(k\ge2).
@@ -63,10 +64,10 @@ Modulo four every returning exponent must be even. The valuation of $7^2-1$ is f
 
 At $k=2$ and $D\ge4$ the trees $(1,1,1)$ and $(2,2,2)$ have even pair distances and therefore identical marginal residues. Their totals have different parity. The full residue distinguishes them. When $p_k$ is even, the source of this ambiguity can be seen directly. The kernel of the linear map from three arm classes to the pair sums consists of the zero triple and the triple with all components $p_k/2$. Indeed the pair equations force each entry to equal its own negative and all entries to agree. The total distinguishes the two kernel elements.
 
-\section{Uniform recovery}\label{sec:VII:4}
-Call a protocol identifying if two different admissible ordered triples cannot produce the same observations. This is a worst-case property of the whole family. A single successful reconstruction does not establish it.
+\section{Uniform Recovery}\label{sec:VII:4}
+Call a protocol identifying if two different admissible ordered triples cannot produce the same observations. This is a worst-case property of the whole family. The guarantee must cover every admissible reconstruction.
 
-\begin{theorem}[Sharp threshold]
+\begin{theorem}[Threshold for Uniform Distance Recovery]
 With either arithmetic observation the combined protocol identifies all triples exactly if and only if
 \begin{equation}
  D<p_k+2 \quad\text{or}\quad
@@ -94,12 +95,14 @@ Then $a+b=x$, $a+c=y$, $b+c\le y$, and all arms are positive. The triples $(a,b,
 
 This construction explains the apparent paradox. The extra total separates some individual cases. A transposition creates an obstruction that lies within a single total, where the full record can give no further separation.
 
-\section{Decoding and error control}\label{sec:VII:5}
-For a known $D,k$ tabulate $7^{-d}\bmod 2^k$ on one period, or on the shorter distance range if it does not span a period. Use \eqref{VII-one} to identify the class at each pair. In the identified progression, $7^{-d}$ decreases strictly. Interval comparison isolates a contiguous list of candidates and can be performed by binary search. Under \eqref{VII-threshold} each nonempty list has a single element. Reject an unknown residue class or an empty list. Check even perimeter, strict triangle inequalities and, if supplied, agreement with the residue of $7^{-s}$. For arbitrary input tables also compare all 27 entries with \eqref{VII-law}. On $\{0,1\}^2\times\{0,2\}$, add $(-1)^{i+j+z/2}$ to residue $(i,j,z)$. Every pair marginal and the cell $(0,0,1)$ stay fixed while the table changes. The four quantities suffice to distinguish admissible laws. They do not certify that submitted data belong to the family.
+\section{Decoding and Error Control}\label{sec:VII:5}
+For known $D,k$ tabulate $7^{-d}\bmod 2^k$ on one period or on the admissible distance range, whichever is shorter. Use \eqref{VII-one} to identify the class at each pair. In the identified progression, $7^{-d}$ decreases strictly. Interval comparison isolates a contiguous list of candidates and can be performed by binary search. Under \eqref{VII-threshold} each nonempty list has a single element. Reject an unknown residue class or an empty list. Check even perimeter, strict triangle inequalities and, if supplied, agreement with the residue of $7^{-s}$. For arbitrary input tables also compare all 27 entries with \eqref{VII-law}. On $\{0,1\}^2\times\{0,2\}$, add $(-1)^{i+j+z/2}$ to residue $(i,j,z)$. Every pair marginal and the cell $(0,0,1)$ stay fixed while the table changes. The four quantities suffice to distinguish admissible laws. Membership of submitted data in the family requires a separate check.
 
-\subsection{A six-bit example}
-For $D=10$ the three distances of $(1,2,4)$ are $3,5,6$. At $k=6$ the modulus is 64 and the period is eight.
-\begin{center}
+\subsection{Six-Bit Example}
+For $D=10$ the three distances of $(1,2,4)$ are $3,5,6$. At $k=6$ the modulus is 64 and the period is eight. Table~\ref{tab:VII:1} pairs the three distances with their certified residues.
+\begin{table}[t]
+\centering
+\caption{Six-bit calibration of the three pair distances.}\label{tab:VII:1}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Pair & $d_{ij}$ & $7^{-d_{ij}}\bmod64$ & $P_{ij}(0,1)\bmod64$\\
@@ -109,10 +112,10 @@ $13$ & 5 & 23 & 26\\
 $23$ & 6 & 49 & 16\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Each class here is unique in the prescribed range. In the same family the lengths $(1,1,9)$ and $(1,9,1)$ attain the worst-case gap $7^{-2}-7^{-10}$. The distance classes of 2 and 10 coincide. At $k=7$ the period is 16 and every distance class is unique. At parity the period is one and the arithmetic observation alone supplies no information about length.
 
-\subsection{From an error budget to a sampling protocol}
+\subsection{Sampling Protocol for a Specified Error Budget}
 For an explicit sufficient condition, average the real parts of $\chi(X_i)\overline{\chi(X_j)}$ over $m$ independent triples. Each variable takes values $1$ and $-1/2$ and has variance at most $9/16$. Chebyshev's inequality and a union bound yield
 \begin{equation}
  \Pr\{\max_{i<j}|y_{ij}-7^{-d_{ij}}|>\varepsilon\}
@@ -120,7 +123,7 @@ For an explicit sufficient condition, average the real parts of $\chi(X_i)\overl
 \end{equation}
 Independence between the three pairs within a triple is unnecessary. Combining this inequality with the strict threshold gives a conservative success guarantee conditional on a correct residue record. We now give a converse for the same experiment, leaving the cost of certifying the arithmetic record separate.
 
-\begin{proposition}[Sample complexity at fixed confidence]\label{sample:complexity}
+\begin{proposition}[Sample Complexity at Fixed Confidence]\label{sample:complexity}
 Give the decoder the exact specified residue record and $m$ independent boundary triples. For $D\ge p_k+2$ put $\Delta=7^{-D}(7^{p_k}-1)$. The smallest sample size $m_*$ allowing error probability at most $1/10$ on every tree satisfies
 \begin{equation}
  \frac{321\ln(89/25)}{1372\,\Delta^2}\ \le\ m_*\ \le\
@@ -142,13 +145,15 @@ Under the uniform law the two differences of labels are independent uniform trit
 where total variation is half the sum of absolute differences. A uniformly successful decoder gives a binary test with equal-prior success at least $9/10$, requiring total variation at least $4/5$. Solving gives the lower bound.
 \end{proof}
 
-\subsection{Precision and the number of observations}
+\subsection{Precision and the Number of Observations}
 At $D=10$ let $\Delta_k=(7^{p_k}-1)/7^{10}$ for $p_k\le8$. Choose $\varepsilon=\Delta_k/3$ to stay strictly inside the identification region. For an upper bound of one tenth on failure probability it suffices to use
 \begin{equation}
  m_k=\left\lceil\frac{2430}{16\Delta_k^2}\right\rceil .
 \end{equation}
-The following are sufficient sample counts under the same guarantee, rounded upward where scientific notation is used.
-\begin{center}
+Table~\ref{tab:VII:2} gives sufficient sample counts under the same guarantee, rounded upward for scientific notation.
+\begin{table}[t]
+\centering
+\caption{Sufficient sample counts by calibration precision.}\label{tab:VII:2}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Precision $k$ & 1 & 4 & 5 & 6 & 7\\
@@ -157,7 +162,7 @@ Period & 1 & 2 & 4 & 8 & 16\\
 Samples & $3.37\cdot10^{17}$ & $5.26\cdot10^{15}$ & $2.11\cdot10^{12}$ & $364\,653$ & 0\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The zero in the last column is conditional on receiving the three exact marginal residues. Each distance is then unique, so a single real correlation estimate is unnecessary. With an unreliable record the guarantee changes. If the whole record has probability of error at most $\gamma$, adding $\gamma$ to the unconditional probability bound for large correlation errors bounds the total failure probability by a union bound. This argument requires no independence between calibration and observation.
 
 \section{Discussion}\label{sec:VII:6}

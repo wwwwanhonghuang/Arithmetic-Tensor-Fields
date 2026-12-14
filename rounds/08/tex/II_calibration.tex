@@ -1,8 +1,8 @@
-\section{The cost of learning one arithmetic entry}
+\section{Cost of Learning One Arithmetic Entry}
 \label{II-calibration}
 The one-step experiment discriminates between two fully specified sources. A laboratory might instead receive a single binary event, together with a promise on its probability. The difference between a known grid and a bound on the denominator affects even the cost of learning the first binary residue. This section quantifies that difference. The argument uses elementary separation of fractions with odd denominators, a subject studied more generally in~\cite{OddFarey}, and the reduction of estimation to two-point testing~\cite{TwoPoint}. We give the details because the arithmetic loss assigns different labels to some probabilities arbitrarily close in the ordinary metric.
 
-\subsection{Two calibration promises}
+\subsection{Calibration Assumptions on the Denominator}
 Let $D=2r+1\ge3$ be an odd integer. The unknown probability $p$ belongs to one of the two advertised sets
 \begin{equation}
  \mathcal P_1=\{a/D:0\le a\le D\},\qquad
@@ -10,7 +10,7 @@ Let $D=2r+1\ge3$ be an odd integer. The unknown probability $p$ belongs to one o
 \end{equation}
 Numerators and denominators are integers. At $D=3$ these two sets coincide. Let $H$ be $1$ or $D-2$, and $\Delta=1/(DH)$. A trial gives a Bernoulli variable of parameter $p$. Trials are independent, and the laboratory knows which of the sets applies. For $k\ge1$ let $N_k(D,H)$ be the least fixed sample size allowing an estimate of $\rho_k(p)=a b^{-1}\bmod 2^k$ with error probability at most $1/3$ at every $p\in\mathcal P_H$. Randomized estimators are allowed.
 
-\begin{theorem}[One event with an advertised denominator constraint]\label{binary:budget}\label{II-oddcap}
+\begin{theorem}[Single-Event Calibration under a Denominator Constraint]\label{binary:budget}\label{II-oddcap}
 For every $k\ge1$ the sample size satisfies
 \begin{equation}
  \frac{(D^2-1)H^2}{12}\ \le\ N_k(D,H)\ \le\ 3D^2 H^2.
@@ -46,10 +46,10 @@ Here $0<p<1$, including the endpoint example $q=0$. Apply this inequality to the
 For $x\ge0$, the expression $(1-nx)(1+x)^n$ starts at one and its increment is $-(n+1)x^2(1+x)^n$. Hence $nx\ge1/3$ follows, either directly when $nx\ge1$ or by multiplying the lower bound on $(1+x)^n$ by $1-nx$. Substitution of $p(1-p)=(D^2-1)/(4D^2)$ and $|q-p|=1/(DH)$ gives the left side of \eqref{II-calbound}.
 \end{proof}
 
-\subsection{An operational distinction}
+\subsection{Operational Effect of the Calibration Record}
 For $D=9$ the two comparisons of $4/9$ are with $5/9$ and $3/7$. On the known grid, 243 trials suffice by the variance bound. Under the cap, at least 327 trials are necessary even for parity. These budgets are separated without optimizing the estimator. With no denominator restriction at all, arbitrarily large $D$ are possible and the same argument rules out a uniform finite sample budget.
 
 A detector that returns an entire triple can reveal more than one chosen event. For example, the event that the first two readings agree can discard information about the third. The lower bound above applies to a transcript consisting of the binary trials alone, over the specified full parameter set. A lower bound for calibrated star networks~\cite[Sec. 5]{HuangDistances} requires alternatives inside that family and control of the complete transcript. The separation between the two promises also explains why a structural record supplied with a device must be counted separately from its observed frequencies.
 
-\subsection{Verification of the bounds}
+\subsection{Verification of the Bounds}
 The \href{\repo/blob/main/rounds/07F/Review7F/Calibration.lean}{formal calculation} defines expectation recursively on binary strings. It proves the product inequality for rational tests, the necessary bound on $n(q-p)^2$, the first two count moments, a sufficient test given the pointwise error condition, and the arithmetic identities for the two witnesses. The real-valued proof above covers arbitrary randomization. Selection of a nearest point from the rational grids and the interpretation as a minimax problem are written steps. An \href{\repo/blob/main/rounds/07F/checks/calibration.py}{independent calculation} sorts reduced fractions, tests first-bit witnesses and evaluates exact binomial risks for small grids.

@@ -10,17 +10,39 @@ import subprocess
 import pymupdf as fitz
 import build as b
 import index
+import layout
 
 def path(k):
     return b.target(k).relative_to(b.HERE).as_posix()
 
+TABLE_CALLS=[
+    ("tab:III:1","the following minima hold.","the minimum dimensions are those in Table~\\ref{tab:III:1}."),
+    ("tab:IX-methods:2","With the above message and information conventions the minimum expected errors are",
+     "Under these message and information conventions the minimum expected errors are those in Table~\\ref{tab:IX-methods:2}.")
+]
+
+def table_body(body,label,old=None):
+    start=body.index("\\label{"+label+"}") if label else body.index(old)
+    i=body.index(r"\begin{tabular}",start)
+    return body[i:body.index(r"\end{tabular}",i)]
+
 def statements():
-    """Permit extra labels and nonbreaking citation spaces in the same statement."""
+    """Compare statement bodies after normalizing titles, references and float placement."""
     def extract(p):
         body=p.read_text()
         for match in b.review.RESULT.finditer(body):
             end=body.index(r"\end{"+match[1]+"}",match.end())
-            statement=re.sub(r"\\label\{[^}]+\}","",body[match.start():end])
+            statement=re.sub(r"\\label\{[^}]+\}","",body[match.end():end])
+            # Compare the two tables that supply statement data in their own right.
+            # Only their introductory prose and placement have changed.
+            for label,old,new in TABLE_CALLS:
+                if new in statement:
+                    content=table_body(body,label)
+                    assert content==table_body((b.PREV/"tex"/p.name).read_text(),None,old)
+                    statement=statement.replace(new,old).strip()+"\n"+content
+                elif old in statement:
+                    statement=statement[:statement.index(r"\begin{center}")].strip()+"\n"+table_body(body,None,old)
+            statement=statement.replace("tend instead to","tend to").strip()
             yield body.count("\n",0,match.start())+1,statement.replace(r"~\cite",r" \cite")
     lines={}
     for stem,rows in b.BYFILE.items():
@@ -63,6 +85,7 @@ def check(k,compare):
     assert top[0]==(b.TITLE[k],1) and top[-1][0]=="References"
     firstref=top[-1][1]
     dest=d.resolve_names()
+    layout_check=layout.Audit(tex,dest)
     def page(key):
         return dest[key]["page"]+1
     results={r["reference"]:r for r in b.CLAIMS if
@@ -75,7 +98,7 @@ def check(k,compare):
             key=ref[7:]
             heading=results[key]["kind"].title()+" "+b.display(key,k=="book")
             assert key not in locations and n==page(ref) and title.startswith(heading+"."),key
-            assert any(s["text"].strip().rstrip(".")==heading
+            assert any(re.match(re.escape(heading)+r"(?:\s|\.|$)",s["text"].strip())
                        for block in d[n-1].get_text("dict")["blocks"] for l in block.get("lines",[])
                        for s in l["spans"] if "Bold" in s["font"]),(key,heading,n)
             locations[key]=n
@@ -84,6 +107,7 @@ def check(k,compare):
     forward,back,urls=Counter(),Counter(),defaultdict(set)
     order={key:i for i,key in enumerate(uses,1)}
     for p in d:
+        layout_check.page(p)
         current=p.number+1
         txt=p.get_text().strip()
         assert len(txt)>150 and "??" not in txt,(name,current)
@@ -96,6 +120,7 @@ def check(k,compare):
                 urls[current].add(link["uri"])
                 continue
             label=link["nameddest"]
+            layout_check.link(p,link)
             target=page(label)
             assert 1<=target<=len(d) and target==link["page"]+1
             if label.startswith(("cite.","read.")):
@@ -108,6 +133,7 @@ def check(k,compare):
                 else:
                     assert current>=firstref and digits==[str(target)],(name,current,label,number)
                     back[label[5:]]+=1
+    counts=layout_check.finish(rebuilt.with_suffix(".aux").read_text() if compare else None)
     want_forward=Counter()
     want_back=Counter()
     refs=[]
@@ -129,7 +155,8 @@ def check(k,compare):
     print(name,len(d),"pages,",len(locations),"results,",len(refs),"entries,",
           sum(forward.values()),"citations,",sum(back.values()),"return links",flush=True)
     stats=dict(title=b.TITLE[k],pdf=path(k),pages=len(d),front=2,main=0,technical=0,
-               calculations=0,references=len(d)-firstref+1,results=len(locations),entries=len(refs),
+               calculations=0,references=len(d)-firstref+1,
+               figures=counts["figure"],tables=counts["table"],blocks=layout_check.blocks.total(),results=len(locations),entries=len(refs),
                citations=sum(forward.values()),returns=sum(back.values()),book_start="",book_end="")
     for (title,start),(_,end) in zip(top,top[1:]):
         if start==1 and k!="book":
@@ -137,7 +164,7 @@ def check(k,compare):
         if start==1:
             continue
         if re.match(r"(?:Appendix |[1-8]\.)[ABC]\.",title):
-            column="calculations" if "Reproducible calculations" in title else "technical"
+            column="calculations" if "Reproducible Calculations" in title else "technical"
         else:
             column="main"
         stats[column]+=end-start

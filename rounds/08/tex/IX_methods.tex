@@ -1,29 +1,29 @@
-\section{An exact finite experiment on interpretation after compression}
+\section{Finite Test of Interpretation after Compression}
 \label{IXM-query}
 
-\subsection{A field of alternatives and a late decision}
-An interpreter can request an answer about a particular clause after the system has released its parse forest. The storage task depends on which clause will be requested. A generative mechanism by itself gives no probability law for the later decision to ask a question. Here we specify a joint distribution and give two exact methods of finding the smallest loss. The finite construction separates distinctions that are often combined in a single parsing score.
+\subsection{Field of Alternatives and a Late Decision}
+An interpreter can request an answer about a particular clause after the system has released its parse forest. The storage task depends on which clause will be requested. A separate probability law governs the later choice of a question. Here we specify a joint distribution and give two exact methods of finding the smallest loss. The finite construction separates distinctions that are often combined in a single parsing score.
 
-Take $n$ indexed attachment sites. A visible clause at each site has a noun and a verb as possible heads for a prepositional phrase. In a controlled grammar the alternatives have one of two multiplicity pairs, $(2,1)$ or $(1,2)$, in noun--verb order. Write $x_i=0$ for the former and $x_i=1$ for the latter. The cue $x_i$ is available from the generated forest at encoding time. The interpretation requested at site $i$ is the majority head over its local histories, so the correct bit is $x_i$. In particular this interpretation need not be the choice made in a sampled derivation. Nor is a cue assumed recoverable from a fixed sentence string without the input forest.
+Take $n$ indexed attachment sites. A visible clause at each site has a noun and a verb as possible heads for a prepositional phrase. In a controlled grammar the alternatives have one of two multiplicity pairs, $(2,1)$ or $(1,2)$, in noun--verb order. Write $x_i=0$ for the former and $x_i=1$ for the latter. The cue $x_i$ is available from the generated forest at encoding time. The interpretation requested at site $i$ is the majority head over its local histories, so the correct bit is $x_i$. A sampled derivation can select a different head from this majority choice. The encoder reads cues directly from the forest.
 
 Independent alternatives give $3^n$ joint histories. Mark the event of choosing the verb at site $i$. Its multiplicity $V_i=(1+x_i)3^{n-1}$ recovers $x_i$ in the residue $1-V_i\bmod2$. Thus the stored word of all port parities and the complete binary cue mask carry exactly the same information. A decoder that retains all $n$ bits simply selects the requested site. We now permit strictly less storage and a query-dependent loss.
 
-\begin{definition}[Indexed decision]
+\begin{definition}[Indexed Decision]
 Let $W_{xi}\ge0$ be rational weights on $\{0,1\}^n\times\{1,\ldots,n\}$ with $Z=\sum_{x,i} W_{xi}>0$. The normalized weights are the joint law of a mask and a later queried position. An encoder receives $x$ and sends one of $M$ messages. A decoder receives the message and $i$ and returns one bit. Its risk is the probability that the bit differs from $x_i$. Write $D(W,M)$ for the minimum risk.
 \end{definition}
 
-The support of $W$ is part of the definition. Zero-weight pairs have no effect on expected risk. If an application requires a certified answer on every site, even a site with zero probability under a laboratory protocol, it should include a separate worst-case constraint. The encoder does not receive the question. A decoder may use its index to infer information about the mask when mask and query are correlated.
+The support of $W$ is part of the definition. Zero-weight pairs have no effect on expected risk. If an application requires a certified answer on every site, even a site with zero probability under a laboratory protocol, it should include a separate worst-case constraint. The query reaches the decoder after encoding. A decoder may use its index to infer information about the mask when mask and query are correlated.
 
 This setup is a finite quantization problem. The joint optimization over a partition and output representatives has a classical history in quantization~\cite{Quantization}. Here the reproduction alphabet is the set of possible answer vectors and the distortion may depend on the source through its conditional query distribution. We use two exact finite optimizations to separate the mathematical limit from limitations of a trained implementation.
 
-\subsection{An optimization over decoders}
-For a deterministic decoder, collect the answers it would return for all possible questions on message $a$ into a word $y^a$. The word need not occur in the input distribution. Define
+\subsection{Optimal Decoder for a Fixed Encoder}
+For a deterministic decoder, collect the answers it would return for all possible questions on message $a$ into a word $y^a$. The decoder may choose a word outside the input support. Define
 \begin{equation}
  L(x,y)=\sum_{i=1}^n W_{xi}\one_{x_i\ne y_i}.
 \end{equation}
 Even if only one question is ever observed, this vector describes all possible actions of the decoder on that same message.
 
-\begin{proposition}[Decoder enumeration]
+\begin{proposition}[Decoder Enumeration]
 For a positive integer $M$,
 \begin{equation}
  ZD(W,M)=
@@ -40,7 +40,7 @@ Fix the decoder. The contribution for each mask can be minimized independently, 
 
 The last step requires the coins to be independent of the task. A correlated side signal from the parser to the interpreter would be an extra communication resource. Likewise two decoders sharing a sample of one hidden grammar history are observing a different joint law.
 
-\subsection{An optimization over encoders}
+\subsection{Optimization over Encoders}
 An alternative enumeration fixes a partition $\mathcal P$ of the masks into nonempty cells, one cell for each used message. For a cell $B$ and a queried site $i$ define
 \begin{equation}
  w_i^v(B)=\sum_{x\in B,\ x_i=v}W_{xi},\qquad v\in\{0,1\}.
@@ -56,7 +56,7 @@ To enumerate partitions without labeling them repeatedly, process source masks i
 
 This second computation has a separate use. It determines the best possible answer map for an already deployed encoder. The difference between its actual risk and that minimum measures the improvement available by changing only the decoder. The difference between that minimum and the joint optimum measures the additional improvement available if both sides can change. These differences require the same joint law and the same allowed output alphabet in all three terms.
 
-\subsection{Zero loss and the role of missing questions}
+\subsection{Zero Loss and the Role of Missing Questions}
 There is a useful graph formulation of exact storage under limited query support. Make a vertex for each positive-mass mask. Connect two masks $x,x'$ whenever there exists a site $i$ with
 \begin{equation}
  W_{xi}W_{x'i}>0,\qquad x_i\ne x'_i .
@@ -67,11 +67,14 @@ When every question is possible at every mask, all distinct masks conflict. If a
 
 For a less degenerate example, let $n=2$, allow only the first query at $00$ and $10$, and only the second at $01$ and $11$. Here masks are written in site order. The second question always has answer one and the first question distinguishes the first two masks. Two messages suffice. A new test asking the second question at $00$ invalidates the formerly constant decoder for that site. This change is detectable from a support audit before any large-scale experiment.
 
-\section{Four query laws on one grammar}
-\subsection{A matched computation}
-We now specify four laws on the same grammar and the same four positions. For this computation represent a mask by the integer $\sum_{i=1}^4 2^{i-1}x_i$. Thus the first position is the least significant bit. Use one fixed-length message of $B$ bits. There are $M=2^B$ available responses to the choice of mask.
+\section{Four Query Laws on One Grammar}
+\subsection{Matched Computation}
+We now specify four laws on the same grammar and the same four positions. For this computation represent a mask by the integer $\sum_{i=1}^4 2^{i-1}x_i$. Thus the first position is the least significant bit. Use one fixed-length message of $B$ bits. There are $M=2^B$ available responses to the choice of mask. The weights in Table~\ref{tab:IX-methods:1} specify how a query depends on a mask.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Joint weights for the four query laws.}\label{tab:IX-methods:1}
+\small
 \begin{tabularx}{\linewidth}{@{}l l Y@{}}
 \toprule
 Law & Unnormalized $W_{xi}$ & Experimental change\\
@@ -82,13 +85,16 @@ Even & $\one_{\sum_j x_j\ \mathrm{even}}$ & A global constraint on cue masks rem
 Dependent & $1+2x_i$ & A site with a verb majority receives more query weight.\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 The last row is a joint weighting. Its mask distribution has mass proportional to $4+2\sum_i x_i$, with the conditional query law obtained by dividing its row by that same quantity. It is different from first drawing a uniform mask and then normalizing the four site weights separately. This distinction changes the optimal risks.
 
-\begin{proposition}[Exact four-position comparison]
-With the above message and information conventions the minimum expected errors are
-\begin{center}
+\begin{proposition}[Exact Four-Position Comparison]
+Under these message and information conventions the minimum expected errors are those in Table~\ref{tab:IX-methods:2}.
+\end{proposition}
+\begin{table}[t]
+\centering
+\caption{Minimum expected errors for four positions by query law and message budget.}\label{tab:IX-methods:2}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Law & $B=0$ & $B=1$ & $B=2$ & $B=3$ & $B=4$\\
@@ -99,11 +105,12 @@ Even      & $1/2$ & $1/4$  & $3/16$ & $0$    & $0$\\
 Dependent & $1/4$ & $3/16$ & $15/128$ & $1/16$ & $0$\\
 \bottomrule
 \end{tabular}
-\end{center}
-\end{proposition}
+\end{table}
 \begin{proof}[Finite certificate]
-Enumerate the 16 possible answers $y$ and store the $16\times16$ integer matrix $L(x,y)$. It suffices to use sets of exactly $2^B$ representatives. Indeed any smaller set can be supplemented with unused words, and the minimum distance cannot increase. There are respectively $16,120,1820,12870,1$ sets for the five columns. For each set take the entrywise minimum of its columns and sum over all 16 rows. Divide the least sum by $Z$ only at the end. The following integer minima and denominators permit a check independently of rational simplification.
-\begin{center}
+Enumerate the 16 possible answers $y$ and store the $16\times16$ integer matrix $L(x,y)$. It suffices to use sets of exactly $2^B$ representatives. Indeed any smaller set can be supplemented with unused words, and the minimum distance cannot increase. There are respectively $16,120,1820,12870,1$ sets for the five columns. For each set take the entrywise minimum of its columns and sum over all 16 rows. Divide the least sum by $Z$ only at the end. This yields an integer certificate for each minimum.
+\begin{table}[t]
+\centering
+\caption{Integer certificates for the optimal four-position risks.}\label{tab:IX-methods:3}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Law & $Z$ & 0 & 1 & 2 & 3 & 4\\
@@ -114,22 +121,22 @@ Even & 32 & 16 & 8 & 6 & 0 & 0\\
 Dependent & 128 & 32 & 24 & 15 & 8 & 0\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The complete enumeration is supplied in the calculation appendix. For three positions the independently organized partition search returns the same minimum as decoder enumeration at each of the message limits one through four on the corresponding restrictions of the four laws.
 \end{proof}
 
-\subsection{Reading the witness sets}
-For the uniform law at one bit, the two response words with integer labels zero and seven suffice. The last bit of each is zero. The other three bits are the common majority of the corresponding three input positions. Those positions have average error $1/4$ and the remaining one has error $1/2$. Thus the total is $(3/4+1/2)/4=5/16$. This illustrates why it is possible to do better than simply storing one specific position, which under uniform queries gives expected error $3/8$.
+\subsection{Interpretation of the Witness Sets}
+Table~\ref{tab:IX-methods:3} gives the integer minima and their denominators. For example, at one bit the uniform minimum is $20/64=5/16$. The two response words with integer labels zero and seven suffice. The last bit of each is zero. The other three bits are the common majority of the corresponding three input positions. Those positions have average error $1/4$ and the remaining one has error $1/2$. Thus the total is $(3/4+1/2)/4=5/16$. This illustrates why it is possible to do better than simply storing one specific position, which under uniform queries gives expected error $3/8$.
 
 With two bits the uniform representatives $0,1,14,15$ store the first site exactly and the majority of the other three. The mean loss is $3/16$. A converse follows even without enumeration. With at most four representatives, at least twelve masks are outside the response set. Each contributes at least one erroneous site among the four. The calculation records an exact cover of the cube by assignments of distance at most one from these four representatives. It also shows why a disjoint partition by equal-radius balls is unnecessary. Ties in the assignment can be broken by the smaller representative.
 
 The priority law at one bit has an elementary optimum. For fixed representatives $y,z$, when their first coordinates differ, selecting the one with the wrong first coordinate costs seven while changing all three other coordinates costs at most six. The encoder must match the first coordinate. The other three bits are independent fair bits conditional on that coordinate, so their expected weighted error is three. When the two representatives agree on the first coordinate their unavoidable expected error on that coordinate is $7/2$. Thus retaining the first site gives optimum $3/13$. The uniform optimum that uses only a majority of the first three sites has error $(7+3+2)/(4\cdot13)+1/(2\cdot13)=7/26$ under the priority law. The two strategies reverse their order.
 
-The even law leaves each individual bit fair but creates an exact four-site relation among the cues. This is a restriction on the allowed forests. The individual attachments in a sampled history still need not obey a parity rule. Given any three cue bits, the last is their parity. The three-bit code can use precisely the eight even vectors. At one bit the pair $1,14$ reaches loss $1/4$. Both output words have odd parity. Every even mask differs from one of them in exactly one coordinate, since their distances sum to four and each distance is odd. A decoder constrained to produce a globally legal mask cannot use those two representatives.
+The even law preserves each bit's fair marginal and imposes an exact four-site relation among the cues. This is a restriction on the allowed forests. Individual attachments in a sampled history may violate the parity rule. Given any three cue bits, the last is their parity. The three-bit code can use precisely the eight even vectors. At one bit the pair $1,14$ reaches loss $1/4$. Both output words have odd parity. Every even mask differs from one of them in exactly one coordinate, since their distances sum to four and each distance is odd. A decoder constrained to produce a globally legal mask cannot use those two representatives.
 
 To quantify that restriction, any two distinct even representatives have distance two or four. In the distance-four case the other six even masks have distance two to the nearer representative, giving total loss $12/32=3/8$. In the distance-two case, the complement of either representative is distance two from the other, and every remaining unrepresented even mask has distance two from at least one representative. The same total follows. A single representative does no better. Thus requiring the \emph{entire implied response vector} to be an admissible cue mask raises the minimum one-bit risk from $1/4$ to $3/8$. Both experiments still return a legal local bit on every single question.
 
-\subsection{When a collection of local answers is itself an observation}
+\subsection{Joint Observation of Local Responses}
 The preceding restriction has a direct interpretation for an ATF model. Reading a single boundary component and later joining several outputs under a parity constraint are different continuations. If the protocol exposes one local answer at a time with no cross-check, a response vector of odd parity is admissible. If the recipient can query all four positions of the same stored representation and reject an inconsistent whole, it can detect the difference. The change in attainable error is caused by the new joint observation and persists under exact optimization of the encoder.
 
 There is a useful interpolating loss. On an even source give a penalty $\lambda$ each time the decoder's implied word is odd, in addition to the fraction of positions answered incorrectly. For a single mask and representative the loss is its Hamming distance divided by four plus that penalty. With a one-bit message there are three cases.
@@ -142,15 +149,15 @@ For distance three the four even neighbors of $v$ include the antipode of $u$. T
 \begin{equation}
  \min\{\,1/4+\lambda,\ 3/8\,\},\qquad\lambda\ge0 .
 \end{equation}
-In particular the optimum switches at $1/8$, while the decision for an individual mask with fixed representatives can switch at a different penalty. The penalty charges answers that could not all be local majorities of a single admitted forest. In this experiment every binary attachment vector occurs as a sampled history of every forest, because both local heads have positive multiplicity. Requiring the answers to occur together in a sampled history would therefore leave the optimum unchanged.
+In particular the optimum switches at $1/8$, while the decision for an individual mask with fixed representatives can switch at a different penalty. The penalty applies to answers incompatible with the local majorities of every single admitted forest. In this experiment every binary attachment vector occurs as a sampled history of every forest, because both local heads have positive multiplicity. Requiring the answers to occur together in a sampled history would therefore leave the optimum unchanged.
 
-\section{The effect of changing the question distribution}
-\subsection{Separate tests of a frozen code and a redesigned code}
+\section{Sensitivity to the Query Distribution}
+\subsection{Comparison of Fixed and Redesigned Codes}
 Fix an encoder and decoder. Let $\ell(x,i)\in[0,1]$ be their loss, and let $\mu,\nu$ be two probability laws on mask--query pairs. Summing separately over positive and negative changes of mass gives
 \begin{equation}
  |\E_\mu\ell-\E_\nu\ell|\le\TV(\mu,\nu).
 \end{equation}
-The optimum $D$ at a fixed message budget also changes by at most this amount. Apply the same estimate to an optimizer under each law, evaluating it at the other law. The regret of using a $\mu$-optimal code under $\nu$ is therefore at most $2\TV(\mu,\nu)$. These bounds do not claim that the optimal representative set changes continuously. Tied optima can exchange their order after an arbitrarily small change of distribution.
+The optimum $D$ at a fixed message budget also changes by at most this amount. Apply the same estimate to an optimizer under each law, evaluating it at the other law. The regret of using a $\mu$-optimal code under $\nu$ is therefore at most $2\TV(\mu,\nu)$. The bound controls risk under a change of law. Tied optima can exchange their order after an arbitrarily small change of distribution.
 
 For the uniform and priority experiments the mask law stays the same. The total variation of the joint laws equals that of their position weights. If a deployer can change the decoder while retaining old messages, formula \eqref{IXM-encoder} evaluates this option exactly. For the one-bit uniform code recording the majority of the first three bits, reweighting only the positions leaves each conditional majority unchanged. The best decoder with the old messages therefore still has risk $7/26$ under priority. The gain of $1/26$ to the new optimum $3/13$ requires changing what is encoded.
 
@@ -162,7 +169,7 @@ In the dependent experiment no-message prediction already has error $1/4$. For e
 \end{equation}
 All row totals are now $120$. At a mask of weight $s$ a query hits a one with probability $3s/(4+2s)$. Averaging over $s$ with masses $\binom4s/16$ gives $111/160$. By symmetry this is also the posterior probability of a one at each queried position. Thus the minimum no-message loss rises from $1/4$ to $49/160$. With one bit, testing the 120 pairs of distinct response vectors in \eqref{IXM-decoder} gives minimum numerator $418$, attained by $3,15$, hence risk $209/960$ in place of $3/16$. An \href{\repo/blob/main/rounds/07F/checks/IX_II.py}{independent check} fixes the message of mask zero and applies \eqref{IXM-encoder} to the $2^{15}$ assignments of the other masks. The conditional law of the queried site given the mask is identical under the two protocols. Their different optimal risks arise solely from the change in the mask law.
 
-\subsection{Relevance to the proposed linguistic field}
+\subsection{Relevance to the Proposed Linguistic Field}
 An ordered grammar determines admissible histories. A marked generating function retains chosen alternatives in a form that permits several evaluations. A decision protocol places a distribution on requests to the interpreter. A change to this last distribution can change the required representation without any alteration of productions, couplings or history counts. Conversely a restriction on source inputs can impose consistency conditions across responses even when every binary answer remains locally possible. The even-mask control tests agreement among local majorities. A grammar in which actual attachment choices are coupled would require a separate test of compatibility among sampled choices.
 
 One possible application is a system that returns a head for one phrase on demand, then receives a second task to export a complete analysis. A test of the first task can use conditional classification error on the queried phrases. A test of the second needs both reconstruction error and a global admissibility test on the exported structure. The four-site example gives a controlled reason to measure both when an exported analysis is itself required to be an admissible source record. In an empirical investigation one would have to determine whether an observed inconsistency reflects model error, a deliberately underspecified annotation, or multiple interpretations allowed by the task.

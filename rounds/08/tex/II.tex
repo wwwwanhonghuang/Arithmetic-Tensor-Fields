@@ -9,14 +9,15 @@ In a three-laboratory experiment, all coordination must pass through one shared 
 
 We first construct the physical probabilities and analyze the number of samples needed to tell two possible sources apart. We then solve the joint approximation problem over a specified range of tolerances. We distinguish a residue of a preparation from an invariant of a quantum state. Section~\ref{II-calibration} in the appendix compares two denominator promises for a single event.
 
-\section{A source with a finite description}\label{sec:II:2}
+\section{Source with a Finite Description}\label{sec:II:2}
 Throughout, let $R=\Ro$ denote the rationals with odd denominator. Let $P$ be the three-by-three matrix with entries $1/3$. Columns index inputs. Write
 \begin{equation}
  K(t)=P+t(I-P),\qquad K(s)K(t)=K(st).
 \end{equation}
-The identity follows from $P^2=P$. One step uses $K(1/7)$ and implements an additive random shift on $\F_3$. To realize it using uniform trits, draw $(x,y)$ independently, reject $(0,1),(0,2)$ and add $xy$ modulo three to the input. Among the nine pairs the product has counts $(5,2,2)$. Among the seven accepted pairs it has counts $(3,2,2)$. The acceptance probability $7/9$ is invertible in $R$. Skipping rejection produces a different channel, $K(1/3)$.
+The identity follows from $P^2=P$. One step uses $K(1/7)$ and implements an additive random shift on $\F_3$. To realize it using uniform trits, draw $(x,y)$ independently, reject $(0,1),(0,2)$ and add $xy$ modulo three to the input. Among the nine pairs the product has counts $(5,2,2)$. Among the seven accepted pairs it has counts $(3,2,2)$. The acceptance probability $7/9$ is invertible in $R$. Skipping rejection produces a different channel, $K(1/3)$. The common source in Figure~\ref{fig:II:1} supplies the only randomness shared by the three detectors.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \node[box] (s) at (0,0) {shared word $s$};
 \foreach \i/\a/\b in {1/1.35/X,2/0/Y,3/-1.35/Z}{
@@ -25,16 +26,18 @@ The identity follows from $P^2=P$. One step uses $K(1/7)$ and implements an addi
 \draw[flow] (s.east)--(n\i.west);\draw[flow] (n\i)--(d\i);}
 \draw[decorate,decoration={brace,amplitude=4pt}] (8.7,1.7)--(8.7,-1.7) node[midway,right=7pt,align=left]{one joint\\record};
 \end{tikzpicture}
-\legend{A realization. The shared alphabet is charged once. All three arrows start with the same value. The local random choices are independent conditional on it.}
-\end{plate}
+\caption{Three-detector realization with a single shared alphabet charge. All three arrows start with the same value. The local random choices are independent conditional on it.}\label{fig:II:1}
+\end{figure}
 
 Start with a uniform trit, send it down three independent arms each of $L\ge1$ steps and call the resulting law $T$. With $t=7^{-L}$ and $h_x(u)=3\one_{x=u}-1$,
 \begin{equation}
  T(x,y,z)=\frac{1}{81}\sum_{u\in\F_3}
  (1+t h_x(u))(1+t h_y(u))(1+t h_z(u)).
 \end{equation}
-Let $U$ be uniform on the 27 cells. Evaluating the sum by the equality pattern gives the complete likelihood ratio.
-\begin{center}
+Let $U$ be uniform on the 27 cells. Grouping cells by equality pattern gives the likelihood ratios in Table~\ref{tab:II:1}.
+\begin{table}[t]
+\centering
+\caption{Cell likelihood ratios by equality pattern.}\label{tab:II:1}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Pattern & Mass under $U$ & $T/U$ on each cell\\
@@ -44,13 +47,13 @@ Exactly two equal & $2/3$ & $1-t^3$\\
 All equal & $1/9$ & $1+6t^2+2t^3$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The marginal at any one detector is uniform. At two detectors the probability of agreement is $(1+2t^2)/3$. The leading deviation available to a pair is quadratic in the attenuation of one arm.
 
-\section{What sampling can establish}\label{sec:II:3}
+\section{Sampling Guarantees for Three Detectors}\label{sec:II:3}
 Define $\TV(\mu,\nu)=\frac12\sum_x|\mu(x)-\nu(x)|$. Consider independent triples from one of two known laws, $T$ or $U$, with equal priors.
 
-\begin{proposition}[A sampling interval]
+\begin{proposition}[Sample Size for One-Step Discrimination]
 For success at least $2/3$ with $m$ samples, a necessary condition and a sufficient condition, respectively, are
 \begin{equation}
  m\ge\frac{\ln(13/9)}{8t^4},
@@ -67,17 +70,17 @@ The table gives $\E_U[(T/U)^2]=1+6t^4+2t^6$. For products of independent samples
 The optimal success probability is $(1+\TV)/2$ by choosing the larger likelihood in each cell. It requires $\TV\ge1/3$. For the converse, measure the frequency of agreement of the first two detectors. Its two expectations differ by $2t^2/3$. The midpoint has margin $t^2/3$ and the variance is at most $1/(4m)$. Chebyshev's inequality bounds either error probability by $9/(4mt^4)$.
 \end{proof}
 
-\parthead{Exact one-step sample size}
+\parthead{Exact One-Step Sample Size}
 At $L=1$ let $p=(72,228,43)/343$ and $q=(2,6,1)/9$ in the pattern order above. The likelihood ratio is constant inside each pattern. Thus the optimal success probability is
 \begin{equation}
  \frac12\sum_{i+j+l=m}\binom{m}{i,j,l}
  \max\{p_1^ip_2^jp_3^l,q_1^iq_2^jq_3^l\}.
 \end{equation}
-Summing integers after clearing $2(343\cdot9)^m$ gives values in $(0.66648730,0.66648731)$ at 305 and $(0.66674403,0.66674404)$ at 306. Extra samples can be ignored, so 306 is the exact minimum for success $2/3$. At $m=2401$ the midpoint rule has success between $0.7591$ and $0.7592$, by summing the two binomial tails. The constants above allow a simple test and are not asserted optimal.
+Summing integers after clearing $2(343\cdot9)^m$ gives values in $(0.66648730,0.66648731)$ at 305 and $(0.66674403,0.66674404)$ at 306. Extra samples can be ignored, so 306 is the exact minimum for success $2/3$. At $m=2401$ the midpoint rule has success between $0.7591$ and $0.7592$, by summing the two binomial tails. These constants suffice for a simple test. Their optimality remains open here.
 
 Recovering an unknown residue from frequencies is a different statistical problem. For example, for positive integers $a$, the channels $K(1/(2a+1))$ and $K(2/(2a+1))$ reduce modulo two to $I$ and $P$, respectively, while the total variation distance between corresponding columns is $2/(3(2a+1))$. Without a height bound there is no positive separation. If reduced denominators are known to be at most $H$, distinct rational entries differ by at least $H^{-2}$ by cross multiplication. An error strictly less than $1/(2H^2)$ in each entry identifies at most one compatible table. This is one way a calibration guarantee can make arithmetic identification meaningful.
 
-\section{Joint approximation by a common cause}\label{sec:II:4}
+\section{Joint Approximation by a Common Cause}\label{sec:II:4}
 Set $N=3^n$ for $n\ge1$. Take $n$ independent centers and group the observations by detector into words $X,Y,Z$. Write $T_n=T^{\otimes n}$, $U_n=U^{\otimes n}$. A competing law is
 \begin{equation}
  A(x,y,z)=\sum_{j=1}^d \pi_j p_j(x)q_j(y)r_j(z),
@@ -86,7 +89,7 @@ where every factor is a probability vector over $R$, including the mixing probab
 
 Fix $M=2^k$, $k\ge1$, and choose $L$ so that $7^L\equiv1\bmod M$. Thus each target arm reduces to the identity and $NT_n$ reduces to the diagonal indicator of equal words. The charge is $d$. Require $\TV(A,T_n)\le\varepsilon$ and at most $h$ discrepant cells between the reductions of $A$ and $T_n$. Every off-diagonal discrepancy counts. A change of coordinates that mixes cells can change this budget.
 
-\begin{theorem}[Shared alphabet]
+\begin{theorem}[Shared Alphabet]
 For integers $0\le h\le N$ and $\varepsilon\ge\TV(T_n,U_n)$ the minimum is
 \begin{equation}
  d_{\min}=N-h+\one_{M\nmid h}.
@@ -115,9 +118,11 @@ Given any center word, the pattern vector under $A_s$ has the same product distr
 This proves the endpoint. Without the residue test a product of three uniform detector laws supplies $U_n$ directly.
 \end{proof}
 
-\subsection{A normalization effect}
-Take $n=2,L=2$, so $7^2$ is one modulo both two and four. The comparison has nine possible center words.
-\begin{center}
+\subsection{Effect of Normalization}
+Take $n=2,L=2$, so $7^2$ is one modulo both two and four. The comparison has nine possible center words. The minima in Table~\ref{tab:II:2} depend on both the modulus and the permitted number of errors.
+\begin{table}[t]
+\centering
+\caption{Minimum shared alphabet size under cell errors for two copies.}\label{tab:II:2}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Allowed cell errors $h$ & 0 & 1 & 2 & 3 & 4 & 9\\
@@ -126,12 +131,12 @@ Minimum at $M=2$ & 9&9&7&7&5&1\\
 Minimum at $M=4$ & 9&9&8&7&5&1\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 With two allowed errors one can delete two weights modulo two. Modulo four their combined mass changes the receiving cell, so only one deletion fits. This difference arises even though the real target and tolerance are unchanged.
 
 For fixed $k$ choose $L$ through multiples of the order of seven modulo $2^k$ and let $n$ grow with $n7^{-4L}\to0$. The product bound implies that the real tolerance needed for the independent source tends to zero. At $h=0$ the joint cost stays $3^n$. There is no contradiction with the sampling result. The competitor is being asked to supply a second exact description.
 
-\subsection{A finite stopping rule for the construction}
+\subsection{Finite Stopping Rule for the Construction}
 The endpoint proof gives a way to set the detector probabilities in advance. Put $D_0=27^n 7^{3nL}$. Each entry of $T_n-U_n$ is a nonzero integer multiple of $1/D_0$, by the likelihood ratios. Thus choosing
 \begin{equation}
  1+Ma>2nD_0
@@ -140,26 +145,26 @@ makes every singleton discrepancy between $A_s$ and $U_n$ smaller than $1/D_0$. 
 
 For the nine-word example $D_0=10\,090\,298\,369\,529$. Label the words in lexicographic order. At $h=2$ and $M=2$ give the first two words weight zero, the third weight $3/9$ and each remaining word $1/9$. At $M=4$ delete just the first word and give the second weight $2/9$. In the latter case the two errors occur at the deleted and receiving words. Testing these two devices requires summing over seven or eight latent states respectively, with six conditional trit probabilities in each summand. The endpoint argument specifies the signs to check in all 729 output cells.
 
-\subsection{Failure outside the prescribed arm periods}
+\subsection{Dependence on the Prescribed Arm Periods}
 Take $n=L=1$, $M=4$, $h=3$ in the original model with every factor in $R$. Here $7\not\equiv1\bmod4$. Formula \eqref{II-min} would give one. The actual minimum is three for every tolerance. The values of $3T$ modulo four are $1,2,0$ on all-equal, exactly-two-equal and distinct triples.
 
 Suppose two shared labels suffice, padding with a zero weight if needed. Exactly one scaled mixing weight is odd. Modulo two the support is the box of that term, with side sizes one or three by normalization. The target consists of three diagonal entries. A box of size at least three either contains at most one such entry or is the full cube. Neither possibility fits three errors. Thus the box is a single diagonal point $(c,c,c)$, already missing two diagonal points.
 
 On the six exactly-two-equal triples avoiding $c$ the odd-weight term is zero modulo four. The even-weight term must contribute two on at least five of them. Its scaled weight must therefore be two modulo four. Its parity box must contain both remaining labels in each coordinate, since each appears three times there. All three sides then have size three. This term contributes two everywhere, including on the six distinct triples where the odd-weight term again vanishes. That exceeds the budget. The original three centers attain the target exactly.
 
-\section{A boundary for quantum comparisons}\label{sec:II:5}
+\section{Scope of the Quantum Comparison}\label{sec:II:5}
 A detector basis is part of the experiment. Consistent relabelings preserve the error count. General basis changes can fail more severely. The coefficient matrix $I_4/2$ describes a maximally entangled pair. Acting on one side by a real Walsh unitary $H_4/2$ gives $H_4/4$, where $H_4H_4^\top=4I$. Clearing each scalar to obtain primitive integer matrices gives ranks four and one modulo two, since every Walsh sign becomes one. The quantum states are locally unitarily equivalent.
 
 An invertible integral basis change whose inverse is integral does preserve rank after field reduction. The choice of operations and lattice is therefore consequential, as is familiar from integral structures in topological quantum field theory~\cite{GilmerMasbaum}. A quantum version of the present task would need a specified resource state, admissible instruments, a rule for discarded subsystems and a prescription for normalizing each outcome. The factorization used in the lower bound is a classical conditional independence assumption. It cannot be inserted into an entanglement-assisted protocol without justification.
 
 \Needspace{18\baselineskip}
 \section{Discussion}\label{sec:II:6}
-Under the return hypothesis $7^L\equiv1\bmod M$, the shared-alphabet theorem survives arbitrary real private channels and real mixing weights if the final competitor still has entries in $R$. All $(d+1)$-minors of the scaled flattening vanish over $\R$ by the mixture factorization. Each minor belongs to $R$ and the inclusion into $\R$ is injective, so the minor vanishes after reduction as well. This supplies the determinant step directly. The original construction remains admissible. The argument uses an ordinary matrix rank bound and does not require a termwise reduction of the given factorization. The off-period obstruction at $M=4$ used individual factor parities. The final-table argument gives no such parities for arbitrary real factors.
+Under the return hypothesis $7^L\equiv1\bmod M$, the shared-alphabet theorem survives arbitrary real private channels and real mixing weights if the final competitor still has entries in $R$. All $(d+1)$-minors of the scaled flattening vanish over $\R$ by the mixture factorization. Each minor belongs to $R$ and the inclusion into $\R$ is injective, so the minor vanishes after reduction as well. This supplies the determinant step directly. The original construction remains admissible. The argument uses the ordinary matrix rank of the resulting table and allows factorizations whose terms lack individual reductions. The off-period obstruction at $M=4$ used individual factor parities. The final-table argument gives no such parities for arbitrary real factors.
 
-\parthead{Cardinality and entropy}
+\parthead{Shared Alphabet Size and Entropy}
 Even at $h=0$ and $\varepsilon=\TV(T_n,U_n)$ the infimum of the shared Shannon entropy is zero. Keep $s$ fixed by the finite stopping rule. Give each of $N-1$ words weight $1/(Nq)$ for positive integers $q\equiv1\bmod M$, and the last word the remaining weight. Every weight is still $1/N$ after reduction. The closeness bound is uniform in the center law and the pattern probabilities are independent of the center. Thus the strict endpoint argument still applies. Entropy tends to zero as $q\to\infty$. It cannot reach zero since a single active label would violate the lower bound. This separates alphabet size from Shannon entropy. Expected fair-coin use depends on the sampling protocol.
 
-\parthead{Limiting the denominators of the shared weights}
+\parthead{Denominator Bounds for Shared Weights}
 Keep $h=0$ and $\varepsilon=\TV(T_n,U_n)$. Suppose each positive mixing weight is rational of reduced denominator at most an integer $H$. The private probabilities remain unrestricted in $R$. At least $N$ labels are active and each weight is at least $1/H$. Thus $H<N$ is infeasible. For $H\ge N$ put $a=1-(N-1)/H$. Then the Shannon entropy in bits satisfies
 \begin{equation}\label{II-mixentropy}
  -\sum_{j:\pi_j>0}\pi_j\log_2\pi_j

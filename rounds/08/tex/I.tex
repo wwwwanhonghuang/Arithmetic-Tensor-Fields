@@ -1,4 +1,4 @@
-\startstudy{I}{Composition and observations}{Arithmetic Tensor Fields, Composition and the Cost of Preserving Observations}{
+\startstudy{I}{Composition and observations}{Arithmetic Tensor Fields and the Cost of Preserving Observations under Composition}{
 A detector may distinguish far fewer boundary states than the number required to attach a second system. We ask when a smaller representation of a tensor calculation preserves the results of every allowed attachment. We define arithmetic tensor fields on finite typed diagrams with a common integral presentation for ordinary and residue evaluations.\par For independent tree compositions we compute the least number of free coordinates at every precision from the elementary divisors of a context pairing. For a cyclic family, keeping the more precise device optimal while requiring linear conversion can raise the width of its less precise partner from one to an arbitrarily large integer. For a repeated transition we derive a joint test for open readings and traces. The dimension can increase even for strictly positive stochastic sources whose real traces are uniformly close to one. Finally we derive a conditional geometric lower bound for a ternary gauge model observed on selected rows. Applications to coherent amplitudes, projected interactions and ordered grammars identify which costs can plausibly have operational meaning.\par The distinction already appears with a two-label boundary. Summing both labels gives the same total for either of two deterministic preparations. Attaching a region that transmits one label and absorbs the other separates them. We use this elementary test to distinguish information needed at an exposed interface from information needed in a completed calculation. The framework also specifies where a choice of integral presentation enters the comparison and how a change of the permitted continuations affects the resulting minimum.}
 \terms{arithmetic tensor fields, context equivalence, realization, tensor geometry, gauge theory}
 
@@ -10,11 +10,11 @@ The example changes little with better detectors. Choose a prime $p$ and record 
 \begin{equation}
  \begin{pmatrix}1&1\\0&p\end{pmatrix}
 \end{equation}
-on the two preparations. The second detector applies a specified gain $p$ to the second label. An observer checking the least significant digit in base $p$ still finds the two preparations identical. Checking two digits suffices to tell them apart. Yet a sequence of many independent copies need not require two coordinates per copy in a joint representation. The number of copies of the second row in a product measurement matters. Every occurrence supplies another factor of $p$.
+on the two preparations. The second detector applies a specified gain $p$ to the second label. An observer checking the least significant digit in base $p$ still finds the two preparations identical. Checking two digits suffices to tell them apart. A joint representation of many independent copies can use fewer than two coordinates per copy. The number of copies of the second row in a product measurement matters. Every occurrence supplies another factor of $p$.
 
 Three practical questions follow. Which attachments must the replacement support? What arithmetic information survives the passage from a local rule to the final reading? How much freedom does the builder have to change the implementation? A cost statement has meaning after these choices. For instance, a laboratory might permit an externally supplied constant when converting the signed mean of a pointer into an event probability. A linear machine required to deliver the probability directly may have to maintain that constant internally. We calculate the precise difference for a positive family with an additional trace measurement.
 
-\subsection{An observable consequence of a local replacement}
+\subsection{Observable Effects of Local Replacement}
 
 A finite model can describe an entire experiment by a single tensor. A local replacement requires more information. Suppose a block of that experiment is prepared on Monday and used in one of several ways on Tuesday. Let $u$ denote the state delivered by the first block. For each allowed continuation $c$, let $e_c(u)$ be the scalar ultimately measured. The map
 \begin{equation}
@@ -23,9 +23,9 @@ A finite model can describe an entire experiment by a single tensor. A local rep
 \end{equation}
 defines an object independently of how the interior of the first block is represented. Two states giving the same list can substitute for each other in any of the chosen continuations. The central difficulty is to realize this substitution recursively when several blocks are replaced at once. One has to show that the chosen observations suffice at every intermediate port.
 
-For linear, independent uses of subtrees this gives a particularly tractable problem over arithmetic rings. The minimal observable object need not have a basis. A free machine uses a coordinate vector, so the cost of implementing that object concerns generators and the operations lifted to them. The distinction survives even in a one-dimensional example. A generator whose every reading is divisible by $p$ can produce $p$ distinct values modulo $p^2$. It occupies one whole coordinate in a free machine over the residue ring, although only one digit of that coordinate can be observed.
+For linear, independent uses of subtrees this gives a particularly tractable problem over arithmetic rings. The minimal observable object may lack a basis. A free machine uses a coordinate vector, so the cost of implementing that object concerns generators and the operations lifted to them. The distinction survives even in a one-dimensional example. A generator whose every reading is divisible by $p$ can produce $p$ distinct values modulo $p^2$. It occupies one whole coordinate in a free machine over the residue ring, although only one digit of that coordinate can be observed.
 
-\subsection{A question for field theory}
+\subsection{Field-Theoretic Replacement Problem}
 
 In a discretized field theory, summation over a region's interior produces a function of its boundary data. Repeating this operation at many scales gives a reason to seek smaller representations of a boundary. Fixing a selection of two-point measurements may permit a drastic reduction. The reduction could fail once two copies of the region are glued into a loop, once some incident labels are constrained to coincide, or once a normalization uses the total weight of the joint system. Each operation changes the set of experiments for which the representation must suffice.
 
@@ -33,7 +33,7 @@ A finite group offers a concrete case. An oriented edge takes a ternary label. A
 
 A second question concerns the status of the arithmetic itself. Finite summation, constraint enforcement and exact counts can select a distinguished lattice of coefficients. In a statistical fit with freely varying parameters, many rational values agree to experimental tolerance while giving different residues. One cannot infer which lattice is physically meaningful from the existence of a convenient integer calculation. We therefore distinguish a property of an exact representation, the constraints on a class of physical implementations, and the ability to distinguish two implementations from samples.
 
-\subsection{Results and organization}
+\subsection{Structure of the Argument}
 
 The first part gives the relation to arithmetic tensor geometry, specifies the local data and proves the transport laws. Two uses of geometry will be kept separate. One prices products of shared indices under simultaneous approximation conditions. The other evaluates an exact subgroup tensor by the ranks of its cuts. The second calculation supports the partial-row theorem.
 
@@ -51,9 +51,9 @@ Several ingredients are established constructions. In particular the module of c
 
 All alphabets, signatures and individual diagrams are finite. The number of allowed diagrams and the length of a test can be unbounded. A letter indicating a dimension always counts coordinates over the indicated scalar system. We allow a zero module unless a physical specification requires otherwise. We write $\bits$ for a binary logarithm and $\ln$ for a natural logarithm. For an integer or rational $a\ne0$, $\nu_p(a)$ is the exponent of $p$ in its prime factorization, with $\nu_p(0)=+\infty$. Precision $k$ means congruence modulo $p^k$ of quantities integral at $p$. We state real error separately.
 
-\section{Arithmetic Tensor Geometry and the Choice of Cost}\label{sec:I:2}
+\section{Resource Costs in Arithmetic Tensor Geometry}\label{sec:I:2}
 
-\subsection{A shared label at several sites}
+\subsection{Shared Labels across Sites}
 
 Fix a field $F$ and a finite set $S$ of sites. Local choices of bases make a tensor an array with one coordinate index at each site. A restriction of a tensor applies one linear map at each site to its own index. The maps can have different domains and targets and can lower dimension. An invertible change of basis gives restrictions in both directions. Products of tensors group all factors belonging to the same site before the next local map.
 
@@ -70,9 +70,10 @@ For a list of supports $I_\ell$ and sizes $d_\ell$, take the product of these te
    =\sum_{a_1,\ldots,a_m}\prod_{i\in S}
    L_i\big(y_i;(a_\ell)_{\ell:\,i\in I_\ell}\big).
 \end{equation}
-Allowing $M$ alternatives sums $M$ such expressions, with their own maps and incident indices. The common choice of summand requires accounting. If arbitrarily many alternatives were free, a basis expansion would realize every finite tensor using only one-dimensional wires.
+Allowing $M$ alternatives sums $M$ such expressions, with their own maps and incident indices. The common choice of summand requires accounting. If arbitrarily many alternatives were free, a basis expansion would realize every finite tensor using only one-dimensional wires. The three arrangements in Figure~\ref{fig:I:1} separate equality of a shared index from a local comparison of independent indices.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \i/\t in {0/One shared bit,5/Two independent bits,10/Collinear sites}{
 \begin{scope}[xshift=\i cm]
@@ -93,10 +94,10 @@ Allowing $M$ alternatives sums $M$ such expressions, with their own maps and inc
 \node at (1.5,-.8) {\sffamily\small\t};
 \end{scope}}
 \end{tikzpicture}
-\legend{Equality at three sites has a distinct resource convention from two independent indices joined by a local test. The dot labels one common index. It has no position or local processing ability. The last placement changes the price of distributing a shared bit.}
-\end{plate}
+\caption{Resource conventions for three-site equality and local comparison. The dot indicates a shared index with no independent position or processing role. The last placement changes the price of distributing a shared bit.}\label{fig:I:1}
+\end{figure}
 
-\subsection{Supplied geometry}
+\subsection{Geometric Input to the Cost Model}
 
 Choose a position $x_i\in\R^2$ for each site. Group factors at coincident points for the geometric comparison. Let $\Delta(I)$ be half the perimeter of the convex hull of the points of $I$, equal to the distance between the endpoints for a segment and to zero for a singleton. The logarithmic charge for the resource product $Y$ is
 \begin{equation}
@@ -109,11 +110,11 @@ The logarithm turns independent choices at the same support into an additive cha
 \end{equation}
 Thus a point on the segment adds zero. If the three sites form a unit equilateral triangle, a binary wire costs one and the common three-site bit costs $3/2$.
 
-A direct construction with pairwise wires uses a wire from $A$ to $B$ and another from $B$ to $C$. At $B$ apply the map $e_i\otimes e_j\mapsto\one_{i=j}e_i$. This gives the three-site diagonal at cost two on the unit triangle. The gap between $3/2$ and two leaves a real optimization problem if only pairwise resources are available. The value of a monotone functional need not equal the cost of the best allowed synthesis.
+A direct construction with pairwise wires uses a wire from $A$ to $B$ and another from $B$ to $C$. At $B$ apply the map $e_i\otimes e_j\mapsto\one_{i=j}e_i$. This gives the three-site diagonal at cost two on the unit triangle. The gap between $3/2$ and two leaves a real optimization problem if only pairwise resources are available. The best allowed synthesis can have a cost different from the value of a monotone functional.
 
 To see why the placement must be supplied, translate and rotate all sites. Nothing changes in \eqref{Ieq:price}. A positive dilation rescales the price of every resource, although the represented table and all its scalar contractions are unchanged. Any claim that the contraction data determine the absolute unit of length would fail this invariance test. A reconstruction would need additional input such as a calibrated response at a known separation.
 
-\subsection{Which geometric result applies}
+\subsection{Applicability of Geometric Bounds}
 
 Two results from the mathematical literature enter different parts of this study. We state the relevant hypotheses to make the dependence explicit. We use the Euclidean spectral framework~\cite{OAIeuclidean} and its arithmetic extension~\cite[Theorem 1.1, Corollary 1.2 and Theorem A.1]{OAIarithmetic}. The results in this subsection are external inputs.
 
@@ -127,7 +128,7 @@ For an ordinary sum $T=\sum_j T_j$ on common spaces, the separate-block sum plac
 \end{equation}
 where the second statement concerns a nonzero sum of $M$ terms, ignoring zero summands in the maximum. The contribution of the number of alternatives is explicit. These properties suffice for our transfer from a full subgroup indicator to a selection of its rows, provided the full value is supplied by the exact code formula.
 
-\subsection{Two approximation errors on one representation}
+\subsection{Joint Approximation Errors}
 
 The planar stability result concerns a different question. Fix a product $Y$ of shared indices at the supplied sites. Require a decomposition over complex coordinate spaces
 \begin{equation}
@@ -156,17 +157,17 @@ Suppose $Z$ is a sum of $M$ restrictions of wire products whose largest individu
 \end{equation}
 If $b_n/q_n\to0$, $\|L_n\|_F/\|Y\|_F^n\to0$ and $\bits M_n=o(n)$, the lower limit is at least $w(Y)$. For the unit triangle carrying one common bit this gives $3/2$ per copy. If the number of alternatives doubles on each copy, the last term alone can exhaust that lower bound.
 
-\subsection{A diagnostic for proposed applications}
+\subsection{Criteria for Physical Applications}
 
 Take the binary diagonal on three sites. Its nonzero entries occupy two of the eight coordinates. On $n$ grouped copies the squared Frobenius norm is $2^n$. Deleting one supported basis entry gives a residual of norm one, with relative error $2^{-n/2}$. The residual at the deleted cell is a unit modulo two. A vanishing relative error is compatible with a systematic failure of a detector that selects just that cell. Conversely, adding $2^q$ at the same cell preserves every residue through $q$ digits and can be made arbitrarily costly in ordinary error. These examples explain why the two errors must be specified individually.
 
 There is also a distinction between denominators integral at two and denominators dividing a power of two. The number $1/7$ has residues at all binary precisions and cannot be written as an integer multiple of $2^{-b}$ for any finite $b$. A local construction with denominator seven therefore needs further work before \eqref{Ieq:atg} applies. Clearing a common odd denominator changes the integral target by a scalar. Even if that scalar is invertible modulo two, changing the target of a norm estimate requires a proof.
 
-Finally a general linear code need not be a product of shared indices in any local basis. Later we give a code whose pairwise and singleton ranks rule out such an identification. Its exact spectral value can still be computed. Extending the two-error stability estimate to its arbitrary approximants would be a separate mathematical result.
+A general linear code may lie outside the class of products of shared indices in every local basis. Later we give a code whose pairwise and singleton ranks rule out such an identification. Its exact spectral value can still be computed. Extending the two-error stability estimate to its arbitrary approximants would be a separate mathematical result.
 
-\section{Fields, Boundaries and the Sum over Histories}\label{sec:I:3}
+\section{Field Composition through Sums over Histories}\label{sec:I:3}
 
-\subsection{The local assignment}
+\subsection{Local Tensor Assignments}
 
 A local tensor at a box with two inputs and one output can encode a coupling, a transfer rule or a grammar production. The entries alone omit the assignment of labels to incident half-edges. For example a binary outcome and a binary spin have equal cardinalities. A device joining the two must specify which detector value represents which spin. At a boundary this elementary distinction determines whether two arrays can even be contracted.
 
@@ -179,7 +180,7 @@ Rebracketing maps are the corresponding bijections on assignments. Reversal of a
 
 For coefficients in a commutative ring $R$ let $V_a=R^{\Omega(a)}$, with its specified basis. A box from $a$ to $b$ receives an element of $V_b\otimes_R V_a^*$. The ordering and the choice of which factors to dualize are part of its type. The empty boundary has module $R$, so preparations are columns, effects are rows, and closed boxes are scalars.
 
-\begin{definition}[Arithmetic tensor field]
+\begin{definition}[Arithmetic Tensor Field]
 A boundary is an ordered, bracketed list of typed finite ports. The label set of a port is nonempty and comes with its basis and reversal convention. Write $\Omega(a)$ for all assignments to boundary $a$, with $\Omega(\varnothing)=\{*\}$. On an allowed family of finite open diagrams, an arithmetic tensor field assigns to each local occurrence a coefficient array on its incident labels. The data specify integral coefficient modules in chosen bases, an ordinary evaluation and one or more reductions compatible with contraction. Renaming an internal label transports the array. A reused local piece carries the same rule unless a change of scale or a new field value is specified.
 \end{definition}
 
@@ -193,7 +194,7 @@ A table from $a$ to $b$ is an array $A_{yx}$ over a commutative semiring $S$. Co
 \end{equation}
 The pairing here uses counting measure. A different measure needs an explicit factor at the interface. If two lists have independent alternatives conditional on $y$, the histories of their join are a Cartesian product at that $y$. Distributivity gives precisely the first formula. A constraint between choices on opposite sides must first be exposed or implemented by an additional factor.
 
-\begin{proposition}[Finite transport]
+\begin{proposition}[Finite Transport]
 The diagonal equality table is an identity. Gluing is associative and satisfies interchange with parallel composition. An entrywise coefficient map preserves constants zero and one, alternatives and arbitrary gluings exactly when it is a unital semiring homomorphism, provided all scalar tables are admitted.
 \end{proposition}
 \begin{proof}
@@ -202,7 +203,7 @@ An equality table retains one term in the matched sum. For three tables both bra
 
 This argument makes multiplicity observable. Two unit histories produce the count two, reduce to zero at parity, and give acceptance under the nonzero map from natural counts to Booleans. A Boolean observation therefore cannot be inverted to determine the parity.
 
-\subsection{The history sum and its conditional independence hypothesis}
+\subsection{Conditional Independence in the History Sum}
 
 A local presentation consists of a finite incidence diagram, external assignments $x,y$, and any declared choices in addition to the internal wire values. For each local occurrence $v$ the restriction $h|_v$ of a full assignment records all its incident labels and local choices. If $\mathcal I_H(y,x)$ is the list of compatible assignments, the value is
 \begin{equation}
@@ -218,7 +219,7 @@ To retain the individual histories under gluing, impose the following hypothesis
 \end{equation}
 where weights on the right multiply within a pair. When all shared constraints occur on $b$, restriction to the two pieces gives the inverse of concatenation. Remaining unshared variables can always be renamed apart. When a constraint crosses the split without an exposed label, concatenation can fail to give an admissible history.
 
-\begin{example}[Independent calls and a persistent label]
+\begin{example}[Independent Calls and Persistent Labels]
 Let a box indexed by $h\in\{0,1\}$ return $2$ at $h=0$ and $3$ at $h=1$. Call it twice. For independent labels the contributions are
 \begin{equation}
  (0,0)\mapsto4,\quad (0,1)\mapsto6,\quad
@@ -227,7 +228,9 @@ Let a box indexed by $h\in\{0,1\}$ return $2$ at $h=0$ and $3$ at $h=1$. Call it
 The total is $25$. A single persistent label allows $(0,0)$ and $(1,1)$, giving $13$. Implement the latter operation by preparing $\sum_h e_h\otimes e_h$ and contracting the two occurrences of the row $(2,3)$ against its two outputs. The first implementation uses instead $(e_0+e_1)\otimes(e_0+e_1)$. At parity the totals agree. Modulo eight they are one and five. A coarse test can conceal the difference in the permitted histories.
 \end{example}
 
-\begin{plate}
+The wiring in Figure~\ref{fig:I:2} identifies the source of the correlation between the two calls.
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \dx in {0,7}{
 \begin{scope}[xshift=\dx cm]
@@ -245,12 +248,12 @@ The total is $25$. A single persistent label allows $(0,0)$ and $(1,1)$, giving 
 \fi
 \end{scope}}
 \end{tikzpicture}
-\legend{Two calls to the same effect. The equality state correlates the inputs. Sharing the description of the row $\ell$ alone leaves the inputs independent.}
-\end{plate}
+\caption{Two calls to the same effect. The equality state correlates the inputs. Sharing the description of the row $\ell$ alone leaves the inputs independent.}\label{fig:I:2}
+\end{figure}
 
 A useful control is to normalize both preparations under the uniform probability law on their respective histories. The two readings become $25/4$ and $13/2$. Their difference is the variance of a single response. Here the operation of switching from independent to shared labels has an ordinary statistical signature. It has also introduced denominators divisible by two. The unnormalized parity control cannot be applied directly to those means.
 
-\subsection{Boundary measures and the units of composition}
+\subsection{Units of Composition for Boundary Measures}
 
 Let $M=\operatorname{diag}(\mu_y)$ be a fixed measure on an intermediate label. The composite is $BMA$. If each intermediate object has its own fixed $M$, the corresponding compositions still associate by matrix multiplication. A change of convention must transport the identity. When $M$ is invertible, the identity for this composition on the object is $M^{-1}$. When a weight vanishes on a basis label and the full matrix space is retained, no two-sided identity can restore the information discarded at that label.
 
@@ -258,7 +261,7 @@ For a ternary port, counting gives $M=I$ and uniform averaging gives $M=I/3$. Cl
 
 One may move a weight inside either box at an interface as long as it is counted once. Splitting the weight symmetrically by factoring it into two square roots may require a coefficient extension. With a rational uniform weight $1/3$ there is no rational factor $c$ satisfying $c^2=1/3$. Multiplication by $1/3$ on one side and the identity on the other stay inside $\Ro$. Consequently a symmetric formula and an asymmetric formula can agree on ordinary contractions yet have different requirements for their local arithmetic data.
 
-\subsection{Field configurations and local tensors}
+\subsection{Field Configurations and Local Tensors}
 
 A fluctuating local value can be included by adding a configuration variable $\varphi$ to the indices of \eqref{Ieq:histories}. When its range is finite, a measure $\mu$ supplies a further tensor and the combined observation is
 \begin{equation}
@@ -270,7 +273,7 @@ An infinite configuration space or an infinite list of diagrams requires further
 
 \section{Local Arithmetic Data}\label{sec:I:4}
 
-\subsection{Two readings of one exact construction}
+\subsection{Two Evaluations of an Integral Construction}
 
 For a field of rational tables, an ordinary reading can be obtained by the inclusion $\Q\to\R$. A reading modulo a positive integer greater than one must be defined on a smaller domain. Write $R=\Z_{(p)}$ and $A_k=R/p^k R$ at a fixed prime $p$. Before division by a nonunit we can use both evaluations. More precisely, take $\Rp=\{a/b\in\Q:p\nmid b\}$ and
 \begin{equation}
@@ -281,22 +284,22 @@ Cross multiplication proves independence of the representative. Both maps preser
 
 Let $A,Z\in\Rp$ with $Z\ne0$. Write $Z=p^\alpha u$ with $\alpha\ge0$ and $u$ a unit. If $A/Z$ is integral at $p$, then residues of $A,Z$ to $k+\alpha$ digits determine the quotient to $k$ digits. Cancel the common power before inverting the unit. One less digit can fail, since $Z=p^\alpha$ and the alternatives $A=0,p^{k+\alpha-1}$ give different output residues. This is a statement about the supplied numerator and total. Prior simplification can remove the cost. A physical observation may also involve a squared modulus or a conditional probability. Its reduction requires a separate argument about that operation.
 
-\subsection{A lattice and its stabilizer}
+\subsection{Stabilizer of the Coefficient Lattice}
 
 A rational vector space $V$ of finite dimension $d$ acquires arithmetic data by choosing an $R$-lattice $\Lambda$, a free $R$-submodule of rank $d$ spanning $V$ over $\Q$. A linear map $T:V\to W$ can be reduced in the given lattices when $T\Lambda_V\subseteq\Lambda_W$. The corresponding condition on a multilinear operation requires the image of any tuple from the input lattices to lie in the output lattice. Testing basis tuples suffices. These conditions include the preparation vectors, readout covectors and all pairings used by the diagrams.
 
-\begin{proposition}[Change of lattice basis]
+\begin{proposition}[Change of Lattice Basis]
 For every type $a$ let $S_a$ be an invertible matrix over $R$ describing a new basis of its lattice. On a product use the ordered tensor product of the changes. Replace a table $T:a\to b$ by $S_b^{-1}T S_a$. Transform all pairings, preparations and effects according to their types. The scalar of every finite diagram is unchanged, and reduction gives the corresponding basis change at every precision.
 \end{proposition}
 \begin{proof}
 Along an internal edge the two inserted maps are inverse. This follows by direct multiplication for serial composition. Rebracketing and permutation simply carry their factors to the corresponding ports. In a feedback loop the sum over the paired label contracts the same two maps, including when both are on one box. External effects and preparations cancel the remaining factors. A unit determinant stays a unit under each $\rho_k$, so this calculation also works over $A_k$.
 \end{proof}
 
-For a rectangular boundary table the transformations in this proposition preserve all its Smith exponents. A change of lattice can alter them. Fix $T=I$ on $\Q^2$ between two ports, both initially equipped with the standard lattice. Change the input lattice to $R e_1\oplus R p e_2$ and keep the output lattice fixed. In these bases $T$ has entries $\operatorname{diag}(1,p)$. It has lost a direction under reduction modulo $p$. But the old input $e_2$ now has a coordinate $1/p$ and has ceased to be an integral preparation. If the experiment can prepare $e_2$ without restriction, this purported reduction has changed the experiment.
+For a rectangular boundary table the transformations in this proposition preserve all its Smith exponents. A change of lattice can alter them. Fix $T=I$ on $\Q^2$ between two ports, both initially equipped with the standard lattice. Change the input lattice to $R e_1\oplus R p e_2$ and keep the output lattice fixed. In these bases $T$ has entries $\operatorname{diag}(1,p)$. It has lost a direction under reduction modulo $p$. The old input $e_2$ acquires a coordinate $1/p$ and loses integrality. If the experiment can prepare $e_2$ without restriction, this purported reduction has changed the experiment.
 
 The converse deserves attention. Suppose only $e_1$ and $p e_2$ can be prepared. Keeping the standard lattice at the input now gives an identity table on which $p e_2$ reduces to the zero column modulo $p$ in the ambient lattice. Switching to the smaller input lattice makes both preparations primitive and moves the factor $p$ to the transition. The complete responses agree in every precision. Thus a local table's exponents by themselves can depend on whether reachability has already been imposed. The context pairing below includes both halves of the experiment.
 
-\subsection{A quantum control}
+\subsection{Quantum Control Experiment}
 
 Two observers may be free to implement all local unitaries. A fixed integral basis can then be operationally arbitrary. Consider a pair of four-dimensional systems with normalized amplitude matrix $I_4/2$. Apply $H/2$ on the first, where
 \begin{equation}
@@ -315,11 +318,11 @@ For an output vector $\psi$ and a positive effect $0\le F\le I$, the ordinary st
 \end{equation}
 The pairing uses conjugation. If the coefficients belong to an extension, one needs an involution compatible with the arithmetic comparison, or one must show that the fully evaluated numerator and denominator can be reduced in a common ring. In the example above the marginal state of either party is $I_4/4$ in both descriptions. Even the probability of a single local basis result is undefined under direct reduction at two. A residue of a primitive amplitude is a distinct datum from a residue of a measured probability.
 
-\subsection{Information lost under normalization}
+\subsection{Information Loss under Normalization}
 
 Suppose a continuation $c$ determines two linear forms $a_c,b_c$ on a reachable module and the reported value is $a_c(u)/b_c(u)$ when defined. In the presence of denominators divisible by $p$, the required precision on the unnormalized forms may depend on the state and on the continuation. There are two simple extremes.
 
-\begin{proposition}[A uniform sufficient budget]
+\begin{proposition}[Uniform Precision Budget]
 Consider all permitted inputs and continuations. Assume throughout this set that $a_c(u),b_c(u)\in R$, $b_c(u)\ne0$ and $a_c(u)/b_c(u)\in R$. If
 \begin{equation}
  A=\sup_{u,c}\nu_p\big(b_c(u)\big)<\infty ,
@@ -330,7 +333,7 @@ knowledge of the two raw readings modulo $p^{k+A}$ suffices to determine each re
 The denominator's first nonzero digit occurs within the supplied record. If its valuation is $j$, cancel $p^j$ in both readings. At least $k$ digits remain and the denominator is a unit. For sharpness take the denominator $p^A$ and the two numerators $0$ and $p^{k+A-1}$. Both are admissible and the shorter record can be identical.
 \end{proof}
 
-An unbounded denominator valuation does not by itself prove that unbounded precision is necessary. For instance $a_c(u)=2b_c(u)$ gives a constant ratio regardless of denominator. Here there is an exact simplification using knowledge of the model. More generally, fix a transcript of the continuation choices, and let $P$ be the corresponding set of admissible raw pairs $(x,z)$. Uniform output precision $k$ from $h$ raw digits is possible precisely when
+A necessity proof for unbounded precision requires information beyond the denominator valuation. For instance $a_c(u)=2b_c(u)$ gives a constant ratio regardless of denominator. Here there is an exact simplification using knowledge of the model. More generally, fix a transcript of the continuation choices, and let $P$ be the corresponding set of admissible raw pairs $(x,z)$. Uniform output precision $k$ from $h$ raw digits is possible precisely when
 \begin{equation}
  \begin{split}
  (x,z),(x',z')\in P,\quad
@@ -340,13 +343,13 @@ An unbounded denominator valuation does not by itself prove that unbounded preci
  \end{split}
  \label{Ieq:pairguard}
 \end{equation}
-Subtract the two fractions to obtain necessity. Conversely, choose any representative from each nonempty transcript class and return its quotient residue. The condition makes this a well-defined table. A finite schedule of adaptive decisions can be treated in this way by including each observable decision in the transcript. If distinct undisclosed continuations remain possible, the admissible set must include the pairs from all of them. This is an information criterion and need not give an efficient search for a representative.
+Subtract the two fractions to obtain necessity. Conversely, choose any representative from each nonempty transcript class and return its quotient residue. The condition makes this a well-defined table. A finite schedule of adaptive decisions can be treated in this way by including each observable decision in the transcript. If distinct undisclosed continuations remain possible, the admissible set must include the pairs from all of them. This criterion concerns information. Efficient search for a representative is a separate problem.
 
-\begin{example}[A late conditioning event]
+\begin{example}[Late Conditioning Event]
 Consider events with masses $p^j/(1+p^j)$ for $j\ge1$, and possible subevents of masses zero or $p^j/(1+p^j)$. These are legitimate nonnegative probabilities integral at $p$. At any fixed raw precision $h$, a sufficiently late $j$ makes both masses of the event and of its subevent vanish. The conditional probability can be zero or one. Even knowing $j$ leaves the choice of subevent undetermined. The two cases violate \eqref{Ieq:pairguard} for $k=1$.
 \end{example}
 
-\subsection{What a real observation can certify}
+\subsection{Certification by Real Observations}
 
 Choose a real value $x$, a residue $r$ modulo $p^k$ and a large positive denominator $D$ coprime to $p$. There is an integer $m$ satisfying $m\equiv Dr\pmod{p^k}$ at distance at most $p^k/2$ from $Dx$. Thus
 \begin{equation}
@@ -354,11 +357,11 @@ Choose a real value $x$, a residue $r$ modulo $p^k$ and a large positive denomin
 \end{equation}
 For $0<x<1$ the approximants eventually lie strictly between zero and one. The same construction can be applied to each of the first $s-1$ components of an interior probability vector, setting the last by normalization. Any prescribed residue vector summing to one then occurs arbitrarily close to the given probability vector. This is a direct manifestation of weak approximation~\cite{QU10}. It precludes a general recovery rule from a positive real tolerance without a restriction on the admissible numbers.
 
-By contrast, two distinct reduced rationals with denominators at most $D$ have distance at least $1/D^2$ by cross multiplication. An absolute error strictly below $1/(2D^2)$ can identify the unique admissible value if one exists. For a calibrated finite table with such a denominator promise, a sufficiently precise real reading can determine a residue indirectly. Table reconstruction can be far more expensive than distinguishing two proposed tables. The distinction recurs in the applications to quantum channels.
+By cross multiplication, two distinct reduced rationals with denominators at most $D$ have distance at least $1/D^2$. An absolute error strictly below $1/(2D^2)$ can identify the unique admissible value if one exists. For a calibrated finite table with such a denominator promise, a sufficiently precise real reading can determine a residue indirectly. Table reconstruction can be far more expensive than distinguishing two proposed tables. The distinction recurs in the applications to quantum channels.
 
-\section{Observations and Gluing}\label{sec:I:5}
+\section{Observational Equivalence under Gluing}\label{sec:I:5}
 
-\subsection{Permitted replacements}
+\subsection{Permitted Replacements}
 
 Fix a set of input preparations, a language of continuation operations and a rule for terminating the experiment. A continuation may itself have specified ancillary inputs. In the linear model below it contains a single open occurrence into which the state under test is placed. An observer can ask for any of the completed readings. If a protocol can adapt to previous measurements, its observable transcripts and its probability rule must be included. A list of averaged one-step effects might then give too little information.
 
@@ -372,19 +375,19 @@ For each realization $r$ write $O(r)$ for the ordinary record and $Q_k(r)$ for t
  \end{aligned}
  \label{Ieq:cost}
 \end{equation}
-The admissible class of $r$ is understood. An empty feasible set has infimum $+\infty$. For vector charges it is useful to report all minimal feasible budgets under the componentwise order. The separate infima of individual charges need not be simultaneously attainable.
+The admissible class of $r$ is understood. An empty feasible set has infimum $+\infty$. For vector charges it is useful to report all minimal feasible budgets under the componentwise order. Simultaneous attainment of the individual infima can fail.
 
 The ordinary problem omits $Q_k$, while the purely arithmetic problem omits the constraint on $O$. If the tests are compatible across precisions, raising $k$ can only restrict the feasible set. Enlarging the allowed competitor class can only lower the infimum. Such statements require keeping all the other data fixed. In particular, changing which operations are free can reverse conclusions drawn from a comparison of dimensions.
 
-\subsection{The test for a quotient}
+\subsection{Quotient Criterion}
 
 Let a state of sort $s$ be a value of a legal expression of that sort. For now the state spaces can be arbitrary sets. Every constructor takes an ordered tuple of input states to an output state. A one-hole context is a complete experiment with a missing subexpression. Its hole has a specified sort. Insertion must preserve the legality of the experiment. Assume that a constructor can be filled independently with any expressions of its input sorts.
 
-\begin{definition}[Context equivalence]
+\begin{definition}[Context Equivalence]
 For the fixed observation rule, write $u\sim_s v$ when every one-hole context of sort $s$ gives the same answer on $u$ and $v$. Include a distinguished answer for an undefined observation whenever its failure is observable. A family of equivalences respects a constructor if applying it to componentwise equivalent inputs produces equivalent outputs.
 \end{definition}
 
-\begin{theorem}[Continuation criterion]\label{continuation:criterion}
+\begin{theorem}[Continuation Criterion]\label{continuation:criterion}
 On reachable states, context equivalence is the largest family of equivalences respecting every constructor and identifying only states with identical terminal answers. A deterministic state encoder can preserve every future answer only if each fiber is contained in a context class. The quotient by the context classes admits an implementation by induced operations.
 \end{theorem}
 \begin{proof}
@@ -395,7 +398,7 @@ For the reverse inclusion, take any family respecting the operations and termina
 
 A proposed encoder with smaller fibers than these classes can still fail to support the desired operations on its own outputs. An operation may carry two inputs with the same encoding to two different encodings of equivalent states. One can repair this by passing to context classes or by verifying the extra compatibility condition for the proposed representation.
 
-\subsection{Testing a restricted set of readouts}
+\subsection{Restrictions on Admissible Readouts}
 
 Suppose now the reachable states span modules $U_s$, constructors are multilinear and terminal effects are linear. A chosen set of rows defines a kernel $N_s\subseteq U_s$ of state differences invisible to those rows. Each terminal effect is required to vanish on $N_s$. For a constructor $F$ into sort $t$, the exact additional condition is
 \begin{equation}
@@ -411,11 +414,11 @@ The dual calculation pulls effects backward. If $e$ is a chosen output effect an
 \end{equation}
 Adjoining all such effects and iterating gives the span of full context tests. It suffices to use sibling values from a generating set. In particular, an effect initially invisible on a small sort can be created by adding a measurement on a much larger one.
 
-\begin{example}[An unmeasured contrast becomes observable]
-Take states in $R^3$ and the recorded row $c=(1,1,1)$. With a single column-stochastic transition $K$, the identity $cK=c$ implies that every power returns the same mass. Add a filter $D=\operatorname{diag}(1,0,0)$. The pulled-back row $cD$ is $(1,0,0)$. If $K$ cyclically permutes the three sites then $cD$, $cDK$ and $cDK^2$ are the three coordinate rows. The original quotient retained one coordinate. The filter restores three at every precision. The three effects require runs with the filter applied after zero, one and two rotations. If a run can use either the filter or rotations but never both, the effect span is only $\langle c,cD\rangle$. In that protocol $e_2$ and $e_3$ remain indistinguishable.
+\begin{example}[Observability of a Filtered Contrast]
+Take states in $R^3$ and the recorded row $c=(1,1,1)$. With a single column-stochastic transition $K$, the identity $cK=c$ implies that every power returns the same mass. Add a filter $D=\operatorname{diag}(1,0,0)$. The pulled-back row $cD$ is $(1,0,0)$. If $K$ cyclically permutes the three sites then $cD$, $cDK$ and $cDK^2$ are the three coordinate rows. The original quotient retained one coordinate. The filter restores three at every precision. The three effects require runs with the filter applied after zero, one and two rotations. If a run permits either the filter alone or rotations alone, the effect span is $\langle c,cD\rangle$. In that protocol $e_2$ and $e_3$ remain indistinguishable.
 \end{example}
 
-\subsection{Correlated uses and copying}
+\subsection{Correlated Uses and Copying}
 
 The proof of the continuation criterion assumes that every intermediate tuple obtained by replacing one child at a time is legal. Suppose only the two pairs $(0,0)$ and $(1,1)$ may be supplied to a binary constructor. Neither change of a single child is legal with the sibling held fixed. A test restricted to substitutions that leave both original tuples legal would find no way to distinguish the two values at one input. Yet an operation returning the product distinguishes the allowed pairs. Exposing the common bit as a single state resolves the issue. Its continuation uses a diagonal rule on that bit.
 
@@ -426,7 +429,7 @@ There is a second distinction between copying a basis label and making two indep
 \end{equation}
 For a probability distribution with at least two positive weights their diagonal weights differ. A nonlinear operation on a known classical description of $u$ can form the right expression. Extending the linear rule from its basis values gives only the left one. In a multilinear calculus a second independent preparation can be charged separately. Treating $u\mapsto u\otimes u$ as a linear primitive would change the class of allowed contexts.
 
-\subsection{Approximate substitution}
+\subsection{Approximate Substitution}
 
 Exact equality in all continuations is an equivalence relation. A fixed positive tolerance on a real statistic usually fails transitivity. For example the three scalar outputs $0,\varepsilon,2\varepsilon$ have successive errors $\varepsilon$ and total error $2\varepsilon$. An error budget for a composite should therefore be stated independently of exact context equivalence.
 
@@ -436,19 +439,19 @@ For a scalar reading linear in each occurrence with all other occurrences fixed,
 \end{equation}
 It is essential that the bound apply to the effect in the hybrid diagram. A box later replaced can change how errors from earlier boxes are amplified.
 
-For a column-stochastic chain, use the $\ell^1$ norm of a state and the maximum absolute entry of an effect. A successor transition has induced norm one. A final event has effect norm at most one. With a normalized input the total error is therefore bounded by the sum of the maximum absolute column-sum differences. Since a difference of probability vectors has zero mass, its maximum error against an event is half its $\ell^1$ norm. In contrast, an unnormalized chain multiplying by two at each step magnifies an error introduced $j$ steps before the end by $2^j$.
+For a column-stochastic chain, use the $\ell^1$ norm of a state and the maximum absolute entry of an effect. A successor transition has induced norm one. A final event has effect norm at most one. With a normalized input the total error is therefore bounded by the sum of the maximum absolute column-sum differences. Since a difference of probability vectors has zero mass, its maximum error against an event is half its $\ell^1$ norm. An unnormalized chain multiplying by two at each step magnifies an error introduced $j$ steps before the end by $2^j$.
 
 At fixed residue precision the finite calculation behaves differently. If the entries of each changed box agree modulo $p^k$ and every hybrid effect has integral coefficients, each telescoping term belongs to $p^kR$. Their finite sum remains in that ideal regardless of the number of changes. A normalization that divides by a nonunit can destroy this statement. This is one reason to specify the site of division before giving a bound on replacement error.
 
 \section{Minimal Free Realizations}\label{sec:I:6}
 
-\subsection{The role of earlier minimization results}
+\subsection{Relation to Earlier Minimization Results}
 
 The use of trees with one hole to assemble the columns of a representation is part of the established theory of weighted automata. Aristote and Petrişan~\cite[Remark 25 and Theorem 26]{FA01} construct a minimal context object in monoidal categories. This includes modules under suitable compatibility hypotheses. Their treatment of weighted automata over principal ideal domains appears in~\cite[Proposition 5]{FA01}. In realization theory over rings, Rouchaleau and Sontag~\cite{FA02} distinguish a module from the number of generators needed to store its states. The localization results of Aristote and collaborators~\cite{FA03} also identify the importance of the coefficient category in which one performs minimization.
 
 Here the finite precision ring $A_k$ has zero divisors for $k>1$. It can cost one full free coordinate to implement a cyclic module with a nonzero annihilator. We want an explicit formula from a single integral presentation, for all the sorts at once and at every precision. We will then see that minimizing each precision separately leaves a conversion problem between implementations.
 
-\subsection{Signature and admissible tests}
+\subsection{Admissible Tests for a Signature}
 
 A designer stores the internal state of an experiment at high precision. A second implementation must accept that state after a linear conversion to a lower precision, continue the experiment and produce the correct readings. Reproducing the answers of each separate device is a weaker requirement. The difference persists even when the conversion need never produce every low state.
 
@@ -456,7 +459,7 @@ Fix a prime \(p\), write \(R=\mathbb Z_{(p)}\) and \(A_k=R/p^kR\) for \(k\ge1\).
 
 A free device at precision \(k\) assigns \(A_k^{d_s}\) to sort \(s\) and uses the same operation table at every occurrence of each symbol. Count free coordinates by sort, allowing zero. No faithfulness, positivity or tensor-product equations are imposed. A \textbf{strict comparison} from precision \(K\) to \(k<K\) is a family of linear maps from the high modules reduced modulo \(p^k\) to the low modules. They carry the preparations to the low preparations, commute with each constructor on all inputs and reproduce the reduced high readouts on every high state. Surjectivity is optional unless explicitly required. A tower uses these comparisons with composition along successive levels.
 
-\subsection{From infinite observations to a finite pairing}
+\subsection{Finite Pairing of Observable Data}
 
 For each sort $s$, let $\mathcal T_s$ be the set of all expressions of that sort and $\mathcal C_s$ the set of all complete contexts with one hole of that sort. Both sets may be infinite. A concrete device evaluates a tree $t$ as a column $u_t$ and a context $c$ as a row $e_c$. Its observation matrix is
 \begin{equation}
@@ -472,7 +475,7 @@ For sort \(s\) let \(U_s\) be the \(R\)-span of attainable states, and \(E_s\) t
 N_s(k)=\{u\in U_s:e(u)\in p^kR\ \text{for all }e\in E_s\},\qquad M_s(k)=U_s/N_s(k).
 \end{equation}
 
-\begin{theorem}[Simultaneous minima]\label{Ithm:state} The modules \(M_s(k)\) carry induced operations, and reduction \(M_s(K)\to M_s(k)\) gives a canonical surjective tower. At each precision the least free dimensions for all sorts can be realized simultaneously. They are
+\begin{theorem}[Simultaneous Minima]\label{Ithm:state} The modules \(M_s(k)\) carry induced operations, and reduction \(M_s(K)\to M_s(k)\) gives a canonical surjective tower. At each precision the least free dimensions for all sorts can be realized simultaneously. They are
 
 \begin{equation}
 M_s(k)\cong\bigoplus_{a_i<k}R/p^{k-a_i}R,\qquad
@@ -485,7 +488,7 @@ In any competing device the reachable span maps onto the observation module by e
 
 The tower has a simple limit. A coordinate of valuation \(a_i\) first appears at \(k=a_i+1\) and thereafter gains one digit per level. Thus the inverse limit is the completion of \(U_s/\bigcap_k N_s(k)\), free of rank equal to the number of finite Smith exponents over the \(p\)-adic integers. This follows coordinate by coordinate from the defining inverse limit of \(\mathbb Z_p\). Reduction of the intrinsic states generally differs from change of scalars. A single exponent 1 gives \(M(2)=A_1\), \(M(1)=0\) although \(M(2)\otimes_{A_2} A_1=A_1\).
 
-\subsection{The explicit integral construction}
+\subsection{Integral Construction of a Minimal Realization}
 
 Take bases of $U_s$ and $E_s$ and write $H_s$ for their finite pairing matrix. Reducing a basis of $U_s$ as an abstract module can differ from reducing its vectors in the ambient space. For example $pR$ has a basis $p$ over $R$, yet its entire image in the ambient $R/pR$ vanishes. The finite pairing keeps the valuations of both the reachable and observable directions.
 
@@ -501,9 +504,9 @@ For an explicit family of free devices, evaluate each constructor on every tuple
  \item Evaluate each constructor on retained input coordinates by filling the discarded slots of the inputs with zeros in the original reachable basis. Project its result onto the retained output coordinates.
  \item On the final sort apply the corresponding readout to the retained coordinates extended by zeros.
 \end{enumerate}
-Projecting and reinserting zeros changes the original reachable state only by a member of $N_s(k)$. Successive replacements are valid by \eqref{Ieq:kerneltest}. This gives a constructive proof with a common integral list of operation tables. It does not require any of the free covers to be canonically isomorphic.
+Projecting and reinserting zeros changes the original reachable state only by a member of $N_s(k)$. Successive replacements are valid by \eqref{Ieq:kerneltest}. This gives a constructive proof with a common integral list of operation tables. The free covers may be chosen independently of any canonical isomorphisms between them.
 
-\subsection{A detector with a tunable transmission}
+\subsection{Detector with a Tunable Transmission}
 
 Consider a laboratory with three basis preparations, a unary operation $K(t)$ and terminal effects given by the rows of the same matrix. Put
 \begin{equation}
@@ -518,9 +521,9 @@ All reachable states span $\Ro^3$. Every later effect is an integral linear comb
 \end{equation}
 The same formulas with both contrast contributions zero apply when $t=0$. At $t=1/7$ every precision requires three coordinates. At $t=2/7$, parity suffices for only the mass and two digits expose both contrasts. A detector that measures the input before transmission would include the coordinate rows themselves and require three coordinates even at parity. Changing where the measurement occurs changes a representation cost without any change to the transfer matrix.
 
-At $t=2/7$ and $k=2$, the observation module has sixteen elements. A free two-coordinate space also has sixteen elements at this precision. Cardinalities alone suggest a misleading candidate. Multiplication by two on the observation module has image of size two. On the free two-coordinate space its image has size four. More decisively, the observation module needs three generators. One can encode its elements by four ordinary binary digits as a set, but that encoding need not realize the operations by linear maps on two residue coordinates.
+At $t=2/7$ and $k=2$, the observation module has sixteen elements. A free two-coordinate space also has sixteen elements at this precision. Cardinalities alone suggest a misleading candidate. Multiplication by two on the observation module has image of size two. On the free two-coordinate space its image has size four. More decisively, the observation module needs three generators. Four binary digits suffice to index its elements. Realizing the operations by linear maps on two residue coordinates imposes an additional constraint.
 
-\subsection{Combining several prime powers}
+\subsection{Simultaneous Realization at Several Prime Powers}
 
 Suppose the reference tables have denominators coprime to the positive integer $m=\prod_{j=1}^{b}p_j^{k_j}$, for distinct primes $p_j$ and $b\ge1$. Require reproduction of all readings in $\Z/m\Z$ and allow arbitrary multilinear tables there. Let $d_{s,j}$ denote the least free dimension for sort $s$ at prime power $p_j^{k_j}$, with the same signature. The least free dimension over the composite ring is
 \begin{equation}
@@ -530,14 +533,14 @@ Every competitor reduces to competitors at all prime powers, proving the lower b
 
 There is an important order of operations here. Take a diagonal pairing with entries $2$ and $3$. At the primes two and three separately, with one digit, there is one visible coordinate. At modulus six a single free coordinate suffices. For two basis preparations choose values $4,3$ in $\Z/6\Z$ and for the two effects choose $2,3$. The four products recover the desired diagonal. Deleting a common coordinate from the original table at all primes would discard an answer. A free coordinate over the composite ring can encode different projected directions at the two primes.
 
-\subsection{Why a tower of answers can be cheaper than a tower of devices}
+\subsection{Relative Costs of Conversion and Separate Evaluation}
 
 The free storage prescription might suggest simply deleting every coordinate whose exponent is too large for a lower-precision call. This can preserve the answers of every completed experiment and fail the conversion of an intermediate state. The operation tables must then be compared on the whole free space, including representatives in the same observation class. We analyze that stronger demand next.
 
 The comparison in the next section uses the common simulation idea of Ésik and Maletti~\cite[Theorems 9 and 11 and Corollary 12]{FA04}. Over a common semiring they consider evaluation pairs satisfying the same observations. In mixed precision the high multiplication acts on the low space by reduction. Recording the pairs before reducing the high state retains the requirement to reproduce the high-precision answers.
-\section{Comparison across Arithmetic Precisions}\label{sec:I:7}\subsection{A universal bound for comparing two devices}
+\section{Comparison across Arithmetic Precisions}\label{sec:I:7}\subsection{Universal Comparison Bound for Two Devices}
 
-\begin{proposition}[Paired states] If the high and low free costs are \(h_s\) and \(\ell_s\), a new high device of cost at most \(h_s+\ell_s\) at each sort admits a strict comparison to the given low device. If the low device is spanned by reachable states, the comparison can be surjective.
+\begin{proposition}[Paired States] If the high and low free costs are \(h_s\) and \(\ell_s\), a new high device of cost at most \(h_s+\ell_s\) at each sort admits a strict comparison to the given low device. If the low device is spanned by reachable states, the comparison can be surjective.
 
 \end{proposition}\begin{proof} Evaluate every tree in the two devices simultaneously. Let \(W_s\) be the \(A_K\)-submodule spanned by these pairs in \(A_K^{h_s}\oplus A_k^{\ell_s}\). The second component uses the reduction homomorphism. Independent siblings and multilinearity give closure under the paired operations. At each readout the high value reduces to the low one on all of \(W_s\), by linearity from trees. This step uses agreement of every complete test, even though no comparison between the two individual state spaces was given.
 
@@ -545,9 +548,9 @@ Lift \(W_s\) by inverse image into \(R^{h_s+\ell_s}\). The basis argument above 
 
 This construction iterates. Above the largest finite Smith exponent, the exact quotient by all integrally invisible states supplies a fixed-rank integral device. Pair this integral device over \(R\) with an already constructed top device on the lower levels, using the same proof with the first component over \(R\). The paired span can have torsion from the low component. Lift it by inverse image into the direct sum of the integral free module and an integral free lift of the low state space. This gives a free module of at most their combined rank mapping onto the paired span. Choose a minimum free cover using Nakayama\textquotesingle s lemma over the local ring \(R\) and lift the operations as above. Reducing this free device at every higher precision yields a compatible tower of bounded dimension. In detail, let \(b\) be the largest finite exponent across all sorts, defaulting to zero, and \(r_s\) the number of finite exponents. Start with levels \(1,\ldots,b\) by successive pairs with single-level optima. Above \(b\) the resulting cost is at most \(r_s+\sum_{j=1}^{b}d_s(j)\). With \(b=0\) use the integral device directly. All comparisons can be onto.
 
-\subsection{Exact tradeoff for a cyclic device}
+\subsection{Exact Tradeoff for a Cyclic Device}
 
-\begin{theorem}[Comparison tradeoff] For every \(a\ge1\), \(r\ge2\) and prime \(p\) there is a one-sort signature for which the low and high costs at \(k=a+1\) and any \(K\ge a+2\) have exactly two Pareto-minimal pairs under strict comparison,
+\begin{theorem}[Tradeoff under Strict Comparison] For every \(a\ge1\), \(r\ge2\) and prime \(p\) there is a one-sort signature for which the low and high costs at \(k=a+1\) and any \(K\ge a+2\) have exactly two Pareto-minimal pairs under strict comparison,
 
 \begin{equation}
 (\ell,h)=(r,r)\quad\text{or}\quad(1,r+1).
@@ -587,13 +590,13 @@ Read \(p^a z+p^{a+1}w\). Interpretation recovers the reference operations exactl
 
 The gap with an optimal high device grows without bound. One extra high coordinate attains the paired bound with \(\ell=1\). For \(p=2,a=1,r=3\), the separate minima are one and three. The two compatible choices cost \((3,3)\) and \((1,4)\). Only the latter permits a switch to a single active coordinate while the computation continues.
 
-\subsection{Controls against stronger readings}
+\subsection{Limits of the Cyclic Comparison}
 
-\textbf{Removing the binary rule.} For the same unary chain alone, the original high device maps to a scalar low device by \(x\mapsto p^a x_1\bmod p^{a+1}\). Prepare \(p^a\), read by the identity and take the unary operation zero. This comparison is not onto. The primitive-row proof still rules out a surjective comparison to a single coordinate. In the full signature the binary rule supplies the primitivity that the unary sequence alone lacks.
+\textbf{Removal of the Binary Rule.} For the same unary chain alone, the original high device maps to a scalar low device by \(x\mapsto p^a x_1\bmod p^{a+1}\). Prepare \(p^a\), read by the identity and take the unary operation zero. The image of this comparison is a proper submodule. The primitive-row proof still rules out a surjective comparison to a single coordinate. In the full signature the binary rule supplies the primitivity that the unary sequence alone lacks.
 
-\textbf{Changing a free implementation.} A different test uses two basis preparations, readouts \(p e_1^*,p^2 e_2^*\) and only \(Te_2=p e_1\), \(Te_1=0\). At precision two projection to the first coordinate fails on \(Te_2\). Replace the high preparations by \(p e_1,e_2\), the readouts by \(e_1^*,p^2 e_2^*\) and the nonzero transition by \(T'e_2=p^2 e_1\). Every complete word has its original value. Now ordinary projection at precision two works with low preparations \(p,0\), readouts \(1,0\) and unary map zero. Failure of one deletion prescription therefore does not establish the obstruction proved in the comparison theorem.
+\textbf{Change of Free Implementation.} A different test uses two basis preparations, readouts \(p e_1^*,p^2 e_2^*\) and only \(Te_2=p e_1\), \(Te_1=0\). At precision two projection to the first coordinate fails on \(Te_2\). Replace the high preparations by \(p e_1,e_2\), the readouts by \(e_1^*,p^2 e_2^*\) and the nonzero transition by \(T'e_2=p^2 e_1\). Every complete word has its original value. Now ordinary projection at precision two works with low preparations \(p,0\), readouts \(1,0\) and unary map zero. Ruling out every admissible comparison therefore requires an argument beyond the failure of one deletion prescription.
 
-\subsection{Operational consequences of the tradeoff}
+\subsection{Operational Consequences of the Tradeoff}
 
 The low device is one implementation that can be entered while the high computation is under way. Recomputing the experiment from the leaf labels at the lower precision would have a different price. If recomputation is free, the independent minima are available. If the required comparison is equality of all lower-precision answers after continuation, a passage through the intrinsic quotient may be enough. The obstruction above concerns a linear state conversion commuting with all the operations on every input.
 
@@ -601,9 +604,10 @@ For the cyclic family suppose a high coordinate costs $c_H>0$ and a low coordina
 \begin{equation}
  r(c_L+c_H)\quad\text{against}\quad c_L+(r+1)c_H .
 \end{equation}
-The second choice costs less exactly when $c_H<(r-1)c_L$. For the three-dimensional binary example, two low digits and three high digits, counting each stored digit once gives the costs $15$ and $14$. If the high state is stored twice as long, the low-coordinate saving is no longer sufficient. A single scalar ranking therefore needs an explicit duty cycle even for a completely solved two-level problem.
+The second choice costs less exactly when $c_H<(r-1)c_L$. For the three-dimensional binary example, two low digits and three high digits, counting each stored digit once gives the costs $15$ and $14$. If the high state is stored twice as long, the low-coordinate saving is no longer sufficient. A single scalar ranking therefore needs an explicit duty cycle even for a completely solved two-level problem. The two feasible corners in Figure~\ref{fig:I:3} correspond to different choices of the more precise device.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1.04cm,y=.74cm]
 \draw[->](0,0)--(5.6,0) node[right]{low width};
 \draw[->](0,0)--(0,5.8)node[above]{high width};
@@ -623,10 +627,10 @@ The second choice costs less exactly when $c_H<(r-1)c_L$. For the three-dimensio
 \draw[flow](h.east)--++(.65,0)|-(l.east);
 \end{scope}
 \end{tikzpicture}
-\legend{Strict conversions for $p=2$, $a=1$, $r=3$. Shading indicates coordinate budgets that accommodate a feasible pair. The cross marks the two minima that cannot be realized together. The four-coordinate implementation has one map to the reference and another to the scalar device.}
-\end{plate}
+\caption{Strict conversions for $p=2$, $a=1$, $r=3$. Shading indicates coordinate budgets that accommodate a feasible pair. The cross marks the two minima that cannot be realized together. The four-coordinate implementation has one map to the reference and another to the scalar device.}\label{fig:I:3}
+\end{figure}
 
-\subsection{A test for a fixed comparison}
+\subsection{Feasibility of a Fixed Comparison}
 
 The existence problem is simpler when both implementations are supplied. Write $C_s$ for a proposed comparison matrix at each sort after reducing high coefficients to the lower precision. For a high constructor $B$ and its low counterpart $D$, the required equations are
 \begin{equation}
@@ -637,7 +641,7 @@ One equation per tuple of basis inputs suffices by multilinearity. Add $C_s v_{\
 
 An algorithm can extend this test to the minimum itself. For a fixed budget enumerate every pair of operation tables respecting the prescribed arities. To verify a candidate at one precision evaluate it side by side with the source, closing the spans of pairs under the operations. Every complete tree has the same reading exactly when the difference of the two readouts vanishes on the resulting paired spans. The closure occurs inside a finite module and terminates. Reachability of the designated low device, if imposed, is a separate span test. In one sort let $h_0,\ell_0$ be the separate optima. Reducing an optimal high device gives the feasible pair $(h_0,h_0)$ in low, high order. Choosing a reachable low optimum in the paired construction gives $(\ell_0,h')$ with $h'\le h_0+\ell_0$. Both comparisons can be onto. Every minimal pair therefore lies in the finite box $\ell\le h_0$, $h\le h_0+\ell_0$. For several sorts, a search inside any specified box of budgets is finite. Bounding every coordinate of every incomparable minimal family would require additional control in a general multisort problem.
 
-\subsection{A sufficient criterion for simultaneous conversion}
+\subsection{Sufficient Criterion for Simultaneous Conversion}
 
 A useful class of signatures admits optimal comparisons without a search. Choose reachable Smith bases at all sorts. In each basis let $F_s(k)$ be the span of the coordinates that are discarded at precision $k$, including zero columns. Suppose for every constructor $B$ and every input slot $i$ one has
 \begin{equation}
@@ -653,9 +657,9 @@ The ternary transmission example in its eigenbasis satisfies this test because e
 
 A simpler sufficient criterion for a fixed pair of precisions holds when $d_s(k)=d_s(K)$ at every sort. Reduce a high optimum directly to the low ring, keeping its full state space. It computes the low answers and has the least possible width at every sort. The identity on its coordinates supplies the comparison. In the presence of independent tree operations, any strict tradeoff in the costs of a pair of precision levels must therefore coincide with a change in at least one of the elementary-divisor counts between those levels.
 
-\section{Repeated Interfaces and the Price of an Additional Test}\label{sec:I:8}
+\section{Cost of Additional Tests on Repeated Interfaces}\label{sec:I:8}
 
-\subsection{Independent copies}
+\subsection{Independent Copies}
 
 For two independent interfaces with all product preparations and effects and their spans, the pairing is a Kronecker product. Smith basis changes tensor together, so the valuations are all pairwise sums. Consequently the polynomial \(P_s(z)=\sum_i z^{a_{s,i}}\) multiplies on these products. The dimension is the sum of coefficients of degrees below \(k\). This is a statement about an independently compressible \textbf{joint interface}. A coherent strong monoidal realization would also require compatible tensor-product isomorphisms on its free modules and would therefore have multiplicative dimensions.
 
@@ -663,7 +667,7 @@ Consider two basis preparations and the two readouts \(e_0^*,p e_1^*\). Their pa
 
 Concretely, let the sole binary constructor join two single interfaces into a new joint sort with no outgoing operations except the four product readouts. Before adding the equality test, its compressed table sends \((x,y)\) to \((x_0y_0,x_0y_1,x_1y_0)\). On an output \(v\) the four readings are \(v_0,pv_1,pv_2,0\) modulo \(p^2\). After adding the test, an optimal realization keeps the full tensor product and evaluates equality by the sum of the diagonal coordinates.
 
-A new joint test can change a smaller sort too. Plugging the second basis preparation into the sibling slot in the equality test recovers \(e_1^*\) on the first input. The single-interface dimension stays two at \(k=2\) but rises from one to two at \(k=1\).
+A new joint test can change a smaller sort too. Plugging the second basis preparation into the sibling slot in the equality test recovers \(e_1^*\) on the first input. The single-interface dimension stays two at \(k=2\) and rises from one to two at \(k=1\).
 
 Division supplies a second control. Two numerators \(0\) and \(p^k\) agree at precision \(k\). Dividing both by the same \(p\) produces values distinct at that precision. The observation rule, including its required guard digits, belongs in the specification of permitted contexts.
 
@@ -676,7 +680,7 @@ For \(n\) independent copies suppose the least valuation is zero and \(k_n/n\to\
 
 where \(q\) is a probability distribution on the individual factors and \(H_2\) is Shannon entropy in bits. Count strings of factors whose total valuation is below \(k_n\). Group by empirical frequencies. There are polynomially many groups and each has size \(2^{nH_2(q)+O(\log n)}\) by multinomial counting. Compactness yields the upper bound. For \(\alpha>0\) mix an optimizer slightly toward one zero-cost symbol before rounding frequencies. For \(\alpha=0\) all words on the zero-cost symbols already qualify. This handles the strict cutoff.
 
-\subsection{Exact tables before the limit}
+\subsection{Finite Counts before the Limit}
 
 Write $P(z)=\sum_i z^{a_i}$ and assume the list contains at least one finite exponent. With independent grouped copies the exact dimension takes the coefficient form
 \begin{equation}
@@ -685,8 +689,11 @@ Write $P(z)=\sum_i z^{a_i}$ and assume the list contains at least one finite exp
 \end{equation}
 When all the exponents have a positive common lower bound, write $a_{\min}=\min_i a_i$. A required precision $k\le n a_{\min}$ yields dimension zero. Otherwise subtract the minimum from every exponent and decrease the precision by $n a_{\min}$. If $k_n/n\to a_{\min}$, either alternative can occur infinitely often. A logarithmic limit then needs a convention and a hypothesis about survival. If there are no finite exponents, the entire positive-copy pairing is zero.
 
-For the two-level example $P(z)=1+z$, the exact dimension at $k\ge1$ is the number of binary strings of weight strictly less than $k$. The following table shows the joint width before the final threshold.
-\begin{center}\small
+For the two-level example $P(z)=1+z$, the exact dimension at $k\ge1$ is the number of binary strings of weight strictly less than $k$. Table~\ref{tab:I:1} gives the joint width before the final threshold.
+\begin{table}[t]
+\centering
+\caption{Joint widths for binary interfaces at successive precisions.}\label{tab:I:1}
+\small
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 Copies & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & Full width\\
@@ -697,10 +704,10 @@ Copies & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & Full width\\
 16 & 1 & 17 & 137 & 697 & 2517 & 65536\\
 \bottomrule
 \end{tabular}
-\end{center}
-At fixed positive precision this example has zero exponential rate although every copy individually requires two coordinates when $k>1$. For $k$ fixed and $n$ increasing the leading term of $d_n(k)$ is $n^{k-1}/(k-1)!$, by expanding the largest binomial coefficient in the sum. Raising the precision linearly with $n$ gives a different regime. For $0<\alpha<1/2$ the rate is the binary entropy $-\alpha\bits\alpha-(1-\alpha)\bits(1-\alpha)$. Above or at $1/2$ it is one. Saturating the rate does not imply that all coordinates survive.
+\end{table}
+At fixed positive precision this example has zero exponential rate although every copy individually requires two coordinates when $k>1$. For $k$ fixed and $n$ increasing the leading term of $d_n(k)$ is $n^{k-1}/(k-1)!$, by expanding the largest binomial coefficient in the sum. Raising the precision linearly with $n$ gives a different regime. For $0<\alpha<1/2$ the rate is the binary entropy $-\alpha\bits\alpha-(1-\alpha)\bits(1-\alpha)$. Above or at $1/2$ it is one. The rate can saturate even as some coordinates disappear.
 
-\subsection{A variational calculation of the rate}
+\subsection{Variational Calculation of the Rate}
 
 For a general list of nonnegative exponents with at least one zero, the rate has an equivalent description that is convenient for calculation. Let $\lambda\ge0$ and set
 \begin{equation}
@@ -724,15 +731,15 @@ shows that $m$ decreases continuously to zero, strictly unless the exponents are
 
 For the detector $K(2/7)$ the exponents are $0,1,1$. There are two choices of contrast label each time the exponent one is used. The exponential rate below mean $2/3$ is the binary entropy at $\alpha$ plus $\alpha$ bits. Above or at that mean it is $\bits 3$. Replacing the two repeated exponents by a single exponent one would miss this distinction at every positive mean. A rate calculation therefore needs the multiplicities in the Smith list.
 
-\subsection{A family of measurements between product tests and full access}
+\subsection{Measurements between Product Tests and Full Access}
 
 Consider $n$ basis bits with independent readouts $\ell_0=e_0^*$, $\ell_1=p e_1^*$. Now permit, on any collection of disjoint pairs of sites, a joint equality measurement $\ell_{=}$ with
 \begin{equation}
  \ell_{=}= e_0^*\otimes e_0^*+e_1^*\otimes e_1^* .
 \end{equation}
-At unpaired sites retain the original readouts. Suppose all pairs are available, but at most $b$ can be used simultaneously. No position in a single measurement may participate in two pairs. We measure the cost of the resulting grouped interface, allowing arbitrary free linear storage. All basis preparations at the joint interface are available.
+At unpaired sites retain the original readouts. Suppose all pairs are available with a limit of $b$ simultaneous uses. No position in a single measurement may participate in two pairs. We measure the cost of the resulting grouped interface, allowing arbitrary free linear storage. All basis preparations at the joint interface are available.
 
-\begin{proposition}[Limited equality tests]
+\begin{proposition}[Limited Equality Tests]
 For a binary word of weight $w$ the corresponding coordinate in the effect lattice has exponent
 \begin{equation}
  a_b(w)=w-2\min\{b,\lfloor w/2\rfloor\}.
@@ -750,19 +757,20 @@ At the first digit with unrestricted pairing, precisely the even-weight strings 
 
 A limited supply of pairwise comparisons also gives a simple resource law in the intermediate regime. For $k\ge2$ all words with $w\le 2b$ pass the cutoff, and thereafter $a_b(w)=w-2b$. The exact count is the independent-product count at precision $k+2b$. This shift is particular to disjoint equality tests on a complete set of admissible pairs. If a fixed graph restricts which sites can be compared, the same proof replaces $\min\{b,\lfloor w/2\rfloor\}$ by the maximum number of disjoint allowed pairs of ones subject to the cap $b$. The result then depends on the positions of the ones, even when all one-site costs agree.
 
-\section{Closing a Line on the Same Device}\label{sec:I:9}
+\section{Joint Realization of Interval and Loop Observations}\label{sec:I:9}
 
-\subsection{Intervals and circles}
+\subsection{Interval and Circle Readings}
 
-Repeated transmission along a line and closing the line into a ring can use the same local rule. They need not observe the same part of that rule. On a free space $A^d$, with $A=\Z/p^k\Z$, a matrix $T$, a column $v$ and a row $\ell$, the readings are
+Repeated transmission along a line and closing the line into a ring can use the same local rule. The two observations can expose different parts of that rule. On a free space $A^d$, with $A=\Z/p^k\Z$, a matrix $T$, a column $v$ and a row $\ell$, the readings are
 \begin{equation}
  f_j=\ell T^jv\quad(j\ge0),\qquad
  z_j=\tr(T^j)\quad(j\ge1).
  \label{Ieq:openclosed}
 \end{equation}
-Closing pairs the last output index with the first input index and sums over that label with counting measure. The empty circle is deliberately absent. Its value $d\bmod p^k$ would give a direct measurement of the charged dimension. The empty interval, by contrast, gives $\ell v$.
+Closing pairs the last output index with the first input index and sums over that label with counting measure. The empty circle is deliberately absent. Its value $d\bmod p^k$ would give a direct measurement of the charged dimension. The empty interval gives $\ell v$. The open ends and the trace in Figure~\ref{fig:I:4} specify the two records required of a single transition.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \node[box] (v) at (0,0) {$v$};
 \node[box] (p) at (1.7,0) {$T$};
@@ -778,14 +786,14 @@ Closing pairs the last output index with the first input index and sums over tha
 \draw[flow,rounded corners](l3.north)--++(0,.7)-|(l1.north);
 \node at (10.7,-1.25) {$z_3$};
 \end{tikzpicture}
-\legend{Open and closed readings at length three. A representation of both records uses the same intermediate space and transition, including on the portion outside the span reached from $v$.}
-\end{plate}
+\caption{Open and closed readings at length three. A representation of both records uses the same intermediate space and transition, including on the portion outside the span reached from $v$.}\label{fig:I:4}
+\end{figure}
 
 This framework has a direct antecedent in the theory of automata and one-dimensional topological field theories with defects. Gustafson and collaborators~\cite[Sec. 2.2 and Proposition 2.5]{FA05} evaluate a decorated interval by a vector, endomorphisms and a covector and evaluate the corresponding circle by a trace. We specialize to one defect on a free module. We charge each free coordinate, including coordinates invisible on the interval, and ask for an exact minimum given only the readings in \eqref{Ieq:openclosed}.
 
 For example, take $T=\operatorname{diag}(1,t)$, $v=e_1$ and $\ell=e_1^*$. The complete interval sequence equals one regardless of $t$. The ring readings are $1+t^j$. The reachable quotient of the interval experiment drops the second coordinate. Unless $t$ vanishes at the chosen precision, a scalar device reproducing $f_0=f_1=1$ fails to return $z_1$. Indeed $f_0=1$ implies $\ell v=1$ on the scalar device, so $f_1$ is its sole transition entry. The example also identifies why an extra scalar observable on the reachable quotient cannot generally implement the closure of the same transition.
 
-\subsection{A common recurrence for both records}
+\subsection{Common Recurrence for Both Records}
 
 The ingredients of the test below are classical. Campbell and collaborators~\cite[Lemma 9.7]{FA06} express power traces in terms of the logarithmic derivative of a determinant. Kuijper and Pinto~\cite[Algorithm 4.8 and Theorem 4.12]{FA07} discuss the parametrization of shortest shift registers for a finite sequence over a prime-power ring. Here each candidate polynomial must simultaneously pass the recurrence for the open readings and the derivative equations for the closed readings.
 
@@ -796,7 +804,7 @@ To obtain the second identity directly, differentiate the Leibniz expansion of $
 \end{equation}
 The constant term of $P$ is one. In the power series ring the adjugate can be replaced by $P(I-XT)^{-1}$, and the inverse expands as a geometric series. Thus multiplying by $-X/P$ reads all positive power traces. This direction of the identity avoids dividing by the degree of a coefficient. Solving Newton's relations by division by that degree could be illegal at every multiple of $p$.
 
-\subsection{A finite decision procedure}
+\subsection{Finite Decision Procedure}
 
 Suppose the two sequences come from a known source of dimension \(D\ge1\). Set \(F(X)=\sum_{j\ge0} f_j X^j\) and \(Z(X)=\sum_{j\ge1} z_j X^j\). For a positive candidate dimension \(d\), seek a polynomial \(P=1+c_1X+\cdots+c_dX^d\). Trailing coefficients may vanish.
 
@@ -811,17 +819,17 @@ These are simultaneous linear congruences in the same coefficients. The zero-dim
 
 \textbf{Necessity.} Put \(P=\det(I-XT)\). The adjugate formula gives \(PF\) of degree below \(d\). Formal differentiation of the determinant gives \(Z=-XP'/P\). These identities are polynomial or formal-series identities over any commutative ring. The constant term of \(P\) is one. No division by a positive integer is needed.
 
-\textbf{Why a finite window suffices.} The coefficients of \(PF\) from index \(d\) onwards obey the source recurrence of length \(D\), by applying it to every shifted summand. Thus \(D\) zeros suffice. For \(PZ+XP'\) the same argument starts at \(d+1\) since the trace series starts at 1 and \(XP'\) has degree at most \(d\). Its first \(d\) coefficients must be checked separately. To test dimension zero it suffices to use the first \(D\) coefficients of each sequence starting at its respective initial index.
+\textbf{Sufficiency of a Finite Window.} The coefficients of \(PF\) from index \(d\) onwards obey the source recurrence of length \(D\), by applying it to every shifted summand. Thus \(D\) zeros suffice. For \(PZ+XP'\) the same argument starts at \(d+1\) since the trace series starts at 1 and \(XP'\) has degree at most \(d\). Its first \(d\) coefficients must be checked separately. To test dimension zero it suffices to use the first \(D\) coefficients of each sequence starting at its respective initial index.
 
 \textbf{Sufficiency.} Keep the window \((f_j,\ldots,f_{j+d-1})^\top\). Shift it, filling its last coordinate with \(-\sum_{i=1}^d c_i f_{j+d-i}\). This companion transition has \(\det(I-XT)=P\), even when \(c_d=0\). The initial window and first-coordinate readout reproduce the open series. The trace identity forces every ring reading. This construction carries no stochastic or integrality promise beyond the given residue ring. If the empty loop is measured, add the independent condition \(d\equiv D\bmod p^k\).
 
-\subsection{Why the two finite windows start at different places}
+\subsection{Initial Indices of the Two Observation Windows}
 
 Write the source determinant as $D_0(X)=1+\sum_{i=1}^D a_i X^i$. For a sequence $u_j$ starting at $j=0$ and generated by a matrix of size $D$, Cayley--Hamilton gives
 \begin{equation}
  u_j+a_1u_{j-1}+\cdots+a_Du_{j-D}=0\qquad (j\ge D).
 \end{equation}
-The same identity holds for power traces if the zeroth power is included. The supplied trace record drops that coefficient. For this record we therefore use only the recurrence starting at $j=D+1$, so every index on the right is positive. For the open residual $\sum_{i=0}^d c_i f_{j-i}$, with $c_0=1$, each summand satisfies the recurrence for $j\ge d+D$. This propagates zero from the $D$ consecutive coefficients beginning at $d$. In contrast, for the uncorrected trace residual $\sum_{i=0}^d c_i z_{j-i}$ the propagation starts at $j=d+D+1$. Its initial block begins at $d+1$. The polynomial correction $XP'$ vanishes on that block and all subsequent indices. It still has to be checked on $1,\ldots,d$. This accounts for every row of the linear system.
+The same identity holds for power traces if the zeroth power is included. The supplied trace record drops that coefficient. For this record we therefore use only the recurrence starting at $j=D+1$, so every index on the right is positive. For the open residual $\sum_{i=0}^d c_i f_{j-i}$, with $c_0=1$, each summand satisfies the recurrence for $j\ge d+D$. This propagates zero from the $D$ consecutive coefficients beginning at $d$. For the uncorrected trace residual $\sum_{i=0}^d c_i z_{j-i}$ the propagation starts at $j=d+D+1$. Its initial block begins at $d+1$. The polynomial correction $XP'$ vanishes on that block and all subsequent indices. It still has to be checked on $1,\ldots,d$. This accounts for every row of the linear system.
 
 The companion-matrix reconstruction can also be verified without a diagonalization or an extension field. For $d\ge2$ put
 \begin{equation}
@@ -841,7 +849,7 @@ The first $d-1$ rows of $I-XC$ have ones on the diagonal and $-X$ just above. De
 For $d=1$ use $C=(-c_1)$. No leading coefficient need be invertible. In particular a trailing zero coefficient may be required to represent an interval transient even when it contributes nothing to the determinant degree.
 
 For an illustration take $v=e_1$, $\ell=e_2^*$, $Te_1=e_2$, $Te_2=0$ in dimension two. The open generating function is $X$ and every positive-length trace vanishes. The determinant polynomial $1$ suffices for the trace equations. At width one every candidate $P=1+c_1 X$ has a nonzero coefficient of $X$ in $PF$, so the joint problem fails. At width two the candidate $P=1$ with both remaining coefficients zero passes. The number of free coordinates in this example is two even though the determinant degree is zero.
-\subsection{A strictly positive family with an exact cost}
+\subsection{Strictly Positive Family with an Exact Cost}
 
 Fix \(N\ge1\) prime to \(p\) and \(K\ge2\). There is a single strictly positive rational column-stochastic source of size \(1+Np^K\) with denominators prime to \(p\). Its open minimum is one at every precision. Its joint minimum, even among unrestricted residue machines, is
 
@@ -871,7 +879,7 @@ On the sum-zero subspace \(T\) acts by \(\delta T_0\). On the one-dimensional qu
 
 The absolute difference from one is at most \(Nq\delta\). Thus the real discrepancy can be made arbitrarily small. For \(k\le K\) the factor \(\delta\) disappears on reduction. At \(k=1\) all measurements equal one. At \(2\le k\le K\) replacing \(q\) by \(p^k\) in the construction gives the required smaller stochastic machine, since the omitted cycles contribute a multiple of \(p^k\). For \(k>K\) the original machine is an upper bound.
 
-\subsection{A lower bound from the derivative in a residue ring}
+\subsection{Lower Bound from the Derivative in a Residue Ring}
 
 Take \(2\le k\le K\) and any joint realization of dimension \(d\). Its polynomial \(P\) satisfies \(P(1)=0\) because the open sequence is constantly one and the recurrence holds. Write \(P=(1-X)H\) with \(H(0)=1\) and degree at most \(d-1\). The residual traces have generating series
 
@@ -893,11 +901,11 @@ Because \(p\nmid N\), the binomial theorem gives \(\nu_p(a-1)=1\). Evaluation at
 
 For each \(i\ge1\), \(i[Y^i]W=0\bmod p^k\). Unless \(p^k\mid i\), that coefficient vanishes modulo \(p\). Since \(a\equiv1\bmod p\), reduction of \(W\) is precisely reduction of \(h\). The polynomial \(h\bmod p\) has constant term one, vanishes at one and has no positive exponent smaller than \(p^k\). Consequently \(d-1\ge\deg H\ge Np^k\). For \(k>K\) reduce any competitor to precision \(K\). This proves the exact minimum. The proof uses the open recurrence and positive-length loops, with no empty-loop reading.
 
-\textbf{Example.} For \(p=2,N=3,K=3\) the minimum runs through \(1,13,25,25,\ldots\). At two bits the trace of the third power is three modulo four and the first two traces are one. The evidence is compatible with a single open coordinate for every power. The joint realization of both full sequences requires thirteen. Requiring only the scalar readings of a separately fitted machine for the loops would change the optimization.
+\textbf{Example (Minimum Dimension at Successive Precisions).} For \(p=2,N=3,K=3\) the minimum runs through \(1,13,25,25,\ldots\). At two bits the trace of the third power is three modulo four and the first two traces are one. The evidence is compatible with a single open coordinate for every power. The joint realization of both full sequences requires thirteen. Requiring only the scalar readings of a separately fitted machine for the loops would change the optimization.
 
-\textbf{Boundaries of the result.} The competitor reproduces all the modular observations with one common matrix. Uniform real closeness is a separate property of the supplied source. The theorem does not assert exact real equality for those smaller realizations. Rate bounds on height, a requirement of reversible transitions, arbitrary higher-valence vertices, or a normalized trace would give other problems. In particular this example does not infer the amount of physical memory in a field from an ordinary probability estimate.
+\textbf{Boundaries of the result.} The competitor reproduces all the modular observations with one common matrix. Uniform real closeness is a separate property of the supplied source. Exact real equality would impose a further condition on the smaller realizations. Rate bounds on height, a requirement of reversible transitions, arbitrary higher-valence vertices, or a normalized trace would give other problems. Inferring physical memory from a probability estimate would require a model of the field's implementation.
 
-\subsection{Removing the open constraint}
+\subsection{Loop Observations without an Open Constraint}
 
 \textbf{Further comparison.} Charge only the nonempty loop readings \(z_j\). In the same family, with the same strictly positive source, the unrestricted minimum is
 
@@ -938,7 +946,7 @@ attains this bound since \(W=\Phi^M\). Its companion realizes the loop tests. It
 
 For \(p=2\), \(N=3\), \(K=3\), the loop-only sequence of dimensions is \(1,9,17,25,\ldots\). The smaller dimensions require unconstrained linear realizations.
 
-\subsection{What an affine change of score costs}
+\subsection{Cost of an Affine Change of Score}
 
 The previous comparison changed the availability of the open record. Consider instead keeping an open score and changing the meaning assigned to it by an affine map. This example also distinguishes the unrestricted modular device from one admitting conservation of mass. The first ingredient is the familiar distinction between a linear operation and a translation. The second is the determinant constraint imposed by the independently measured loops.
 
@@ -964,9 +972,11 @@ Even \(N\) supplies the factor \(1+X\). Hence the same companion can reproduce t
 
 \textbf{Stochastic competitors.} Conservation supplies the constant row at no extra cost for a preparation of total mass one. Both scores therefore cost the event minimum in this class. At the first digit a strictly positive witness is \(-\delta I+(1+\delta)J_{p+1}\), since \(\delta<1/p\). Its constant eigenvalue is one and its other \(p\) eigenvalues are \(-\delta\). A difference of two coordinate rows with preparation on the positive coordinate gives the signed score. Averaging that row with the constant row gives the event.
 
-\begin{example}[An internally evaluated event]
-At $p=3$, $N=2$, $K=2$, the original source has nineteen coordinates. The exact minima for the four choices of reading are as follows. A constant, signed or event score in this table is measured in addition to the same nonempty loops.
-\begin{center}
+\begin{example}[Internally Evaluated Event]
+At $p=3$, $N=2$, $K=2$, the original source has nineteen coordinates. Table~\ref{tab:I:2} gives the exact minima for four choices of reading. Each constant, signed or event score is measured in addition to the same nonempty loops.
+\begin{table}[t]
+\centering
+\caption{Minimum dimensions for the four observation protocols at $p=3$.}\label{tab:I:2}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Precision & Loops alone & Constant & Signed & Event\\
@@ -976,12 +986,15 @@ $k=2$ & 10 & 19 & 10 & 19\\
 $k\ge3$ & 19 & 19 & 19 & 19\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 At the middle precision put $a=(1+3)^{-2}\equiv4\pmod 9$. The polynomial for the smaller device is $(1-4X^2)(1+X)^8$. It vanishes at $-1$ and takes the nonzero value $-3\cdot2^8$ at one modulo nine. The signed score therefore fits this realization. The event requires an additional mode at one, and the derivative constraint makes that mode expensive.
 \end{example}
 
-For a direct check at intermediate precision, the following costs use the same family with $K=k=2$. Each column also includes the loop data for that row. The stochastic competitors have nonnegative, column-stochastic rational lifts with the required denominators.
-\begin{center}\small
+For an intermediate precision comparison, set $K=k=2$ and include the same loop readings in each experiment. The stochastic competitors have nonnegative, column-stochastic rational lifts with the required denominators.
+\begin{table}[t]
+\centering
+\caption{Costs at intermediate precision for signed and event readings.}\label{tab:I:3}
+\small
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 $p$ & $N$ & Signed & Event & Stochastic signed & Stochastic event\\
@@ -991,10 +1004,10 @@ $p$ & $N$ & Signed & Event & Stochastic signed & Stochastic event\\
 5 & 2 & 26 & 51 & 51 & 51\\
 \bottomrule
 \end{tabular}
-\end{center}
-At fixed $p$ the cost increase on moving from a signed score to its event is $p^2$, independent of the cycle length in these examples. In the stochastic class the two implementation costs coincide. With an externally supplied constant and free affine postprocessing the unrestricted device that computes the signed answer already suffices for the event, and the reverse conversion is equally available. The difference concerns the class of operations a replacement must implement within its own state space.
+\end{table}
+At fixed $p$, Table~\ref{tab:I:3} shows a cost increase of $p^2$ from the signed score to the event for each cycle length tested. In the stochastic class the two implementation costs coincide. With an externally supplied constant and free affine postprocessing the unrestricted device that computes the signed answer already suffices for the event, and the reverse conversion is equally available. The difference concerns the class of operations a replacement must implement within its own state space.
 
-\subsection{Verifying a minimum without guessing a matrix}
+\subsection{Minimality Certificates from Finite Records}
 
 One can implement the finite test using only modular row operations. Extend the sequences by zero outside their generating-series ranges. At open index $j$ the coefficient of $c_i$ is $f_{j-i}$. At trace index $j$ it is
 \begin{equation}
@@ -1004,11 +1017,11 @@ The right sides are $-f_j$ and $-z_j$. Stack these rows for the specified window
 
 Feasibility is monotone in positive width for this experiment. Add a zero block to a successful matrix and pad the preparation and readout by zeros. Positive-length traces and all interval readings remain unchanged. A successful certificate at $d$ and an unsuccessful one at $d-1$ therefore prove optimality once the zero case is handled. Including the empty loop invalidates this monotonicity, since the new block contributes to the dimension even when its transition is zero.
 
-For a caution about the derivative rows, take $p=2$, $k=1$ and a one-dimensional source with transition one, but zero preparation. For a proposed width one the interval record presents no constraint. The trace residual is $P X/(1-X)+XP'$ for $P=1+c_1X$. Its coefficient at one equals $1+c_1$ and the later coefficients have the same value. In other examples the initial derivative term can be decisive even though every later coefficient vanishes. A source with zero transition, zero preparation and zero trace series has residual $XP'$ for any candidate $P$. Checking only indices beyond the degree would incorrectly accept $P=1+X$. Its companion returns trace one modulo two.
+To test the derivative rows, take $p=2$, $k=1$ and a one-dimensional source with transition one and zero preparation. For a proposed width one the interval record presents no constraint. The trace residual is $P X/(1-X)+XP'$ for $P=1+c_1X$. Its coefficient at one equals $1+c_1$ and the later coefficients have the same value. In other examples the initial derivative term can be decisive even though every later coefficient vanishes. A source with zero transition, zero preparation and zero trace series has residual $XP'$ for any candidate $P$. Checking only indices beyond the degree would incorrectly accept $P=1+X$. Its companion returns trace one modulo two.
 
 \section{Partial Gauge Boundaries}\label{sec:I:10}
 
-\subsection{From edge data to an observable table}
+\subsection{Observable Tables from Edge Data}
 
 A finite two-complex permits two descriptions of a boundary. The first retains every edge label needed by a neighboring region. The second keeps only a list of functions of these labels, such as holonomies along marked loops. The latter description can be sufficient for recording a gauge-invariant response while being insufficient for evaluating another coupling.
 
@@ -1018,7 +1031,7 @@ Let the oriented edges be a fixed choice of one direction on each edge of the co
 \end{equation}
 Repeated edges and reversed occurrences contribute their signed multiplicities. An attaching word of length zero contributes a row of zeros. The following construction takes place in an abelian group, so these signed incidence rows contain all the information about the words needed here.
 
-\subsection{A binary test on ternary labels}
+\subsection{Binary Test on Ternary Labels}
 
 Choose orientations on a finite two-complex. Let $x\in\F_3^{E}$ be the edge values, $D$ the face incidence map and $B$ the evaluation on marked cycles. Reversing an orientation changes the corresponding sign. Sum over all edge assignments once, before any gauge quotient. Use the local weight $w(0)=3/7$, $w(\pm1)=2/7$ and define
 \begin{equation}
@@ -1026,7 +1039,7 @@ Choose orientations on a finite two-complex. Let $x\in\F_3^{E}$ be the edge valu
 \end{equation}
 Vertex shifts by a coboundary leave both the face and marked cycle evaluations unchanged. This elementary abelian example fixes the measure explicitly. Other finite-group spin foam measures can encode additional constraints~\cite{BahrDittrichRyan}.
 
-\begin{proposition}[Flat boundary]
+\begin{proposition}[Flat Boundary]
 The reductions of $A$ and $A/\sum_y A(y)$ modulo two equal $\one_C$. Gluing along all common edge labels gives the image of the compatible flat assignments, provided common orientations agree, every face constraint of the composite is represented and each weight is counted once. Any new face crossing the interface needs its own constraint.
 \end{proposition}
 \begin{proof}
@@ -1035,7 +1048,7 @@ The factors kill every nonflat assignment modulo two. A nonempty fiber on the fl
 
 The result fails for an incomplete interface. Impose $x=u$ and $z=0$ on the left, and $y=u+z$ on the right. Matching $u,z$ gives $y=x$. If the right side has a fresh $z$, every $x,y$ extends. The number of surviving entries changes from three to nine. This is a reason to keep the gluing labels separate from measured labels when composing physical regions.
 
-\subsection{A small calibration of the measure}
+\subsection{Calibration of the Boundary Measure}
 
 Consider a single oriented triangle with its face boundary marked. The three edge labels $a,b,c$ have flux $a+b+c$. For a fixed flux $y$, any choices of $a,b$ determine $c$. The raw table and its normalization are therefore
 \begin{equation}
@@ -1052,7 +1065,7 @@ Fixing the input label to zero and reading the output realizes the normalized we
 
 The example separates physical decay from arithmetic invisibility. In a fixed ordinary norm a rank-one constant table approximates long chains arbitrarily well. At parity $M^j$ is the identity for every positive $j$. An unrestricted scalar replacement cannot agree with the three basis preparations and the three measured output components at that precision. If one changes the weight to give coefficient $2/7$ on $P_1$, the contrast directions instead vanish after $k$ transmissions at precision $k$. The change is small in the ordinary dynamics and decisive for the residue calculation.
 
-\subsection{The role of the coefficient prime}
+\subsection{Role of the Coefficient Prime}
 
 Let the finite edge alphabet be the additive group of a vector space over $\F_\ell$ for a prime $\ell$, and suppose the weights reduce at prime $p$ to the indicator of zero flux. For a linear system over $\F_\ell$, put $d_0=\dim\big(\ker D\cap\ker B\big)$ and let $r$ be the dimension of $C$. Counting weights then gives
 \begin{equation}
@@ -1060,9 +1073,9 @@ Let the finite edge alphabet be the additive group of a vector space over $\F_\e
  \rho_1\Big(\sum_y A(y)\Big)=\ell^{d_0+r}
  \quad\text{in }\F_p.
 \end{equation}
-For distinct primes the normalization is allowed and contributes the factor $\ell^{-r}$. The factor is one in the ternary and binary example because $\F_2^\times$ has just one element. If $\ell=p$ and $d_0>0$, the entire raw array vanishes. Even when $d_0=0$ a positive $r$ makes the total vanish. In these cases the exact quotient may still exist after cancellation of a common factor, but parity-style arguments about a surviving indicator need a fresh check. A declaration of the label field alone cannot fix the arithmetic observation.
+For distinct primes the normalization is allowed and contributes the factor $\ell^{-r}$. The factor is one in the ternary and binary example because $\F_2^\times$ has just one element. If $\ell=p$ and $d_0>0$, the entire raw array vanishes. Even when $d_0=0$ a positive $r$ makes the total vanish. Cancellation of a common factor may still yield an exact quotient. A parity argument then requires a fresh check of the surviving indicator. A declaration of the label field alone cannot fix the arithmetic observation.
 
-\subsection{The matrix rank of a subgroup indicator}
+\subsection{Matrix Rank of a Subgroup Indicator}
 
 We will use a basic cut computation independently of the geometric inequality. For the remainder of this section write $C\le\prod_{i\in S}A_i$ for a subgroup of finite abelian groups. Let $J$ be a subset of the sites and $J^c$ its complement. Set
 \begin{equation}
@@ -1081,7 +1094,7 @@ No division by a group order occurs in the scalar field in this proof. The fract
 
 One can factor the flattening by a state for each block, sending each supported row to its block label and testing compatibility on the other side. If instead only the total number of compatible columns is read at the output, all supported rows give the same answer. The rank needed then depends on whether this common number survives in the field. This is the continuation criterion in the simplest gauge setting.
 
-\subsection{The price of partially observed rows}
+\subsection{Cost of Partially Observed Rows}
 
 Let $C\le\prod_{i\in S} A_i$ be a subgroup of finite abelian groups, with indicator $T_C$ over a field. At a tested site $s$, let $A=\pi_s C$, $N=|A|$. Keep the entire rows indexed by $D_0\subseteq A$ of size $K>0$ and set the other rows to zero, obtaining $U$. Select $I\subseteq S$ containing $s$ with
 \begin{equation}
@@ -1089,7 +1102,7 @@ Let $C\le\prod_{i\in S} A_i$ be a subgroup of finite abelian groups, with indica
 \end{equation}
 One can always take all sites. A smaller support can give a better bound.
 
-\begin{lemma}[Translated rows]
+\begin{lemma}[Translated Rows]
 For $m\ge1$, local linear maps recover $T_C^{\otimes m}$ from $U^{\otimes m}$ and one common equality index on $I$ of size at most
 \begin{equation}
  L_m=\left\lceil(N/K)^m(1+m\ln N)\right\rceil .
@@ -1099,7 +1112,7 @@ For $m\ge1$, local linear maps recover $T_C^{\otimes m}$ from $U^{\otimes m}$ an
 Choose $L_m$ independent uniform translates of $D_0^m$ in $A^m$. The expected number of uncovered rows is at most $N^m\exp(-L_m(K/N)^m)\le e^{-1}$. Fix a cover, an instance of the translate method of Bollobás, Janson and Riordan~\cite{Cover}. Lift each translating vector to $C^m$ with support on $I$. Conditional on the common index, each participating site adds its part of that lift. This preserves the code and translates the supported rows. At $s$ keep each output row only on its first occurrence in the ordered cover. The mask uses only that site's output and the common index. It avoids division by a multiplicity that might vanish in the coefficient field.
 \end{proof}
 
-\subsection{External geometric input}
+\subsection{External Geometric Input}
 Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half the perimeter of their convex hull on $J$, equal to segment length on two sites and zero on one. Set $d=\Delta(S)>0$ and $\theta=\Delta(I)/d$. Assume an ordinary spectral system on the whole flat over the coefficient field, in the normalization of~\cite{OAIeuclidean,OAIarithmetic}. The functional $\phi=2^{H/d}$ is multiplicative, additive on separate direct-sum blocks and monotone under local restrictions. Group all factors at each site of $S$ and supply a one-dimensional factor wherever a wire is absent. Direct sums use separate blocks at every site. The functional vanishes at zero, is one on a nonzero simple tensor and assigns $L^{\Delta(J)/d}$ to a size-$L$ equality index shared on $J$. For subgroup indicators the formula in~\cite[Appendix A]{OAIarithmetic} gives
 \begin{equation}
  H(T_C)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\bits r_C(\{i:g\cdot x_i>t\})\,\dd t,\quad
@@ -1107,7 +1120,7 @@ Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half 
 \end{equation}
 where $g$ is a standard normal vector in the plane. We need the formula for $T_C$ alone.
 
-\begin{theorem}[Conditional row bound]
+\begin{theorem}[Conditional Row Bound]
 Suppose all index endpoints lie in $S$ and a candidate over the field is a sum of $M$ local restrictions of products of equality indices. In term $j$ let $W_j=\sum_e\Delta(e)\bits d_e$ charge the sites and size $d_e$ of each index. If at most $e_0$ entries disagree in the tested rows, then
 \begin{equation}
  \sum_{j=1}^M 2^{W_j/d}+e_0
@@ -1118,9 +1131,9 @@ Suppose all index endpoints lie in $S$ and a candidate over the field is a sum o
 The lemma gives $\phi(T_C)^m\le L_m^\theta\phi(U)^m$. Take $m$th roots and use $L_m^{1/m}\to N/K$. Project the candidate onto the tested rows and correct the erroneous cells by at most $e_0$ simple tensors. A sum is a local folding of a block direct sum. Monotonicity and additivity bound $\phi(U)$ above by the left side. For sharpness over the class of codes, take the $N$-valued diagonal on $I$ with fixed remaining labels. Its retained tensor is the $K$-valued diagonal up to local embeddings, hence $\phi(U)/\phi(T_C)=(K/N)^\theta$.
 \end{proof}
 
-If the starting representation uses local maps over $\Ro$, termwise reduction is available. Integrality of its output alone need not justify that step. For instance, the presentation $\tfrac12 T+\tfrac12 T$ has output $T$ but both coefficients are undefined modulo two. The theorem concerns a decomposition that exists over the field at the stated cost.
+If the starting representation uses local maps over $\Ro$, termwise reduction is available. The step requires control of the presentation in addition to integrality of the output. For instance, the presentation $\tfrac12 T+\tfrac12 T$ has output $T$ with both coefficients undefined modulo two. The theorem concerns a decomposition that exists over the field at the stated cost.
 
-\subsection{Where the row loss enters}
+\subsection{Contribution of Omitted Rows to the Bound}
 
 A retained row means fixing one site's output and inspecting every joint value at all other sites. It is essential that the selected rows can be isolated by a projection at one site. An arbitrary selection of as many individual cells can carry much less information. For example, on the four-loop tensor below there are $N^4-N^2$ zero cells. At $N=9$, that number is larger than the $8\cdot9^3$ cells of eight complete rows. A selection of $8\cdot9^3$ cells can therefore admit the zero table for free.
 
@@ -1130,7 +1143,7 @@ Why take many copies if the result concerns one table? At one copy an integral c
 
 The support of a lift can matter as much as its cardinality. If one site carries a freely chosen coordinate independent of all other sites of the code, a change to that coordinate lifts with $I=\{s\}$. In this case $\theta=0$. The missing rows cost no geometric correction because the coordinate can be restored locally. At the other extreme a diagonal shared at every site may require lifts supported everywhere. For that family $\theta=1$ and the retained fraction is paid in full.
 
-\subsection{Error budgets that grow with the experiment}
+\subsection{Error Budgets under Growth of the Experiment}
 
 For a sequence of codes or a sequence of grouped copies with a common placement and a fixed admissible support $I$, define
 \begin{equation}
@@ -1144,9 +1157,11 @@ When the number of exceptional checked cells satisfies $e_n<B_n$, the conditiona
 \end{equation}
 This calculation makes three distinct losses visible. A retained fraction $2^{-\Theta(n)}$ produces a linear loss in the logarithmic budget when $\Delta(I)>0$. An exponential list of free alternatives does the same. A fixed ratio $e_n/B_n$ bounded away from one costs only a constant, though the absolute number of errors can be large. A bound on the fraction of all array entries in error can be much weaker than such a promise when the code is sparse.
 
-\subsection{Four marked loops}
+\subsection{Four Marked Loops}
 
-\begin{plate}
+The two matchings in Figure~\ref{fig:I:5} give separate tests of a four-loop boundary.
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \foreach \dx/\name in {0/Horizontal,4.6/Vertical,9.2/Contracted}{
 \begin{scope}[shift={(\dx,0)}]
@@ -1163,8 +1178,8 @@ This calculation makes three distinct losses visible. A retained fraction $2^{-\
 \node[port] at (11.6,1.65){$y$};
 \node[port] at (9.2,0){$x-y$};
 \end{tikzpicture}
-\legend{Two possible matchings of a square. Fix one corner and sum over its opposite. On the code the remaining relation is a permutation. Each of the two matchings separately becomes a product of vectors.}
-\end{plate}
+\caption{Two possible matchings of a square. Fix one corner and sum over its opposite. On the code the remaining relation is a permutation. Each of the two matchings separately becomes a product of vectors.}\label{fig:I:5}
+\end{figure}
 Take one vertex and loops $a,b,c,d'$ with faces $ca^{-1}b^{-1}$ and $d'a^{-1}b$. The code is $(x,y,x+y,x-y)$, the four-qutrit arrangement studied by Goyeneche and collaborators~\cite{GoyenecheAME}. Group $n$ copies at a unit square, so $N=3^n$. Any two labels determine the codeword. Singleton cuts have rank $N$ and balanced cuts have rank $N^2$.
 
 For direction $g=(g_1,g_2)$, order the four projected values. The gaps have rank weights $1,2,1$ in units of $\bits N$, so their weighted sum is $2\max(|g_1|,|g_2|)$. Using $2\max(|u|,|v|)=|u+v|+|u-v|$ gives expected maximum $2/\sqrt\pi$. We get $H=2\sqrt2\bits N$. Any three corners including $s$ permit a lift by fixing the fourth label to zero. Consequently
@@ -1175,7 +1190,7 @@ For direction $g=(g_1,g_2)$, order the four projected values. The gaps have rank
 
 Offer the horizontal and vertical matchings, each with two wires of dimension nine. With $N=9$, $K=8$ and $e_0=1$, the left side is 19 while the right side exceeds 20. For an exact comparison, $\sqrt2>24/17$ and $(2+\sqrt2)/4<15/17$ give a lower bound $(8^{15}9^9)^{1/17}>20$. For every balanced cut at least one matching offers capacity 81, and each offers capacity nine for each singleton. These separate capacities miss the obstruction.
 
-\begin{proposition}[Matching test]
+\begin{proposition}[Matching Test]
 For a sum consisting only of horizontal or vertical matching terms, regardless of their wire dimensions, $M\ge N-\lfloor e_0/K\rfloor$.
 \end{proposition}
 \begin{proof}
@@ -1184,7 +1199,7 @@ Fix a least-damaged tested row and sum the opposite corner. Each term factors on
 
 Here nine terms are necessary. This stronger elementary test limits the interpretation of the example. The geometric theorem applies to more general index patterns. In the other direction, ordinary cut bounds can be stronger for a single product of pairwise wires. With side and diagonal log dimensions totaling $P,Q$ respectively, put $b=\bits(KN-e_0)$ when $e_0<KN$. The two axial cuts give $P+2Q\ge2b$ and the opposite-corner cut gives $P\ge b$. Hence $P+\sqrt2 Q\ge(1+1/\sqrt2)b$.
 
-\subsection{A comparison that survives local contraction tests}
+\subsection{Local Contraction Tests for a Square}
 The two matchings alone leave an obvious question. Does the geometric bound still detect an obstruction if the separate cut tests are repeated after eliminating sites?
 
 Take $N=27$, $K=26$ and $e_0=1$. Use two matching alternatives of wire dimension 27 as above. Add two more alternatives, each carrying a single wire of dimension 27 on one of the two diagonals, with trivial factors elsewhere. The two matchings supply the original cut capacities. Now apply any nonempty collection of local covectors to eliminate sites, then test one cut of the remaining sites. At most three sites remain, so any nontrivial cut has a singleton side and the target rank is at most 27. Pick one surviving site on each side. One alternative has a direct wire between them. It can supply rank 27 across this cut, choosing the other local factors to contract to nonzero scalars for the specified nonzero covectors. A zero covector makes the target zero. These are separate feasibility tests and allow different choices for different cuts.
@@ -1196,7 +1211,7 @@ The joint bound still excludes the budget. The two sides are
 \end{equation}
 Indeed $1/\sqrt2<3/4$ and $27^3<12^4$, while $\sqrt2>7/5$ and $27^7>100^5$. Both diagonal wires are charged at their Euclidean length $\sqrt2$. The conclusion concerns ordinary flattenings after local elimination. Other joint rank tests may also detect an obstruction.
 
-\subsection{Sharpness and nonattainment questions for the square}
+\subsection{Sharpness and Attainment on the Square}
 
 The four-loop arrangement has another use. Its cut profile excludes a description as a product of shared indices up to local invertible maps. For such a product a factor shared at sites $i,j$ of size $q>1$ contributes $q$ to each of the singleton ranks. It contributes at most $q$ to the pair rank. All remaining factors contribute at most the product of their singleton ranks to that pair. Since ranks multiply on products, the existence of this common resource forces the strict inequality
 \begin{equation}
@@ -1206,9 +1221,9 @@ The square code instead has equality for every pair and singleton rank strictly 
 
 To obtain an explicit upper construction, use one site as a source for the independent $x,y$. Choose it to be the corner labeled $x$. Connect it to the other three corners by wires carrying $y$, $x+y$ and $x-y$. At the source apply a linear map that returns $e_x$ if the three incoming labels admit this unique compatible $x$, and zero otherwise. Pass the three remote labels through. The price is $(2+\sqrt2)\bits N$, since there are two sides and one diagonal. Each supported cell occurs exactly once in the summation. The construction also works on any chosen subset of $x$ rows by applying one additional local mask at the source.
 
-For a full table and one product of pairwise wires on those four sites, the elementary cut bound with $K=N$ and $e_0=0$ becomes $(2+\sqrt2)\bits N$. Thus the source construction is optimal in this class. It yields a useful pair of estimates with the same leading charge when $K/N$ stays bounded below by a positive constant and $e_0=o(KN)$. In contrast, the geometric bound applies to many alternatives. For $M=2^{o(n)}$, $N=3^n$, $K/N$ bounded below and $e_0=o(N^{\sqrt2})$, it gives a maximum price of at least $2\sqrt2\bits N-o(n)$. These different numbers are bounds on different classes. Whether the second coefficient is attained under those rules is left open here.
+For a full table and one product of pairwise wires on those four sites, the elementary cut bound with $K=N$ and $e_0=0$ becomes $(2+\sqrt2)\bits N$. Thus the source construction is optimal in this class. It yields a useful pair of estimates with the same leading charge when $K/N$ stays bounded below by a positive constant and $e_0=o(KN)$. The geometric bound applies to many alternatives. For $M=2^{o(n)}$, $N=3^n$, $K/N$ bounded below and $e_0=o(N^{\sqrt2})$, it gives a maximum price of at least $2\sqrt2\bits N-o(n)$. These different numbers are bounds on different classes. Whether the second coefficient is attained under those rules is left open here.
 
-\subsection{Two selected sites with independently available lifts}
+\subsection{Two Selected Sites with Independently Available Lifts}
 
 The row theorem admits a direct extension when two sites can each vary their label while holding the other fixed. Let $s,t$ be the tested sites. Suppose their projection is $A\times B$, with retained sets $D_A,D_B$ of fractions $\eta_A,\eta_B>0$. Require every vector $(a,0)$ and $(0,b)$ to have lifts supported in $I_A$ and $I_B$, respectively, containing their tested site. Suppose exact tests retain the rectangle $D_A\times D_B$. Denote the resulting tensor, zero elsewhere, by $U_{AB}$.
 
@@ -1223,7 +1238,7 @@ When the two tested sites are correlated, the projected subgroup need no longer 
 
 \section{Applications to Detectors and Reconstructed Dynamics}\label{sec:I:11}
 
-\subsection{The quantity charged in a laboratory}
+\subsection{Laboratory Resource Accounting}
 
 A width certificate is a statement about permitted operations. It gives an ordinary memory lower bound only after one proves that the allowed physical implementations factor through the charged representation. This is a substantial condition even in the three-state detector. Here we develop an explicit protocol whose arithmetic behavior and ordinary distinguishability can be calculated from the same initial data.
 
@@ -1231,11 +1246,11 @@ Use the states $0,1,2$ and the channel
 \begin{equation}
  K(t)_{yx}=\frac{1-t}{3}+t\one_{x=y}.
 \end{equation}
-The input is a known basis state $x$. Repeat the same channel $j\ge1$ times with independent transitions conditional on the current state. Record the full output $y$, or record only the event $y=x$. A third coarse detector records arrival regardless of $y$. The experiments use the same microscopic transition but differ in which output questions are retained.
+The input is a known basis state $x$. Repeat the same channel $j\ge1$ times with independent transitions conditional on the current state. Record the full output $y$, or record only the event $y=x$. A third coarse detector records arrival regardless of $y$. The experiments share a microscopic transition and retain different output questions.
 
-For the first experiment, the input-output matrix is $K(t^j)$. For the second it gives the single probability $(1+2t^j)/3$ for each input. For the third it returns one. When $t=1/7$, the matrix has full rank over the rationals and modulo every power of two. As a function on the prepared state, each of the two reported scalar arrays is constant. To decide whether $y=x$ at the output, however, the observer must still know which $x$ was prepared. If the device has to answer for a later choice of $x$ supplied as a query, the equality test on a pair of independent labels is again available. A collapse of the output statistics can hide an unchanged requirement on the memory that made the comparison possible.
+For the first experiment, the input-output matrix is $K(t^j)$. For the second it gives the single probability $(1+2t^j)/3$ for each input. For the third it returns one. When $t=1/7$, the matrix has full rank over the rationals and modulo every power of two. As a function on the prepared state, each of the two reported scalar arrays is constant. To decide whether $y=x$ at the output, the observer must still know which $x$ was prepared. If the device has to answer for a later choice of $x$ supplied as a query, the equality test on a pair of independent labels is again available. A collapse of the output statistics can hide an unchanged requirement on the memory that made the comparison possible.
 
-\subsection{A delayed query with a classical state}
+\subsection{Delayed Query with a Classical State}
 
 Let $X$ be uniformly distributed on the three possible preparations. A device transmits the chosen label through $j$ stages. A query label $a$ is supplied at the end. The intended answer is the probability that the resulting output equals $a$. Permitting all query labels makes the observation table precisely $K(t^j)$. A classical implementation with $r$ latent states and arbitrary stochastic responses factors this table as $BA$, where $A$ prepares a probability vector on the $r$ states and $B$ is a $3\times r$ matrix of event probabilities.
 
@@ -1249,7 +1264,7 @@ Indeed the objective is convex in $q$ and invariant under simultaneous relabelin
 
 The single-state answer to the approximate ordinary problem can therefore be compared directly to the arithmetic lower bound. For any fixed positive tolerance and $0<t<1$ a long enough chain admits the one-state approximation. For $t=1/7$ a simultaneous requirement of full parity on the same returned columns keeps the minimum at three. This separation holds with rational, nonnegative, column-stochastic maps in the admitted class. The original channel supplies all three states at zero ordinary error. It also gives the upper bound at every chain length, so there is no extrapolation from a lower bound alone.
 
-\subsection{The cost of observing a surviving direction}
+\subsection{Cost of Observing a Surviving Direction}
 
 At $t=1/7$, the difference between an entry of the true channel and its single-state approximation goes to zero. Suppose the experimenter chooses between these two laws with equal prior probabilities and may repeat a fixed prepared setting $N$ times independently. The exact parity condition by itself says nothing about $N$. The following bounds reveal the statistical scale of the problem.
 
@@ -1268,9 +1283,12 @@ For any decision rule with acceptance set $A$, the equal-prior success probabili
  N\ge\frac{\ln 2}{\ln(1+2\tau^2)}\ge\frac{\ln2}{2\tau^2}.
 \end{equation}
 
-A simple rule matches this scale. Count matches to $x$ and compare their frequency to $1/3+\tau/3$, halfway between the two event probabilities. Assign a tie by any fixed convention. The variance of the frequency is at most $1/(4N)$ under either law, so Chebyshev's inequality bounds each error by $9/(4N\tau^2)$. In particular $N\ge9/\tau^2$ suffices for $75$ percent success. The constants are deliberately conservative. At $t=1/7$ both estimates grow proportionally to $49^j$ although the width certificate is unchanged.
+A simple rule matches this scale. Count matches to $x$ and compare their frequency to $1/3+\tau/3$, halfway between the two event probabilities. Assign a tie by any fixed convention. The variance of the frequency is at most $1/(4N)$ under either law, so Chebyshev's inequality bounds each error by $9/(4N\tau^2)$. In particular $N\ge9/\tau^2$ suffices for $75$ percent success. The constants are deliberately conservative. At $t=1/7$ both estimates grow proportionally to $49^j$ although the width certificate is unchanged. Table~\ref{tab:I:4} compares the sample requirement with the binary width at each length.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Binary width and sampling cost by transition length.}\label{tab:I:4}
+\small
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
 Length $j$ & Match excess & Best one-state error & Binary width & Sufficient $N$\\
@@ -1281,10 +1299,10 @@ Length $j$ & Match excess & Best one-state error & Binary width & Sufficient $N$
 4 & $2/7203$ & $2/7203$ & 3 & 51,883,209\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 The binary width refers to all three preparations and all three component readouts. The discrimination budget refers to two specified laws at one prepared setting. A method for recovering arbitrary unspecified tables would solve a different estimation problem.
 
-\subsection{A coherent control with indistinguishable populations}
+\subsection{Coherent Control with Indistinguishable Populations}
 
 For a quantum system a complete classical transition table may leave undetermined exactly the information that is needed by a later measurement. In a two-level Hilbert space compare the unitary operators $I$ and $Z=\operatorname{diag}(1,-1)$. Prepare either basis state and measure in that basis after any number of applications. The observed population table is the identity in both cases. The two models therefore agree on those populations as rational tables at every precision.
 
@@ -1296,18 +1314,18 @@ The difference is $576/625=2^6\cdot9/625$. The probabilities agree through six b
 
 The two directions of failure now have explicit witnesses. A small ordinary difference can coexist with disagreement at the first digit in a long ternary chain. A large ordinary difference can coexist with agreement through six digits in a coherent binary system. Both calculations concern exact, calibrated input laws and the declared integral basis. They place no general order on what real and arithmetic measurements can distinguish.
 
-\subsection{Recovering a transition from a sampling interval}
+\subsection{Transition Recovery from a Sampling Interval}
 
-An inverse problem arises when a measured propagation is to be interpreted as a product of shorter steps. The family $K(t)$ satisfies $K(s)K(t)=K(st)$. For a square root internal to this family, a nonnegative parameter $t$ gives $K(\sqrt t)$ over the reals. An exact rational step exists in the family if $t$ is a rational square. For $t=1/7$ it does not. The ordinary stochastic interpolation has left the rational presentation.
+An inverse problem arises when a measured propagation is to be interpreted as a product of shorter steps. The family $K(t)$ satisfies $K(s)K(t)=K(st)$. For a square root internal to this family, a nonnegative parameter $t$ gives $K(\sqrt t)$ over the reals. An exact rational step exists in the family if $t$ is a rational square. The value $t=1/7$ fails this square condition. The ordinary stochastic interpolation has left the rational presentation.
 
-There is also an obstruction even modulo eight. The parameter $1/7$ reduces to seven. The square of any odd element modulo eight equals one. Any square root in the parameter family would have to be odd at parity and cannot exist modulo eight. Tests at different precisions can therefore settle an exact refinement question without fitting a real time parameter. But the family restriction is decisive. On the contrast plane there is room for a matrix square root of a scalar with no scalar square root in the ring. In the basis $\one,e_1-e_3,e_2-e_3$, use the block
+There is also an obstruction even modulo eight. The parameter $1/7$ reduces to seven. The square of any odd element modulo eight equals one. Any square root in the parameter family would have to be odd at parity and cannot exist modulo eight. Tests at different precisions can therefore settle an exact refinement question without fitting a real time parameter. The family restriction is decisive. On the contrast plane there is room for a matrix square root of a scalar with no scalar square root in the ring. In the basis $\one,e_1-e_3,e_2-e_3$, use the block
 \begin{equation}
  L=\begin{pmatrix}1&0&0\\0&0&t\\0&1&0\end{pmatrix},\qquad
  L^2=\operatorname{diag}(1,t,t).
 \end{equation}
-This gives an integral linear root over $\Ro$, preserving total mass after changing back to the original basis. It need not be stochastic. For $t=1/7$, applying the root to $e_1$ gives first coordinate $(1-t)/3$, second coordinate one and third coordinate $(t-1)/3$. The last coordinate is negative. A linear construction with a valid arithmetic reduction can thus be excluded by the positivity condition in a classical experiment.
+This gives an integral linear root over $\Ro$, preserving total mass after changing back to the original basis. Stochasticity requires a further check. For $t=1/7$, applying the root to $e_1$ gives first coordinate $(1-t)/3$, second coordinate one and third coordinate $(t-1)/3$. The last coordinate is negative. A linear construction with a valid arithmetic reduction can thus be excluded by the positivity condition in a classical experiment.
 
-\subsection{A positive root after relaxing the symmetry}
+\subsection{Positive Root after Relaxing the Symmetry}
 
 In fact the preceding negative entry can be removed without changing the observed square. Replace the two off-diagonal entries in the contrast block of $L$ by $b,c$ with $bc=t$. In the original basis this gives
 \begin{equation}
@@ -1317,9 +1335,9 @@ In fact the preceding negative entry can be removed without changing the observe
  1+b-2c&1-2b+c&1+b+c
  \end{pmatrix}.
 \end{equation}
-Every column and row sums to one. Choosing $b=1/3$ and $c=3/7$ gives a strictly positive integral-at-two stochastic square root of $K(1/7)$, even though the scalar parameter had no square root modulo eight. Its columns give a concrete alternative dynamics. The square has full permutation symmetry and the one-step rule singles out coordinates. A symmetry of an observed time interval need not belong to every finer resolution.
+Every column and row sums to one. Choosing $b=1/3$ and $c=3/7$ gives a strictly positive integral-at-two stochastic square root of $K(1/7)$, even though the scalar parameter had no square root modulo eight. Its columns give a concrete alternative dynamics. The square has full permutation symmetry and the one-step rule singles out coordinates. A finer resolution can break a symmetry of the observed time interval.
 
-\begin{proposition}[A stochastic root on a larger contrast space]
+\begin{proposition}[Stochastic Root on a Larger Contrast Space]
 Let $m\ge2$, $d=m+1$, $p\nmid d$ and $0<t<1$ with $t\in\Z_{(p)}$. Put $P_d=\one\one^\top/d$. There exists a strictly positive doubly stochastic matrix over $\Z_{(p)}$ whose $m$th power is $P_d+t(I-P_d)$.
 \end{proposition}
 \begin{proof}
@@ -1332,13 +1350,13 @@ where $S$ is the permutation cycling the first $m$ labels and fixing the last. E
 Choose the first $m-1$ coefficients sufficiently close to $t^{1/m}$ in the unit group of $\Z_{(p)}$. Such choices exist by the approximation argument with residue one modulo $p$. The last coefficient $t/(c_1\cdots c_{m-1})$ is integral at $p$ and can simultaneously be made as close to $t^{1/m}$ as desired. Returning to the original basis introduces no nonunit denominator. The product identity gives the required power exactly.
 \end{proof}
 
-This construction does not produce a continuous semigroup. The root depends on the specified integer $m$, and the dimension in the proposition changes with $m$. Even for two steps the spectrum matters. On the ternary contrast plane the new root has eigenvalues $\sqrt t$ and $-\sqrt t$. Its determinant on the full space is $-t<0$. A real matrix exponential has positive determinant, so this root cannot be a real exponential at a positive time. Requiring a continuous-time Markov embedding would eliminate this particular solution even though the observed matrix itself has such an embedding. In fact $K(t)=\exp((-\ln t)(P_0-I))$ for $0<t<1$.
+The construction supplies a discrete root. A continuous semigroup would require a compatible family of roots. The root depends on the specified integer $m$, and the dimension in the proposition changes with $m$. Even for two steps the spectrum matters. On the ternary contrast plane the new root has eigenvalues $\sqrt t$ and $-\sqrt t$. Its determinant on the full space is $-t<0$. A real matrix exponential has positive determinant, so this root cannot be a real exponential at a positive time. Requiring a continuous-time Markov embedding would eliminate this particular solution even though the observed matrix itself has such an embedding. In fact $K(t)=\exp((-\ln t)(P_0-I))$ for $0<t<1$.
 
 The example gives an identification test with a negative control. If the only record is the coarse matrix and the prescribed microscopic rules must respect all permutations, the scalar family is forced. Indeed a matrix commuting with every permutation has equal diagonal entries and equal off-diagonal entries. Column stochasticity then leaves exactly the one parameter of $K$. Dropping the symmetry assumption admits the explicit positive root. Distinguishing the two physical hypotheses requires either an independent microscopic symmetry law or measurements at the shorter interval. An argument inferring microscopic permutation symmetry from coarse symmetry alone would fail this control.
 
-\section{A Projected Interaction and Its Boundary Questions}\label{sec:I:12}
+\section{Boundary Observations of a Projected Interaction}\label{sec:I:12}
 
-\subsection{The common tensor}
+\subsection{Common Tensor}
 
 Consider a finite connected simple graph $G$ with at least two vertices and a site at each vertex, each edge joining two incident arguments. An ordered list of the incident arguments fixes the tensor basis at a site. For each edge assign one ternary value, exposed to both endpoints. In the ensuing calculation these labels belong to the finite group $\F_3$. The linear algebra of the tensor takes place over a coefficient field or ring specified separately. The unconstrained tensor is
 \begin{equation}
@@ -1350,9 +1368,10 @@ For each site $v$ write $\tau_v(h)$ for translation of all its incident argument
  P_v=\frac13\sum_{h\in\F_3}\tau_v(h),\qquad
  S_G=\Big(\bigotimes_{v}P_v\Big)T_G .
 \end{equation}
-We assume $3$ invertible. Each group element occurs three times among sums of two shifts, so $P_v^2=P_v$. For complex coefficients the shifts are unitary permutations and the projector is orthogonal. The diagram of interest in the field application is the complete graph on four vertices. There are four local tensors with three incident slots each and precisely six matched labels. The projected coefficient tensor precedes any Gaussian average or sum over larger diagrams.
+We assume $3$ invertible. Each group element occurs three times among sums of two shifts, so $P_v^2=P_v$. For complex coefficients the shifts are unitary permutations and the projector is orthogonal. The diagram of interest in the field application is the complete graph on four vertices. There are four local tensors with three incident slots each and precisely six matched labels. The projected coefficient tensor precedes any Gaussian average or sum over larger diagrams. Conservation changes the number of independent coordinates across the fixed cut in Figure~\ref{fig:I:6}.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm]
 \foreach \shift/\caption in {0/Shared labels,7/Conserved flows}{
 \begin{scope}[xshift=\shift cm]
@@ -1375,10 +1394,10 @@ We assume $3$ invertible. Each group element occurs three times among sums of tw
 \node at (2,-1.1){\sffamily\caption};
 \end{scope}}
 \end{tikzpicture}
-\legend{The same division of four sites into two pairs. Four independent labels cross the cut on the left. Conservation on the right leaves three independent flow coordinates for the entire graph. The crossing of the drawn diagonals has no vertex.}
-\end{plate}
+\caption{Balanced cuts across the four sites. Four independent labels cross the cut on the left. Conservation on the right leaves three independent flow coordinates for the entire graph. The crossing of the drawn diagonals has no vertex.}\label{fig:I:6}
+\end{figure}
 
-\subsection{Projection as a choice of permitted probes}
+\subsection{Admissible Probes under Projection}
 
 If the final experiment contracts each local coefficient against an arbitrary invariant argument, $T_G$ and $S_G$ give the same answer. Indeed an invariant covector $f_v$ satisfies $f_vP_v=f_v$. Conversely, suppose two tensors give identical contractions against every tuple of invariant covectors. Apply arbitrary coordinate covectors precomposed with $P_v$. Each is invariant. Their products read every coefficient of the projected tensors, proving equality of those tensors.
 
@@ -1386,7 +1405,7 @@ This is a useful instance of the continuation criterion with no assumption that 
 
 Permitting additional noninvariant arguments can reverse this reduction. A local auxiliary reference label may transform together with the three incident labels. Differences from that reference are invariant under the enlarged diagonal action. Conditional on a supplied reference value they recover the original three labels. The enlarged apparatus therefore tests an interface that was invisible to invariant probes on the original site alone. A claim of gauge reduction needs to specify the transformations of all auxiliary labels.
 
-\subsection{A cut computation with and without projection}
+\subsection{Cut Computation with and without Projection}
 
 Use the term \emph{product length} for the least number of products of one vector at each site whose sum gives the tensor. Over a field this is ordinary tensor rank. On any cut of an unprojected graph, fixing its crossing edge labels leaves independent choices on the two induced subgraphs. Distinct assignments of crossing labels have disjoint row and column supports. The cut rank is thus $3^{|\delta(A)|}$, where $\delta(A)$ is the set of edges with one endpoint in $A$ and one outside. For a balanced cut of $K_4$ this gives $81$. The general complete-graph comparison of Zhou~\cite{RA03} reports a matching asymptotic value. Our calculation of the projected tensor uses no unprojected upper bound.
 
@@ -1408,11 +1427,11 @@ The sum over flows supplies a product decomposition of length $3^b$. If both ind
 \end{equation}
 The two sites $0,1$ together recover the three free coordinates. Sites $2,3$ together can also recover them. There are exactly $27$ terms, and the same cut of the grouped $n$th power has rank $27^n$. The minimum product length over $\C$ is therefore exactly $27^n$.
 
-\subsection{A residue comparison without assuming a splitting field}
+\subsection{Residue Comparison without Assuming a Splitting Field}
 
 For $A=\F_2$, $A=\Z/2^k\Z$ or $A=\Ro$, retain the actual projector, with powers of three in the denominator. A complex rank decomposition may use coefficients with no specified interpretation in $A$. We give a direct argument for the growth rate that also detects a finite obstruction.
 
-\begin{proposition}[Finite excess and common exponential rate]
+\begin{proposition}[Excess Precision and the Common Exponential Rate]
 Let $R_A$ denote product length in the given free modules over $A$. For every positive integer $n$, grouping the copies by the four original sites, one has
 \begin{equation}
  27^n<R_A(S_{K_4}^{\otimes n})\le16\cdot27^n .
@@ -1431,15 +1450,15 @@ For the upper bound use the free quadratic algebra $A[\omega]/(\omega^2+\omega+1
 
 The coarse bounds suffice for the limit. A calculation of the one-copy projections and the cost of conjugate flow pairs~\cite[Proposition A.2]{HuangGroupFields} places the binary product length between $39$ and $67$, using the local projections to restrict the spans. The upper construction exploits the established ranks three and six of two local binary trace tensors~\cite{RA10}. The upper value is optimal if one pays for each flow orbit independently. Sharing between orbits leaves the unrestricted minimum unresolved.
 
-\subsection{What this calculation permits one to infer}
+\subsection{Scope of the Boundary Calculation}
 
 This interaction illustrates three different roles for boundary structure. If the sites are placed at the corners of a laboratory square and the six original shared indices are charged directly, their price is $(4+2\sqrt2)\bits3$. If the question concerns the complex dimension of the transfer across a balanced cut, the rank drops from $81$ to $27$ under projection. If the question concerns the minimum length of a four-site product expansion over binary coefficients, the projected cut is an insufficient finite test even though it gives the asymptotic exponential rate. Moving the corners changes the first charge and leaves the latter two calculations intact.
 
-The tensor specifies an interaction rule. It does not determine the covariance used to join occurrences, the perturbative coefficients, a measure selecting a class of complexes or a physical time variable. Those choices remain essential even if the rank question for every power is solved. For example, a change in the propagator can alter which internal labels are transmitted while preserving every vertex coefficient. A statement about the geometry emerging from those propagators would require observations of the assembled system.
+The tensor specifies an interaction rule. The covariance for gluing, the perturbative coefficients, the measure on complexes and a physical time variable require additional choices. Those choices remain essential even if the rank question for every power is solved. For example, a change in the propagator can alter which internal labels are transmitted while preserving every vertex coefficient. A statement about the geometry emerging from those propagators would require observations of the assembled system.
 
-\section{An Ordered Grammar with Several Interpreters}\label{sec:I:13}
+\section{Ordered Grammar with Several Interpreters}\label{sec:I:13}
 
-\subsection{The information carried by rule identities}
+\subsection{Information Carried by Rule Identities}
 
 The distinction between generating a structure and interpreting it motivates the earlier proposal for group field-theoretical linguistics~\cite{HuangGFT}. A finite formulation can test some consequences of that distinction directly. The input consists of three ordered positions that grow by simultaneous prefix operations. There are three rule identities at each step. One prefixes a zero in all positions. The other two prefix a one in all positions, with one of them carrying a mark. For a fixed length $n$ the history set is finite. The only ambiguity concerns which rule was chosen at a one. Distinct choices at distinct occurrences are independent.
 
@@ -1452,7 +1471,7 @@ Indeed each zero has one rule and each one has weight $1+z$. Multiplication acro
 
 Take $u=101$. The polynomial is $1+2z+z^2$. Membership asks whether any histories exist. Total multiplicity asks for the value at one, which is four. The signed difference between even and odd numbers of marks asks for the value at minus one, which is zero. The number of histories carrying exactly one mark is the coefficient two. At parity even this last readout vanishes. A derivative before evaluation gives yet another family of questions. These operations have well-defined meanings only after the generator specifies which rule identities can be distinguished.
 
-\subsection{An interface between the first record and a later question}
+\subsection{Retained Information for a Delayed Query}
 
 Suppose the first user supplies the word $u$, and two other words $v,t$ are supplied only after encoding. The task is to return the coefficient of $e_u\otimes e_v\otimes e_t$. At $z=1$ the matrix indexed by $u$ and $(v,t)$ is a diagonal with entries $2^{w(u)}$ after discarding zero columns and permuting the others. Hence the simultaneous minimum number of linear coordinates across that cut modulo $2^k$ is
 \begin{equation}
@@ -1462,7 +1481,7 @@ A concrete implementation stores the basis vector of $u$ if the weight is below 
 
 The same table under a simultaneous presentation admits a one-pass procedure with a counter and a mismatch flag. At each time the machine sees the three bits together. If they disagree the final answer is zero. Otherwise increment the counter on a one, stopping the count once it reaches $k$ for a modular answer. This procedure receives information across the entire delayed interface at each step. Comparing its ordinary working memory with the linear width of a delayed-word machine without accounting for the input schedule would be misleading.
 
-\subsection{Adding queries about marks}
+\subsection{Queries About Marked Positions}
 
 A common situation is that a parser has already replaced its history list by a stored statistic before the interpreter is chosen. Here a finite family of extra queries permits an exact analysis. For $0\le j\le r$ request the coefficient of $h^j$ in $F_n(1+h)$. This corresponds to distinguishing $j$ of the marked occurrences in a history, with no ordering among those distinguished occurrences. To verify the interpretation, a history with $a$ marks contributes $(1+h)^a$. Its coefficient at degree $j$ counts the choices of $j$ out of those $a$ marks. The definition uses integral coefficients, so no inversion of $j!$ is needed at the prime two.
 
@@ -1473,7 +1492,7 @@ The query and the two remaining words are supplied after encoding the first word
 \end{equation}
 The term $j=0$ is the original total-count reading. A higher coefficient can have strictly lower valuation even when the total is zero at the prescribed precision.
 
-\begin{proposition}[Minimum width under delayed queries about marks]
+\begin{proposition}[Minimum Width under Delayed Queries About Marks]
 The least number of free coordinates in the delayed linear representation modulo $2^k$ is
 \begin{equation}
  \sum_{\substack{0\le w\le n\\ b_r(w)<k}}\binom nw .
@@ -1491,7 +1510,11 @@ Distinct words have disjoint sets of such rows. In each block the generated idea
 If $w\le r$, the query $j=w$ gives one. If $w>r$, every queried coefficient contains a positive power of two. This proves the parity case.
 \end{proof}
 
-\begin{center}\small
+Table~\ref{tab:I:5} gives the counts for words of weight at most four.
+\begin{table}[t]
+\centering
+\caption{Counts of word histories by weight and number of distinguished marks.}\label{tab:I:5}
+\small
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 Word weight $w$ & 0 & 1 & 2 & 3 & 4\\
@@ -1504,12 +1527,12 @@ $b_1(w)$ & 0 & 0 & 2 & 2 & 4\\
 $b_2(w)$ & 0 & 0 & 0 & 1 & 3\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Already at $w=2$ a single distinguished mark fails to gain a digit. The factor $\binom21$ restores the factor of two lost from the power. In general, allowing $j=1$ lowers the valuation exactly for odd positive weights. At $n=4$, $k=2$, the minimum for the total alone is five. Permitting one distinguished mark still gives five, while permitting two gives fifteen. At parity the corresponding widths are one, five and eleven. There is no uniform exchange rate between receiving one more question and receiving one more arithmetic digit.
 
-\subsection{Distributed mark information}
+\subsection{Distributed Mark Information}
 
-Instead of the number of distinguished marks, an interpreter may ask about their positions. Attach a separate indeterminate $h_i$ to each position and replace $(2+h)^w$ by
+An interpreter may also ask about the positions of the distinguished marks. Attach a separate indeterminate $h_i$ to each position and replace $(2+h)^w$ by
 \begin{equation}
  \prod_{i:\,u_i=1}(2+h_i).
 \end{equation}
@@ -1517,9 +1540,9 @@ A query now specifies a subset $J$ of positions with $|J|\le r$. If any requeste
 
 Specializing all $h_i$ to a common $h$ sums the position-specific answers at each degree, producing the binomial factor in the preceding proposition. For $n=4$, $k=2$, $r=1$ the position-specific width is eleven and the aggregated width is five. Thus summation over positions can restore an arithmetic cancellation that every individual position would expose. The value of preserving labeled internal alternatives depends on the promised queries, even when all answers are linear and the set of possible surface words is fixed.
 
-\subsection{A comparison with an ordinary error budget}
+\subsection{Comparison with an Ordinary Error Budget}
 
-In the unmarked table, suppose a builder retains just the words visible in the total-count problem at precision $k$. The resulting sparse tensor has the correct residues but its relative squared Frobenius error is
+In the unmarked table, suppose a builder retains just the words visible in the total-count problem at precision $k$. The resulting sparse tensor has the correct residues. Its relative squared Frobenius error is
 \begin{equation}
  \frac1{5^n}\sum_{w=k}^{n}\binom nw 4^w
    =\Pr\{\operatorname{Bin}(n,4/5)\ge k\}.
@@ -1530,9 +1553,9 @@ The last argument assumes a coordinate truncation. A general linear decompositio
 
 The motivations from linguistic interpretation survive in a specific testable sense. A grammar can supply a finite set of alternative histories, parser output can discard some of those alternatives, and later tasks can specify which alternatives must remain recoverable. Prediction of a human reading introduces another source of data. A representation that preserves all grammar statistics exactly may still represent an inadequate grammar. Establishing its adequacy would require a comparison against independent judgments and against simpler models given the same information.
 
-\section{From a Boundary Statistic to a Calibrated Geometry}\label{sec:I:14}
+\section{Geometric Calibration from a Boundary Statistic}\label{sec:I:14}
 
-\subsection{Three arms with a common source}
+\subsection{Three Arms with a Common Source}
 
 The geometric functional of Section~\ref{sec:I:2} starts from positions. A second construction starts from a family of transition laws and asks which lengths a boundary observer can infer. Take a uniform latent label $s\in\F_3$ at a central site and propagate it independently along three arms conditional on $s$. Use the three-state channel $K(t)$ with $0<t<1$. For lengths $\ell_1,\ell_2,\ell_3\in\N$ the normalized table is
 \begin{equation}
@@ -1540,7 +1563,7 @@ The geometric functional of Section~\ref{sec:I:2} starts from positions. A secon
 \end{equation}
 This is a product only after conditioning on the common label. Summing separately at each arm over a fresh uniform center would give the constant table $1/27$.
 
-For $t=1/7$, reduction at two sends $K(t)$ to the identity and $1/3$ to one. Hence $\rho_1(A)$ is the ternary equality tensor at all lengths. The parity record identifies a constraint on the three outputs, but all dependence on the lengths has disappeared. Replacing the source by three independent copies would give the all-ones table after reduction, so the parity test still distinguishes those two mechanisms.
+For $t=1/7$, reduction at two sends $K(t)$ to the identity and $1/3$ to one. Hence $\rho_1(A)$ is the ternary equality tensor at all lengths. The parity record identifies a constraint on the three outputs and retains no information about the lengths. Replacing the source by three independent copies would give the all-ones table after reduction, so the parity test still distinguishes those two mechanisms.
 
 Let $W(x)=\exp(2\pi\mathrm i x/3)$. Its mean over the three labels is zero and its conditional mean after propagation along arm $i$ is $t^{\ell_i}W(s)$. Independence given the common label gives
 \begin{equation}
@@ -1557,9 +1580,10 @@ With a calibrated value of $t$ define $d_{ij}=\ln c_{ij}/\ln t$. Then
  \ell_3=\tfrac12(d_{13}+d_{23}-d_{12}).
  \label{Ieq:lengths}
 \end{equation}
-A necessary test of the discrete family is nonnegativity and integrality of the three reconstructed lengths. A violation by exact data excludes that calibrated description. With estimated probabilities the test must account for uncertainty before applying a discrete threshold.
+A necessary test of the discrete family is nonnegativity and integrality of the three reconstructed lengths. A violation by exact data excludes that calibrated description. With estimated probabilities the test must account for uncertainty before applying a discrete threshold. In Figure~\ref{fig:I:7} the calibration and the choice of topology supply distinct inputs to the inverse problem.
 
-\begin{plate}
+\begin{figure}[t]
+\centering
 \begin{tikzpicture}
 \node[port] (s) at (0,0) {$s$};
 \node[port] (a) at (-2.8,1.5) {$x_1$};
@@ -1574,12 +1598,12 @@ A necessary test of the discrete family is nonnegativity and integrality of the 
 \draw[flow](q)--node[right]{$t$ supplied}(d);
 \draw[flow](d)--node[right]{tree assumed}(m);
 \end{tikzpicture}
-\legend{A reconstruction with two inputs beyond the observations. The drawing of the arms is schematic. Neither the scale of the drawing nor its angles enter the correlation formula.}
-\end{plate}
+\caption{A reconstruction with two inputs beyond the observations. The drawing of the arms is schematic. The correlation formula depends on the arm lengths in steps.}\label{fig:I:7}
+\end{figure}
 
-\subsection{A worked identification and an ambiguity}
+\subsection{Identifiability in a Worked Example}
 
-Take $(\ell_1,\ell_2,\ell_3)=(1,2,3)$. At $t=1/7$ the correlations are $7^{-3},7^{-4},7^{-5}$. For the order $12,13,23$, their negative base-seven logarithms are $3,4,5$, yielding exactly the three input lengths. A model with all lengths doubled and parameter $1/\sqrt7$ has identical single-arm propagation, so even the full table is the same. The rational restriction on the parameter would rule out this alternative. Yet at $t=1/49$ the double-length description with parameter $1/7$ is rational as well. A restriction to rational microphysics does not determine the scale.
+Take $(\ell_1,\ell_2,\ell_3)=(1,2,3)$. At $t=1/7$ the correlations are $7^{-3},7^{-4},7^{-5}$. For the order $12,13,23$, their negative base-seven logarithms are $3,4,5$, yielding exactly the three input lengths. A model with all lengths doubled and parameter $1/\sqrt7$ has identical single-arm propagation, so even the full table is the same. The rational restriction on the parameter would rule out this alternative. Yet at $t=1/49$ the double-length description with parameter $1/7$ is rational as well. Rational microphysics still permits different scales.
 
 At higher binary precision the fixed calibration can give arithmetic information on the lengths. With $t=1/7$ the pair marginal is $\frac13 K(t^{\ell_i+\ell_j})$ in the two visible labels. In particular each marginal matrix includes its diagonal and off-diagonal entries. Their difference times three is the exact rational parameter $t^{\ell_i+\ell_j}$. This is an integral operation in the binary localization. It avoids dividing a congruence by two in the agreement-probability formula.
 
@@ -1599,7 +1623,7 @@ These marginal data determine each pair sum modulo the appropriate period. At an
 \end{equation}
 because $W(s)^3=1$. For a binary residue calculation the character can be evaluated in the free quadratic algebra already used for the projected vertex. The integer exponent is determined modulo $M$ from this unit value. Subtracting each pair sum from the triple sum recovers the missing individual arm modulo $M$. This deduction uses the three-arm assumption. It supplies an explicit choice of an additional probe that restores exactly the information lost to the pair protocol at the given precision.
 
-\subsection{Sensitivity of the inverse map}
+\subsection{Sensitivity of the Inverse Map}
 
 The logarithm in \eqref{Ieq:lengths} amplifies small errors near zero correlation. Suppose a measurement has $|\widehat c-c|\le\eta<c$. The mean value theorem gives
 \begin{equation}
@@ -1609,13 +1633,16 @@ The individual arm error is bounded by half the sum of the three affected distan
 
 More seriously, the same boundary table can be realized by adding an unobserved normalized sector disconnected from the three arms. Its contraction multiplies every entry by one. Coupling a hidden label to the center and summing it out conditionally with total weight one also preserves the table while changing the graph. All its ordinary and arithmetic observations confined to the original boundary therefore remain unchanged. Inferring the entire interior from a recovered distance table requires restrictions excluding such extensions, or new probes that can detect them.
 
-\section{Research Programme and Physical Tests}\label{sec:I:15}
+\section{Research Programme for Physical Tests}\label{sec:I:15}
 
-\subsection{A hierarchy of replacement problems}
+\subsection{Hierarchy of Replacement Problems}
 
-The finite theory gives a way to ask what additional information is required before a resource comparison has physical content. There are at least four successive questions. Can a replacement preserve the stipulated readings? Can it preserve their behavior when another region is attached? Can it do so with operations available to the physical system? Can two proposed implementations be distinguished with a realistic sample budget? The answers can change at each step. The following programme specifies finite comparisons that would inform the larger questions about field dynamics and spacetime.
+The finite theory gives a way to ask what additional information is required before a resource comparison has physical content. There are at least four successive questions. Can a replacement preserve the stipulated readings? Can it preserve their behavior when another region is attached? Can it do so with operations available to the physical system? Can two proposed implementations be distinguished with a realistic sample budget? The answers can change at each step. Table~\ref{tab:I:6} pairs each proposed inference with an experiment and a possible counterexample.
 
-\begin{center}\small
+\begin{table}[t]
+\centering
+\caption{Experimental criteria for physical interpretations of boundary costs.}\label{tab:I:6}
+\small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{30mm}YY@{}}
 \toprule
 Proposed inference & Required comparison & Result that defeats the inference\\
@@ -1627,9 +1654,9 @@ A coarse rule selects a finer dynamics & Compare symmetry, positivity and agreem
 A boundary recovers geometry & Vary the calibrated response and the class of possible interiors & Distinct geometries have identical recorded tables\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
-\subsection{Positivity as a test of physical implementation}
+\subsection{Positivity Criterion for Physical Implementation}
 
 A useful first experiment compares the least unrestricted width with the least number of classical hidden states. For a single stochastic table, a realization with $r$ hidden states has the form
 \begin{equation}
@@ -1652,9 +1679,9 @@ The zeros here are idealizations. To see what survives a small leakage, assume e
 
 A physical study can therefore report the unrestricted dimension, the classical lower bound, the factorization attaining the classical cost and a tolerance over which the separation survives. A quantum implementation would require a different factorization by positive semidefinite states and effects. The rectangle proof uses entrywise nonnegative rank-one terms and cannot be carried over to that setting by renaming the latent coordinate.
 
-\subsection{Restricted probes and adaptive extensions}
+\subsection{Restricted Probes and Adaptive Extensions}
 
-A second study would choose the allowed questions before preparing the replacement. Begin with local product effects on a finite boundary, specify an admissible graph of added equality tests, and compare costs for each number of simultaneous pairs. On a diagonal product input the matching formula proved above predicts the exact dimension change. A preliminary test of the hypothesis that the new detector is an equality detector should calibrate it on all four basis pairs. A rule that gives the right answer on $(0,0)$ and $(1,1)$ but has leakage on unequal pairs need not produce the predicted divisibility.
+A second study would choose the allowed questions before preparing the replacement. Begin with local product effects on a finite boundary, specify an admissible graph of added equality tests, and compare costs for each number of simultaneous pairs. On a diagonal product input the matching formula proved above predicts the exact dimension change. A preliminary test of the hypothesis that the new detector is an equality detector should calibrate it on all four basis pairs. Leakage on unequal pairs can spoil the predicted divisibility even when the rule is correct on $(0,0)$ and $(1,1)$.
 
 For an unknown boundary relation the question changes from preserving a known machine to learning which relations the machine obeys. Suppose $C\le\F_q^m$ is a linear subspace and a linear probe appends $Lx$ to $x\in C$. The flattening by the appended label has rank $|L(C)|$, since columns attached to different labels have disjoint supports. If the rows of $L$ span an $r$-dimensional subspace $U$ of the dual, then
 \begin{equation}
@@ -1662,7 +1689,7 @@ For an unknown boundary relation the question changes from preserving a known ma
 \end{equation}
 The proof is restriction of linear forms to $C$. The kernel on $U$ is precisely the displayed intersection. A query can detect a relation without identifying the full subspace. Charging for the width of each probe leads to a query complexity problem~\cite[Secs. 3--4]{HuangBoundary}. In a future application the full matrix rank is itself an observation to be acquired. The protocol should state whether it receives an exact table, a finite sample or an oracle returning the rank. Estimates from a noisy table with very small singular values require statistical controls beyond the exact query model.
 
-\subsection{A renormalization test formulated on contexts}
+\subsection{Contextual Test of Renormalization}
 
 For a family of resolutions $i$, let $A_i$ be a boundary amplitude and let $E_{ij}$ embed an allowed coarse preparation into a finer state space. For each declared refinement $i\to j$ the scalar consistency question is whether
 \begin{equation}
@@ -1685,7 +1712,7 @@ Test $e D u$ on generating reachable preparations $u$ and generating context eff
 
 This suggests a precise role for arithmetic data in a coarse-graining calculation. Track the valuations of a fixed set of observable discrepancies through a family of graph moves. Independently track ordinary norm errors and the cost of storing the new local tensors. A claim that a blocked interaction is exact at all scales would fail if even one allowed continuation exposed a discrepancy. A claim about an approximate regime should instead give a scaling law for these errors as the cutoff is removed. Compatibility of embeddings across several resolutions imposes a further constraint~\cite[Secs. 2--3]{HuangScales}.
 
-\subsection{Quantum spacetime and the selection of histories}
+\subsection{Quantum Spacetime and the Selection of Histories}
 
 A diagrammatic field theory supplies amplitudes for histories of incidence and gluing. The use of group fields to generate such diagrams has substantial precedent~\cite{GR01,GR02}. The projected interaction illustrates how constraints can change the boundary rank before a single history is summed. The next question concerns whether these arithmetic differences persist after weighting the histories by their interactions and symmetries.
 
@@ -1702,21 +1729,21 @@ This follows by cross multiplication. An insertion proportional to $S$ changes t
 
 When the graph family is infinite, a cutoff result leaves the convergence of the weighted amplitudes open. A formal perturbation series defines coefficients under finite counting assumptions at each order. To interpret it as a positive probability law would additionally require an integrable measure. For a nondegenerate finite-dimensional Gaussian reference with a homogeneous real quartic positive on an open cone in the exponent, radial growth on a smaller cone dominates Gaussian decay. A direct real exponential tilt then fails. A stabilizing term can change the coefficients being tested. A cutoff depending on the coupling can instead preserve individual asymptotic coefficients, under suitable hypotheses~\cite[Sec. 7 and Appendix A]{HuangGroupFields}. The programme must keep the interaction, the history weights and the normalization prescription together when comparing regularizations.
 
-For a claim about spacetime one would also need a choice of observables that can be compared between complexes. A propagation length defined by calibrated correlation decay, a number of incident faces and an externally assigned Euclidean wire length answer different questions. They might become related within a dynamical regime. A proposed relation should specify a protocol that estimates each independently and test it on histories with changed internal structure and the same recorded boundary. A model that reproduces the chosen geometry only when the target distances are already inputs to the amplitude has not solved the inverse problem.
+For a claim about spacetime one would also need a choice of observables that can be compared between complexes. A propagation length defined by calibrated correlation decay, a number of incident faces and an externally assigned Euclidean wire length answer different questions. They might become related within a dynamical regime. A proposed relation should specify a protocol that estimates each independently and test it on histories with changed internal structure and the same recorded boundary. An inverse test must withhold the target distances from the inputs to the amplitude.
 
-\subsection{Computational interpretation and validation}
+\subsection{Computational Interpretation and Validation}
 
 The grammar example offers a complementary way to investigate the same issue of future use. A parser can precompute a compressed representation of alternatives and receive a query after the input has been discarded. For each class of queries one can calculate exact widths on the finite grammar and independently compare ordinary losses under a prescribed input distribution. A useful set of controls keeps the grammar fixed while changing the interpreter from total count to marked count to marked position. An implementation should report the bits needed to store the state, the operation parameters and the largest intermediate coefficient separately.
 
 To evaluate a linguistic application, fix a corpus split by source document, a parser and an annotation policy. The first outcome is fidelity to the parser's own uncompressed forest. The second is agreement with independent annotations. An improvement in forest fidelity alone supports an inference about storage. It leaves the linguistic motivation unresolved. A comparison claiming a computational benefit must also charge the time of constructing the forest and the cost of answering a late query. Synthetic controls and a proposed corpus protocol separate these two outcomes~\cite[Secs. 9--10]{HuangLanguage}.
 
-\subsection{What a successful extension would establish}
+\subsection{Criteria for Extending the Finite Construction}
 
 The central research objective is an exact account of which degrees of freedom survive a declared family of uses. For finite tree signatures this becomes a computable module problem. For an additional trace operation the common-matrix requirement creates a distinct polynomial problem. For a partial gauge measurement it becomes possible to bound a global resource using a local selection rule. The same order of inquiry can be followed when the system is enlarged, provided the admissible operations, error model and physical meaning of the resource are supplied.
 
 A stronger general theorem would relate these dimensions across changes of signature. For example, one could ask for the smallest enlargement of the space of observable states that admits all missing contractions while preserving a given positivity cone. The examples rule out several simple answers. Products of the separate minima can be wasteful. Choosing a minimal realization at every precision can preclude a strict conversion. A stochastic factorization can require more coordinates than a linear factorization. These failures identify hypotheses for a more general realization theorem.
 
-\subsection{Scope of the conclusions}
+\subsection{Scope of the Conclusions}
 
 A port projection and a gluing interface play different roles. The row theorem relies on a local projection available to the observer, while the gauge join requires all common constraints. The placement supplies a laboratory price for distributing a label. Moving a site can change that price even though all probabilities stay fixed. The inverse problem of inferring lengths from probabilities needs a calibration and a different observation map.
 

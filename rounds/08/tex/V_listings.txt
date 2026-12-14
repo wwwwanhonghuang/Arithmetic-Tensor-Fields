@@ -1,0 +1,11 @@
+Reproduction of the Calculations
+Random Duration and a Persistent Clock
+Vertex Reconstruction over the Smaller Field
+Separate Costs for Conjugate Pairs
+Cost of a Line Change in the Diagram Sum
+Channel Measured in Several Bases
+Independent Enumeration of Marked Diagrams
+Dimension of a Projected Block
+Individual Costs of Flow Orbits
+Precision Ceiling from Three Readings
+Hidden Clock and the Measured Moments
