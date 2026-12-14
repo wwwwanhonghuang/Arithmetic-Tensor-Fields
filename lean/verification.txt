@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ℹ [2/4] Built Boundary (603ms)
+info: Boundary.lean:97:0: 'ATF.walk_formula' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:98:0: 'ATF.row_total' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:99:0: 'ATF.denominator_odd' depends on axioms: [propext, Quot.sound]
+info: Boundary.lean:100:0: 'ATF.boundary_parity' depends on axioms: [propext, Quot.sound]
+Build completed successfully (4 jobs).
+'ATF.walk_formula' depends on axioms: [propext, Quot.sound]
+'ATF.row_total' depends on axioms: [propext, Quot.sound]
+'ATF.denominator_odd' depends on axioms: [propext, Quot.sound]
+'ATF.boundary_parity' depends on axioms: [propext, Quot.sound]
+Accepted the original file.
+Rejected the theorem with reversed parity. First counterexample follows.
+FalseBoundary.lean:95:38: error: Tactic `decide` proved that the proposition
+  ((delta a a * delta a a % 2 * delta a a % 2 + delta b a * delta b a % 2 * delta b a % 2) % 2 +
+        delta c a * delta c a % 2 * delta c a % 2) %
+      2 =
+    if a = a ∧ a = a then 0 else 1
+is false
