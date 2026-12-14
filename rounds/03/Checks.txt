@@ -1,0 +1,70 @@
+Round 3: 26 claim records in dependency order, nine papers, 25 challenges and controls.
+
+[foundations/check_core.py]
+F05: 256 deterministic maps, four horizons and a failed decoded iteration.
+F01-F04 controls: multiplicity, cancellation and 36 precision settings.
+
+[inverse/check_inverse.py]
+Controls: pair marginals, cut ambiguity, difference probe and scalar charge.
+Exact threshold and residue classification, (D, k) cases: 72
+Exact recovery, (ternary code, width) cases: 946
+
+[language/check_language.py]
+IX: histories n=0..7, triangle extraction and false triangle, 729 elimination cases, mod-4 rank, projections and windows passed.
+
+[physics/check_physics.py]
+II: all normalized changes in up to two of 27 cells pass the minor bound.
+II: all budgets for one and two copies pass residue, TV and normalization tests.
+IV: exhaustive column searches confirm 162 minima and uniqueness at each minimum.
+
+[refine/check_chain.py]
+Fixed past, resolution 4, 5 states: both maps, positivity and norm passed.
+Fixed past, resolution 12, 13 states: both maps, positivity and norm passed.
+Fixed past, resolution 24, 25 states: both maps, positivity and norm passed.
+
+[refine/check_refinement.py]
+PASS 80 full-return constructions, n=1..16, exact or k=1,2,5,9
+PASS 22 links in three finite towers, both intertwining directions
+PASS diamond 2 -> 4 or 6 -> 12, both paths agree with direct maps
+PASS decoded and non-split controls, 3072 primitive-vector tests modulo 4
+
+[reuse/check.py]
+n=5, H=1, D=5, q=101: split, positive, matches through H, fails at H+1.
+n=8, H=1, D=5, q=101: split, positive, matches through H, fails at H+1.
+n=8, H=2, D=7, q=101: split, positive, matches through H, fails at H+1.
+n=12, H=1, D=5, q=101: split, positive, matches through H, fails at H+1.
+n=16, H=3, D=9, q=1009: split, positive, matches through H, fails at H+1.
+n=16, H=4, D=11, q=1009: split, positive, matches through H, fails at H+1.
+n=16, H=5, D=13, q=1009: split, positive, matches through H, fails at H+1.
+n=21, H=3, D=9, q=1009: split, positive, matches through H, fails at H+1.
+H=2, n=156240: 126 binary characteristic polynomials checked, D<=7 excluded.
+
+[spin/check_gft.py]
+connected counts n=0..4: [1, 1, 7, 97, 2143]
+melonic counts n=0..4: [1, 1, 4, 22, 140]
+order 1 momenta (0, 0, 0) powers: {0: 1, 6: 2} eigenvalue: 117651/117649
+order 1 momenta (0, 1, 2) powers: {8: 1, 10: 1, 12: 1} eigenvalue: 2451/13841287201
+order 1 momenta (1, 1, 1) powers: {13: 3} eigenvalue: 3/96889010407
+Normalized order one differs at bit 5. Products through length 19 checked.
+first order, (000,000): 3588546683/96889010407
+mod 16 scalar: 3
+order 2 momenta (0, 0, 0) powers: {0: 7, 6: 10, 12: 16, 14: 6, 16: 6} eigenvalue: 232633338778413/33232930569601
+order 2 momenta (0, 1, 2) powers: {8: 1, 14: 8, 16: 7, 18: 12, 20: 6, 22: 11} eigenvalue: 678270043917/3909821048582988049
+order 2 momenta (1, 1, 1) powers: {19: 6, 21: 6, 23: 33} eigenvalue: 14733/27368747340080916343
+mod 16 scalar: 13
+triple subdivision, (001,000) defect: 13072/121060821 mod 32: 16
+
+[spin/check_momenta.py]
+V order 1: by dimension (1,), a=1, b=3
+V order 2: by dimension (3, 4), a=7, b=45
+V order 3: by dimension (39, 36, 22), a=97, b=1035
+V order 4: by dimension (869, 768, 366, 140), a=2143, b=30741
+
+[tensor/check_rows.py]
+81 gauge entries, total 9, raw and normalized parity agree
+1 copies, 7 nonempty subsets, six cuts, three lift supports
+2 copies, 511 nonempty subsets, six cuts, three lift supports
+Two matching budgets pass separate cuts, fail joint threshold
+Overlap cancellation and arbitrary-entry controls passed
+
+All ten Round 3 Python suites passed. General proofs remain open.

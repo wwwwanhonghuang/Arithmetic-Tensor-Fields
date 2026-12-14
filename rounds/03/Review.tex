@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=19mm,right=19mm,top=18mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.82]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,calc,longtable,tikz,titlesec,fancyhdr,needspace}
+\usepackage[unicode,hidelinks,bookmarksopen=false,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Round 3}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\partnameatf}{Study design}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 3\qquad\textcolor{black!68}{\partnameatf}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.3pt plus 1pt minus .5pt}\setlength{\parindent}{0pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\setlength{\emergencystretch}{3em}\setlength{\LTpre}{4pt}\setlength{\LTpost}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\setcounter{tocdepth}{2}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.2}{14.3}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\fontsize{10.8}{13}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\unit}[4]{\clearpage\linespread{#4}\normalsize\selectfont\renewcommand{\partnameatf}{#2}\noindent{\sffamily\small\bfseries NOTE #1\hfill\MakeUppercase{#2}}\par\vspace{5pt}\hrule\section{#3}\label{note#1}}
+\newcommand{\gotoatf}[1]{\hyperref[note#1]{\textsf{\textbf{#1}}\kern3pt\pageref*{note#1}}}
+\begin{document}
+\pdfbookmark[1]{Research question and decisions}{start}
+{\sffamily\bfseries\small ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{2pt}\hrule\vspace{11pt}
+{\fontsize{22}{25}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{16}{19}\selectfont\itshape Physical Realizability, Refinement, and Reconstruction\par}
+\vspace{4pt}
+{\sffamily\bfseries ROUND 3\quad / \quad STAGES 3--4\quad / \quad THEOREM CANDIDATES AND COUNTEREXAMPLES}
+\subsection{The question that connects the studies}
+A boundary records a limited view of a process. If a second model reproduces that view, what additional resources must it retain to reproduce an exact arithmetic constraint, a later observation or a different choice of probes? This review uses one family of ternary transitions to separate these requirements. Paper IX carries the question over to counts of grammatical derivations.
+\subsection{One transition, three experimental requirements}
+A ternary step stays put with probability $3/7$ and moves to either other label with probability $2/7$ each. Replace one step by eight identical fine steps. We allow stochastic encoders with stochastic left inverses and rational coefficients with odd denominators. The resource is the number of fine states.
+\begin{center}
+\begin{tikzpicture}[x=0.96cm,y=.73cm,font=\sffamily\small]
+\foreach \y/\d/\lab in {2/5/{Read at step 8},1/7/{Read at steps 8 and 16},0/9/{Return the complete encoding}}{
+\node[anchor=west] at (0,\y) {\lab};
+\foreach \i in {1,...,9}{\draw[black!38] (6.2+\i*.82,\y) circle (.21);}
+\foreach \i in {1,...,\d}{\fill (6.2+\i*.82,\y) circle (.21);}
+\node[anchor=west,font=\sffamily\bfseries\small] at (14.2,\y){\d\ states};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Proposed minima. Each readout is made on a separately prepared run. Two readouts constrain the evolution without an intervening reset. The complete encoding can be used again without discarding any register. See notes D and E.}
+\subsection{Decisions for the proof programme}
+\begin{tabular}{@{}p{.22\linewidth}p{.61\linewidth}r@{}}
+\toprule
+\textbf{Study} & \textbf{First comparison to establish} & \textbf{Note / page}\\\midrule
+I and II & Compare visible rows and charged shared choices under a declared integral basis. & \gotoatf{B}, \gotoatf{C}\\
+III and IV & Establish the full and decoded dimension bounds, then the compatible chain and its time limit. & \gotoatf{D}--\gotoatf{F}\\
+V and VI & Track the actual weights at each interaction order, including the first precision at which a substitution fails. & \gotoatf{G}\\
+VII and VIII & Recover calibrated distances or marked relations, and price additional probes. & \gotoatf{H}\\
+IX & Hold membership fixed while varying multiplicity. Charge every shared choice for the complete table. & \gotoatf{I}\\\bottomrule
+\end{tabular}
+\subsection{Verification status}
+These are working arguments, including several applications of established mathematics. Finite scripts check instances. The general claims await Lean development and independent assessment. No claim of priority, experimental detection, continuum gravity or natural-language performance is made. The 26 records in \href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/03/Claims.csv}{\textbf{Claims.csv}} distinguish scope, dependencies and proof risks.
+\clearpage
+\pdfbookmark[1]{Findings across the models}{findings}
+{\sffamily\small\bfseries COMPARISONS\hfill PHYSICS AND LANGUAGE}\par\vspace{5pt}\hrule
+\section*{Three Changes to the Observation Protocol}
+\subsection{1. The measurement time changes}
+A supply of exact roots at separate resolutions leaves their compatibility undecided. Note D gives two routes to resolution 12 with common endpoints. Note F builds a different family that extends along a chain without altering earlier levels. It has a real time parameter on the completion of the encoded probability spaces. For a fixed preparation, a small change of time has a small effect. With increasingly fine preparations the maximum possible change can still approach the full distance between disjoint probability distributions.
+\subsection{2. The selection of histories changes}
+In the finite group field model, keep both marked external legs and select the coefficient at a fixed order. The column $b_n$ weights each connected diagram by its number of zero-boundary momentum solutions. It is the scalar multiplying the bare covariance modulo 16. The last column counts only the recursively built melonic diagrams.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule Order $n$ & Connected diagrams & $b_n$ & $b_n\bmod16$ & Melonic diagrams\\\midrule
+0&1&1&1&1\\
+1&1&3&3&1\\
+2&7&45&13&4\\
+3&97&1035&11&22\\
+4&2143&30741&5&140\\\bottomrule
+\end{tabular}
+\end{center}
+The rank modulo two at order two is nine for the full coefficient and zero under the melonic restriction. A single extra binary digit also matters. All column-normalized connected coefficients agree with the bare covariance modulo 16. Agreement modulo 32 fails already at order one. This comparison uses formal coefficients at a fixed order, with explicit weights.
+\subsection{3. The meaning of a grammatical history changes}
+Three ordered words must be equal. At each position, a 1 has two possible rule identities and a 0 has one. A word with $s$ ones therefore has $2^s$ histories. Membership forgets those identities. Real squared error gives the largest weights to words rich in ones, while reduction modulo $2^k$ preserves diagonal entries with fewer than $k$ ones.
+\begin{center}
+\begin{tikzpicture}[x=13.1cm,y=3.8cm,font=\sffamily\footnotesize]
+\draw[->] (0,1)--(.79,1);
+\draw[->] (0,1)--(0,1.62);
+\foreach \x/\l in {0/0,.2/0.2,.5/0.5,.75/0.75}{\draw (\x,1)--(\x,.985) node[below]{\l};}
+\draw[dashed,black!62] (.2,1)--(.2,1.08289) (.5,1)--(.5,1.5);
+\draw[black!50] (0,1.5)--(.75,1.5);
+\draw[very thick] (0,1.08289)--(.2,1.08289);
+\draw[very thick,domain=.2:.5,samples=42] plot (\x,{-1.5*(\x*ln(\x)+(1-\x)*ln(1-\x))/ln(2)});
+\draw[very thick] (.5,1.5)--(.75,1.5);
+\node[left] at (0,1.08289){1.083};
+\node[left] at (0,1.5){1.500};
+\node[anchor=west] at (.02,1.58){Charged cost per position};
+\node[anchor=west] at (.52,1.09){Precision $k/n$};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} The candidate limiting cost in note I. Precision is measured in bits per position, and the ordinary relative error may vanish at a chosen rate. The leading cost rises when precision exceeds one bit per five positions and levels off at one bit per two positions. The axes concern a triangle network with a priced global choice.}

@@ -1,0 +1,26 @@
+id,claim,inference_under_test,witness,consequence,script
+C01,F01,An empty boundary has no configurations,A singleton sum over the empty tuple gives one,The empty list would erase scalar gluing,foundations/check_core.py
+C02,F02,Equal cardinality permits arbitrary composition,Two distinct binary port types,The existing Lean negative test rejects the composition,../../lean/verify_p00.sh
+C03,F03,Nonzero testing respects signed alternatives,One and negative one cancel,Acceptance depends on the coefficient operations,foundations/check_core.py
+C04,F04,Division loses no digits for a common nonunit,Zero and p^(k+a-1) over p^a,One fewer digit leaves different quotient residues,foundations/check_core.py
+C05,F05,One decoded comparison suffices for repeated use,A four-state cycle with one hidden bit,The second time changes the coarse bit,foundations/check_core.py
+C06,I-A,A parity cover can count overlaps freely,Three translates cover each label twice,Uncorrected coverage vanishes in characteristic two,tensor/check_rows.py
+C07,I-B,The number of tested entries replaces whole rows,54 of 81 entries can all be zero,A zero table can pass the scattered tests,tensor/check_rows.py
+C08,I-B,Separate cut capacities suffice,Two dimension-nine perfect matchings on the square,E01 excludes the offered sum conditionally,tensor/check_rows.py
+C09,II-A,Each changed residue entry saves one center,Nine words and two errors at modulus four,Normalization requires at least eight centers,physics/check_physics.py
+C10,D1,Decoded equality forces full equality,A six-state idempotent mixture,Hidden reset branch prevents return,refine/check_refinement.py
+C11,D2,Rational injectivity is an integral split,Encoder contracts both contrasts by 2^k over an odd denominator,Finite precision can lose both directions,refine/check_refinement.py
+C12,D3,Two exact times suffice for all later times,Seven states with eight fine steps,A third observation fails,reuse/check.py
+C13,D4,Dyadic horizon minimum extends to every integer,Horizon two and n=156240,Every dimension at most seven is excluded by reduction modulo four,reuse/check.py
+C14,D5,A chain check alone covers all paths,Compare both intermediate levels four and six,Use direct link to twelve as the positive control,refine/check_refinement.py
+C15,D6,Grid compatibility implies operator norm continuity,Even n forces a negative eigenvalue by irreducibility,The norm estimate approaches two,refine/check_chain.py
+C16,IV-A,Real accuracy forces the same denominator,Q=49 and TV tolerance 2/147,Three suffices ordinarily versus 25 at parity and 49 modulo sixteen,physics/check_physics.py
+C17,V-A,All diagrams have identical zero-mode weights,Order two has nullities one and two,Weights three and nine already differ,spin/check_momenta.py
+C18,V-B,Melonic selection preserves the connected residue,At order two the selected scalar is 36 versus 45,The restricted rank drops to zero modulo two,spin/check_gft.py
+C19,VI-A,Tripling a line preserves five digits,The entry 001 from 000 changes by 16 modulo 32,Four digits survive,spin/check_gft.py
+C20,VI-B,Normalization makes all interaction orders equal,Normalized first order versus the bare propagator,The mode with all three momenta one separates them modulo 32,spin/check_gft.py
+C21,VII-A,Two-site marginal residues give the full residue,Lengths all one versus all two at modulus four,The total-length mode separates them,inverse/check_inverse.py
+C22,VIII-A,Original cut ranks recover all relations,Repetition and zero-sum ternary codes,An added difference probe separates them,inverse/check_inverse.py
+C23,VIII-B,A wider probe always saves output-label cost,Full code transcript must cover every nonzero vector,Scalar tests attain the charged lower bound,inverse/check_inverse.py
+C24,IX-A,Zero parity rules out a derivation,One bit equal to one in all three blocks,Two derivations survive before reduction,language/check_language.py
+C25,IX-B,Any selected progressions implement the diagonal,Differences one two and three,An unintended triangle contributes a false positive,language/check_language.py

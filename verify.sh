@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run the two suites without rendering, then check the original Lean pilot.
+# Reproduce all finite suites and the existing Lean checks without rendering.
 set -eu
 cd "$(dirname "$0")"
 scratch=$(mktemp -d)
@@ -14,3 +14,6 @@ python3 rounds/02/check_spec.py > "$scratch/p00"
 diff -u rounds/02/Checks.txt "$scratch/p00"
 cat "$scratch/p00"
 sh lean/verify_p00.sh
+python3 rounds/03/check_round.py > "$scratch/round03"
+diff -u rounds/03/Checks.txt "$scratch/round03"
+cat "$scratch/round03"
