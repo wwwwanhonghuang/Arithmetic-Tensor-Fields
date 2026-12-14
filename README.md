@@ -6,7 +6,9 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
-**Round 4.** [Proofs and Lean Implementation](rounds/04/Round_4.pdf) covers the five shared obligations and selected application results. [Scope and reproduction](rounds/04/README.md) · [26 research claims](rounds/04/Status.csv) · [147 public theorem declarations](rounds/04/ProofIndex.csv). The independent statement audit is pending.
+**Round 5.** [Independent Checks and Statement Audit](rounds/05/Round_5.pdf) examines all 26 claims. Nine additional Lean theorems address transport, precision and pair observations. Lean and Nanoda checked the exported proof terms. [Audit guide](rounds/05/README.md) · [Decisions and limits](rounds/05/Audit.csv) · [Named theorem statements](rounds/05/Statements.txt).
+
+**Round 4.** [Proofs and Lean Implementation](rounds/04/Round_4.pdf) covers the five shared obligations and selected application results. [Scope and reproduction](rounds/04/README.md) · [26 research claims](rounds/04/Status.csv) · [147 public theorem declarations](rounds/04/ProofIndex.csv).
 
 **Round 3.** [Theorem Candidates and Counterexamples](rounds/03/Round_3.pdf) collects the nine technical notes. The [claim register and checks](rounds/03/README.md) distinguish finite evidence, general arguments and external inputs. The claims describe the starting point for Round 4.
 
@@ -24,14 +26,15 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 2](rounds/02/README.md) | Stages 1–2, notation, dependencies and Lean interface | `round-02` |
 | [Round 3](rounds/03/README.md) | Stages 3–4, theorem candidates, counterexamples and competing approaches | `round-03` |
 | [Round 4](rounds/04/README.md) | Stages 5–6, proofs, finite certificates and remaining obligations | `round-04` |
+| [Round 5](rounds/05/README.md) | Stage 7, statement audit, proof export and independent calculations | `round-05` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–4 are complete. Next is Round 5, Stage 7 at Ultra for independent verification and a statement audit. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–5 are complete. Next is Round 6, Stages 8–9 at Max for interpretation followed by writing. The user changes the effort setting at each boundary.
 
 ## Reproduction
 
-From the repository root, run `sh verify.sh` with Python 3.10 or later, Lean 4.36.0 and its bundled Lake available. The Python suites use the standard library. The pilot and P00 use Std. Round 4 adds a separate pinned mathlib environment. Its first run needs Git, network access and space for the compiled dependency cache. See the [verification guide](rounds/04/README.md#reproduction).
+From the repository root, run `sh verify.sh` with Python 3.10 or later, Lean 4.36.0 and its bundled Lake available. The Python suites use the standard library. The pilot and P00 use Std. Round 4 adds a separate pinned mathlib environment. Its first run needs Git, network access and space for the compiled dependency cache. See the [verification guide](rounds/04/README.md#reproduction). To include the [independent exported-term checks](rounds/05/README.md#reproduction) and their negative control, run `sh verify.sh --external`.
 
 The PDFs are included. For the Round 3 report follow the [build guide](rounds/03/README.md#reproduction). To regenerate the earlier reports and bibliographies in the ignored `build/` directory, use a Python environment with the packages in `requirements-render.txt`. The renderers look under `/usr/share/fonts/truetype` for Liberation Serif, Lato and DejaVu Sans. Set `ATF_FONT_DIR` to a different font tree if needed.
 

@@ -1,0 +1,517 @@
+ATF.P00.natLaws : ATF.P00.Laws ATF.P00.natOps
+ATF.P00.covers : ∀ (a : ATF.P00.Shape) (x : ATF.P00.Idx a), x ∈ ATF.P00.indices a
+ATF.P00.uniqueIndices : ∀ (a : ATF.P00.Shape), (ATF.P00.indices a).Nodup
+ATF.P00.size_indices : ∀ (a : ATF.P00.Shape), (ATF.P00.indices a).length = ATF.P00.size a
+@ATF.P00.Relabel.injective : ∀ {a b : ATF.P00.Shape} (p : ATF.P00.Relabel a b), Function.Injective p.toFun
+@ATF.P00.Relabel.enumerates : ∀ {a b : ATF.P00.Shape} (p : ATF.P00.Relabel a b),
+  (List.map p.toFun (ATF.P00.indices a)).Perm (ATF.P00.indices b)
+@ATF.P00.Laws.addZero : ∀ {S : Type} {r : ATF.P00.Ops S}, ATF.P00.Laws r → ∀ (x : S), r.add x r.zero = x
+@ATF.P00.Laws.mulZero : ∀ {S : Type} {r : ATF.P00.Ops S}, ATF.P00.Laws r → ∀ (x : S), r.mul x r.zero = r.zero
+@ATF.P00.Laws.mulOne : ∀ {S : Type} {r : ATF.P00.Ops S}, ATF.P00.Laws r → ∀ (x : S), r.mul x r.one = x
+@ATF.P00.foldSeed : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (f : α → S) (z : S), List.foldl (fun t i => r.add t (f i)) z xs = r.add z (ATF.P00.total r xs f)
+@ATF.P00.total_cons : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r → ∀ (i : α) (xs : List α) (f : α → S), ATF.P00.total r (i :: xs) f = r.add (f i) (ATF.P00.total r xs f)
+@ATF.P00.total_zero : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r → ∀ (xs : List α), (ATF.P00.total r xs fun x => r.zero) = r.zero
+@ATF.P00.total_add : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (f g : α → S),
+      (ATF.P00.total r xs fun i => r.add (f i) (g i)) = r.add (ATF.P00.total r xs f) (ATF.P00.total r xs g)
+@ATF.P00.total_mul : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (f : α → S) (z : S), (ATF.P00.total r xs fun i => r.mul (f i) z) = r.mul (ATF.P00.total r xs f) z
+@ATF.P00.mul_total : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (z : S) (f : α → S), (ATF.P00.total r xs fun i => r.mul z (f i)) = r.mul z (ATF.P00.total r xs f)
+@ATF.P00.total_swap : ∀ {S : Type} {r : ATF.P00.Ops S} {α β : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (ys : List β) (f : α → β → S),
+      (ATF.P00.total r xs fun i => ATF.P00.total r ys (f i)) =
+        ATF.P00.total r ys fun j => ATF.P00.total r xs fun i => f i j
+@ATF.P00.total_perm : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r → ∀ {xs ys : List α}, xs.Perm ys → ∀ (f : α → S), ATF.P00.total r xs f = ATF.P00.total r ys f
+@ATF.P00.total_single : ∀ {S : Type} {r : ATF.P00.Ops S} {α : Type},
+  ATF.P00.Laws r →
+    ∀ [inst : DecidableEq α] (xs : List α),
+      ∀ i ∈ xs, xs.Nodup → ∀ (z : S), (ATF.P00.total r xs fun j => if j = i then z else r.zero) = z
+@ATF.P00.total_pair : ∀ {S : Type} {r : ATF.P00.Ops S} {α β : Type},
+  ATF.P00.Laws r →
+    ∀ (xs : List α) (ys : List β) (f : α × β → S),
+      ATF.P00.total r (List.flatMap (fun i => List.map (fun j => (i, j)) ys) xs) f =
+        ATF.P00.total r xs fun i => ATF.P00.total r ys fun j => f (i, j)
+@ATF.P00.total_relabel : ∀ {S : Type} {r : ATF.P00.Ops S},
+  ATF.P00.Laws r →
+    ∀ {a b : ATF.P00.Shape} (p : ATF.P00.Relabel a b) (f : ATF.P00.Idx b → S),
+      ATF.P00.sumOver r b f = ATF.P00.sumOver r a fun i => f (p.toFun i)
+@ATF.P00.entry_glue : ∀ {S : Type} {a b c : ATF.P00.Shape} (r : ATF.P00.Ops S) (y : ATF.P00.Table S b c)
+  (x : ATF.P00.Table S a b) (k : ATF.P00.Idx c) (i : ATF.P00.Idx a),
+  (ATF.P00.glue r y x).entry k i = ATF.P00.total r (ATF.P00.indices b) fun j => r.mul (y.entry k j) (x.entry j i)
+@ATF.P00.glue_assoc : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c d : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (z : ATF.P00.Table S c d) (y : ATF.P00.Table S b c) (x : ATF.P00.Table S a b),
+      ATF.P00.glue r (ATF.P00.glue r z y) x = ATF.P00.glue r z (ATF.P00.glue r y x)
+@ATF.P00.ident_glue : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape},
+  ATF.P00.Laws r → ∀ (x : ATF.P00.Table S a b), ATF.P00.glue r (ATF.P00.ident r b) x = x
+@ATF.P00.glue_ident : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape},
+  ATF.P00.Laws r → ∀ (x : ATF.P00.Table S a b), ATF.P00.glue r x (ATF.P00.ident r a) = x
+@ATF.P00.interchange : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c d e f : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (x : ATF.P00.Table S a b) (y : ATF.P00.Table S b c) (u : ATF.P00.Table S d e) (v : ATF.P00.Table S e f),
+      ATF.P00.glue r (ATF.P00.beside r y v) (ATF.P00.beside r x u) =
+        ATF.P00.beside r (ATF.P00.glue r y x) (ATF.P00.glue r v u)
+@ATF.P00.permutation_refl : ∀ {S : Type} (r : ATF.P00.Ops S) (a : ATF.P00.Shape),
+  ATF.P00.permutation r (ATF.P00.Relabel.refl a) = ATF.P00.ident r a
+@ATF.P00.permutation_comp : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (q : ATF.P00.Relabel b c) (p : ATF.P00.Relabel a b),
+      ATF.P00.glue r (ATF.P00.permutation r q) (ATF.P00.permutation r p) = ATF.P00.permutation r (q.comp p)
+@ATF.P00.permutation_inverse : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (p : ATF.P00.Relabel a b),
+      ATF.P00.glue r (ATF.P00.permutation r p.inverse) (ATF.P00.permutation r p) = ATF.P00.ident r a
+@ATF.P00.reindex_glue : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c d e f : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (p : ATF.P00.Relabel a b) (q : ATF.P00.Relabel c d) (t : ATF.P00.Relabel e f) (y : ATF.P00.Table S c e)
+      (x : ATF.P00.Table S a c),
+      ATF.P00.glue r (ATF.P00.reindex q t y) (ATF.P00.reindex p q x) = ATF.P00.reindex p t (ATF.P00.glue r y x)
+@ATF.P00.reindex_permutation : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c d : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (p : ATF.P00.Relabel a b) (q : ATF.P00.Relabel c d) (x : ATF.P00.Table S a c),
+      ATF.P00.reindex p q x =
+        ATF.P00.glue r (ATF.P00.permutation r q) (ATF.P00.glue r x (ATF.P00.permutation r p.inverse))
+@ATF.P00.map_total : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ {α : Type} (l : List α) (g : α → S), f (ATF.P00.total r l g) = ATF.P00.total s l fun i => f (g i)
+@ATF.P00.map_glue : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a b c : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ (y : ATF.P00.Table S b c) (x : ATF.P00.Table S a b),
+          ATF.P00.transport f (ATF.P00.glue r y x) = ATF.P00.glue s (ATF.P00.transport f y) (ATF.P00.transport f x)
+@ATF.P00.gluingLaw : ∀ {S T : Type} (r : ATF.P00.Ops S) (s : ATF.P00.Ops T) (f : S → T), ATF.P00.GluingLaw r s f
+@ATF.P00.map_beside : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a b c d : ATF.P00.Shape},
+  ATF.P00.Preserves r s f →
+    ∀ (x : ATF.P00.Table S a b) (y : ATF.P00.Table S c d),
+      ATF.P00.transport f (ATF.P00.beside r x y) = ATF.P00.beside s (ATF.P00.transport f x) (ATF.P00.transport f y)
+@ATF.P00.map_alternatives : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a b : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ (l : List (ATF.P00.Table S a b)),
+          ATF.P00.transport f (ATF.P00.alternatives r l) = ATF.P00.alternatives s (List.map (ATF.P00.transport f) l)
+@ATF.P00.map_ident : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T},
+  ATF.P00.Preserves r s f → ∀ (a : ATF.P00.Shape), ATF.P00.transport f (ATF.P00.ident r a) = ATF.P00.ident s a
+@ATF.P00.map_reindex : ∀ {S T : Type} {a b c d : ATF.P00.Shape} (f : S → T) (p : ATF.P00.Relabel a b)
+  (q : ATF.P00.Relabel c d) (x : ATF.P00.Table S a c),
+  ATF.P00.transport f (ATF.P00.reindex p q x) = ATF.P00.reindex p q (ATF.P00.transport f x)
+@ATF.P00.map_steps : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ (x : ATF.P00.Table S a a) (n : ℕ),
+          ATF.P00.transport f (ATF.P00.steps r x n) = ATF.P00.steps s (ATF.P00.transport f x) n
+@ATF.P00.transport_iff : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T},
+  ATF.P00.Laws r → ATF.P00.Laws s → ∀ (f : S → T), ATF.P00.Compatible r s f ↔ ATF.P00.Preserves r s f
+@ATF.P00.steps_add : ∀ {S : Type} {r : ATF.P00.Ops S} {b : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (t : ATF.P00.Table S b b) (m n : ℕ),
+      ATF.P00.steps r t (m + n) = ATF.P00.glue r (ATF.P00.steps r t m) (ATF.P00.steps r t n)
+@ATF.P00.full_decoded : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape} {k : ATF.P00.Table S a a}
+  {t : ATF.P00.Table S b b} {e : ATF.P00.Table S a b} {l : ATF.P00.Table S b a} {n : ℕ},
+  ATF.P00.Laws r → ATF.P00.Split r e l → ATF.P00.FullReturn r k t e n → ATF.P00.DecodedReturn r k t e l n
+@ATF.P00.full_repeat : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape} {k : ATF.P00.Table S a a}
+  {t : ATF.P00.Table S b b} {e : ATF.P00.Table S a b} {n : ℕ},
+  ATF.P00.Laws r → ATF.P00.FullReturn r k t e n → ∀ (j : ℕ), ATF.P00.FullReturn r (ATF.P00.steps r k j) t e (n * j)
+@ATF.P00.read_every_time : ∀ {S : Type} {r : ATF.P00.Ops S} {a b : ATF.P00.Shape} {k : ATF.P00.Table S a a}
+  {t : ATF.P00.Table S b b} {e : ATF.P00.Table S a b} {l : ATF.P00.Table S b a} {n : ℕ},
+  ATF.P00.Laws r →
+    ATF.P00.Split r e l →
+      ATF.P00.FullReturn r k t e n →
+        ∀ (j : ℕ), ATF.P00.glue r l (ATF.P00.glue r (ATF.P00.steps r t (n * j)) e) = ATF.P00.steps r k j
+@ATF.P00.full_chain : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c : ATF.P00.Shape} {k : ATF.P00.Table S a a}
+  {t : ATF.P00.Table S b b} {e : ATF.P00.Table S a b} {n : ℕ},
+  ATF.P00.Laws r →
+    ∀ {u : ATF.P00.Table S c c} {d : ATF.P00.Table S b c} {m : ℕ},
+      ATF.P00.FullReturn r k t e n →
+        ATF.P00.FullReturn r t u d m → ATF.P00.FullReturn r k u (ATF.P00.glue r d e) (m * n)
+@ATF.P00.split_chain : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c : ATF.P00.Shape} {e : ATF.P00.Table S a b}
+  {l : ATF.P00.Table S b a},
+  ATF.P00.Laws r →
+    ∀ {d : ATF.P00.Table S b c} {z : ATF.P00.Table S c b},
+      ATF.P00.Split r e l → ATF.P00.Split r d z → ATF.P00.Split r (ATF.P00.glue r d e) (ATF.P00.glue r l z)
+@ATF.P00.read_reduced : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {a b : ATF.P00.Shape}
+  {k : ATF.P00.Table S a a} {t : ATF.P00.Table S b b} {e : ATF.P00.Table S a b} {l : ATF.P00.Table S b a} {n : ℕ},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ∀ {f : S → T},
+        ATF.P00.Preserves r s f →
+          ATF.P00.Split r e l →
+            ATF.P00.transport f (ATF.P00.glue r (ATF.P00.steps r t n) e) = ATF.P00.transport f (ATF.P00.glue r e k) →
+              ∀ (j : ℕ),
+                ATF.P00.transport f (ATF.P00.glue r l (ATF.P00.glue r (ATF.P00.steps r t (n * j)) e)) =
+                  ATF.P00.transport f (ATF.P00.steps r k j)
+ATF.P00.Cycle.no_iteration : ATF.P00.Split ATF.P00.natOps ATF.P00.Cycle.encode ATF.P00.Cycle.decode ∧
+  ATF.P00.DecodedReturn ATF.P00.natOps (ATF.P00.ident ATF.P00.natOps ATF.P00.Cycle.bit) ATF.P00.Cycle.shift
+      ATF.P00.Cycle.encode ATF.P00.Cycle.decode 1 ∧
+    ¬ATF.P00.DecodedReturn ATF.P00.natOps
+        (ATF.P00.steps ATF.P00.natOps (ATF.P00.ident ATF.P00.natOps ATF.P00.Cycle.bit) 2) ATF.P00.Cycle.shift
+        ATF.P00.Cycle.encode ATF.P00.Cycle.decode 2
+ATF.Witness.valid5 : ATF.Witness.admissible 5 ATF.Witness.t5 ATF.Witness.e5 ATF.Witness.l5 = true
+ATF.Witness.once5 : ATF.Witness.readOnce ATF.Witness.t5 ATF.Witness.e5 ATF.Witness.l5 = true
+ATF.Witness.twice5 : ATF.Witness.readTwice ATF.Witness.t5 ATF.Witness.e5 ATF.Witness.l5 = false
+ATF.Witness.full5 : ATF.Witness.full ATF.Witness.t5 ATF.Witness.e5 = false
+ATF.Witness.valid7 : ATF.Witness.admissible 7 ATF.Witness.t7 ATF.Witness.e7 ATF.Witness.l7 = true
+ATF.Witness.once7 : ATF.Witness.readOnce ATF.Witness.t7 ATF.Witness.e7 ATF.Witness.l7 = true
+ATF.Witness.twice7 : ATF.Witness.readTwice ATF.Witness.t7 ATF.Witness.e7 ATF.Witness.l7 = true
+ATF.Witness.thrice7 : ATF.Witness.readThrice ATF.Witness.t7 ATF.Witness.e7 ATF.Witness.l7 = false
+ATF.Witness.full7 : ATF.Witness.full ATF.Witness.t7 ATF.Witness.e7 = false
+ATF.Witness.valid9 : ATF.Witness.admissible 9 ATF.Witness.t9 ATF.Witness.e9 ATF.Witness.l9 = true
+ATF.Witness.full9 : ATF.Witness.full ATF.Witness.t9 ATF.Witness.e9 = true
+@ATF.Alphabet.shared_lower : ∀ {I J D : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : Fintype D]
+  [DecidableEq I] [inst_4 : DecidableEq J] [DecidableEq D] {M : ℕ} [NeZero M] [Nonempty D],
+  1 < M →
+    ∀ (p : I ↪ J) (T : I → J → ZMod M) (A : Matrix I D (ZMod M)) (B : J → D → ZMod M),
+      (∀ (i : I) (j : J), T i j = A.mulVec (B j) i) →
+        ∑ i, ∑ j, T i j = ↑(Fintype.card I) →
+          ∀ (h : ℕ),
+            ∑ i, (ATF.Alphabet.errors p T i).card ≤ h → (Fintype.card I - h + if M ∣ h then 0 else 1) ≤ Fintype.card D
+@ATF.Boundary.fiber_size : ∀ {K V W : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V]
+  [inst_3 : AddCommGroup W] [inst_4 : Module K W] [Module.Finite K V] (F : V →ₗ[K] W) {w : W},
+  w ∈ F.range → Nat.card { y // F y = w } = Nat.card K ^ Module.finrank K ↥F.ker
+@ATF.Boundary.parity : ∀ {A B : Type} [inst : AddCommGroup A] [inst_1 : Module (ZMod 3) A] [Module.Finite (ZMod 3) A]
+  [inst_3 : AddCommGroup B] [inst_4 : Module (ZMod 3) B] (F : A →ₗ[ZMod 3] B) (w : B)
+  [inst_5 : Decidable (w ∈ F.range)], ↑(Nat.card { y // F y = w }) = if w ∈ F.range then 1 else 0
+@ATF.Boundary.join_iff : ∀ {K V W : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V]
+  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (f : V →ₗ[K] W) {U : Type} [inst_5 : AddCommGroup U]
+  [inst_6 : Module K U] (g : U →ₗ[K] W) (x : V) (y : U), (x, y) ∈ ATF.Boundary.join f g ↔ f x = g y
+@ATF.Boundary.Test.indistinguishable : ∀ {K V : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V]
+  (t : ATF.Boundary.Test K V) (v : V), (∀ U ∈ t.path, v ∉ U) → t.run v = t.run 0
+@ATF.Boundary.Test.budget : ∀ {K V : Type} [inst : Field K] [inst_1 : AddCommGroup V] [inst_2 : Module K V]
+  [inst_3 : Fintype K] [Fintype V] (t : ATF.Boundary.Test K V) (b : ℕ),
+  (∀ U ∈ t.path, Module.finrank K ↥U ≤ b) →
+    (∀ (v : V), v ≠ 0 → t.run v ≠ t.run 0) →
+      Fintype.card K ^ Module.finrank K V - 1 ≤ t.path.length * (Fintype.card K ^ b - 1)
+ATF.P00.ringLaws : ∀ (R : Type) [inst : CommSemiring R] [Nontrivial R], ATF.P00.Laws (ATF.P00.ringOps R)
+@ATF.P00.hom_preserves : ∀ {R S : Type} [inst : Semiring R] [inst_1 : Semiring S] (f : R →+* S),
+  ATF.P00.Preserves (ATF.P00.ringOps R) (ATF.P00.ringOps S) ⇑f
+@ATF.P00.evaluator_sum : ∀ {R : Type} [inst : Semiring R] (a : ATF.P00.Shape) (f : ATF.P00.Idx a → R),
+  ATF.P00.sumOver (ATF.P00.ringOps R) a f = ∑ i, f i
+@ATF.P00.mat_injective : ∀ {R : Type} {a b : ATF.P00.Shape}, Function.Injective ATF.P00.mat
+@ATF.P00.mat_glue : ∀ {R : Type} {a b c : ATF.P00.Shape} [inst : Semiring R] (x : ATF.P00.Table R a b)
+  (y : ATF.P00.Table R b c), ATF.P00.mat (ATF.P00.glue (ATF.P00.ringOps R) y x) = ATF.P00.mat y * ATF.P00.mat x
+@ATF.P00.mat_ident : ∀ {R : Type} {a : ATF.P00.Shape} [inst : Semiring R],
+  ATF.P00.mat (ATF.P00.ident (ATF.P00.ringOps R) a) = 1
+@ATF.P00.mat_steps : ∀ {R : Type} {a : ATF.P00.Shape} [inst : Semiring R] (x : ATF.P00.Table R a a) (n : ℕ),
+  ATF.P00.mat (ATF.P00.steps (ATF.P00.ringOps R) x n) = ATF.P00.mat x ^ n
+@ATF.P00.full_matrix : ∀ {R : Type} {a b : ATF.P00.Shape} [inst : Semiring R] (k : ATF.P00.Table R a a)
+  (t : ATF.P00.Table R b b) (e : ATF.P00.Table R a b) (n : ℕ),
+  ATF.P00.FullReturn (ATF.P00.ringOps R) k t e n ↔ ATF.P00.mat t ^ n * ATF.P00.mat e = ATF.P00.mat e * ATF.P00.mat k
+@ATF.ChannelCost.classify : ∀ {Q a q M : ℤ},
+  Q = 3 * a + 1 →
+    2 ≤ M →
+      2 ∣ M →
+        IsCoprime M Q →
+          Odd q →
+            Odd Q →
+              0 < q →
+                q ≤ Q →
+                  ∀ {τ : ℚ},
+                    3 * τ ≤ 2 * ↑q →
+                      ∀ (b : ATF.ChannelCost.Entries),
+                        ATF.ChannelCost.Fits Q a q M τ b ↔
+                          ∃ t, (∀ (i : Fin 3) (j : Bool), b i j = t) ∧ q = 3 * t + 1 ∧ M ∣ t - a ∧ 2 * (↑Q - ↑q) ≤ 3 * τ
+@ATF.ChannelCost.feasible : ∀ {Q a q M : ℤ},
+  Q = 3 * a + 1 →
+    2 ≤ M →
+      2 ∣ M →
+        IsCoprime M Q →
+          Odd q →
+            Odd Q →
+              0 < q →
+                q ≤ Q →
+                  ∀ {τ : ℚ},
+                    3 * τ ≤ 2 * ↑q → ((∃ b, ATF.ChannelCost.Fits Q a q M τ b) ↔ 3 * M ∣ q - Q ∧ 2 * (↑Q - ↑q) ≤ 3 * τ)
+ATF.Dimension.eisenstein_seven : ∀ (n : ℕ), 0 < n → Irreducible (Polynomial.X ^ n - Polynomial.C 7)
+@ATF.Dimension.full_lower : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] [Module.Finite ℚ V]
+  (T : Module.End ℚ V) {n : ℕ}, 0 < n → ∀ {v : V}, v ≠ 0 → (T ^ n) v = (1 / 7) • v → n ≤ Module.finrank ℚ V
+@ATF.Dimension.horizon_lower : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] [Module.Finite ℚ V] {U : Type}
+  [inst_3 : AddCommGroup U] [inst_4 : Module ℚ U] [Module.Finite ℚ U] (T : Module.End ℚ V) (E : U →ₗ[ℚ] V)
+  (L : V →ₗ[ℚ] U) {n : ℕ},
+  0 < n →
+    ∀ (H : ℕ),
+      (∀ j ≤ H, ∀ (x : U), L ((T ^ (n * j)) (E x)) = (1 / 7) ^ j • x) →
+        min n ((H + 1) * Module.finrank ℚ U) ≤ Module.finrank ℚ V
+@ATF.Dimension.states : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] [Module.Finite ℚ V] {U : Type}
+  [inst_3 : AddCommGroup U] [inst_4 : Module ℚ U] [Module.Finite ℚ U] (T : Module.End ℚ V) (E : U →ₗ[ℚ] V)
+  (L : V →ₗ[ℚ] U) (u : U →ₗ[ℚ] ℚ) (v : V →ₗ[ℚ] ℚ),
+  Module.finrank ℚ U = 3 →
+    Function.Surjective ⇑u →
+      (∀ (x : V), v (T x) = v x) →
+        (∀ (x : U), v (E x) = u x) →
+          (∀ (x : V), u (L x) = v x) →
+            ∀ {n : ℕ},
+              0 < n →
+                ∀ (H : ℕ),
+                  (∀ j ≤ H, ∀ (x : U), u x = 0 → L ((T ^ (n * j)) (E x)) = (1 / 7) ^ j • x) →
+                    min (max 3 (n + 1)) (2 * H + 3) ≤ Module.finrank ℚ V
+@ATF.Dimension.full_states : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] [Module.Finite ℚ V] {U : Type}
+  [inst_3 : AddCommGroup U] [inst_4 : Module ℚ U] [Module.Finite ℚ U] (T : Module.End ℚ V) (E : U →ₗ[ℚ] V)
+  (L : V →ₗ[ℚ] U) (u : U →ₗ[ℚ] ℚ) (v : V →ₗ[ℚ] ℚ),
+  Module.finrank ℚ U = 3 →
+    Function.Surjective ⇑u →
+      (∀ (x : V), v (T x) = v x) →
+        (∀ (x : U), v (E x) = u x) →
+          (∀ (x : V), u (L x) = v x) →
+            ∀ {n : ℕ},
+              0 < n →
+                (∀ (x : U), L (E x) = x) →
+                  (∀ (x : U), u x = 0 → (T ^ n) (E x) = (1 / 7) • E x) → max 3 (n + 1) ≤ Module.finrank ℚ V
+@ATF.Dyadic.seven_order : ∀ {n : ℕ}, 0 < n → multiplicity 2 (7 ^ n - 1) = if Even n then 3 + multiplicity 2 n else 1
+@ATF.Dyadic.digits : ∀ {n : ℕ}, 0 < n → ∀ (k : ℕ), 7 ^ n = 1 ↔ k ≤ if Even n then 3 + multiplicity 2 n else 1
+ATF.Dyadic.period_iff : ∀ (n k : ℕ), 7 ^ n = 1 ↔ ATF.Dyadic.period k ∣ n
+ATF.Dyadic.seven_unit : ∀ (k : ℕ), IsUnit 7
+ATF.Dyadic.residues : ∀ (a b k : ℕ), 7 ^ a = 7 ^ b ↔ a ≡ b [MOD ATF.Dyadic.period k]
+ATF.Wire.raw_offsets : ∀ (x y z : ATF.Wire.G),
+  9 * ATF.Wire.raw x y z = (342 + if x + y + z = 0 then -18 else 0) + if (x + y + z, x - y) = (0, 0) then 63 else 0
+@ATF.Wire.blocks_mul : ∀ {R : Type} [inst : CommRing R] (a b c d e f : R),
+  ATF.Wire.blocks a b c * ATF.Wire.blocks d e f =
+    ATF.Wire.blocks (27 * a * d + 9 * (a * e + b * d) + 3 * (a * f + c * d)) (9 * b * e + 3 * (b * f + c * e))
+      (3 * c * f)
+@ATF.Wire.modes_mul : ∀ {R : Type} [inst : CommRing R] {w : R},
+  3 * w = 1 → ∀ (a b c d : R), ATF.Wire.modes w a b * ATF.Wire.modes w c d = ATF.Wire.modes w (a * c) (b * d)
+@ATF.Wire.raw_entry : ∀ {R : Type} [inst : CommRing R] {w z : R},
+  3 * w = 1 →
+    7 * z = 1 →
+      ∀ (x y u : ATF.Wire.G),
+        9261 * ATF.Wire.cov w z (ATF.Wire.labels ((x, y), u)) ((0, 0), 0) = 9 * ↑(ATF.Wire.raw x y u)
+@ATF.Wire.all_entries : ∀ {R : Type} [inst : CommRing R] {w z : R},
+  3 * w = 1 →
+    7 * z = 1 →
+      ∀ (x y u a b c : ATF.Wire.G),
+        9261 * ATF.Wire.cov w z (ATF.Wire.labels ((x, y), u)) (ATF.Wire.labels ((a, b), c)) =
+          9 * ↑(ATF.Wire.raw (x - a) (y - b) (u - c))
+@ATF.Wire.cov_pow : ∀ {R : Type} [inst : CommRing R] {w : R},
+  3 * w = 1 → ∀ (z : R) (n : ℕ), ATF.Wire.cov w z ^ (n + 1) = ATF.Wire.cov w (z ^ (n + 1))
+@ATF.Wire.distinguish : ∀ {R : Type} [inst : CommRing R] {w a b : R},
+  3 * w = 1 → IsUnit b → (ATF.Wire.cov w a = ATF.Wire.cov w b ↔ a = b)
+@ATF.Wire.bare : ∀ {k : ℕ} {w z : ZMod (2 ^ k)},
+  3 * w = 1 → 7 * z = 1 → ∀ (n : ℕ), ATF.Wire.cov w z ^ (n + 1) = ATF.Wire.cov w z ↔ ATF.Dyadic.period k ∣ n
+@ATF.Mixed.shifted : ∀ {ι : Type} (T : ATF.Mixed.Op ι) (a : ℕ) (y : ATF.Mixed.V ι),
+  (1 - T) (y + y) = 0 → ((1 - T) ^ 2 ^ a) y = y - (T ^ 2 ^ a) y
+@ATF.Mixed.mixed_lower : ∀ {ι : Type} [inst : Fintype ι] (T : ATF.Mixed.Op ι) (a s : ℕ) (v : ATF.Mixed.V ι),
+  v + v ≠ 0 → (T ^ (s * 2 ^ a)) v = -v → 2 ^ a ≤ Fintype.card ι
+@ATF.Obstruction.binary : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {m a : ℕ},
+  0 < m →
+    Fintype.card ι ≤ 2 ^ a →
+      (∀ (i : ℕ), 0 < i → i ≤ Fintype.card ι → 2 ^ i - 1 ∣ m) →
+        ∀ (T : Matrix ι ι (ZMod 2)), (T ^ (m * 2 ^ a)) ^ 2 = T ^ (m * 2 ^ a)
+@ATF.Obstruction.mod_four : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {m a : ℕ},
+  0 < m →
+    Fintype.card ι ≤ 2 ^ a →
+      (∀ (i : ℕ), 0 < i → i ≤ Fintype.card ι → 2 ^ i - 1 ∣ m) →
+        ∀ (T : Matrix ι ι (ZMod 4)), (T ^ (m * 2 ^ a * 2)) ^ 2 = T ^ (m * 2 ^ a * 2)
+@ATF.Obstruction.two_times : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι],
+  Fintype.card ι ≤ 6 →
+    ∀ (T : Matrix ι ι (ZMod 4)) (read : Matrix ι ι (ZMod 4) → ZMod 4),
+      read (T ^ 156240) = 3 → read ((T ^ 156240) ^ 2) = 1 → False
+ATF.Obstruction.every_ceiling : ∀ (d : ℕ),
+  ∃ n,
+    0 < n ∧
+      ∀ b ≤ d,
+        ∀ (T : Matrix (Fin b) (Fin b) (ZMod 4)) (read : Matrix (Fin b) (Fin b) (ZMod 4) → ZMod 4),
+          read (T ^ n) = 3 → read ((T ^ n) ^ 2) ≠ 1
+@ATF.Wire.strand_sum : ∀ {ι : Type} [inst : Fintype ι] (length : ι → ℕ) (s d : ℕ),
+  Fintype.card ι = 3 ^ d → (∀ (i : ι), length i ≡ s [MOD 2]) → ∑ i, 7 ^ length i = 3 ^ d * 7 ^ s
+ATF.Wire.count_parity : ∀ (a : ℕ → ℕ), ATF.Wire.MarkedCounts a → ∀ (n : ℕ), ↑(a n) = 1
+ATF.Wire.orbit_rank : (ATF.Wire.cov 1 1).rank = 9
+@ATF.Wire.connected_rank : ∀ {a : ℕ → ℕ},
+  ATF.Wire.MarkedCounts a →
+    ∀ (n : ℕ) {ι : Type} [inst : Fintype ι],
+      Fintype.card ι = a n →
+        ∀ (A : ι → Matrix ATF.Wire.X ATF.Wire.X (ZMod 2)) (d : ι → ℕ),
+          (∀ (i : ι), A i = 3 ^ d i • ATF.Wire.cov 1 1) → (∑ i, A i).rank = 9
+@ATF.Wire.fixed_orders : ∀ {k : ℕ} {w z : ZMod (2 ^ k)},
+  3 * w = 1 →
+    7 * z = 1 →
+      ∀ (B : ℕ → Matrix ATF.Wire.X ATF.Wire.X (ZMod (2 ^ k))),
+        (∀ (j : ℕ), B j = ATF.Wire.cov w z) →
+          ∀ (orders : List ℕ) (n : ℕ),
+            orders.length = n + 1 → ((List.map B orders).prod = ATF.Wire.cov w z ↔ ATF.Dyadic.period k ∣ n)
+ATF.Wire.fifth_digit : 7 * 23 = 1 ∧ 1 + 2 * 23 ^ 6 = 3 ∧ 23 ^ 13 - 23 ^ 3 = 16
+ATF.Wire.distinguish_orders : ∀ (n : ℕ), (23 ^ 3) ^ n * 23 ^ 13 ≠ (23 ^ 3) ^ n * 23 ^ 3
+ATF.Precision.denom_unit : ∀ (p k : ℕ) (z : ↥(ATF.Precision.denominators p)), IsUnit ((algebraMap ℤ (ZMod (p ^ k))) ↑z)
+ATF.Precision.reduce_integer : ∀ (p k : ℕ) (x : ℤ),
+  (ATF.Precision.reduce p k) ((algebraMap ℤ (ATF.Precision.Local p)) x) = ↑x
+ATF.Precision.reduce_fraction : ∀ (p k : ℕ) (x : ℤ) (z : ↥(ATF.Precision.denominators p)),
+  (ATF.Precision.reduce p k) (IsLocalization.mk' (ATF.Precision.Local p) x z) = ↑x * (↑↑z)⁻¹
+@ATF.Precision.unit_iff : ∀ {p k : ℕ},
+  0 < k → ∀ (x : ATF.Precision.Local p), IsUnit ((ATF.Precision.reduce p k) x) ↔ IsUnit x
+@ATF.Precision.normalize : ∀ {p : ℕ} (k : ℕ) {x y z : ATF.Precision.Local p},
+  IsUnit z → y * z = x → (ATF.Precision.reduce p k) y = (ATF.Precision.reduce p k) x * ((ATF.Precision.reduce p k) z)⁻¹
+@ATF.Precision.reduce_glue : ∀ {p k : ℕ},
+  1 < p →
+    0 < k →
+      ∀ {a b c : ATF.P00.Shape} (y : ATF.P00.Table (ATF.Precision.Local p) b c)
+        (x : ATF.P00.Table (ATF.Precision.Local p) a b),
+        ATF.P00.transport (⇑(ATF.Precision.reduce p k)) (ATF.P00.glue (ATF.P00.ringOps (ATF.Precision.Local p)) y x) =
+          ATF.P00.glue (ATF.P00.ringOps (ZMod (p ^ k))) (ATF.P00.transport (⇑(ATF.Precision.reduce p k)) y)
+            (ATF.P00.transport (⇑(ATF.Precision.reduce p k)) x)
+@ATF.Precision.cancel_digits : ∀ {p : ℕ},
+  0 < p →
+    ∀ (a k : ℕ) (x y : ATF.Precision.Local p),
+      (ATF.Precision.reduce p (k + a)) (↑p ^ a * x) = (ATF.Precision.reduce p (k + a)) (↑p ^ a * y) ↔
+        (ATF.Precision.reduce p k) x = (ATF.Precision.reduce p k) y
+@ATF.Precision.quotient_precision : ∀ {p : ℕ},
+  0 < p →
+    ∀ (a k : ℕ) (x y u v : ATF.Precision.Local p),
+      IsUnit u →
+        (ATF.Precision.reduce p (k + a)) (↑p ^ a * u) = (ATF.Precision.reduce p (k + a)) (↑p ^ a * v) →
+          (ATF.Precision.reduce p (k + a)) (↑p ^ a * (u * x)) = (ATF.Precision.reduce p (k + a)) (↑p ^ a * (v * y)) →
+            (ATF.Precision.reduce p k) x = (ATF.Precision.reduce p k) y
+@ATF.Precision.one_digit_short : ∀ {p : ℕ},
+  1 < p →
+    ∀ (a k : ℕ),
+      (ATF.Precision.reduce p (k + a)) (↑p ^ a * ↑p ^ k) = (ATF.Precision.reduce p (k + a)) 0 ∧
+        (ATF.Precision.reduce p (k + 1)) (↑p ^ k) ≠ (ATF.Precision.reduce p (k + 1)) 0
+@ATF.Recovery.decreasing : ∀ {a b : ℕ}, a ≤ b → ATF.Recovery.corr b ≤ ATF.Recovery.corr a
+@ATF.Recovery.overlap_symm : ∀ {a b k : ℕ} {ε : ℝ}, ATF.Recovery.overlap k ε a b → ATF.Recovery.overlap k ε b a
+ATF.Recovery.sharp : ∀ (D k : ℕ) (ε : ℝ),
+  0 ≤ ε →
+    (ATF.Recovery.identifies D k ε ↔
+      D < ATF.Dyadic.period k + 2 ∨ 2 * ε < ATF.Recovery.corr (D - ATF.Dyadic.period k) - ATF.Recovery.corr D)
+@ATF.Recovery.center : ∀ {R : Type} [inst : CommRing R] (a b c : R) (x y z : ATF.Recovery.Label),
+  ATF.Recovery.arm a x * ATF.Recovery.arm b y * ATF.Recovery.arm c z +
+        ATF.Recovery.arm a (x + 1) * ATF.Recovery.arm b (y + 1) * ATF.Recovery.arm c (z + 1) +
+      ATF.Recovery.arm a (x + 2) * ATF.Recovery.arm b (y + 2) * ATF.Recovery.arm c (z + 2) =
+    3 * ATF.Recovery.expanded (a * b) (a * c) (b * c) (a * b * c) x y z
+@ATF.Recovery.separate : ∀ {R : Type} [inst : CommRing R],
+  IsUnit 3 →
+    ∀ (a b c d u v w t : R),
+      ATF.Recovery.expanded a b c d = ATF.Recovery.expanded u v w t ↔ a = u ∧ b = v ∧ c = w ∧ d = t
+@ATF.Recovery.residue_table : ∀ {k : ℕ} {z : ZMod (2 ^ k)},
+  7 * z = 1 →
+    ∀ (a b c u v w : ℕ),
+      ATF.Recovery.scaled z a b c = ATF.Recovery.scaled z u v w ↔
+        7 ^ (a + b) = 7 ^ (u + v) ∧
+          7 ^ (a + c) = 7 ^ (u + w) ∧ 7 ^ (b + c) = 7 ^ (v + w) ∧ 7 ^ (a + b + c) = 7 ^ (u + v + w)
+@ATF.Refinement.compose_total : ∀ {R : Type} [inst : CommSemiring R] (x : R) (r s : ℕ),
+  ATF.Refinement.total (x ^ s) r * ATF.Refinement.total x s = ATF.Refinement.total x (r * s)
+ATF.Refinement.direct_split : ∀ (x : ℚ) (r s h j : ℕ),
+  ATF.Refinement.weight (x ^ s) r h * ATF.Refinement.weight x s j = ATF.Refinement.weight x (r * s) (s * h + j)
+ATF.Refinement.normalization : ∀ (x : ℚ) (r : ℕ),
+  ATF.Refinement.total x r ≠ 0 → ∑ i ∈ Finset.range r, ATF.Refinement.weight x r i = 1
+ATF.Refinement.unit_total : ∀ (x : ZMod 2), x = 0 → ∀ (r : ℕ), ATF.Refinement.total x (r + 1) = 1
+ATF.Refinement.wrap_product : ∀ (c p : ℚ), c ≠ 0 → ∀ {j r : ℕ}, j ≤ r → c ^ (r - j) * (p / c ^ r) * c ^ j = p
+ATF.Refinement.interior : ∀ (w c u : ℚ),
+  0 < w →
+    0 < u →
+      c < u →
+        ∀ (r j : ℕ),
+          0 < ATF.Refinement.total u r → 0 < w * ATF.Refinement.weight u r (j + 1) - w * ATF.Refinement.weight u r j * c
+ATF.Refinement.wrap_margin : ∀ (w w' p c : ℚ),
+  c ≠ 0 →
+    ∀ (r : ℕ),
+      w' * ATF.Refinement.weight c (r + 1) 0 - w * ATF.Refinement.weight c (r + 1) r * (p / c ^ r) =
+        (w' - w * p) / ATF.Refinement.total c (r + 1)
+ATF.Refinement.reset_margin : ∀ (δ c : ℚ) (r : ℕ),
+  0 < ATF.Refinement.total c r → c ^ r < 1 - δ → δ / ATF.Refinement.total c r < 1 - c
+@ATF.Slices.Slice.turn_closed : ∀ {ι : Type} {A : ATF.Slices.Cube ι},
+  ATF.Slices.Slice A → ATF.Slices.Slice (ATF.Slices.turn A)
+@ATF.Slices.Slice.cut_closed : ∀ {ι : Type} {A : ATF.Slices.Cube ι},
+  ATF.Slices.Slice A → ∀ (i : ι) (r : ι → ℚ), ATF.Slices.Slice (ATF.Slices.cut i r A)
+@ATF.Slices.Near.rotate : ∀ {ι : Type} [inst : DecidableEq ι] {p : ℕ} {s : Finset ι} {d : ι → ℚ} {ε : ℚ}
+  {T : ATF.Slices.Cube ι}, ATF.Slices.Near p s d ε T → ATF.Slices.Near p s d ε (ATF.Slices.turn T)
+@ATF.Slices.robust_diagonal : ∀ {ι : Type} [inst : DecidableEq ι] {p : ℕ} [Fact (Nat.Prime p)] {d : ι → ℚ} {ε : ℚ}
+  (s : Finset ι),
+  (∀ x ∈ s, ε < padicNorm p (d x)) →
+    ∀ (L : List (ATF.Slices.Cube ι)), (∀ A ∈ L, ATF.Slices.Slice A) → ATF.Slices.Near p s d ε L.sum → s.card ≤ L.length
+@ATF.Grammar.count : ∀ {n : ℕ} (u v w : ATF.Grammar.Word n),
+  (ATF.Grammar.histories u v w).card = if u = v ∧ u = w then 2 ^ Finset.card u else 0
+@ATF.Grammar.same_language : ∀ {n : ℕ} (u v w : ATF.Grammar.Word n),
+  (ATF.Grammar.histories u v w).Nonempty ↔ u = v ∧ u = w
+ATF.Grammar.energy : ∀ (n : ℕ), ∑ u ∈ ATF.Grammar.words n, (ATF.Grammar.histories u u u).card ^ 2 = 5 ^ n
+ATF.Grammar.visible_count : ∀ (n k : ℕ),
+  (ATF.Grammar.surviving n k).card = ∑ t ∈ Finset.range (n + 1), if t < k then n.choose t else 0
+ATF.Grammar.weight_norm : ∀ (t : ℕ), padicNorm 2 (2 ^ t) = (1 / 2) ^ t
+@ATF.Grammar.grammar_lower : ∀ {n : ℕ} (k : ℕ) (L : List (ATF.Slices.Cube (ATF.Grammar.Word n))),
+  (∀ A ∈ L, ATF.Slices.Slice A) →
+    (∀ (u v w : ATF.Grammar.Word n), padicNorm 2 (L.sum u v w - ↑(ATF.Grammar.histories u v w).card) ≤ (1 / 2) ^ k) →
+      (∑ t ∈ Finset.range (n + 1), if t < k then n.choose t else 0) ≤ L.length
+@ATF.Channel.defect_sum : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] {R : Type} [inst_2 : Ring R]
+  [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] (U : Matrix B B R) (K : Matrix A A R) (E : Matrix B A R) (j : ℕ),
+  U ^ j * E - E * K ^ j = ∑ i ∈ Finset.range j, U ^ (j - 1 - i) * (U * E - E * K) * K ^ i
+@ATF.Channel.Stochastic.comp : ∀ {A B C : Type} [inst : Fintype B] [inst_1 : Fintype C] {M : Matrix C B ℝ}
+  {N : Matrix B A ℝ}, ATF.Channel.Stochastic M → ATF.Channel.Stochastic N → ATF.Channel.Stochastic (M * N)
+@ATF.Channel.Stochastic.power : ∀ {A : Type} [inst : Fintype A] [inst_1 : DecidableEq A] {K : Matrix A A ℝ},
+  ATF.Channel.Stochastic K → ∀ (n : ℕ), ATF.Channel.Stochastic (K ^ n)
+@ATF.Channel.Bound.left : ∀ {A B C : Type} [inst : Fintype B] [inst_1 : Fintype C] {X : Matrix C B ℝ} {Y : Matrix B A ℝ}
+  {ε : ℝ}, ATF.Channel.Bound Y ε → ATF.Channel.Stochastic X → ATF.Channel.Bound (X * Y) ε
+@ATF.Channel.Bound.right : ∀ {A B C : Type} [inst : Fintype B] [inst_1 : Fintype C] {X : Matrix C B ℝ}
+  {Y : Matrix B A ℝ} {ε : ℝ}, ATF.Channel.Bound X ε → ATF.Channel.Stochastic Y → ATF.Channel.Bound (X * Y) ε
+@ATF.Channel.error_after : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]
+  [inst_3 : DecidableEq B] {T : Matrix B B ℝ} {K : Matrix A A ℝ} (E : Matrix B A ℝ) (n j : ℕ),
+  ATF.Channel.Stochastic T →
+    ATF.Channel.Stochastic K →
+      ∀ {ε : ℝ}, ATF.Channel.Bound (T ^ n * E - E * K) ε → ATF.Channel.Bound (T ^ (n * j) * E - E * K ^ j) (↑j * ε)
+@ATF.Channel.decoded_error : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]
+  [inst_3 : DecidableEq B] {T : Matrix B B ℝ} {K : Matrix A A ℝ} {E : Matrix B A ℝ} {L : Matrix A B ℝ} (n j : ℕ),
+  ATF.Channel.Stochastic T →
+    ATF.Channel.Stochastic K →
+      ATF.Channel.Stochastic L →
+        L * E = 1 →
+          ∀ {ε : ℝ},
+            ATF.Channel.Bound (T ^ n * E - E * K) ε → ATF.Channel.Bound (L * (T ^ (n * j) * E) - K ^ j) (↑j * ε)
+@ATF.Triangle.to_slices : ∀ {ι α β γ : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ]
+  (A : ι → α → β → ℚ) (B : ι → β → γ → ℚ) (C : ι → γ → α → ℚ),
+  ATF.Triangle.Packed (ATF.Triangle.network A B C)
+    (ATF.Triangle.cost (Fintype.card α) (Fintype.card β) (Fintype.card γ))
+ATF.Triangle.cost_cube : ∀ (a b c : ℕ), ATF.Triangle.cost a b c ^ 3 ≤ (a * b * c) ^ 2
+@ATF.Triangle.alternatives : ∀ {α : Type} [inst : Fintype α] {n k : ℕ} (T : α → ATF.Slices.Cube (ATF.Grammar.Word n))
+  (r : α → ℕ),
+  (∀ (i : α), ATF.Triangle.Packed (T i) (r i)) →
+    (∀ (u v w : ATF.Grammar.Word n),
+        padicNorm 2 ((∑ i, T i) u v w - ↑(ATF.Grammar.histories u v w).card) ≤ (1 / 2) ^ k) →
+      (∑ t ∈ Finset.range (n + 1), if t < k then n.choose t else 0) ≤ ∑ i, r i
+ATF.Audit.pairs_iff : ∀ (D k : ℕ) (ε : ℝ), 0 ≤ ε → (ATF.Audit.pairsIdentify D k ε ↔ ATF.Recovery.identifies D k ε)
+ATF.Audit.pairs_sharp : ∀ (D k : ℕ) (ε : ℝ),
+  0 ≤ ε →
+    (ATF.Audit.pairsIdentify D k ε ↔
+      D < ATF.Dyadic.period k + 2 ∨ 2 * ε < ATF.Recovery.corr (D - ATF.Dyadic.period k) - ATF.Recovery.corr D)
+ATF.Audit.ternary_tv : ∀ (x y t : ℝ), |x| + |y| + |x + y| ≤ 2 * t ↔ |x| ≤ t ∧ |y| ≤ t ∧ |x + y| ≤ t
+ATF.Audit.exact_floor : ∀ (Q a q M : ℤ) (t : ℝ) (b : ATF.ChannelCost.Entries),
+  ATF.Audit.RealFits Q a q M t b ↔ ATF.ChannelCost.Fits Q a q M (↑⌊t⌋) b
+@ATF.Audit.real_feasible : ∀ {Q a q M : ℤ},
+  Q = 3 * a + 1 →
+    2 ≤ M →
+      2 ∣ M →
+        IsCoprime M Q →
+          Odd q →
+            Odd Q →
+              0 < q →
+                q ≤ Q →
+                  ∀ {t : ℝ},
+                    3 * t ≤ 2 * ↑q → ((∃ b, ATF.Audit.RealFits Q a q M t b) ↔ 3 * M ∣ q - Q ∧ 2 * (↑Q - ↑q) ≤ 3 * t)
+ATF.Audit.project_reduce : ∀ (p : ℕ) {k n : ℕ} (h : k ≤ n) (x : ATF.Precision.Local p),
+  (ZMod.castHom ⋯ (ZMod (p ^ k))) ((ATF.Precision.reduce p n) x) = (ATF.Precision.reduce p k) x
+@ATF.Audit.evaluate_join : ∀ {S : Type} {r : ATF.P00.Ops S} {a b c : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ∀ (G : ATF.Audit.Hist S b c) (H : ATF.Audit.Hist S a b),
+      ATF.Audit.evaluate r (ATF.Audit.join G H) = ATF.P00.glue r (ATF.Audit.evaluate r G) (ATF.Audit.evaluate r H)
+@ATF.Audit.map_histories : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a b : ATF.P00.Shape},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ (H : ATF.Audit.Hist S a b),
+          ATF.P00.transport f (ATF.Audit.evaluate r H) = ATF.Audit.evaluate s fun j i => List.map (List.map f) (H j i)
+@ATF.Audit.transport_program : ∀ {S T : Type} {r : ATF.P00.Ops S} {s : ATF.P00.Ops T} {f : S → T} {a b : ATF.P00.Shape}
+  {Label : ATF.P00.Shape → ATF.P00.Shape → Type},
+  ATF.P00.Laws r →
+    ATF.P00.Laws s →
+      ATF.P00.Preserves r s f →
+        ∀ (rules : ATF.Audit.Rules S Label) (x : ATF.Audit.Program Label a b),
+          ATF.P00.transport f (ATF.Audit.run r (fun {i j} => rules) x) =
+            ATF.Audit.run s (fun {i j} => ATF.Audit.mapped f fun {i j} => rules) x

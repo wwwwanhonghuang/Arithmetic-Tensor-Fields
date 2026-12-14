@@ -1,0 +1,36 @@
+Matched all 26 claim IDs, 6 audit notes and 9 additional Lean theorems.
+check_boundaries.py
+I-A. Omitting one shared variable changes flat support from 3 to 9 entries.
+I-B. Opposite-corner sums have rank 9 on all rows and 8 or 9 after any one bit flip.
+VII-A. Pair-only and full-table worst-case gaps agree at all 99 precision/range settings.
+VIII-A/B. q=2, m=3, 16 codes, exact (detect, recover) by width [(7, 7), (3, 4), (1, 4)].
+VIII-A/B. q=3, m=3, 28 codes, exact (detect, recover) by width [(13, 13), (4, 6), (1, 6)].
+VIII-A/B. q=4, m=2, 7 codes, exact (detect, recover) by width [(5, 5), (1, 5)].
+check_channels.py
+II-A balanced two-cell perturbations: 42120
+II-A strict improvements at the uniform TV endpoint: 140
+II-B exact product moment and TV comparisons: 20
+II-B L=1: 100 trials insufficient, 2401 trials pass the midpoint test.
+IV-A columns scanned: 3448263
+IV-A outside the tolerance cap: minimum 5, extrapolated prediction 7.
+check_diagrams.py
+V: marked orbit sizes matched the factorial squares through order 3.
+V: Gaussian occupations gave b_n = 1, 3, 45, 1035, 30741 and both spectral tables.
+VI: B_2 and C^2 B_1 preserve exactly 7 and 5 bits, respectively.
+VI: raw-label convolutions verified the first failing bit for m = 2 through 257.
+VI: 3905 normalized order lists matched the uniform limits through length 5.
+check_dynamics.py
+D1/D3: integer trajectories at 0, 8, 16 and 24 verified for all three witnesses.
+D2: 262144 matrices exclude primitive fourth-power negation in dimension three.
+D4: 5460 monic moduli and 5 companion witnesses give least universal exponent 156240.
+D5/D5a/D6: diamond 2–(4,10)–20 and fixed chain 2–6–12–60 passed exact column tests.
+check_foundations.py
+F01 and F02: 4096 matched lists, empty shapes and shared-choice control passed.
+F02 and F03: 296 scalar maps, noncommuting factors and restricted syntax passed.
+F04: 45276 signed fraction trials and 18 sharp one-digit collisions passed.
+F05: 3 second-read failures among 8 first-read successes.
+F05: 304 exactly attained column bounds and a signed-growth control passed.
+check_language.py
+IX checked 1093 derivations and 125 exact mixed projection tests.
+IX checked 96 simultaneous approximants and 12 triangle samples.
+IX rejected the real-only threshold product and an arithmetic progression with spurious triangles.

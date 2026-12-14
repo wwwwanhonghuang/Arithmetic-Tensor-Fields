@@ -1,0 +1,27 @@
+id,scope,review,new_lean,finding,limit
+F01,core,Foundations,,Enumeration and empty cases agree,Keep the typed interface when raw index types coincide
+F02,core,Foundations,,Lawful gluing and interchange agree,Noncommuting matrix coefficients break interchange
+F03,core,Foundations,evaluate_join map_histories transport_program,Transport extends to finite history programs,The input enumeration and each shared constraint need justification
+F04,core,Foundations,project_reduce,Canonical reduction commutes with lower projections,Digit loss is worst case before prior simplification
+F05,core,Foundations,,The linear error bound is attained on block cycles,Iteration depends on full return or suitable hypotheses
+I-A,component,Boundaries,,Odd fibers preserve the indicator,Match every shared coordinate
+I-B,written,Boundaries,,The geometric bound holds with external spectral hypotheses,An elementary contraction already excludes the proposed matching example
+II-A,component,Channels,,The shared-label lower bound applies with a corruption allowance,The endpoint upper construction is an additional written result
+II-B,written,Channels,,Explicit necessary and sufficient sample bounds give the same rate,Two specified hypotheses with independent samples
+D1,component,Dynamics,,Full return lower bound and constructions agree,The stochastic realization argument includes written steps
+D2,component,Dynamics,,The primitive-vector obstruction survives reduction,Distinguish parity and positive tolerance from exact return
+D3,component,Dynamics,,Eight-step horizon minima are five and seven before full return at nine,General constructive upper bounds retain the coprimality alternatives
+D4,component,Dynamics,,The matrix exponent is least for the universal idempotence test,It need not give the earliest stochastic failure
+D5,component,Dynamics,,Finite divisor composition respects the offset map,Only a finite family of positivity conditions is imposed
+D5a,component,Dynamics,,Strict positivity is preserved along the chosen chain,Separate from one system on all branches
+D6,written,Dynamics,,The real completion supports a strongly continuous extension,Operator norm continuity at zero fails
+IV-A,component,Channels,ternary_tv exact_floor real_feasible,Real cleared tolerance reduces exactly by flooring,The minimum formula can fail beyond the cap
+V-A,component,Diagrams,,Mode signs and affine extension counts give the needed parities,The translation and vertex conventions are fixed
+V-B,component,Diagrams,,Marked orbit cancellation precedes reduction,Use all connected graphs with ordered marks
+VI-A,component,Diagrams,,Retaining all path tests recovers the entry criterion,Constant tests alone lose it
+VI-B,component,Diagrams,,Four digits are sharp for the uniform order guarantee at permitted lengths,Individual order lists may agree further
+VII-A,component,Boundaries,pairs_iff pairs_sharp,Three pair readings give the full uniform threshold,The total residue can resolve further individual cases
+VIII-A,component,Boundaries,,The adaptive lower bound matches a covering construction,Use a single query when width equals dimension
+VIII-B,written,Boundaries,,Recovery bounds hold with an additional affine blocking lower bound,General intermediate-width optimality remains open
+IX-A,component,Language,,The sharp real projection bound supports a strict finite threshold,The joint optimum is written with variable alternatives and free denominators
+IX-B,written,Language,,Entropy rates agree with a progression-free construction,Vanishing error is selectable and faster prescribed rates require separate analysis

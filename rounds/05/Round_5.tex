@@ -1,0 +1,253 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.81]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,tikz,titlesec,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Independent Checks and Statement Audit}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\topic}{Scope of the results}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 5\qquad\textcolor{black!65}{\topic}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.6}{14.7}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#2}{\sffamily\small\bfseries #1\hfill\MakeUppercase{#2}}\par\vspace{2pt}\hrule\section{#3}}
+\newcommand{\code}[1]{\mbox{\small\ttfamily\detokenize{#1}}}
+\newcommand{\audit}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/05/#1}{\textbf{#2}}}
+\newcommand{\note}[2]{\par\medskip\hrule\smallskip{\sffamily\small\textbf{Supporting record}\quad \audit{#1}{#2}\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\pdfbookmark[1]{Scope of the results}{overview}
+{\sffamily\bfseries\small ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{2pt}\hrule\vspace{9pt}
+{\fontsize{22}{25}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{16}{19}\selectfont\itshape Physical Realizability, Refinement, and Reconstruction\par}
+\vspace{5pt}
+{\sffamily\bfseries ROUND 5\quad / \quad STAGE 7\quad / \quad INDEPENDENT CHECKS AND STATEMENT AUDIT}
+
+
+\subsection{The same experiment can support different claims}
+In the three-arm experiment, one observer gets the whole ternary table modulo $2^k$. A second observer gets just one entry of each of its three pair marginals at the same precision. Both get noisy real pair correlations. The problem is whether those three entries suffice for the same guarantee over all allowed arm lengths.
+
+\textbf{They do.} Whenever two distances can collide, one can exchange two arms to construct a pair of trees with the same total length. The extra information about that total cannot resolve the worst case. Yet the full table can distinguish individual trees that the three marginal residues leave ambiguous. Page 4 gives the sharp threshold and the construction.
+
+\subsection{Audit decisions}
+We compared the 26 claims in the Round 3 register with their hypotheses, the Round 4 Lean statements and six new calculations. The review supports the restricted statements. Several stronger readings fail. The distinction matters before using these results to interpret physical or linguistic systems.
+
+\begin{center}
+\begin{tabular}{@{}p{35mm}rp{105mm}@{}}
+\toprule
+Evidence & Rows & Scope after review\\
+\midrule
+Foundations & 5 & F01--F05 under the specified algebraic laws and interfaces.\\
+Formal components & 16 & Selected application theorems. The model assumptions and some directions of proof still require mathematical arguments.\\
+Written arguments & 5 & I-B, II-B, D6, VIII-B and IX-B. Finite calculations check examples and failure cases.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Corrections that affect the manuscripts}
+\textbf{I.} An elementary rank test excludes the matching example. The original comparison survives for the specified uncontracted cuts.
+
+\textbf{II and IV.} State the allowed cell errors explicitly. A floor operation connects the rational test to a real tolerance. Beyond its cap the minimum formula can fail.
+
+\textbf{V and VI.} Cancel factorials before reduction. The precision ceiling quantifies over order lists. Particular lists can retain more digits.
+
+\textbf{IX.} A written argument gives a strict threshold for the joint approximation problem. It assumes that the number of alternatives can vary and that denominators are free.
+\textbf{Review status.} This is a computational and mathematical self-audit. Human peer review, priority assessment and physical validation remain open. The nine additions to Lean concern finite transport, real tolerance and pair observations.
+\note{Audit.csv}{Claim-by-claim findings and limits}
+
+\leaf{01\quad F01--F05}{Verification}{Which statements the checkers accepted}
+\subsection{An inventory independent of the source layout}
+The Round 4 index records 147 named theorems in 23 modules. Its source scanner follows a project convention. We also queried Lean after importing the complete set of project modules in this proof run. For each public theorem we checked its name and module, accounting separately for structure projections and generated lemmas.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Selection for proof export & Count\\
+\midrule
+P00 proof of the natural-number laws & 1\\
+Public theorems indexed in Round 4 & 147\\
+New theorems in three audit modules & 9\\
+Structure fields and generated equations or lemmas & 94\\
+\midrule
+Public theorem declarations selected & \textbf{251}\\
+Declarations in their combined dependency closure & \textbf{29,627}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean 4.36.0 rebuilt the project modules at trust level zero with warnings treated as errors. We saved the printed types of the 157 named theorems. Across the 251 selected declarations the axiom dependencies were \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The export includes private dependencies when reached. It makes no claim about unreachable private code.
+
+\subsection{Two checks on one export}
+Lean's kernel and Nanoda 0.4.17, a separate implementation in Rust, accepted the same exported terms. As a control, we exported a proof of \code{True}, then replaced its proof term with the proposition itself. Both checkers accepted the original and rejected the edited term for a type mismatch. They share Lean's export. Neither checker judges whether a mathematical model captures an experiment.
+
+\subsection{Three obligations at the interface}
+\textbf{F01--F03.} An empty boundary admits one assignment. Distinct histories with the same weights contribute separately. The new proofs derive gluing from Cartesian products of compatible lists and transport through a typed language of finite compositions. A constraint between two choices must be represented before multiplying their contributions.
+
+\textbf{F04.} For $k\le n$, reducing a $p$-local coefficient directly to precision $k$ agrees with projecting its precision-$n$ value. Normalizing by a total of valuation $a$ can require $k+a$ input digits.
+
+\textbf{F05.} Encode two labels uniformly on consecutive blocks of size $m$ in a cycle. One shift gives absolute column error $2/m$ against identity. After $j\le m$ shifts it is exactly $2j/m$. This written example attains the linear error bound.
+\note{Foundations.md}{Finite evaluation, transport and error growth}
+
+\leaf{02\quad I-A, I-B, VIII-A, VIII-B}{Boundary tests}{What a change of probe reveals}
+\subsection{A missing constraint changes the boundary}
+For ternary edge labels with counting measure, nonflat configurations vanish modulo two. Nonempty fibers of a linear map on the flat space have cardinality a power of three. Each therefore contributes one. This conclusion depends on matching all shared edge variables.
+
+For example, impose $x=u$, $z=0$ on one side and $y=u+z$ on the other. Sharing $u,z$ forces $x=y$. Sharing only $u$ and allowing a fresh $z$ on the right admits every pair. The reduced support grows from three entries to nine.
+
+\subsection{An elementary obstruction for the square}
+Consider $n$ copies of the ternary code $(x,y,x+y,x-y)$ with labels grouped at the four corners. Set $N=3^n$. Test $K$ complete rows at one corner and allow at most $e_0$ erroneous cells in all. Suppose the approximation is a sum of $M$ terms, each a product on a horizontal or vertical matching.
+
+Fix a least-damaged tested row and sum over the opposite corner. Any two labels determine the codeword. The target on the two adjacent corners is a permutation matrix. Each matching becomes an outer product. Each corrupted cell changes rank by at most one. Thus
+\begin{equation}
+ M\ \ge\ N-\lfloor e_0/K\rfloor .
+\end{equation}
+At $N=9$, $K=8$ and $e_0=1$, this requires nine terms. The example still distinguishes the joint bound from the original cut tests. The geometric argument covers a wider set of shared labels and retains the external spectral hypotheses in Appendix A of \emph{Arithmetic Tensor Geometry}. The decomposition must be available at the claimed cost over the residue field.
+
+\subsection{Detection and full recovery}
+In the rank experiment over $\F_q^m$, a query of width at most $b$ tests a subspace against the unknown relations. Detecting any relation costs $\lceil(q^m-1)/(q^b-1)\rceil$ queries in the worst case, including one query at $b=m$. Full recovery can take more. Exact minimization over all possible first queries and their remaining candidate sets gives the following values at $m=3$.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Detection / recovery & Width 1 & Width 2 & Width 3\\
+\midrule
+$\F_2$, 16 possible codes & 7 / 7 & 3 / 4 & 1 / 4\\
+$\F_3$, 28 possible codes & 13 / 13 & 4 / 6 & 1 / 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\ge2$ a written adversary argument gives at least $(m-1)(q-1)+2$ queries for recovery. An adversary keeps a candidate relation line alive until the missed queries cover every other line. One hit is still required to exclude the zero relation space. The note gives a polynomial proof of the cover bound. The general optimum at intermediate width remains open here.
+\note{Boundaries.md}{Contractions, recovery and the affine blocking argument}
+
+
+\leaf{03\quad II-A, II-B, IV-A, VII-A}{Observations}{Exact residues and uncertain readings}
+\subsection{A smaller readout for the same guarantee}
+For three positive integral arm lengths $a,b,c$, each pair distance $d$ is a sum of two arms. Suppose $d\le D$. For each of the three labeled pairs observe a real number within $\varepsilon\ge0$ of $7^{-d}$ and the exact residue of the marginal entry $(0,1)$ modulo $2^k$. This entry equals $(1-7^{-d})/9$. Since 7 and 9 are units, it determines $7^d$ modulo $2^k$.
+
+Put $p=1$ for $k=1$ and $p=2^{\max(1,k-3)}$ for $k\ge2$. Every admissible triple is identified exactly if and only if
+\begin{equation}
+ D<p+2\quad\text{or}\quad 2\varepsilon<7^{-(D-p)}-7^{-D}.
+\end{equation}
+The second test is needed when $D\ge p+2$. The smallest gap then occurs at the last pair of eligible distances one period apart. Equality allows the midpoint of their two real readings.
+
+\textbf{Why the total cannot improve this threshold.} If distances $2\le x<y\le D$ collide, let $b=\lfloor x/2\rfloor$, $a=x-b$ and $c=b+y-x$. The two triples $(a,b,c)$ and $(a,c,b)$ exchange $x,y$, preserve the third distance $b+c\le y$ and have the same total. This proves the obstruction even with the total residue. The new Lean proofs cover both directions. For particular cases the total can help. The triples $(1,1,1)$ and $(2,2,2)$ have identical pair residues modulo four and different total powers.
+
+\subsection{A cell budget changes the resource count}
+Let $K(t)=P+t(I-P)$ with every entry of $P$ equal to $1/3$. Use $n$ independent uniform centers, each sending its trit through three independent arms $K(7^{-L})$. Set $N=3^n$ and $M=2^k$ with $7^L\equiv1\bmod M$. Allow $0\le h\le N$ differing residue cells in the fixed output basis. This relaxes the exact residue requirement of P00 (9).
+
+For conditionally independent detectors with odd-denominator factors, the shared alphabet has size at least $N-h+\one_{M\nmid h}$. The correction comes from normalization. A written construction attains the bound even at total variation tolerance equal to the target's distance from uniform. For $N=9$ and $h=2$, this gives seven shared labels at $M=2$ and eight at $M=4$, whenever the respective congruence on $L$ holds.
+
+For the separate binary sampling test with equal priors and success $2/3$, the required sample size grows on the order of $7^{4L}$. The hypotheses are one target triple and a uniform triple, sampled independently on repeated trials. Observing samples does not supply an exact residue.
+
+\subsection{Real tolerances in the denominator test}
+For one channel put $Q=7^L$. Impose the target residues exactly and bound the total variation in every column by $\eta$. Clearing a denominator $qQ$ gives integral deviations. The new proof transfers the real budget $\eta qQ$ to its floor exactly. For $0\le\eta\le2/(3Q)$ the minimum positive $q$ obeys $q\equiv Q\bmod 3M$ and $q\ge(1/Q+3\eta/2)^{-1}$, choosing the least such integer. At $Q=7$, $M=2$, $\eta=8/35$ the cap fails. The minimum is 5 via $K(-1/5)$, while extrapolation gives 7.
+\note{Channels.md}{Channels and tolerances}\quad {\sffamily\small\audit{Audit5/PairObservations.lean}{Lean proof of the recovery threshold}}
+
+\leaf{04\quad D1--D6, including D5a}{Dynamics}{Return, finite memory and continuity}
+\subsection{The eight-step experiment}
+One ternary step retains its label with probability $3/7$ and moves to either other label with probability $2/7$ each. Write $K$ for this matrix. Let $E,T,L$ be column-stochastic matrices with odd-denominator rational entries and $LE=I$. Prepare once with $E$. Apply the same $T$ eight times per interval. Decode with $L$ on a separately prepared run for each requested time.
+
+\begin{center}
+\begin{tabular}{@{}p{63mm}cp{65mm}@{}}
+\toprule
+Requirement & Minimum & Independent replay\\
+\midrule
+$LT^8 E=K$ & 5 & The second readout fails.\\
+$LT^{8j}E=K^j$, $j=1,2$ & 7 & The third readout fails.\\
+$T^8E=EK$ & 9 & The encoded columns return.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The respective witnesses were propagated one transition at a time using integers. We checked dimensions, nonnegativity, total mass and the split. The last identity implies correctness at all sampled times by induction.
+
+For $n$ steps and $H$ observation times, the dimension lower bound is
+\begin{equation}
+ D\ \ge\ \min\{\max(3,n+1),\,2H+3\}.
+\end{equation}
+Full return requires at least $\max(3,n+1)$. The general lower bounds and the concrete lists have separate Lean proofs. To compare them, use the basis $e_i-e_0$ on the mass-zero subspace. Dropping entry zero is the inverse coordinate map. The split and the two ternary contrasts then supply the hypotheses of the linear theorems.
+
+\subsection{The horizon formula has exceptions}
+At $H=2$ and $n=156240$, seven states cannot work. Modulo four every centered matrix $A$ of size at most six satisfies $A^{2n}=A^n$. The same contrast and readout would have to give 3 and 1. This is impossible. For the lift take $B=A^{n/2}$ and the even matrix $C=B^2-B$. Then $B^4-B^2=C^2+2BC=0$ modulo four. This avoids division by two in the residue ring.
+
+A finite check of 5,460 monic polynomials and five invertible companions establishes minimality of this universal matrix exponent. It leaves the first stochastic failure undetermined. For mixed precision the separate primitive-vector test gives $D-1\ge 2^{\nu_2(n)}$ at two or more bits.
+
+\subsection{Two kinds of refinement}
+D5 treats a finite divisibility diagram. D5a extends one chosen chain while retaining its earlier maps. The D6 completion is real and strongly continuous on each fixed preparation. For any nonintegral time $t$ its operator norm distance from identity is two. The written proof uses increasingly narrow cycling blocks. Finite tests verify its inputs on specific diagrams.
+\note{Dynamics.md}{Witnesses, the universal exponent and the limit argument}
+
+
+\leaf{05\quad V-A, V-B, VI-A, VI-B}{Finite group fields}{Counting before reduction}
+\subsection{Why the factorials matter}
+Use the finite ternary, four-color model with an ordered pair of external marks. At order $n$ the formal expansion has factor $1/(n!)^2$. Already at $n=2$ this scalar cannot be reduced at two. Work first over characteristic zero. Separate the marked connected component, divide out the vacuum series and sum labeled contractions in each orbit.
+
+An automorphism fixing a mark fixes the incident neighbor. At every subsequent vertex each color identifies a unique incident line, so connectivity fixes the entire diagram. Each connected orbit therefore has size $(n!)^2$. This cancels the denominator. With unit contraction weights the vacuum and marked series reduce to $1+t$ and $1$ respectively. The quotient has an odd coefficient at every order.
+
+\subsection{The Fourier and counting checks}
+Write $C$ for the bare covariance and $A_n$ for the full connected coefficient. For a diagram $\Gamma$, let $f$ count closed strands and $r$ be the rank of their linear constraints. The allowed extensions form a nonempty affine space over $\F_3$. Closed strands have even length and open strands have odd length. With the phase convention of the model, these facts give
+\begin{equation}
+ A_n\equiv b_n C\pmod{16},\qquad b_n=\sum_{\Gamma}3^{f(\Gamma)-r(\Gamma)}.
+\end{equation}
+Each summand is odd, so $b_n$ is odd. The reduction of $C$ modulo two has nine disjoint rank-one blocks. This gives rank nine for each full coefficient. The Lean statements take the strand and counting inputs explicitly. The argument supplying them is written.
+
+An independent calculation expanded the interaction by occupation numbers of its 27 allowed monomials. Squaring multiplicities, inserting factorial moments and dividing the formal series gives the following check. The two rows count different objects.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Order & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Connected types by direct enumeration & 1 & 1 & 7 & 97 & ---\\
+Assignment totals $b_n$ & 1 & 3 & 45 & 1,035 & 30,741\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Subdivision and the quantifier over orders}
+For $m>1$ bare steps, the retained path functional agrees on every test through $\nu_2(7^{m-1}-1)$ bits. Testing just the first two retained labels extracts a matrix entry. Constant tests would miss the change. For arbitrary lists of $m$ separately normalized coefficients $B_j$, the uniform guarantee is the smaller of the bare precision and four bits.
+
+Individual lists can exceed that guarantee. For $C^2B_1$ the largest passing precision is five bits. For $B_2$ it is seven. The computation checked 3,905 lists of lengths one through five and orders zero through four. These comparisons fix the lattice, the line subdivision and the normalization prescription.
+\note{Diagrams.md}{Orbit cancellation, occupations and path probes}
+
+\leaf{06\quad IX-A, IX-B}{Formal language}{When a strict error threshold matters}
+\subsection{One language and two tables}
+In the ordered grammar inspired by \href{https://philarchive.org/rec/HUATGF}{Huang's group field-theoretical linguistics draft}, every step prefixes the same bit to all three blocks. One rule emits 0 and two distinct rules emit 1. At depth $n$ the support consists of $u\#u\#u$ for binary words $u$ of length $n$. Removing one rule for 1 preserves the support. Keeping both gives the diagonal weight $d_u=2^{s(u)}$, where $s(u)$ counts ones. The sum of squared weights is $5^n$.
+
+\subsection{An additional written result for review}
+Allow $m\ge1$ alternatives in a unit equilateral triangle model. Alternative $j$ has wire dimensions $a_j,b_j,c_j$. Charge $C=\max_j\log_2(a_jb_jc_j)+\frac32\log_2m$. Rational local maps have unrestricted denominator size. Require entrywise agreement modulo $2^k$ in the final table and relative Frobenius error at most $\varepsilon$.
+
+For $n,k\ge1$ put $N=2^n$ and $B=\sum_{i<k}\binom ni$. Let $E_j$ be the sum of the $N-j$ smallest squared weights for $0\le j\le N$. For $\varepsilon>0$ the proposed exact minimum is
+\begin{equation}
+ C_{\min}=\tfrac32\log_2 R,\qquad
+ R=\max\left\{B,\ \min\{j:E_j<\varepsilon^2 5^n\}\right\}.
+\end{equation}
+At zero error take $R=N$. A slice is a product of a one-word function and a function of the other two words. The formal arithmetic argument supplies $B$ as a lower bound on the slice count. A triangle of charge $C$ with alternatives uses at most $\lfloor 2^{2C/3}\rfloor$ slices. An independent projection argument in the note proves the real squared-error bound $E_j$ for at most $j$ slices.
+
+\textbf{Why strict inequality appears.} At equality with $j<N$, perturb the unique smallest weight from 1 to $1+\delta$. The tail energy changes by $2\delta+\delta^2$. The error of a fixed approximant $Z$ changes by $2\delta(1-Z_{000})+\delta^2$, where 0 denotes the all-zero word. Both signs of $\delta$ force $Z_{000}=0$, contradicting the required odd residue.
+
+\textbf{Attainment.} Take $R$ rank-one terms with trivial wires for the largest weights and separately pad the $B$ visible products with zeros. For corresponding integer factor entries $a,b$, choose $a+((b-a)\bmod 2^k)/q$ with $q\equiv1\bmod 2^k$. Each entry has residue $b$ and tends to $a$. Strict slack gives a finite feasible choice. At $n=k=1$ and squared error budget one, the real problem permits one rank-one term while the joint optimum costs $3/2$ bits.
+
+\subsection{Scope for Paper IX}
+For $k/n\to\alpha$ and suitably chosen vanishing error, the optimal charge per bit satisfies
+\begin{equation}
+ \lim_{n\to\infty}\frac{C_{\min}}n=\frac32\max\{h(4/5),h(\min(\alpha,1/2))\},
+\end{equation}
+where $h$ denotes binary entropy. The arithmetic condition begins to raise this leading cost when $\alpha>1/5$. The note supplies a separate one-alternative construction. These are costs of representing the entire table. A recognizer for one input has a different task.
+\note{Language.md}{Projection proof, exact threshold and the asymptotic construction}
+\end{document}
