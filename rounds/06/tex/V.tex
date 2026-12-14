@@ -1,5 +1,5 @@
 \startstudy{V}{Connected amplitudes}{Arithmetic Structure of Connected Two-Point Coefficients in a Finite Colored Group Field Theory}{
-Consider four complex fields on triples of ternary group elements with a diagonal translation constraint and a tetrahedral interaction. We show that each connected marked two-point diagram equals a power of three times the bare covariance modulo sixteen. The exponent counts free closed-strand momenta. In the full connected coefficient the number of marked graph types is odd at every perturbative order. The reduced matrix therefore has rank nine modulo two, and normalization at each fixed order recovers the bare covariance through four binary digits. A restriction to melonic diagrams already changes the result at order two. We derive the cancellation of factorials before reduction and give a second calculation by Gaussian occupation numbers.}
+Consider four complex fields on triples of ternary group elements with a diagonal translation constraint and a tetrahedral interaction. We show that each connected marked two-point diagram equals a power of three times the bare covariance modulo sixteen. The exponent counts free closed-strand momenta. In the full connected coefficient the number of marked graph types is odd at every perturbative order. The reduced matrix therefore has rank nine modulo two, and normalization at each fixed order recovers the bare covariance through four binary digits. At order two, after normalization, the full coefficient agrees through seven bits and its melonic part through three. The zero-mode series has radius zero over the reals. At a nonzero even rational coupling of valuation $m$, the normalized two-adic series agrees with the bare covariance through exactly $m+4$ bits. We derive the cancellation of factorials before reduction and give a second calculation by Gaussian occupation numbers.}
 \terms{group field theory, colored diagrams, arithmetic reduction, perturbative coefficients, spin foams}
 
 \section{Introduction}
@@ -7,7 +7,7 @@ A group field propagator carries several arguments. A vertex pairs those argumen
 
 We use a finite abelian group so that the representation labels are explicit. Finite groups have been used to isolate aspects of spin foam dynamics \cite{BahrDittrichRyan}. The interaction below draws on the colored tetrahedral pattern and gauge average of \cite{BaratinMelonic}. We fix our own covariance, counting convention and marked observable. They determine the arithmetic result.
 
-There are two independent mechanisms. Closed strands give an affine counting problem over the label field. The orbit sizes of marked contractions give an integer graph weight after the expansion factorials are canceled. The first mechanism relates every graph to the same matrix. The second decides whether those matrices cancel in the sum. We work coefficient by coefficient in a formal series.
+There are two independent mechanisms. Closed strands give an affine counting problem over the label field. The orbit sizes of marked contractions give an integer graph weight after the expansion factorials are canceled. The first mechanism relates every graph to the same matrix. The second decides whether those matrices cancel in the sum. We work first with formal coefficients. We then compare convergence of this particular series in two coefficient systems.
 
 \section{The field and the observable}
 Let $G=\Z/3\Z$, $X=G^3$ and $R=\Ro$. In the raw label basis write $J$ for the three-by-three all-ones matrix. Define
@@ -74,7 +74,7 @@ A color-preserving automorphism fixing an ordered mark fixes its neighbor. The u
 The order of these operations is essential. At $n=2$ the factor $1/4$ alone has no reduction at two. Reducing an uncollected exponential expansion would lose the very cancellation on which the next result relies.
 
 \section{The arithmetic of strands}
-Use unitary ternary characters $3^{-1/2}\exp(2\pi i kx/3)$. Write $s(k)$ for the number of nonzero components of a triple. The allowed triples satisfy $k_1+k_2+k_3=0$ in $G$. On these modes the eigenvalue of $C$ is $7^{-s(k)}$.
+Write $\chi_k(x)=\exp(2\pi i k\cdot x/3)$ for a character on $X$ and $e_k=\chi_k/\sqrt{27}$ for its unit vector. Each of the three slots supplies a normalization $3^{-1/2}$. Write $s(k)$ for the number of nonzero components of a triple. The allowed triples satisfy $k_1+k_2+k_3=0$ in $G$. On these modes the eigenvalue of $C$ is $7^{-s(k)}$.
 
 For a connected diagram $\Gamma$, a strand follows a fixed pair of colors through successive propagators. Choose one sign convention on each closed strand. Let $f$ count closed strands and let $r$ be the rank over $\F_3$ of the map taking their momentum variables to the three-momentum sums on the propagators, with open momenta set to zero. This use of an incidence rank is related to face counting in linearized group field power counting \cite{Strands}. Here the field and the finite assignment count are part of the definition.
 
@@ -159,6 +159,48 @@ Modulo two, $L_O(C)=1$ because the column of $P$ is uniform on $O$ and three is 
 For a check through four digits, $K$ has column $(3,2,2)^\top/7$ at input zero. Hence $L_O(C)=(3^3+2^3+2^3)/7^3=43/343$. The orbit sum commutes with the translation average. Its residue modulo sixteen is 13. Multiplying by 45 or by 36 gives, respectively, 9 or 4 modulo sixteen. All these tests can be implemented with sums of rational coefficients in the original basis, without adjoining any roots of unity.
 
 \Needspace{23\baselineskip}
+\subsection{Normalization of the restricted sum}
+One can do the divisibility test explicitly. With the same mode order as in the table, summing the four melonic graphs gives
+\begin{align}
+ \mu_0 &=4+10z^6+10z^{12}+6z^{14}+6z^{16},\\
+ \mu_{012}&=z^8+5z^{14}+7z^{16}+9z^{18}+6z^{20}+8z^{22},\\
+ \mu_{111}&=6z^{19}+6z^{21}+24z^{23}.
+\end{align}
+For reproducibility, label the two vertices of each type by 0 and 1, putting both external neighbors at index 0. Keep the four triples of permutations of the two indices having odd swap count. At each holomorphic vertex enumerate the 27 antisymmetric arrays with vanishing row sums. Pass rows 1 to 3 to the conjugate vertices by those permutations. The internal color-zero line passes row 0 at index 1. Require the received rows and prescribed external rows to complete antisymmetric arrays there. Every surviving assignment contributes $z$ to the power given by the total number of nonzero line slots, including the two external lines.
+
+At $z=1/7$, clearing odd denominators gives
+\begin{equation}
+ \nu_2(\mu_0)=2,\quad
+ \nu_2(\mu_{012}-z^2\mu_0)=6,\quad
+ \nu_2(\mu_{111}-z^3\mu_0)=5.
+\end{equation}
+Thus the two normalized differences have valuations four and three. For the full second order the displayed spectra give nine and seven. The paired inverse transform preserves the lower bounds. In each case the vector $\psi=\chi_{111}+\chi_{222}$, with entries two and minus one, detects the smaller valuation. The restricted and full normalized matrices therefore preserve exactly three and seven bits respectively.
+
+\ifdefined\ATFsingle\Needspace{32\baselineskip}\fi
+\subsection{Convergence of the order sum}
+Write $t=uv$ in \eqref{V-series}, and $d_n=\lambda_n(0)$. We distinguish normalization of the whole series from normalization at each order.
+
+\begin{theorem}\label{V-series-test}
+The real series $\sum_{n\ge0}t^nd_n$ has radius zero. For $0\ne t\in2R$ and $m=\nu_2(t)$, define
+\begin{equation}
+ \mathcal B(t)=\frac{\sum_{n\ge0}t^n A_n}{\sum_{n\ge0}t^n d_n}.
+\end{equation}
+This quotient exists entrywise in the two-adic integers and
+$\min_{x,y}\nu_2((\mathcal B(t)-C)[y,x])=m+4$.
+\end{theorem}
+\begin{proof}
+For $n\ge1$ choose a color-one pairing of the $n$ vertices of each kind in $n!$ ways. Order these pairs along a path from the first mark to the second in another $n!$ ways. Color zero links successive pairs and the two marks, with orientation fixed by the vertex types. Each of colors two and three admits an arbitrary pairing. These $(n!)^4$ distinct labeled graphs are connected, since the alternating path visits every vertex and its traversal from the first mark recovers the order. Mark rigidity leaves at least $(n!)^2$ types. Each contributes at least one to $d_n$ by the all-zero momentum assignment and positivity. Thus the terms fail to tend to zero at any nonzero real $t$.
+
+The ring of two-adic integers consists of compatible residues at all precisions $2^k$. At precision $k$ the terms with $n\ge k$ vanish, since each coefficient lies in $R$. The denominator reduces to $d_0=1$ modulo two, so division is compatible at every precision. In the numerator after subtracting $C$ times the denominator the term at zero vanishes. Each remaining term $t^n(A_n-d_n C)$ is divisible by $2^{mn+4}$. The terms with $n\ge2$ are therefore zero modulo $2^{m+5}$.
+
+On $\psi$ the eigenvalue of $A_1-d_1 C$ is
+\begin{equation}
+ 3z^{13}-(1+2z^6)z^3=\frac{3-7^{10}-2\cdot7^4}{7^{13}}.
+\end{equation}
+The numerator divided by sixteen is odd. A unit entry of $\psi$ detects failure at digit $m+5$ after multiplication by $t$, and division by the odd denominator preserves that failure.
+\end{proof}
+This constructs an inverse limit of finite arithmetic readings. It gives no positive real probability measure for nonzero interaction and makes no assertion about analytic continuation or other summation procedures.
+
 \section{Discussion}
 A normalized comparison can instead be run on the full first order. Send in a small real modulation of the uniform distribution by the character pair $111,222$. Their sum takes the value two when the three labels add to zero and minus one otherwise. A positive input results by multiplying the uniform density by one plus this sum times a number in $(0,1)$. The output modulation is multiplied by $z^3$ for the bare line and by $3z^{13}/(1+2z^6)$ for the first connected order after division by its column sum. The ratio
 \begin{equation}
@@ -167,6 +209,6 @@ A normalized comparison can instead be run on the full first order. Send in a sm
 is less than $1.1\cdot10^{-8}$ in ordinary magnitude. In $\Ro$ it agrees with one modulo sixteen. The two calibrated tests can thus give very different assessments of how much of a given correlation survives. This calculation uses a stochastic normalization of a nonnegative matrix derived from the field integral. It leaves the choice of a physical preparation open.
 This field theory generates a collection of colored histories and assigns a boundary operator to their sum. In the abelian representation description, strands carry labels and line constraints select allowed triples. This supplies a finite comparison with a spin foam state sum. We have specified neither gravitational simplicity constraints nor metric reconstruction. The rank nine comes from the orbit structure of this group action. It is not a dimension of physical space.
 
-One practical use of the result is to test a proposed truncation of graph space. The order-two example detects a discrepancy in one residue bit even before any continuum estimate. A second test is to insert the individually normalized coefficients into longer propagations. The common congruence makes that question tractable, but summing all orders before normalization would require a new argument about the total.
+One practical use of the result is to test a proposed truncation of graph space. The order-two example detects a discrepancy in one residue bit even before any continuum estimate. A second test is to insert the individually normalized coefficients into longer propagations. The common congruence makes that question tractable, while Theorem~\ref{V-series-test} gives a distinct comparison for an even coupling when normalization follows the order sum.
 
-\checks{V-A, V-B}{Lean checks the strand congruence given the extension count and parity data, the counting recurrence and the rank implication. The vertex derivation, graph orbit argument and conversion back to raw labels are written proofs. The two finite coefficient calculations serve as cross-checks.}
+\checks{V-A, V-B}{Lean checks the strand congruence given the extension count and parity data, the counting recurrence and the rank implication. The vertex derivation, graph orbit argument and conversion back to raw labels are written proofs. Lean also checks the exact valuation of a cleared finite scalar sum given the first coefficient and higher-order divisibility. Graph counting for divergence and passage to the inverse limit are written arguments.}

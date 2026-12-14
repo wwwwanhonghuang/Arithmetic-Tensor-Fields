@@ -12,12 +12,12 @@ Consider two users of an exact count table. One fits the large coefficients in a
 The argument proceeds from an ordered rule system to three distinct computational tasks, then to a finite network optimization. We derive separate lower bounds and prove joint attainment. The last sections give a rate formula, remove the need for shared choices at the level of rates, and describe an experiment with bounded coefficient size.
 
 \section{Ordered histories and their interpretations}
-Let $\Sigma=\{0,1\}$ and let $V$ be the free vector space with basis $e_u$ indexed by the finite words over $\Sigma$, including the empty word $\lambda$. Write $L_b e_u=e_{bu}$ for left concatenation. With a formal indeterminate $z$ define
+Let $\Sigma=\{0,1\}$ and let $V$ be the free $\Q$-vector space with basis $e_u$ indexed by the finite words over $\Sigma$, including the empty word $\lambda$. Write $L_b e_u=e_{bu}$ for left concatenation. With a formal indeterminate $z$ define
 \begin{equation}\label{ix:operator}
  G(z)=L_0^{\otimes 3}+L_1^{\otimes 3}+z L_1^{\otimes 3},\qquad
  F_n(z)=G(z)^n e_\lambda^{\otimes 3}.
 \end{equation}
-Coefficients lie in $\Q[z]$. The three summands have three rule identities. The last rule leaves a mark on a one-position. One may replace it by a transition through a separately named symbol if a grammar formalism identifies duplicate productions. The supplied depth $n$ counts completed prefix operations. Each rule consumes one triple and emits one triple. No other histories are summed.
+We extend scalars to $\Q[z]$ in \eqref{ix:operator}. The three summands have three rule identities. The last rule leaves a mark on a one-position. One may replace it by a transition through a separately named symbol if a grammar formalism identifies duplicate productions. The supplied depth $n$ counts completed prefix operations. Each rule consumes one triple and emits one triple. No other histories are summed.
 
 \begin{plate}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -49,7 +49,7 @@ Read a word from right to left. Each zero forces a rule. At each one choose whet
 On the empty word $L_0 L_1$ produces $01$, while $L_1 L_0$ produces $10$. This distinction needs to be specified in a translation from an operator description. In the symmetric Fock construction of \cite{HuangGFT}, Eq.~(22), commuting creation operators with just the two untagged bit modes would identify the two orders. One can attach position labels $(i,b)$ to the modes and read in position order, or retain the explicit concatenation in \eqref{ix:operator}. We take the second option. The history diagrams here are chains with three ordered strands. Extending them to a sum over different interaction graphs calls for a measure on those graphs and a convention for automorphisms.
 
 \parthead{An explicit interpreter}
-For the word $101$ the polynomial is $1+2z+z^2$. Evaluation at zero selects the unmarked history. At one it counts all four. At minus one it computes the excess of even over odd numbers of marks, here zero. A two-state interpreter keeps a parity bit, toggling on a marked rule. Applied to a vector of even and odd counts, an unmarked step acts by the identity $I$ and a marked step by the exchange matrix $P$. Starting at $(1,0)^\top$, the word $101$ gives $(I+P)^2(1,0)^\top=(2,2)^\top$. Arbitrary real-valued readouts can be applied to this pair. If the compiled table keeps just the total, it cannot in general recover the pair. Four unmarked histories with distinct rule names would have the same total.
+For the word $101$ the polynomial is $1+2z+z^2$. Evaluation at zero selects the unmarked history. At one it counts all four. At minus one it computes the excess of even over odd numbers of marks, here zero. A two-state interpreter keeps a parity bit, toggling on a marked rule. Applied to a vector of even and odd counts, an unmarked step acts by the identity $I$ and a marked step by the exchange matrix $P$. Starting at $(1,0)^\top$, the word $101$ gives $(I+P)^2(1,0)^\top=(2,2)^\top$. Arbitrary real-valued readouts can be applied to this pair. For this fixed grammar the total $d$ actually determines the pair. It is $(0,0)$ off support, $(1,0)$ when $d=1$, and $(d/2,d/2)$ otherwise, by toggling the mark at a fixed one-position. The distinction becomes unidentifiable when the marking convention is unknown. Erase the marks on the second one-rule but keep its identity distinct. Every count at every word remains the same. The interpreter now returns $(4,0)$ for $101$, although previously it returned $(2,2)$.
 
 Even the meaning of zero depends on the observation. For $101$, parity of the \emph{total} is zero, the signed excess is zero, and the language membership bit is one. For the all-zero word the total is odd. At precision $k$ a nonzero count $2^{s(u)}$ becomes zero modulo $2^k$ exactly when $s(u)\ge k$. These are precise interpretations in the sense of functions of histories. They do not model how human readers attach meanings to utterances.
 
@@ -65,10 +65,10 @@ Fix $n\ge1$. For serialized strings $u\#v\#w$ with $n$ bits per block, any ratio
 \begin{proof}
 Let a dimension-$D$ representation assign $\alpha^\top M_{a_1}\cdots M_{a_\ell}\beta$ to the input $a_1\cdots a_\ell$. Cut after $u\#$. The matrix indexed by prefixes $u\#$ and suffixes $v\#v$ factors into the row vectors $\alpha^\top M_{u\#}$ and column vectors $M_{v\#v}\beta$. It equals $\diag(d_u)$, of rank $2^n$ over $\Q$. Hence $D\ge 2^n$. For deterministic support recognition the suffix $u\#u$ separates the state after $u\#$ from the state after any other prefix $v\#$.
 \end{proof}
-The cut argument uses the linear representation of weighted automata \cite{KieferNotes,LiAutomata}. Reducing the count table modulo two leaves this cut matrix of rank one. The support matrix over the same field still has full rank. Proposition~\ref{ix:automaton} concerns states or linear dimension. Its logarithm is the relevant scale for bits of state. The next problem charges communication indices for representing the entire table.
+The cut argument uses the linear representation of weighted automata \cite{KieferNotes,LiAutomata}. Reducing the count table modulo two leaves this cut matrix of rank one. The support matrix over the same field still has full rank. Proposition~\ref{ix:automaton} concerns states or linear dimension. Naming a deterministic state takes $\lceil\bits D\rceil$ bits, so the separated prefixes require at least $n$ bits there. A rational forward vector has $D$ coefficients whose encoding cost also depends on their magnitudes and denominators. The next problem charges communication indices for representing the entire table.
 
 \section{A joint approximation problem}
-The tensor resource questions in \cite{OAIeuclidean,OAIarithmetic} motivate a model with explicit geometry, map class and error convention. Fix $n,k\ge1$. Place the three word registers at the vertices of a unit equilateral triangle. An alternative $j$ supplies three pairwise indices of positive integer sizes $a_j,b_j,c_j$. Suppressing the subscript on sizes, its output has the form
+The tensor resource questions in \cite{OAIeuclidean,OAIarithmetic} motivate a model with explicit geometry, map class and error convention. Fix integers $n,k\ge1$. Place the three word registers at the vertices of a unit equilateral triangle. An alternative $j$ supplies three pairwise indices of positive integer sizes $a_j,b_j,c_j$. Suppressing the subscript on sizes, its output has the form
 \begin{equation}\label{ix:network}
  Z_j(u,v,w)=\sum_{i=1}^{a}\sum_{t=1}^{b}\sum_{\ell=1}^{c}
  A_j(u,i,t)B_j(v,t,\ell)D_j(w,\ell,i).
@@ -78,7 +78,7 @@ The factors are arbitrary rational tables. Sum $m\ge1$ alternatives. We charge t
  Z=\sum_{j=1}^m Z_j,\qquad
  C=\max_{j}\bits(a_j b_j c_j)+\tfrac32\bits m.
 \end{equation}
-The logarithms are real. There are no auxiliary sites. Local storage, the sizes of rational coefficients, preparation time and decoding time are free. These choices are part of the problem.
+These real logarithms are idealized index costs. The contraction sums over the choices. The charge does not prescribe a bit-level transmission protocol. There are no auxiliary sites. Local storage, the sizes of rational coefficients, preparation time and decoding time are free. These choices are part of the problem.
 
 \begin{definition}
 Write $\Ro$ for the rational numbers with odd reduced denominator. A feasible table at tolerance $\varepsilon\ge0$ and precision $k$ satisfies
@@ -88,7 +88,7 @@ Write $\Ro$ for the rational numbers with odd reduced denominator. A feasible ta
 \end{equation}
 Both requirements apply to each output table as a whole, with the arithmetic requirement entrywise.
 \end{definition}
-Thus the same error is measured twice. A decomposition of an error into a real-small part and an arithmetically small part would give a different problem. In \eqref{ix:joint} the final entries of $Z$ lie in $\Ro$. Intermediate factors can have even denominators.
+Thus the same error is measured twice. The planar two-error theorem of \cite{OAIarithmetic} studies a product of shared indices and a decomposition $Y=Z+G+L$, with $Z$ on a dyadic grid, $G$ divisible over the integers and $L$ small in real norm. Our target has unequal weights, and one residual must satisfy both tests. The theorem below is specific to this combination of requirements. In \eqref{ix:joint} the final entries of $Z$ lie in $\Ro$. Intermediate factors can have even denominators.
 
 A slice is a one-register vector times a matrix on the remaining two registers. Its orientation specifies the single register. In \eqref{ix:network} sum first over the index opposite a chosen site. The two indices incident on that site label slices. Choosing the cheapest site separately in each alternative gives a bound on the total count,
 \begin{equation}\label{ix:charge}
@@ -123,7 +123,7 @@ Let $T=\sum_u d_u e_u^{\otimes3}$ for arbitrary real weights. Denote by $E_j$ th
 Equality is attainable over the reals.
 \end{lemma}
 \begin{proof}
-Let $R_i$ for $i=x,y,z$ project orthogonally onto the complement of the span of the single-register factors of the $r_i$ slices of type $i$. The product projection kills $Z$. Put $D=\diag(d_u)$ and let $A e_u=R_x e_u\otimes R_y e_u$. Flatten the projected tensor along its last register. Its matrix is $AD R_z$. The map $A$ is a contraction, since it is the restriction of a projection to the isometric copy $e_u\mapsto e_u\otimes e_u$. Its squared norm satisfies
+Let $R_i$ for $i=x,y,z$ project orthogonally onto the complement of the span of the single-register factors of the $r_i$ slices of type $i$. The product projection kills $Z$. Put $D=\diag(d_u)$ and let $A e_u=R_x e_u\otimes R_y e_u$. Flatten the projected tensor along its last register. Its matrix is $AD R_z$. The map $A$ is a contraction, since it is the restriction of a projection to the isometric copy $e_u\mapsto e_u\otimes e_u$. Its squared Frobenius norm satisfies
 \begin{equation}\label{ix:trace}
  \tr(A^\top A)=\sum_u (R_x)_{uu}(R_y)_{uu}
  \ge\tr R_x+\tr R_y-N\ge N-r_x-r_y .
@@ -156,13 +156,17 @@ With variable $m$, the minimum charge in \eqref{ix:cost} under \eqref{ix:joint} 
 The inner minimum runs over integers. Its inequality is strict.
 \end{theorem}
 \begin{proof}
-The two lemmas and \eqref{ix:charge} give $r\ge B$ and $E_r\le\varepsilon^2 5^n$. Exact recovery forces $r\ge N$. Suppose $r<N$ and equality holds in \eqref{ix:realineq}. Change just the target weight at $o$ to $1+\delta$ for $0<|\delta|<1/2$. It remains the unique smallest. The change in $E_r$ is $2\delta+\delta^2$. The change in squared error against the \emph{same} $Z$ is $2\delta(1-Z(o,o,o))+\delta^2$. Applying Lemma~\ref{ix:real} with both signs yields $Z(o,o,o)=0$. This contradicts $Z(o,o,o)\equiv1\bmod 2^k$. Hence $r\ge R$ and $C\ge\tfrac32\bits R$.
+The two lemmas and \eqref{ix:charge} give $r\ge B$ and $E_r\le\varepsilon^2 5^n$. Exact recovery forces $r\ge N$. Suppose $r<N$ and put $c=Z(o,o,o)$. Change just the target weight at $o$ to $1+\delta$ for $\delta=1$ or $-1$. The replacement is zero or two, still among the $N-r$ smallest absolute weights, allowing a tie. The tail changes by $2\delta+\delta^2$. The squared error against the \emph{same} $Z$ changes by $2\delta(1-c)+\delta^2$. Lemma~\ref{ix:real} gives $\norm{T-Z}_F^2-E_r\ge2\delta c$ with either sign. Since $c\equiv1\bmod2^k$, we have $c\ne0$ and
+\begin{equation}\label{ix:gap}
+ \norm{T-Z}_F^2\ge E_r+2|c|\ge E_r+2/H
+\end{equation}
+whenever the reduced denominator of this one output cell is bounded by $H$. Every rational output has such a finite bound. Thus equality in the real estimate is impossible even when arbitrarily large denominators are allowed. Hence $r\ge R$ and $C\ge\tfrac32\bits R$.
 
 For attainment use $R$ alternatives with all three indices of size one. If $R=N$, use the exact diagonal. Otherwise make two lists of $R$ products of integer vectors. The first gives a real truncation keeping the largest $R$ entries, with the entire weight on one vector in each product. The second keeps precisely the $B$ visible entries, padding the list with zero products. Its sum is congruent to $T$.
 
 Pair corresponding scalar coefficients $a,b$ in the two lists and replace each pair by the rational
 \begin{equation}\label{ix:lift}
- a+\frac{(b-a)\bmod 2^k}{q},\qquad q>0,\quad q\equiv 1\pmod{2^k}.
+ a+\frac{(b-a)\bmod 2^k}{q},\qquad q\in\Z_{>0},\quad q\equiv 1\pmod{2^k}.
 \end{equation}
 The numerator in the fraction is the least nonnegative residue. Each new coefficient is congruent to $b$ and tends to $a$ as $q$ increases in this progression. Sums and products preserve these congruences. The real error tends to $\sqrt{E_R}$, strictly below the allowed norm. A finite $q$ suffices and \eqref{ix:cost} gives the claimed charge.
 \end{proof}
@@ -172,7 +176,7 @@ For $q\ge2^k$ all new factors have absolute value at most $2^n+1$. Telescope the
 \begin{equation}\label{ix:q}
  3R N^{3/2}(2^n+1)^2\,2^k/q .
 \end{equation}
-Requiring \eqref{ix:q} to be smaller than $\varepsilon 5^{n/2}-\sqrt{E_R}$ gives a constructive choice when $R<N$. It can be expensive in bits. Introducing a coefficient cost would change the optimization.
+Requiring \eqref{ix:q} to be smaller than $\varepsilon 5^{n/2}-\sqrt{E_R}$ gives a constructive choice when $R<N$. In the opposite direction the common denominator of the output divides $q^3$, so the squared error at $R<N$ exceeds or equals $E_R+2/q^3$ by \eqref{ix:gap}. The sufficient choice can be expensive in bits. Introducing a coefficient cost would change the optimization.
 
 \begin{example}[The threshold at one bit]\label{ix:one}
 For $n=k=1$ the two diagonal weights are $1,2$. A real product supported on the second entry has squared error one. At this exact budget the joint problem has $R=2$, with cost $3/2$ bits. One alternative alone cannot attain that charge, since its integer wire product would have to be $2^{3/2}$. For every budget strictly above one, $R=1$ suffices. For example take the product
@@ -191,7 +195,7 @@ At depth four the five distinct squared weights are $256$, $64$, $16$, $4$ and $
  R&6&6&11&15&16
 \end{array}
 \end{equation}
-The sixth real term makes room for lifting the arithmetic record. With three bits the arithmetic constraint alone requires eleven terms.
+The sixth real term makes room for lifting the arithmetic record. At three bits the arithmetic constraint alone requires at least eleven slices. A single network alternative can contribute several slices.
 \end{example}
 
 \section{Asymptotic cost and a single network}
@@ -258,9 +262,9 @@ The two breakpoints follow from the symmetry and monotonicity of binary entropy 
 The same grammar exhibits three scales. A single aligned triple admits an elementary comparison. A serial exact representation pays in linear dimension across a cut. The charged triangle pays for the joint distribution of coefficients across three registers. None of the last two bounds implies a lower bound of the same magnitude for the running time of a parser on one input.
 
 \parthead{A reproducible comparison}
-Enumerate all $3^4$ rule histories at depth four, retaining their bit strings and marks. Accumulate the natural-number counts before taking residues. Compare the resulting $16^3$ table with the diagonal formula and \eqref{ix:n4}. For the first two precisions, apply \eqref{ix:lift} at ranks five and six, increasing the common odd denominator. Record the error, the number of residue disagreements, and the bit size of the largest coefficient. At rank five the error can approach the budget from above. At rank six it eventually crosses below it with every residue correct. The rank-five experiment approximates an infimum and cannot demonstrate attainment by rounding to a fixed number of decimal places.
+Enumerate all $3^4$ rule histories at depth four, retaining their bit strings and marks. Accumulate the natural-number counts before taking residues. Compare the resulting $16^3$ table with the diagonal formula and \eqref{ix:n4}. For the first two precisions, apply \eqref{ix:lift} to five- and six-product constructions with $q\equiv1\bmod 2^k$. Order words with equal real weight by increasing binary value, and the visible words in increasing binary order. Record the error, the number of residue disagreements, and the bit size of the largest coefficient. With five products the squared error approaches the budget from above and remains at least $2/q^3$ above it. With six products and $q=65$ the squared errors are approximately $97.6328$ and $101.9790$ for $k=1,2$ respectively. Every residue is correct. Checking the residual with exact integer numerators distinguishes a limiting value from attainment.
 
 \parthead{Limits of the interpretation}
-An implementation with bounded denominators could test how much of the observed advantage survives a storage charge. A second experiment could keep rule-specific variables instead of a single $z$ and ask which semantic distinctions a downstream automaton can recover. With contextual weights the output may cease to be diagonal. The trace proof and the least-weight perturbation then need new hypotheses. Empirical work on natural language would additionally require an independently justified grammar, annotated observations and a criterion for interpretive success. The finite model gives a way to state those choices separately.
+An implementation with bounded denominators could test how much of the observed advantage survives a storage charge. A second experiment could keep rule-specific variables instead of a single $z$ and ask which semantic distinctions a downstream automaton can recover. Reweighting the present rules preserves diagonal support but can introduce ties at the smallest nonzero weight. A rule prefixing $(0,1,0)$ would also allow unequal words. The two changes test distinct assumptions in the perturbation and projection arguments. Empirical work on natural language would additionally require an independently justified grammar, annotated observations and a criterion for interpretive success. The finite model gives a way to state those choices separately.
 
-\checks{IX-A, IX-B}{Lean verifies the finite counting identities, the arithmetic obstruction for mixed slices and the translation from triangle sizes to a slice bound. The history interpretation, automaton comparison, real projection inequality, exact finite optimum, denominator bound and asymptotic construction are written arguments. The agreement of the finite calculations with these formulas is a separate test.}
+\checks{IX-A, IX-B}{Under the subset encoding Lean verifies the marked polynomial, its total and the finite counting identities, the arithmetic obstruction for mixed slices and the translation from triangle sizes to a slice bound. The history interpretation, automaton comparison, real projection inequality, exact finite optimum, denominator bound and asymptotic construction are written arguments. The agreement of the finite calculations with these formulas is a separate test.}

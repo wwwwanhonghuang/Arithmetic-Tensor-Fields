@@ -1,11 +1,11 @@
 \startstudy{II}{Physical realizability}{Shared Randomness and Arithmetic Precision in Three-Detector Experiments}{
-How much shared randomness can become invisible in ordinary frequencies? We study three separated detectors driven by a finite common cause. Each detector can generate private randomness, and all mixing and conditional probabilities have odd denominators. For $n$ independent ternary signals, a residue constraint on the output table forces a shared alphabet of size at least $3^n-h+\one_{2^k\nmid h}$ when $h$ cells may be changed. We give an attaining construction down to the ordinary distance from uniform, including that endpoint. At the same time, distinguishing one target triple from uniform by real samples can take order $7^{4L}$ trials for arm length $L$. We identify the additional information needed to give this comparison an operational meaning.}
+How much shared randomness can become invisible in ordinary frequencies? We study three separated detectors driven by a finite common cause. Each detector can generate private randomness, and all mixing and conditional probabilities have odd denominators. For $n$ independent ternary signals, $0\le h\le3^n$ and arm lengths satisfying $7^L\equiv1\bmod 2^k$, a residue constraint on the output table forces a shared alphabet of size at least $3^n-h+\one_{2^k\nmid h}$ when $h$ cells may be changed. We give an attaining construction down to the ordinary distance from uniform, including that endpoint. At the same time, distinguishing one target triple from uniform by real samples can take order $7^{4L}$ trials for arm length $L$. We identify the additional information needed to give this comparison an operational meaning.}
 \terms{shared randomness, conditional independence, total variation, realization cost, arithmetic precision}
 
 \section{Introduction}
-A calibration file may list seven equally likely trials, of which three preserve a signal and two implement each of two shifts. A detector seeing just the final symbol can estimate the transition probabilities. The file also specifies their exact arithmetic. Those records can be used to ask different questions of an alternative preparation.
+A calibration file may list seven equally likely trials, of which three preserve a signal and two implement each of two shifts. With controlled inputs, repeated outputs let a detector estimate the transition probabilities. A single arm from a hidden uniform input has a uniform marginal at every length. The file also specifies their exact arithmetic. Those records can be used to ask different questions of an alternative preparation.
 
-In a three-laboratory experiment, all coordination must pass through one shared value. The local devices are free to randomize independently. This is a restricted correlation-generation task, within the broader study of multipartite correlation resources \cite{JainComplexity}. We charge the number of possible shared values. The alphabet may be much larger than is necessary for an adequate fit to the frequencies. What forces the increase here is the demand to reproduce a second record, the exact reductions of the probabilities in the detector basis.
+In a three-laboratory experiment, all coordination must pass through one shared value. The local devices are free to randomize independently. This is a restricted correlation-generation task, within the broader study of multipartite correlation resources \cite{JainComplexity}. The product mixture has a classical latent-class interpretation \cite{LatentRank}. We charge the number of possible shared values. Minimizing the entropy of a shared source, as in two-party exact common information \cite{CommonInfo}, leads to a different cost. The alphabet may be much larger than is necessary for an adequate fit to the frequencies. What forces the increase here is the demand to reproduce a second record, the exact reductions of the probabilities in the detector basis.
 
 We first construct the physical probabilities and analyze the number of samples needed to tell two possible sources apart. We then solve the joint approximation problem over a specified range of tolerances. The distinction between a residue of a preparation and an invariant of a quantum state is addressed at the end.
 
@@ -67,7 +67,13 @@ The table gives $\E_U[(T/U)^2]=1+6t^4+2t^6$. For products of independent samples
 The optimal success probability is $(1+\TV)/2$ by choosing the larger likelihood in each cell. It requires $\TV\ge1/3$. For the converse, measure the frequency of agreement of the first two detectors. Its two expectations differ by $2t^2/3$. The midpoint has margin $t^2/3$ and the variance is at most $1/(4m)$. Chebyshev's inequality bounds either error probability by $9/(4mt^4)$.
 \end{proof}
 
-At $L=1$ the lower bound already excludes 100 samples. At $m=2401$ the midpoint rule has success between $0.7591$ and $0.7592$, by summing the two binomial tails. The constants above allow a simple test and are not asserted optimal.
+\parthead{Exact one-step sample size}
+At $L=1$ let $p=(72,228,43)/343$ and $q=(2,6,1)/9$ in the pattern order above. The likelihood ratio is constant inside each pattern. Thus the optimal success probability is
+\begin{equation}
+ \frac12\sum_{i+j+l=m}\binom{m}{i,j,l}
+ \max\{p_1^ip_2^jp_3^l,q_1^iq_2^jq_3^l\}.
+\end{equation}
+Summing integers after clearing $2(343\cdot9)^m$ gives values in $(0.66648730,0.66648731)$ at 305 and $(0.66674403,0.66674404)$ at 306. Extra samples can be ignored, so 306 is the exact minimum for success $2/3$. At $m=2401$ the midpoint rule has success between $0.7591$ and $0.7592$, by summing the two binomial tails. The constants above allow a simple test and are not asserted optimal.
 
 Recovering an unknown residue from frequencies is a different statistical problem. For example, the channels $K(1/(2a+1))$ and $K(2/(2a+1))$ reduce modulo two to $I$ and $P$, respectively, while their column distance is $2/(3(2a+1))$. Without a height bound there is no positive separation. If reduced denominators are known to be at most $H$, distinct rational entries differ by at least $H^{-2}$ by cross multiplication. An error strictly less than $1/(2H^2)$ in each entry identifies at most one compatible table. This is one way a calibration guarantee can make arithmetic identification meaningful.
 
@@ -86,7 +92,7 @@ For integers $0\le h\le N$ and $\varepsilon\ge\TV(T_n,U_n)$ the minimum is
  d_{\min}=N-h+\one_{M\nmid h}.
  \label{II-min}
 \end{equation}
-If $h=0$ the same answer holds at every $\varepsilon\ge0$. With the residue test omitted, $d=1$ suffices throughout the displayed tolerance regime.
+If $h=0$ the same answer holds at every $\varepsilon\ge0$. If the residue test is omitted and $\varepsilon\ge\TV(T_n,U_n)$, then $d=1$ suffices. At zero tolerance $T_n$ has real flattening rank $N$ because the original channels are invertible over the reals.
 \end{theorem}
 
 \begin{proof}[Lower bound]
@@ -125,11 +131,6 @@ With two allowed errors one can delete two weights modulo two. Modulo four their
 
 For fixed $k$ choose $L$ through multiples of the order of seven modulo $2^k$ and let $n$ grow with $n7^{-4L}\to0$. The product bound implies that the real tolerance needed for the independent source tends to zero. At $h=0$ the joint cost stays $3^n$. There is no contradiction with the sampling result. The competitor is being asked to supply a second exact description.
 
-\section{A boundary for quantum comparisons}
-A detector basis is part of the experiment. Consistent relabelings preserve the error count. General basis changes can fail more severely. The coefficient matrix $I_4/2$ describes a maximally entangled pair. Acting on one side by a real Walsh unitary $H_4/2$ gives $H_4/4$, where $H_4H_4^\top=4I$. Clearing each scalar to obtain primitive integer matrices gives ranks four and one modulo two, since every Walsh sign becomes one. The quantum states are locally unitarily equivalent.
-
-An invertible integral basis change whose inverse is integral does preserve rank after field reduction. The choice of operations and lattice is therefore consequential, as is familiar from integral structures in topological quantum field theory \cite{GilmerMasbaum}. A quantum version of the present task would need a specified resource state, admissible instruments, a rule for discarded subsystems and a prescription for normalizing each outcome. The factorization used in the lower bound is a classical conditional independence assumption. It cannot be inserted into an entanglement-assisted protocol without justification.
-
 \subsection{A finite stopping rule for the construction}
 The endpoint proof gives a way to set the detector probabilities in advance. Put $D_0=27^n 7^{3nL}$. Each entry of $T_n-U_n$ is a nonzero integer multiple of $1/D_0$, by the likelihood ratios. Thus choosing
 \begin{equation}
@@ -139,7 +140,24 @@ makes every singleton discrepancy between $A_s$ and $U_n$ smaller than $1/D_0$. 
 
 For the nine-word example $D_0=10\,090\,298\,369\,529$. Label the words in lexicographic order. At $h=2$ and $M=2$ give the first two words weight zero, the third weight $3/9$ and each remaining word $1/9$. At $M=4$ delete just the first word and give the second weight $2/9$. In the latter case the two errors occur at the deleted and receiving words. Testing these two devices requires summing over seven or eight latent states respectively, with six conditional trit probabilities in each summand. The endpoint argument specifies the signs to check in all 729 output cells.
 
+\subsection{Failure outside the prescribed arm periods}
+Take $n=L=1$, $M=4$, $h=3$ in the original model with every factor in $R$. Here $7\not\equiv1\bmod4$. Formula \eqref{II-min} would give one. The actual minimum is three for every tolerance. The values of $3T$ modulo four are $1,2,0$ on all-equal, exactly-two-equal and distinct triples.
+
+Suppose two shared labels suffice, padding with a zero weight if needed. Exactly one scaled mixing weight is odd. Modulo two the support is the box of that term, with side sizes one or three by normalization. The target consists of three diagonal entries. A box of size at least three either contains at most one such entry or is the full cube. Neither possibility fits three errors. Thus the box is a single diagonal point $(c,c,c)$, already missing two diagonal points.
+
+On the six exactly-two-equal triples avoiding $c$ the odd-weight term is zero modulo four. The even-weight term must contribute two on at least five of them. Its scaled weight must therefore be two modulo four. Its parity box must contain both remaining labels in each coordinate, since each appears three times there. All three sides then have size three. This term contributes two everywhere, including on the six distinct triples where the odd-weight term again vanishes. That exceeds the budget. The original three centers attain the target exactly.
+
+\section{A boundary for quantum comparisons}
+A detector basis is part of the experiment. Consistent relabelings preserve the error count. General basis changes can fail more severely. The coefficient matrix $I_4/2$ describes a maximally entangled pair. Acting on one side by a real Walsh unitary $H_4/2$ gives $H_4/4$, where $H_4H_4^\top=4I$. Clearing each scalar to obtain primitive integer matrices gives ranks four and one modulo two, since every Walsh sign becomes one. The quantum states are locally unitarily equivalent.
+
+An invertible integral basis change whose inverse is integral does preserve rank after field reduction. The choice of operations and lattice is therefore consequential, as is familiar from integral structures in topological quantum field theory \cite{GilmerMasbaum}. A quantum version of the present task would need a specified resource state, admissible instruments, a rule for discarded subsystems and a prescription for normalizing each outcome. The factorization used in the lower bound is a classical conditional independence assumption. It cannot be inserted into an entanglement-assisted protocol without justification.
+
+\Needspace{18\baselineskip}
 \section{Discussion}
+The alphabet bound survives arbitrary real private channels and real mixing weights if the final competitor still has entries in $R$. All $(d+1)$-minors of the scaled flattening vanish over $\R$ by the mixture factorization. Each minor belongs to $R$ and the inclusion into $\R$ is injective, so the minor vanishes after reduction as well. This supplies the determinant step directly. The original construction remains admissible. The argument uses an ordinary matrix rank bound and does not require a termwise reduction of the given factorization.
+
+\parthead{Cardinality and entropy}
+Even at $h=0$ and $\varepsilon=\TV(T_n,U_n)$ the infimum of the shared Shannon entropy is zero. Keep $s$ fixed by the finite stopping rule. Give each of $N-1$ words weight $1/(Nq)$ for positive integers $q\equiv1\bmod M$, and the last word the remaining weight. Every weight is still $1/N$ after reduction. The closeness bound is uniform in the center law and the pattern probabilities are independent of the center. Thus the strict endpoint argument still applies. Entropy tends to zero as $q\to\infty$. It cannot reach zero since a single active label would violate the lower bound. This separates the alphabet cost from random-bit consumption.
 The saturation construction can require very large denominators at the devices. If an implementation must store each probability in a table of bounded size, the construction may become inadmissible. An experimental comparison should therefore report both alphabet size and how the device specifies its probabilities. Fixing either of these while optimizing the other gives a different question from minimizing their combined description length.
 
-\checks{II-A, II-B}{Lean verifies the shared-alphabet lower bound given the factorization, mass and error hypotheses. The endpoint construction and the sample bounds are written proofs. Exact finite tests check the pattern probabilities and the midpoint decision rule.}
+\checks{II-A, II-B}{Lean verifies the shared-alphabet lower bound given the factorization, mass and error hypotheses. The endpoint construction, final-table extension, entropy argument and sampling bounds are written proofs. Exact finite tests check the pattern probabilities and the midpoint decision rule.}

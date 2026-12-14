@@ -1,5 +1,5 @@
 \startstudy{VII}{Inferred geometry}{Arithmetic Precision and Distance Recovery on a Calibrated Three-Arm Network}{
-Three ordered leaves receive independent transmissions from a hidden uniform ternary center. Each link attenuates the nontrivial characters by $1/7$. We combine noisy real correlations with exact probability residues modulo $2^k$. The full residue table determines each arm length modulo the order of seven. Three marginal entries carry less information about individual trees, yet give the same sharp worst-case recovery threshold. We derive the threshold, give a decoder, and show how exchanging two arms produces an indistinguishable pair at equality. Changing the calibration can leave the entire boundary law fixed while changing every inferred distance.}
+Three ordered leaves receive independent transmissions from a hidden uniform ternary center. Each link attenuates the nontrivial characters by $1/7$. We combine noisy real correlations with exact probability residues modulo $2^k$. The full residue table determines each arm length modulo the order of seven. Three marginal entries carry less information about individual trees, yet give the same sharp worst-case recovery threshold. We derive the threshold, give a decoder, and show how exchanging two arms produces an indistinguishable pair at equality. The same pair gives a lower bound on sample size that matches the upper bound up to constants. Changing the calibration can leave the entire boundary law fixed while changing every inferred distance.}
 \terms{latent trees, distance reconstruction, correlation functions, arithmetic precision, identifiability}
 
 \section{Introduction}
@@ -36,7 +36,7 @@ Let $\chi(x)=\exp(2\pi i x/3)$. The conditional mean of $\chi$ after one step is
 \begin{equation}
  \E[\chi(X_i)\overline{\chi(X_j)}]=7^{-d_{ij}} .
 \end{equation}
-In the ordinary observation we receive three real values $y_{ij}$ with $|y_{ij}-7^{-d_{ij}}|\le\varepsilon$, $\varepsilon\ge0$. Every vector of errors within that box is admitted. The arithmetic observation is either the entire table $P_\ell$ reduced entrywise modulo $2^k$, $k\ge1$, or the three reduced marginal entries $P_{ij}(0,1)$. These are rational probabilities with odd denominators. Exact residues must come from a specified source, for example an audited listing of the equal-weight paths of the local channels.
+In the ordinary observation we receive three real values $y_{ij}$ with $|y_{ij}-7^{-d_{ij}}|\le\varepsilon$, $\varepsilon\ge0$. Every vector of errors within that box is admitted. The arithmetic observation is either the entire table $P_\ell$ reduced entrywise modulo $2^k$, $k\ge1$, or the three reduced marginal entries $P_{ij}(0,1)$. These are rational probabilities with odd denominators. An auditor with access to the exact channels can compute the record. The decoder receives just the specified residue values. An enumeration of paths, denominators or other metadata might reveal the lengths separately and is withheld.
 
 \section{The fibers of the arithmetic observation}
 Put $h(x)=3\one_{x=0}-1$ on $G$ and let $p_k$ denote the multiplicative order of seven modulo $2^k$.
@@ -61,7 +61,7 @@ They recover the three inverse powers using only units. In \eqref{VII-law} at $(
 Modulo four every returning exponent must be even. The valuation of $7^2-1$ is four and each further squaring raises it by one. Taking an odd power has no effect on the valuation of the difference from one. This proves the order formula. Finally $\ell_1=s-d_{23}$ and cyclic permutations recover the length classes without dividing by two. Each choice of arm classes determines those of all the distances and of $s$.
 \end{proof}
 
-At $k=2$ the trees $(1,1,1)$ and $(2,2,2)$ have even pair distances and therefore identical marginal residues. Their totals have different parity. The full residue distinguishes them. When $p_k$ is even, the source of this ambiguity can be seen directly. The kernel of the linear map from three arm classes to the pair sums consists of the zero triple and the triple with all components $p_k/2$. Indeed the pair equations force each entry to equal its own negative and all entries to agree. The total distinguishes the two kernel elements.
+At $k=2$ and $D\ge4$ the trees $(1,1,1)$ and $(2,2,2)$ have even pair distances and therefore identical marginal residues. Their totals have different parity. The full residue distinguishes them. When $p_k$ is even, the source of this ambiguity can be seen directly. The kernel of the linear map from three arm classes to the pair sums consists of the zero triple and the triple with all components $p_k/2$. Indeed the pair equations force each entry to equal its own negative and all entries to agree. The total distinguishes the two kernel elements.
 
 \section{Uniform recovery}
 Call a protocol identifying if two different admissible ordered triples cannot produce the same observations. This is a worst-case property of the whole family. A single successful reconstruction does not establish it.
@@ -95,7 +95,7 @@ Then $a+b=x$, $a+c=y$, $b+c\le y$, and all arms are positive. The triples $(a,b,
 This construction explains the apparent paradox. The extra total separates some individual cases. A transposition creates an obstruction that lies within a single total, where the full record can give no further separation.
 
 \section{Decoding and error control}
-For a known $D,k$ tabulate $7^{-d}\bmod 2^k$ on one period, or on the shorter distance range if it does not span a period. Use \eqref{VII-one} to identify the class at each pair. In the identified progression, $7^{-d}$ decreases strictly. Interval comparison isolates a contiguous list of candidates and can be performed by binary search. Under \eqref{VII-threshold} each nonempty list has a single element. The consistency checks are an even perimeter, strict triangle inequalities and, if available, agreement of the reconstructed total with the fourth power. Failure of one of these tests rules out the declared model and tolerance together.
+For a known $D,k$ tabulate $7^{-d}\bmod 2^k$ on one period, or on the shorter distance range if it does not span a period. Use \eqref{VII-one} to identify the class at each pair. In the identified progression, $7^{-d}$ decreases strictly. Interval comparison isolates a contiguous list of candidates and can be performed by binary search. Under \eqref{VII-threshold} each nonempty list has a single element. Reject an unknown residue class or an empty list. Check even perimeter, strict triangle inequalities and, if supplied, agreement with the residue of $7^{-s}$. For arbitrary input tables also compare all 27 entries with \eqref{VII-law}. For example, alternating a unit perturbation on a two-by-two square at fixed third coordinate 2 leaves all three marginals and the cell $(0,0,1)$ unchanged. The four quantities suffice to distinguish admissible laws. They do not certify that submitted data belong to the family.
 
 \subsection{A six-bit example}
 For $D=10$ the three distances of $(1,2,4)$ are $3,5,6$. At $k=6$ the modulus is 64 and the period is eight.
@@ -118,7 +118,29 @@ For an explicit sufficient condition, average the real parts of $\chi(X_i)\overl
  \Pr\{\max_{i<j}|y_{ij}-7^{-d_{ij}}|>\varepsilon\}
  \le \frac{27}{16m\varepsilon^2}\qquad(\varepsilon>0).
 \end{equation}
-Independence between the three pairs within a triple is unnecessary. Combining this inequality with the strict threshold gives a conservative success guarantee conditional on a correct residue record. This estimate is not a minimax sampling theorem. In particular the cost of certifying the arithmetic record has been left separate.
+Independence between the three pairs within a triple is unnecessary. Combining this inequality with the strict threshold gives a conservative success guarantee conditional on a correct residue record. We now give a converse for the same experiment, leaving the cost of certifying the arithmetic record separate.
+
+\begin{proposition}[Sample complexity at fixed confidence]
+Give the decoder the exact specified residue record and $m$ independent boundary triples. For $D\ge p_k+2$ put $\Delta=7^{-D}(7^{p_k}-1)$. The smallest sample size $m_*$ allowing error probability at most $1/10$ on every tree satisfies
+\begin{equation}
+ \frac{321\ln(89/25)}{1372\,\Delta^2}\ \le\ m_*\ \le\
+ \left\lceil\frac{2430}{16\,\Delta^2}\right\rceil .
+\end{equation}
+For $D<p_k+2$ no samples are needed.
+\end{proposition}
+\begin{proof}
+Choose $\varepsilon=\Delta/3$ for the upper bound. For the converse take the two trees used in the threshold proof with $x=D-p_k$ and $y=D$. Their records are identical even under the full observation. Write $P,Q$ for their laws and $h_{ij}=h(X_i-X_j)$. By \eqref{VII-law},
+\begin{equation}
+ 27(P-Q)=\Delta(h_{12}-h_{13}),\qquad 27Q\ge1-3/49-1/343=321/343 .
+\end{equation}
+Under the uniform law the two differences of labels are independent uniform trits, so the mean square of $h_{12}-h_{13}$ is four. Hence $\chi^2(P,Q)=\sum(P-Q)^2/Q\le1372\Delta^2/321$. Likelihood second moments multiply. By Cauchy--Schwarz,
+\begin{equation}
+ 4\TV(P^{\otimes m},Q^{\otimes m})^2
+ \le(1+\chi^2(P,Q))^m-1
+ \le \exp(1372m\Delta^2/321)-1 ,
+\end{equation}
+where total variation is half the sum of absolute differences. A uniformly successful decoder gives a binary test with equal-prior success at least $9/10$, requiring total variation at least $4/5$. Solving gives the lower bound.
+\end{proof}
 
 \subsection{Precision and the number of observations}
 At $D=10$ let $\Delta_k=(7^{p_k}-1)/7^{10}$ for $p_k\le8$. Choose $\varepsilon=\Delta_k/3$ to stay strictly inside the identification region. For an upper bound of one tenth on failure probability it suffices to use
@@ -143,4 +165,4 @@ The mathematical recovery relies on a known attenuation per unit. If all lengths
 
 The inference also presupposes ordered detectors. If the detector labels are discarded, permuted trees describe the same unlabeled observation and the target of recovery must be quotiented accordingly. If the topology can vary, other test families are needed. A more general inverse theory should state which interior modifications are unobservable before attempting to reconstruct an interior. The present example identifies a precise amount of ordinary precision that an exact record can replace within a calibrated family.
 
-\checks{VII-A}{Lean verifies the residue relations, correlation threshold and equivalence of uniform identification with and without the total power. The measurement interpretation, decoder and sampling estimate are supplied here. Independent enumeration compares both gaps for 99 range and precision settings.}
+\checks{VII-A}{Lean verifies the residue relations, correlation threshold and equivalence of uniform identification with and without the total power. The measurement interpretation, decoder and two sample bounds are written arguments. Independent enumeration compares both gaps for 99 range and precision settings.}

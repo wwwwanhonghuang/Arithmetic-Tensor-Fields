@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.81]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,tikz,titlesec,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Critical Review and Cross-Paper Consistency}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\topic}{Decision}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 7\qquad\textcolor{black!65}{\topic}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.6}{14.7}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#2}{\sffamily\small\bfseries #1\hfill\MakeUppercase{#2}}\par\vspace{2pt}\hrule\section{#3}}
+\newcommand{\code}[1]{\mbox{\small\ttfamily\detokenize{#1}}}
+\newcommand{\audit}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/07/#1}{\textbf{#2}}}
+\newcommand{\note}[2]{\par\medskip\hrule\smallskip\sffamily\small\textbf{Supporting record}\quad \audit{#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\pdfbookmark[0]{Decision}{overview}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{3pt}\hrule\vspace{11pt}
+{\fontsize{20.6}{24}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{16}{20}\selectfont\itshape Critical Review and Cross-Paper Consistency\par}
+\vspace{6pt}
+{\sffamily\small\bfseries ROUND 7\quad / \quad STAGE 10\hfill PAPERS I--IX}\par
+\subsection{Decision on the research drafts}
+Retain the finite programme with the revisions described here. The most useful physical question is whether an operation that passes one observation will still pass after another operation is attached. A device can reproduce two readings and fail on the third. Conditioning on a reference event can remove a digit of agreement. A change in which diagrams are summed can make an apparently harmless normalization singular in the residue ring.
+
+Three statements required correction. In II, the shared-alphabet formula depends on the arm period. In VI, the real sequence converges, but its limit is a different operator. In IX, the marking convention determines whether derivation counts suffice to reconstruct the interpreter's answer. The revised texts give explicit tests for all three.
+
+\subsection{Disposition of the registered claims}
+\begin{center}
+\begin{tabular}{@{}p{29mm}p{10mm}p{116mm}@{}}
+\toprule
+Decision & IDs & Principal reason\\
+\midrule
+Correct & 3 & A missing hypothesis or an interpretation could lead to a false inference.\\
+Clarify & 10 & Specify input records, quantifiers, forward evolution or proof scope.\\
+Extend & 7 & A sharper bound, a new control or an additional obstruction fits the model.\\
+Retain & 6 & The existing claim survives the stated checks under its original assumptions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Decisions classify the primary revision per claim. They do not count individual edits. The \audit{Review.csv}{decision register} records qualifications and links to the supplementary Lean declarations. Six technical notes document the review of the original \href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06}{Round 6 texts}. The working manuscripts incorporate the revisions.
+
+\subsection{Status of the review}
+This is an AI-assisted internal mathematical review. It combined proof reconstruction, explicit attempts to violate hypotheses, targeted source checks and independent finite calculations. The exercise supplies no external referee decision or priority assessment. The additional general results on graph growth, rational refinement, statistical reconstruction and language approximation still require expert scrutiny. The book develops finite models and operational questions. It does not establish spacetime emergence from physical data.
+\note{README.md}{Reading guide, reviewed papers and reproduction instructions}
+
+\leaf{01\quad / \quad Physical realization}{Papers II and III}{A preparation and its continuation}
+\subsection{A missing period hypothesis changes the answer}
+Let $n$ be the number of signals, $L$ the length of an arm, $M=2^k$ and $h$ the number of damaged output cells. In II the lower bound and construction give
+\begin{equation}
+ d_{\min}=3^n-h+\mathbf1_{M\nmid h}
+ \quad\text{when}\quad
+ 7^L\equiv1\pmod M,\quad 0\le h\le3^n,\quad
+ \varepsilon\ge\operatorname{TV}(T_n,U_n).
+\end{equation}
+At $h=0$ exact realization also attains the answer at any smaller tolerance. Without a residue test, one shared value suffices at the displayed real tolerance. At zero tolerance the ordinary pair matrix is invertible and still requires the full alphabet.
+
+At $n=L=1$, $M=4$ and $h=3$, extrapolation of the formula gives one. The actual answer in the original model is three. The target entries of $3T$ are $1,2,0$ on the three equality patterns. The parity support of a two-term mixture must be a product box, because exactly one weight is odd. At most three errors force this box to be one diagonal point. The even term then has to cover almost every two-equal triple avoiding this point. This forces all its local parity supports to be full and creates at least six new disagreements on distinct triples. Exhaustive residue enumeration strengthens the minimum mismatch count for two terms to eight.
+
+The distinction between observing and constructing the law matters here. At $L=1$ the optimal equal-prior likelihood test of one target source against uniform first reaches success $2/3$ at 306 independent triples. The two exact success probabilities on either side are approximately $0.66648730$ and $0.66674404$. These numbers concern two specified distributions. They cannot certify an arbitrary unknown denominator from frequencies.
+
+\subsection{An interval replaced by a certified minimum}
+In III the possible minimum number of states for $H=2$ and $n=12$ was left between seven and thirteen. The reduction of the interpolation matrix needs an invertible basis. A permutation is sufficient. A second choice uses multiplication by $X$ in the field with defining polynomial $X^3+X+1$ over $\mathbb F_2$. At twelve subdivisions the columns $1,X^{12},X^{24}$ are independent. The parameters $44/53$ and $1/53$ produce a seven-state transition with strictly positive rational entries. The lower bound therefore meets this construction.
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Device & Decoded at 12 & At 24 & At 36 & Full encoded return at 12\\
+\midrule
+Seven states & Pass & Pass & Fail & Fail\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal certificate checks the actual integer tables. A separate reconstruction derives every numerator and denominator from the interpolation. The more general sufficient condition $42\nmid n$ for the two-reading equality uses the written companion argument.
+\note{r7time.md}{Refinement review}\quad\audit{r7channel.md}{Detector review}
+
+\leaf{02\quad / \quad Field theory}{Papers V and VI}{Three ways to combine amplitudes}
+\subsection{Restricting graphs, normalizing and multiplying}
+The papers treat the bare covariance $C$ on 27 labels with nine invariant modes. The four-bit comparison follows from the parity of strand lengths and $7^2\equiv1\bmod16$. Diagram counting uses ordered external marks. Removing the vacuum contribution and collecting labeled orbits precede arithmetic reduction. This matters at the second order, where the expansion factor $1/4$ by itself has no reduction at two.
+
+\begin{center}
+\begin{tabular}{@{}p{68mm}p{25mm}p{61mm}@{}}
+\toprule
+Comparison with $C$ & Matching bits & Control\\
+\midrule
+Three bare steps $C^3$ & 4 & Minimum valuation over entries\\
+Two bare factors and $B_1$ & 5 & Particular list of normalized orders\\
+Full second order $B_2$ & 7 & All seven connected types\\
+Normalized melonic part at order two & 3 & Four types, divisor of valuation two\\
+\bottomrule
+\end{tabular}
+\end{center}
+These numbers describe selected products or subsets. The uniform test of VI must pass for every list of a prescribed length, including the bare list. Four is the ceiling, and at that precision the length must be odd. Conditioning is a further change of observation. For the specified event, the one- and three-step conditional probabilities are $19/81$ and $2241867/8967697$. Their residues are 3 and 11 modulo sixteen. Only three matching bits survive.
+
+\subsection{A different order of operations}
+Write $A_n$ for the connected coefficient and $d_n$ for its zero-mode eigenvalue. Summing at a common coupling before one final normalization gives
+\begin{equation}
+ \mathcal B(t)-C=
+ \frac{\sum_{n\ge1}t^n(A_n-d_n C)}{\sum_{n\ge0}t^nd_n}.
+\end{equation}
+For $0\ne t\in2\mathbb Z_{(2)}$ put $m=\nu_2(t)$. Only finitely many terms matter at any fixed residue precision. The denominator is odd, and all numerator terms beyond the first are divisible by $2^{2m+4}$. On a pair of opposite characters the first difference, before multiplication by $t$, is $(3-7^{10}-2\cdot7^4)/7^{13}$. Its valuation is four. Agreement is therefore exact through $m+4$ bits, with a failure in the next digit.
+
+The alternating path through all vertex pairs gives at least $(n!)^2$ connected types. Each contributes at least one on the zero mode. The resulting real scalar power series has radius zero. This finding leaves open other summation methods. The two-adic construction defines a compatible family of arithmetic responses and supplies no real interacting probability measure.
+\note{r7graphs.md}{Graph conventions, spectrum calculations and limits}
+
+\leaf{03\quad / \quad Geometry}{Papers I, IV, VII and VIII}{Geometry supplied and geometry inferred}
+\subsection{I. A budget that survives all individual contractions}
+In the square example with two matching terms, the elementary contraction test was already stronger than the geometric exclusion. The revised example includes a wire of dimension 27 on each diagonal, each in its own additional term. With $N=27$, 26 tested rows and one error, every original cut has adequate individual capacity. After applying nonzero covectors at any nonempty selection of sites there are at most three surviving sites. Any remaining nontrivial cut has a singleton side. One available term joins a pair across that cut by a wire of dimension 27. The separate capacities therefore pass all 18 additional cut tests.
+
+The joint spectral inequality still has a left side below 79 and a right side above 96. Its external input is the ordinary spectral system on the whole plane and the Gaussian cut formula for the full subgroup. The transfer to partially tested rows uses supported translations and an overlap mask at one site. A simultaneous choice of maps for all cuts is a stronger requirement than the individual budget checks.
+
+\subsection{IV. A finite diagram and an infinite family}
+For the consecutive encoders of Section 2, let $(a,b)$ be the split from two to four. If all even branches agreed, comparison through four and through $2s$ at final level $4s$ would force $b/a=q_s^s$ for every odd $s\ge3$, with $q_s$ rational and positive. All prime valuations of $b/a$ would vanish, hence $a=b=1/2$. This violates integrality at two. The obstruction uses independence of the split rule from the parent copy and a fixed consecutive ordering. It leaves both the result for a prescribed chain and the construction on every finite diagram intact.
+
+\subsection{VII. A decoder with an explicit information budget}
+Only the certified residues are given to the decoder. Path counts could reveal the unknown lengths. Put $p_k=\operatorname{ord}_{2^k}(7)$ and suppose $D\ge p_k+2$. The two trees interchanging the extreme admissible distances have identical residue records. Their correlation gap is $\Delta=7^{-D}(7^{p_k}-1)$. A binary testing argument on the full triple laws and an explicit three-correlation estimator give lower and upper sample bounds proportional to $\Delta^{-2}$ at error probability $1/10$. For smaller $D$ the residue classes already identify all lengths.
+
+\subsection{VIII. A complete three-coordinate decision problem}
+Projective point and line queries suffice to find the unknown relation space. A width-two protocol takes at most $2q$ queries over $\mathbb F_q$, meeting the affine blocking lower bound even when width three is allowed. The test suite reconstructs all 1,052 codes over eight fields. A free unmarked loop remains invisible to every such probe, even after exact recovery.
+\note{r7boundary.md}{Boundary comparison}\quad\audit{r7inverse.md}{Inverse problems}
+
+\leaf{04\quad / \quad Formal language}{Paper IX}{Information retained by a grammar}
+\subsection{A control that changes interpretation alone}
+The ordered grammar has one rule for zero and two for one. The second one-rule adds a mark. For $101\#101\#101$ the count polynomial is $1+2z+z^2$. Its value at one is four, and the even and odd counts are $(2,2)$. Given this particular convention the total determines the pair. Whenever there is a one-position, toggling its mark interchanges the two parity classes.
+
+Keep both rule identities but remove marking. Every word has the same multiplicity as before. Even the complete count table, available at every length, cannot distinguish these conventions. The second interpreter now gives $(4,0)$. This is a precise instance of the separation between generating a structure and interpreting its history that motivated the comparison with \href{https://philarchive.org/rec/HUATGF}{Huang's GFT linguistics manuscript}. A claim about natural-language semantics would need independent linguistic evidence.
+
+\subsection{A finite price for approaching an error boundary}
+Let $E_r$ denote the energy discarded by the best real diagonal truncation. For $r<N$ and an approximation $Z$ with at most $r$ slices, vary the unique smallest target weight from one to zero or two. The perturbed coefficient remains in the discarded tail, including at a tie. Applying the projection inequality to both perturbations gives
+\begin{equation}
+ \|T-Z\|_F^2\ge E_r+2|Z(o,o,o)|\ge E_r+2/H .
+\end{equation}
+Here $o$ is the all-zero word. The last step assumes congruence to the target modulo $2^k$, $k\ge1$, and a bound $H$ on the reduced denominator of that one output cell. The congruence forces the cell to be nonzero. This sharpens the strict-threshold argument and makes denominator growth testable. It does not solve the whole bounded-height optimization.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Depth four, $q=65$ & Five products & Six products & Budget\\
+\midrule
+$k=1$ & 113.61741945 & 97.63280132 & 113\\
+$k=2$ & 117.83625973 & 101.97895591 & 113\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values are squared errors rounded after the exact comparisons. For each of 20 lifts the test computes the residual two ways, using inner products of factors and enumerating all 4,096 entries. The arithmetic check is imposed on that same output. The denominator progression is $q\equiv1\bmod 2^k$. Oddness alone would fail for general $k$.
+
+An aligned input can be checked by comparing positions. A serial rational representation instead incurs a dimension bound across a cut. Encoding rational registers also costs bits. The triangular representation cost charges the complete table and leaves local coefficient height free.
+\note{r7language.md}{Language review and comparisons with prior formalisms}
+
+\leaf{05\quad / \quad Evidence}{Formal scope and limitations}{Proof coverage and remaining questions}
+\subsection{Formal verification}
+The previous inventory contains 157 named theorems and 94 generated or structural declarations. Its dependency closure contains 29,627 declarations. The supplementary run selects 16 further named theorems. Both runs use Lean 4.36.0, the pinned dependency environment, the Lean kernel and the independent Nanoda checker. The second closure contains 5,520 declarations and overlaps the first. Their sizes cannot be added to obtain a unique dependency count.
+
+\begin{center}
+\begin{tabular}{@{}p{32mm}rp{112mm}@{}}
+\toprule
+Supplement & Names & Content\\
+\midrule
+III, binary basis & 5 & Period, reduction, finite independence test, general exponent and the specialization at twelve.\\
+III, seven states & 5 & Valid transition and split, two successful readings, one failure and failure of encoded return.\\
+V, scalar series & 3 & First numerator, higher-order divisibility and the exact valuation of a finite sum after clearing odd denominators.\\
+IX, grammar & 3 & Marked polynomial, its aggregate over words and total number of histories under the subset encoding.\\
+\bottomrule
+\end{tabular}
+\end{center}
+At claim level the register still distinguishes five shared formal results, sixteen application claims with formal components, and five supported by written arguments alone. The five written items are I-B, II-B, D6, VIII-B and IX-B. A theorem about the selected algebra does not verify every identification of a physical procedure with that algebra.
+
+\subsection{Priorities for external assessment}
+\textbf{Mathematics.} Check the support of the translated-row lift, the use of bounded interpolation functionals near singular matrices and the scope of the branch obstruction. Reconstruct the real projection estimate for mixed slices and its use at the boundary. Review the projective decision strategy over nonprime fields.
+
+\textbf{Physics.} Reconstruct the vertex and mark normalization independently. Check which probes survive a change of allowed interactions, how a physical calibration would be supplied and whether a reference observable can be made dynamical. The two-adic observation model by itself yields no measured prediction of quantum gravity.
+
+\textbf{Language.} Compare the ordered history class with established weighted grammar formalisms. Vary the marking convention, graph class and coefficient charge separately. Give a semantic observable an empirical interpretation before drawing conclusions about human communication.
+
+\textbf{Editorial disposition.} The reviewed manuscripts are ready for the scheduled final production pass. They remain working papers pending author decisions, outside review and a fuller priority assessment.
+\note{Statements.txt}{New theorem statements}\quad\audit{Checks.txt}{Exact calculations}
+\end{document}

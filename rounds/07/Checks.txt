@@ -1,0 +1,38 @@
+Review matched 26 prior claims, six review notes and all 16 new theorem names.
+Clarify 10, Correct 3, Extend 7, Retain 6
+II/V/VI/VII: 432 cells across 16 lengths. Arm and path criteria checked at 144 settings.
+IV: ratio propagation and finite split examples at 50 odd ratios.
+r7boundary.py
+I: 7 original and 18 contracted cut budgets pass separately. Spectral sides <79 and >96.
+r7channel.py
+II: at one step, optimal equal-prior success first reaches 2/3 at 306 triples.
+II: n=L=1 modulo four, two shared labels need at least eight changed cells.
+r7_time.py
+Reconstructed tables match the Lean numerators and denominators.
+Seven-state witness, n=12. Positive, split and odd denominators. Passes at 0, 12 and 24, fails at 36 and full return at 12.
+r7_graphs.py
+n=1 types=1 assignment sum=3
+n=2 types=7 assignment sum=45
+Melonic zero-mode valuation 2 and three spectra confirmed.
+n=3 types=97 assignment sum=1035
+B1 [5, 4]
+B2 [9, 7]
+normalized melonic order 2 [4, 3]
+B3 [5, 4]
+C^2 B_1 passes five bits. All 108 finite truncation tests give m+4.
+The order-one denominator at odd coupling t=1 is a nonunit.
+check_r7inverse.py
+VII. Exact residue collisions and Pearson bounds for 98 arm swaps.
+VIII. q=2, all 16 codes recovered, maximum depth 4.
+VIII. q=3, all 28 codes recovered, maximum depth 6.
+VIII. q=4, all 44 codes recovered, maximum depth 8.
+VIII. q=5, all 64 codes recovered, maximum depth 10.
+VIII. q=7, all 116 codes recovered, maximum depth 14.
+VIII. q=8, all 148 codes recovered, maximum depth 16.
+VIII. q=11, all 268 codes recovered, maximum depth 22.
+VIII. q=13, all 368 codes recovered, maximum depth 26.
+r7language.py
+1 5 242.09561600 122.50270572 113.61741945 113.03895563 113.00015262
+1 6 229.19321600 106.73737724 97.63280132 97.03992838 97.00015643
+2 5 1469.00480000 193.54674731 117.83625973 113.29846807 113.00116101
+2 6 1491.94240000 179.90706388 101.97895591 97.30729096 97.00119535

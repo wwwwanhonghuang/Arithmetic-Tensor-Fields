@@ -1,5 +1,5 @@
 \startstudy{VIII}{Microscopic reconstruction}{Boundary Probes and the Reconstruction of Microscopic Relations}{
-We study a boundary measurement that appends at most $b$ linear combinations of $m$ labels over a finite field and returns one flattening rank. The least number of adaptive queries for detecting a nontrivial relation is a finite subspace covering number. For reconstructing the entire relation space we derive information, covering and affine blocking lower bounds and give a constructive elimination algorithm. We solve the scalar case and the two-coordinate case exactly and enumerate decision trees for three small families. If the charge counts the nonzero probe labels, the detection advantage of wider queries disappears. An unmarked loop shows why exact recovery of boundary relations can leave the interior topology undetermined.}
+We study a boundary measurement that appends at most $b$ linear combinations of $m$ labels over a finite field and returns one flattening rank. The least number of adaptive queries for detecting a nontrivial relation is a finite subspace covering number. For reconstructing the entire relation space we derive information, covering and affine blocking lower bounds and give a constructive elimination algorithm. We solve the scalar case and all cases with at most three coordinates. With three coordinates and width at least two, exactly $2q$ probes suffice. We enumerate decision trees for three small families. If the charge counts the nonzero probe labels, the detection advantage of wider queries disappears. An unmarked loop shows why exact recovery of boundary relations can leave the interior topology undetermined.}
 \terms{inverse problems, boundary codes, finite geometry, rank queries, observability}
 
 \section{Introduction}
@@ -108,9 +108,9 @@ The left side began with degree $d$. It follows that $d\ge1+(m-1)(q-1)$. Add the
 \subsection{Constructive upper bound}
 Maintain the projection of $C$ to $n$ live coordinates, initially all $m$. Every query on these coordinates extends by zeros to the original space. Test a cover of width $w_n$. If there is no drop the projection is full and the algorithm can stop. Otherwise choose a deficient block.
 
-Delete a row whenever the remaining restrictions are still dependent. One pass suffices since an independent family stays independent upon further deletion. This uses at most $w_n$ extra tests. If the minimal dependent family has one row, its restriction is already zero. Otherwise write the last restriction $v$ as $\sum_i a_i u_i$ in the other, independent restricted rows. For each $i$, test the rows $u_j$ with $j\ne i$ together with $v-tu_i$. They are independent in the ambient space and deficient on the code exactly when $t=a_i$. There are at most $q-1$ trials per coefficient, since the remaining value follows by exclusion.
+Delete a row whenever the remaining restrictions are nonempty and still dependent. Stop at a singleton without making a width-zero query. One pass suffices since an independent family stays independent upon further deletion. This uses at most $w_n$ extra tests. If the minimal dependent family has one row, its restriction is already zero. Otherwise write the last restriction $v$ as $\sum_i a_i u_i$ in the other, independent restricted rows. Use the original ambient rows as representatives of $u_j$ and $v$. For each $i$, query the representatives of $u_j$ with $j\ne i$ together with the corresponding ambient difference representing $v-tu_i$. They are independent in the ambient space and deficient on the code exactly when $t=a_i$. There are at most $q-1$ trials per coefficient, since the remaining value follows by exclusion.
 
-The extracted relation is nonzero in the ambient space. Solve it for one live coordinate, record the equation and project that coordinate away. Each vector in the new projection has a unique lift to the preceding projection because the deleted coordinate is determined. Reversing the equations therefore recovers $C$. The per-stage cost is at most $N_q(n,w_n)+w_n+(q-1)(w_n-1)$, proving the upper bound. At fixed $q$ it is $O_q(q^{m-b}+mb)$ after summing over stages.
+The extracted relation is nonzero in the ambient space. Solve it for one live coordinate, record the equation and project that coordinate away. Each vector in the new projection has a unique lift to the preceding projection because the deleted coordinate is determined. Stop if no live coordinates remain. Reversing the equations therefore recovers $C$. The per-stage cost is at most $N_q(n,w_n)+w_n+(q-1)(w_n-1)$, proving the upper bound. At fixed $q$ it is $O_q(q^{m-b}+mb)$ after summing over stages.
 
 \section{Exact small experiments}
 Enumerate every subspace by adding one independent vector to those already found. Deduplicate the resulting sets. For each query partition the candidates by their rank responses. On a candidate set $S$ the remaining depth is zero if every candidate has the same target answer. Otherwise compute
@@ -133,14 +133,38 @@ $q$ & $m$ & Codes & Width 1 & Width 2 & Width 3\\
 \end{center}
 The first number in each pair is detection and the second recovery. In the ternary three-label experiment, widening a probe from two rows to three reduces detection from four queries to one. Full reconstruction stays at six. The affine bound is tight there. These cases do not settle optimal recovery at general intermediate width.
 
+\subsection{Three coordinates over every finite field}
+\begin{theorem}\label{VIII-plane}
+For every prime power $q$ one has $T_q(3,2)=T_q(3,3)=2q$.
+\end{theorem}
+\begin{proof}
+The lower bound is \eqref{VIII-lb}. For the upper bound use widths one and two. Write $H=C^\perp$ and regard one- and two-dimensional subspaces as points and lines in the projective plane. From a query with row space $U$ one reads $\dim(H\cap U)$, always in vector-space dimensions. Begin with a line $U$ chosen as the line at infinity. Its $q+1$ points label the parallel classes in the affine plane.
+
+\parthead{Answer two}
+Either $H=U$ or $H$ is the whole space. One affine point distinguishes these.
+
+\parthead{Answer zero}
+The possibilities are zero and the affine points. Query the $q$ parallel lines in a fixed direction. All misses give zero. A hit leaves $q$ affine points on that line, distinguished by at most $q-1$ point tests.
+
+\parthead{Answer one}
+The possibilities are a point at infinity or an affine line completed by its point at infinity. Test $q-2$ distinct points at infinity, stopping at a hit. A hit leaves that point and the $q$ lines of its direction. Test those lines for equality by looking for answer two. This branch uses at most $1+(q-2)+q$ queries.
+
+After all misses three directions remain. Choose $q-1$ distinct affine points on a line of one excluded direction. For $q=2$ simply choose one arbitrary affine point. A hit leaves one line in each surviving direction through the point, resolved by at most two equality tests. If all miss, exactly one affine line of each direction survives, since the tested points lie on distinct parallels in each of these directions. For $q=2$ one point excludes one parallel in each direction.
+
+Call the remaining three points at infinity $P_i$ and their respective lines $L_i$. Test $L_1$. Answer two gives $L_1$. Answer zero leaves $P_2,P_3$, distinguished by testing $P_2$. Answer one leaves $P_1,L_2,L_3$, which give zero, two and one respectively on $L_2$. Thus this branch uses at most $1+(q-2)+(q-1)+2=2q$ tests.
+\end{proof}
+
+This solves the three-coordinate cases left open by the general interval. The independent decision trees above agree at $q=2,3$. The next protocol illustrates why full width is sometimes convenient even when the optimum already holds at a smaller width.
+
 \subsection{An explicit four-query protocol}
 For $q=2$, $m=b=3$ write $H=C^\perp$. Query all three rows of the identity. The answer is $2^{3-\dim H}$. Dimensions zero and three settle the problem at once. If $H$ is a line, identify its unique nonzero vector $x$. If $H$ is a plane, identify the unique nonzero normal $x$ such that $H=x^\perp$.
 
 In either case one more query can test whether the $i$th bit of $x$ is zero. For a line take the coordinate plane $U=e_i^\perp$. The returned rank is two for a zero bit and four for a one bit. For a plane take $U=\Span(e_i)$. The returned rank is one for a zero bit and two for a one bit. Three such tests recover $x$ and hence $C$. For example, a full-width answer four followed by the plane answers $4,2,4$ identifies $H=\Span(101)$. This explicit protocol reaches the enumerated full-width depth. The initial dimension query uses all three rows, so it does not prove the same depth for width two.
 
+\Needspace{18\baselineskip}
 \section{Discussion}
-If a query costs $q^r-1$ for its nonzero output labels, detection costs exactly $q^m-1$ in the worst case at every width. The full-code path must cover that many vectors. The scalar strategy attains equality. A reduction in the number of apparatus settings need not reduce the total number of exposed labels.
+If a query costs $q^r-1$ for its nonzero output labels, detection and full reconstruction each cost exactly $q^m-1$ in the worst case at every width. The full-code path must cover that many vectors. The scalar strategy attains equality. A reduction in the number of apparatus settings need not reduce the total number of exposed labels.
 
 Finally, attach a completely unmarked free loop at a vertex of a ternary interior. The new variable is unconstrained. It multiplies every unnormalized fiber size by three, which leaves parity and normalized boundary probabilities unchanged. It also adds a generator to first homology. Every probe of \eqref{VIII-probe} returns its former answer. Even perfect identification of the relation space cannot infer this change of topology. To test it one must change the accessible variables or enlarge the class of observables. That is an experimental prescription for a future inverse problem.
 
-\checks{VIII-A, VIII-B}{Lean checks the no-relation branch of the detection lower bound. The covering construction, affine blocking argument and general recovery algorithm are written results. The small decision depths use exhaustive enumeration, including the extension field of order four.}
+\checks{VIII-A, VIII-B}{Lean checks the no-relation branch of the detection lower bound. The cover, blocking bound, elimination algorithm and projective search are written results. The width-two algorithm was tested on 1,052 codes over eight fields. The small decision depths use exhaustive enumeration, including the extension field of order four.}

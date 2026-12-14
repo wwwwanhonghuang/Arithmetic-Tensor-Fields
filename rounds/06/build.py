@@ -19,6 +19,8 @@ with (HERE.parent / "01/Sources.csv").open(encoding="utf-8-sig") as file:
 WORKS["ForneyGraphs"] = ("G. David Forney Jr.", *WORKS["ForneyGraphs"][1:])
 WORKS["HuangGFT"] = (*WORKS["HuangGFT"][:-1], "https://philarchive.org/rec/HUATGF")
 WORKS.update({
+    "CommonInfo": ("Gowtham Ramani Kumar, Cheuk Ting Li, Abbas El Gamal", "Exact Common Information", "arXiv 1402.0062", "2014", "https://arxiv.org/abs/1402.0062"),
+    "LatentRank": ("Elizabeth S. Allman, John A. Rhodes, Bernd Sturmfels, Piotr Zwiernik", "Tensors of Nonnegative Rank Two", "arXiv 1305.0539", "2013", "https://arxiv.org/abs/1305.0539"),
     "Banos": ("Hector Baños, Nathaniel Bushek, Ruth Davidson, Elizabeth Gross, Pamela E. Harris, Robert Krone, Colby Long, Allen Stewart, Robert Walker", "Dimensions of Group-based Phylogenetic Mixtures", "arXiv 1711.08686", "2017", "https://arxiv.org/abs/1711.08686"),
     "Cover": ("Béla Bollobás, Svante Janson, Oliver Riordan", "On covering by translates of a set", "arXiv 0910.3815", "2009", "https://arxiv.org/abs/0910.3815"),
     "Quant": ("Georg Böcherer, Bernhard C. Geiger", "Optimal Quantization for Distribution Synthesis", "arXiv 1307.6843", "2013", "https://arxiv.org/abs/1307.6843"),
@@ -67,6 +69,7 @@ def render(part, install=False):
         body += r"\notice"
     title = TITLE if isbook else re.search(r"\\startstudy\{[IVX]+\}\{[^}]+\}\{([^}]+)\}", body)[1]
     source = "\n".join([(TEX / "format.tex").read_text(),
+                        "" if isbook else r"\def\ATFsingle{1}",
                         rf"\hypersetup{{pdftitle={{{title}}}}}", r"\begin{document}",
                         body, bibliography(body, isbook), r"\end{document}"])
     (directory / f"{job}.tex").write_text(source)

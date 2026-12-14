@@ -1,4 +1,4 @@
-Manuscripts: 9 studies, 10 PDFs, 39 distinct references, 26 claim links.
+Manuscripts: 9 studies, 10 PDFs, 41 distinct references, 26 claim links.
 II: all 729 cells, both endpoint constructions pass with exactly two discrepancies.
 III-IV: three-state root, four denominator optima and two distinct contrast multipliers.
 V-VI: orbit residues 13, 9, 4. Conditioning changes four matching bits to three.

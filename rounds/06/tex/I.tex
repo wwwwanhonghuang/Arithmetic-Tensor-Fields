@@ -41,7 +41,7 @@ For prime $p$ take $\Rp=\{a/b\in\Q:p\nmid b\}$ and
 \end{equation}
 Cross multiplication proves independence of the representative. Both maps preserve the finite calculus and projection from a higher precision agrees with direct reduction. The prime of the coefficient ring and the alphabet size are independent.
 
-If a total $Z=p^\alpha u$ has unit part $u$ and $A/Z$ is integral at $p$, then residues of $A,Z$ to $k+\alpha$ digits determine the quotient to $k$ digits. Cancel the common power before inverting the unit. One less digit can fail, since $Z=p^\alpha$ and the alternatives $A=0,p^{k+\alpha-1}$ give different output residues. This is a statement about the supplied numerator and total. Prior simplification can remove the cost. A physical observation may also involve a squared modulus or a conditional probability. Its reduction requires a separate argument about that operation.
+Let $A,Z\in\Rp$ with $Z\ne0$. Write $Z=p^\alpha u$ with $\alpha\ge0$ and $u$ a unit. If $A/Z$ is integral at $p$, then residues of $A,Z$ to $k+\alpha$ digits determine the quotient to $k$ digits. Cancel the common power before inverting the unit. One less digit can fail, since $Z=p^\alpha$ and the alternatives $A=0,p^{k+\alpha-1}$ give different output residues. This is a statement about the supplied numerator and total. Prior simplification can remove the cost. A physical observation may also involve a squared modulus or a conditional probability. Its reduction requires a separate argument about that operation.
 
 \section{A ternary gauge boundary}
 Choose orientations on a finite two-complex. Let $x\in\F_3^{E}$ be the edge values, $D$ the face incidence map and $B$ the evaluation on marked cycles. Reversing an orientation changes the corresponding sign. Sum over all edge assignments once, before any gauge quotient. Use the local weight $w(0)=3/7$, $w(\pm1)=2/7$ and define
@@ -51,7 +51,7 @@ Choose orientations on a finite two-complex. Let $x\in\F_3^{E}$ be the edge valu
 Vertex shifts by a coboundary leave both the face and marked cycle evaluations unchanged. This elementary abelian example fixes the measure explicitly. Other finite-group spin foam measures can encode additional constraints \cite{BahrDittrichRyan}.
 
 \begin{proposition}[Flat boundary]
-The reductions of $A$ and $A/\sum_y A(y)$ modulo two equal $\one_C$. Gluing along all common edge labels gives the image of the compatible flat assignments, provided each shared weight is counted once.
+The reductions of $A$ and $A/\sum_y A(y)$ modulo two equal $\one_C$. Gluing along all common edge labels gives the image of the compatible flat assignments, provided common orientations agree, every face constraint of the composite is represented and each weight is counted once. Any new face crossing the interface needs its own constraint.
 \end{proposition}
 \begin{proof}
 The factors kill every nonflat assignment modulo two. A nonempty fiber on the flat space is a translate of $\ker D\cap\ker B$, hence has odd size. The total is odd after reduction since $|C|$ is a power of three. For the join, take the kernel of the difference of the two interface maps on the product of flat spaces. Projecting this kernel to the remaining markings repeats the same argument.
@@ -77,7 +77,7 @@ Choose $L_m$ independent uniform translates of $D_0^m$ in $A^m$. The expected nu
 \end{proof}
 
 \subsection{External geometric input}
-Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half the perimeter of their convex hull on $J$, equal to segment length on two sites and zero on one. Set $d=\Delta(S)>0$ and $\theta=\Delta(I)/d$. Assume an ordinary spectral system on the whole flat over the coefficient field, in the normalization of \cite{OAIeuclidean,OAIarithmetic}. The functional $\phi=2^{H/d}$ is multiplicative, additive on separate direct-sum blocks and monotone under local restrictions. It is one on a nonzero simple tensor and assigns $L^{\Delta(J)/d}$ to a size-$L$ equality index shared on $J$. For subgroup indicators Appendix A of \cite{OAIarithmetic} gives
+Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half the perimeter of their convex hull on $J$, equal to segment length on two sites and zero on one. Set $d=\Delta(S)>0$ and $\theta=\Delta(I)/d$. Assume an ordinary spectral system on the whole flat over the coefficient field, in the normalization of \cite{OAIeuclidean,OAIarithmetic}. The functional $\phi=2^{H/d}$ is multiplicative, additive on separate direct-sum blocks and monotone under local restrictions. Group all factors at each site of $S$ and supply a one-dimensional factor wherever a wire is absent. Direct sums use separate blocks at every site. The functional vanishes at zero, is one on a nonzero simple tensor and assigns $L^{\Delta(J)/d}$ to a size-$L$ equality index shared on $J$. For subgroup indicators Appendix A of \cite{OAIarithmetic} gives
 \begin{equation}
  H(T_C)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\bits r_C(\{i:g\cdot x_i>t\})\,\dd t,\quad
  r_C(J)=\frac{|\pi_J C|\,|\pi_{S\setminus J}C|}{|C|},
@@ -85,14 +85,14 @@ Place the sites at distinct points $x_i$ in a plane. Write $\Delta(J)$ for half 
 where $g$ is a standard normal vector in the plane. We need the formula for $T_C$ alone.
 
 \begin{theorem}[Conditional row bound]
-Suppose a candidate over the field is a sum of $M$ local restrictions of products of equality indices. In term $j$ let $W_j=\sum_e\Delta(e)\bits d_e$ charge the sites and size $d_e$ of each index. If at most $e_0$ entries disagree in the tested rows, then
+Suppose all index endpoints lie in $S$ and a candidate over the field is a sum of $M$ local restrictions of products of equality indices. In term $j$ let $W_j=\sum_e\Delta(e)\bits d_e$ charge the sites and size $d_e$ of each index. If at most $e_0$ entries disagree in the tested rows, then
 \begin{equation}
  \sum_{j=1}^M 2^{W_j/d}+e_0
  \ \ge\ (K/N)^\theta\,2^{H(T_C)/d}.
 \end{equation}
 \end{theorem}
 \begin{proof}
-The lemma gives $\phi(T_C)^m\le L_m^\theta\phi(U)^m$. Take $m$th roots and use $L_m^{1/m}\to N/K$. Project the candidate onto the tested rows and correct the erroneous cells by at most $e_0$ simple tensors. A sum is a local folding of a block direct sum. Monotonicity and additivity bound $\phi(U)$ above by the left side. A single equality label on $I$, with trivial remaining factors, attains the fraction exponent.
+The lemma gives $\phi(T_C)^m\le L_m^\theta\phi(U)^m$. Take $m$th roots and use $L_m^{1/m}\to N/K$. Project the candidate onto the tested rows and correct the erroneous cells by at most $e_0$ simple tensors. A sum is a local folding of a block direct sum. Monotonicity and additivity bound $\phi(U)$ above by the left side. For sharpness over the class of codes, take the $N$-valued diagonal on $I$ with fixed remaining labels. Its retained tensor is the $K$-valued diagonal up to local embeddings, hence $\phi(U)/\phi(T_C)=(K/N)^\theta$.
 \end{proof}
 
 If the starting representation uses local maps over $\Ro$, termwise reduction is available. Integrality of its output alone need not justify that step. For instance, the presentation $\tfrac12 T+\tfrac12 T$ has output $T$ but both coefficients are undefined modulo two. The theorem concerns a decomposition that exists over the field at the stated cost.
@@ -136,6 +136,19 @@ Fix a least-damaged tested row and sum the opposite corner. Each term factors on
 
 Here nine terms are necessary. This stronger elementary test limits the interpretation of the example. The geometric theorem applies to more general index patterns. In the other direction, ordinary cut bounds can be stronger for a single product of pairwise wires. With side and diagonal log dimensions totaling $P,Q$ respectively, put $b=\bits(KN-e_0)$ when $e_0<KN$. The two axial cuts give $P+2Q\ge2b$ and the opposite-corner cut gives $P\ge b$. Hence $P+\sqrt2 Q\ge(1+1/\sqrt2)b$.
 
+\subsection{A comparison that survives local contraction tests}
+The two matchings alone leave an obvious question. Does the geometric bound still detect an obstruction if the separate cut tests are repeated after eliminating sites?
+
+Take $N=27$, $K=26$ and $e_0=1$. Use two matching alternatives of wire dimension 27 as above. Add two more alternatives, each carrying a single wire of dimension 27 on one of the two diagonals, with trivial factors elsewhere. The two matchings supply the original cut capacities. Now apply any nonempty collection of local covectors to eliminate sites, then test one cut of the remaining sites. At most three sites remain, so any nontrivial cut has a singleton side and the target rank is at most 27. Pick one surviving site on each side. One alternative has a direct wire between them. It can supply rank 27 across this cut, choosing the other local factors to contract to nonzero scalars for the specified nonzero covectors. A zero covector makes the target zero. These are separate feasibility tests and allow different choices for different cuts.
+
+The joint bound still excludes the budget. The two sides are
+\begin{equation}
+ 2\cdot27+2\cdot27^{1/\sqrt2}+1<79,\qquad
+ (26/27)^{(2+\sqrt2)/4}\,27^{\sqrt2}>96.
+\end{equation}
+Indeed $1/\sqrt2<3/4$ and $27^3<12^4$, while $\sqrt2>7/5$ and $27^7>100^5$. Both diagonal wires are charged at their Euclidean length $\sqrt2$. The conclusion concerns ordinary flattenings after local elimination. Other joint rank tests may also detect an obstruction.
+
+\Needspace{18\baselineskip}
 \section{Discussion}
 A port projection and a gluing interface play different roles. The row theorem relies on a local projection available to the observer, while the gauge join requires all common constraints. The placement supplies a laboratory price for distributing a label. Moving a site can change that price even though all probabilities stay fixed. The inverse problem of inferring lengths from probabilities needs a calibration and a different observation map.
 

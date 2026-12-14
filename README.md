@@ -6,7 +6,9 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
-**Round 6.** The [book manuscript](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) integrates Papers I–VIII. [Paper IX](rounds/06/Paper_IX.pdf) studies derivation multiplicity and arithmetic precision in ordered grammars. [Individual papers and reading guide](rounds/06/README.md) · [Interpretation](rounds/06/Interpretation.md) · [Claim-to-proof index](rounds/06/Evidence.csv). These are research drafts awaiting review.
+**Round 7.** The [critical review](rounds/07/Round_7.pdf) records corrections and new results from the internal cross-paper review. [Revised 53-page book](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Revised Paper IX](rounds/06/Paper_IX.pdf) · [26 decisions](rounds/07/Review.csv) · [16 supplementary Lean theorems](rounds/07/Statements.txt) · [Reproduction guide](rounds/07/README.md).
+
+**Round 6.** The original [book manuscript](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) integrates Papers I–VIII. [Paper IX](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Paper_IX.pdf) studies derivation multiplicity and arithmetic precision in ordered grammars. [Individual papers and reading guide](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/README.md) · [Interpretation](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Interpretation.md) · [Claim-to-proof index](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06/Evidence.csv). These are research drafts awaiting review.
 
 **Round 5.** [Independent Checks and Statement Audit](rounds/05/Round_5.pdf) examines all 26 claims. Nine additional Lean theorems address transport, precision and pair observations. Lean and Nanoda checked the exported proof terms. [Audit guide](rounds/05/README.md) · [Decisions and limits](rounds/05/Audit.csv) · [Named theorem statements](rounds/05/Statements.txt).
 
@@ -30,10 +32,11 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 4](rounds/04/README.md) | Stages 5–6, proofs, finite certificates and remaining obligations | `round-04` |
 | [Round 5](rounds/05/README.md) | Stage 7, statement audit, proof export and independent calculations | `round-05` |
 | [Round 6](rounds/06/README.md) | Stages 8–9, interpretation, integrated book and separate language study | `round-06` |
+| [Round 7](rounds/07/README.md) | Stage 10, internal referee review, revisions, counterexamples and proof supplement | `round-07` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–6 are complete. Next is Round 7, Stage 10 at Ultra for critical review and cross-paper consistency. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 are complete. Next is Round 8, Stage 11 at High for final typesetting, layout and packaging. The user changes the effort setting at each boundary.
 
 ## Reproduction
 

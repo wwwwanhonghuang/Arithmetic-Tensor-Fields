@@ -4,9 +4,11 @@
 
 *Physical Realizability, Refinement, and Reconstruction*
 
-This 49-page research draft integrates Papers I–VIII. The opening experiment uses a signal sent down a three-state channel. Different observers can keep a frequency estimate, an exact record of counts, or the interface needed to repeat an operation. In the concluding comparison, two devices agree if every allowed continuation gives the same observation. Which continuations the experiment permits matters for all eight studies.
+This 53-page research draft integrates Papers I–VIII. The opening experiment uses a signal sent down a three-state channel. Different observers can keep a frequency estimate, an exact record of counts, or the interface needed to repeat an operation. In the concluding comparison, two devices agree if every allowed continuation gives the same observation. Which continuations the experiment permits matters for all eight studies.
 
 [Paper IX](Paper_IX.pdf) is an independent nine-page study of formal language and computational representations. It connects [Huang’s GFT linguistics proposal](https://philarchive.org/rec/HUATGF) to ordered grammars with marked histories. It compares three tasks, namely reading one input, serializing the count function and representing its whole output table. Its resource bounds refer to the specified representations. They imply no computational lower bound for ordinary language comprehension.
+
+The reviewed copies incorporate the [Round 7 revisions](../07/README.md). The [original submission](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/521d7bbee4a545272a32fbf8105df65db8fe1def/rounds/06) is preserved at its own commit.
 
 ## Reading guide
 
@@ -14,19 +16,19 @@ The individual manuscripts share their body text with the book. Section and equa
 
 | Study | Book pages | Main comparison | Claims |
 | --- | --- | --- | --- |
-| [I](papers/Paper_I.pdf) | 3–7 | A full composition interface versus a partial observation of a gauge boundary | F01–F04, I-A, I-B |
-| [II](papers/Paper_II.pdf) | 8–12 | Frequency data and residues for a common cause at three detectors | II-A, II-B |
-| [III](papers/Paper_III.pdf) | 13–18 | One reading, repeated readings and exact return at a fixed subdivision | F05, D1–D4 |
-| [IV](papers/Paper_IV.pdf) | 19–24 | Compatible encoders, the continuous limit and denominator cost | D5, D5a, D6, IV-A |
-| [V](papers/Paper_V.pdf) | 25–30 | A full perturbative order and a restricted graph ensemble | V-A, V-B |
-| [VI](papers/Paper_VI.pdf) | 31–35 | Bare subdivisions, normalized insertions and a conditional reading | VI-A, VI-B |
-| [VII](papers/Paper_VII.pdf) | 36–40 | Full and marginal calibration records for distance reconstruction | VII-A |
-| [VIII](papers/Paper_VIII.pdf) | 41–45 | Detecting and recovering a space of relations under restricted probes | VIII-A, VIII-B |
+| [I](papers/Paper_I.pdf) | 3–8 | A full composition interface versus a partial observation of a gauge boundary | F01–F04, I-A, I-B |
+| [II](papers/Paper_II.pdf) | 9–14 | Frequency data and residues for a common cause at three detectors | II-A, II-B |
+| [III](papers/Paper_III.pdf) | 15–20 | One reading, repeated readings and exact return at a fixed subdivision | F05, D1–D4 |
+| [IV](papers/Paper_IV.pdf) | 21–26 | Compatible encoders, the continuous limit and denominator cost | D5, D5a, D6, IV-A |
+| [V](papers/Paper_V.pdf) | 27–33 | A full perturbative order and a restricted graph ensemble | V-A, V-B |
+| [VI](papers/Paper_VI.pdf) | 34–38 | Bare subdivisions, normalized insertions and a conditional reading | VI-A, VI-B |
+| [VII](papers/Paper_VII.pdf) | 39–43 | Full and marginal calibration records for distance reconstruction | VII-A |
+| [VIII](papers/Paper_VIII.pdf) | 44–49 | Detecting and recovering a space of relations under restricted probes | VIII-A, VIII-B |
 | [IX](Paper_IX.pdf) | Separate | Arithmetic visibility, derivation counts and sharp real error thresholds | IX-A, IX-B |
 
 ## Evidence
 
-[Interpretation](Interpretation.md) records Stage 8. [Evidence.csv](Evidence.csv) maps the 26 claim IDs to primary sections, theorem names, prior proof scopes and limitations. To inspect the hypotheses, consult the [Lean statements](../05/Statements.txt), [source index](../04/ProofIndex.csv) and [audit decisions](../05/Audit.csv). The claim IDs refer to the earlier programme. A claim may now have a sharper written formulation.
+[Interpretation](Interpretation.md) records Stage 8. [Evidence.csv](Evidence.csv) maps the 26 claim IDs to primary sections, theorem names, prior proof scopes and limitations. To inspect the hypotheses, consult the [Lean statements](../05/Statements.txt), [source index](../04/ProofIndex.csv) and [audit decisions](../05/Audit.csv). The claim IDs refer to the earlier programme. See [Review.csv](../07/Review.csv) for supplementary formal statements, changes and limits. A claim may now have a sharper written formulation.
 
 - Five shared items have formal core results. Sixteen application items have formal components whose hypotheses must be supplied for the paper's interpretation. Five items have written arguments alone, namely I-B, II-B, D6, VIII-B and IX-B.
 - The ordinary spectral input to I is conditional. In II the endpoint construction is a written argument. III uses positive constructions in addition to formal dimension obstructions. IV works on specified refinement families. The two-multiplier lower bound in its discussion is a written extension.
@@ -54,4 +56,4 @@ The [shared sources](tex) are the primary text. [build.py](build.py) selects cit
 
 ## Review status
 
-All nine papers are AI-assisted drafts prepared for author review. Authorship and contact metadata follow the working manuscript convention. The drafts carry no assertion of external peer review, empirical confirmation or priority. Round 7 at Ultra covers Stage 10, the critical review of statements, proofs and consistency across papers. Round 8 at High is reserved for final typesetting and packaging.
+All nine papers are AI-assisted drafts prepared for author review. Authorship and contact metadata follow the working manuscript convention. The drafts carry no assertion of external peer review, empirical confirmation or priority. [Round 7](../07/README.md) documents the internal critical review and supplementary evidence. Round 8 at High is reserved for final typesetting and packaging.

@@ -13,13 +13,20 @@ There is a common way to compare the eight experiments. Fix two devices $A,B$ wi
 Here $F[A]$ means insertion of the device in the indicated slot of a larger experiment. If the allowed continuations are closed under insertion of a second allowed piece, equivalence is preserved by that insertion. Indeed each test after insertion was already one of the composite tests in $\mathcal C$. Enlarging the test set can only remove equivalences. At a positive error tolerance, indistinguishability need no longer be transitive. The error estimate in III gives a quantitative substitute for repetitions when the full defect is controlled.
 
 \subsection*{Information retained for the next experiment}
-The row experiment in I fixes complete settings so that a local operation can resolve overlaps. The eight-step experiment in III keeps the input preparation and the decoder fixed, but lengthens the continuation. Going from one reading to two then changes the minimum dimension from five to seven. Requiring the complete state at the intermediate boundary changes it again to nine. In VIII, by contrast, every admissible continuation factors through a marked code. A free loop never enters that interface, so no number of such queries can detect it.
+In III, with eight subdivisions, requiring a second reading raises the minimum dimension from five to seven. Requiring the complete encoded state raises it to nine. In VIII every probe factors through the marked code. An unmarked free loop remains invisible to every such continuation.
+
+\subsection*{A shared probability table}
+Write $C$ for the covariance of V and $P_\ell$ for the law of VII. Translation averaging commutes with the independent channels and is idempotent. Consequently for $L\ge1$ the triple in II satisfies
+\begin{equation}
+ T_L(y)=C^L[y,000]=P_{(L,L,L)}(y).
+\end{equation}
+In II the reference has zero attenuation loss, so one compares $7^L$ with one modulo $2^k$. In VI the reference already includes one step, giving $7^{L-1}$. In VII the length is unknown and the same periodicity labels the possible solutions. This identity connects the experiments while keeping the available records distinct.
 
 \subsection*{The meaning of a scale}
-A clock, a placement and an inferred distance perform different tasks. A scale in IV indexes the time step of a compatible Markov process. The planar scale in I prices the distribution of an index. A length in VII counts repeated applications of a calibrated channel. Changing the attenuation in VII can preserve the entire boundary law while changing the inferred unit. A claim about physical geometry would have to connect an operationally realized clock or ruler to the labels and show that the inference persists under the allowed changes of description.
+A scale in IV indexes a time step. The placement in I prices a shared index. A length in VII counts applications of a calibrated channel. A physical interpretation needs an operational clock or ruler and a test that the inferred unit survives the allowed changes of description.
 
 \subsection*{A comparison available to field theory}
-The two-point calculation V provides a way of testing graph selection before extrapolating from a truncation. Removing admissible connected histories changes parity in the example even when the external labels and local covariance stay fixed. VI tests a different intervention. It keeps a comparison map fixed and changes the number or content of the intermediate lines. The resulting arithmetic agreement admits an exact ceiling. In particular, a family can converge to the original operator in residue tests and to a uniform reset in real observations.
+In V, restricting the graph sum at order two changes its unnormalized parity. For a single normalized order the guarantee is four digits uniformly over all orders. For a sum at even coupling $t$, normalized once after summation, the answer in V is $4+\nu_2(t)$. In VI a sequence of bare subdivisions can converge to the original operator in residue tests and to a uniform reset in real observations. These are different operations on the same covariance.
 
 \clearpage
 {\sffamily\small\bfseries SYNTHESIS\hfill OPEN PROBLEMS}\par\hrule
@@ -34,7 +41,7 @@ A group field model could couple a second field explicitly to the marked legs an
 In VII the arm unit and topology are fixed. In VIII the apparatus can add arbitrary linear measurements but sees only a quotient of the interior. One can combine the two limitations by asking for the least set of new probes that distinguishes a class of interiors with bounded hidden complexity and unknown link weights. Calibration equivalence and invisible loops supply explicit negative controls. An answer would have to identify the residual equivalence class as well as the cost of separating different classes.
 
 \section*{Reproducibility and limits}
-The proof record uses Lean 4.36.0 and a pinned mathlib revision. The exported proofs in the preceding audit passed a second implementation of the type checker. The formal statements include specific algebraic implications and finite certificates. The mapping from those statements to laboratory procedures, the use of external spectral functionals and the continuous completion remain mathematical or interpretive arguments. The companion sources identify the experiments and the assumptions behind each claim.
+The proof record uses Lean 4.36.0 and a pinned mathlib revision. Lean and Nanoda checked the original proof export and the supplementary formal results in III, V and IX. The formal statements include specific algebraic implications and finite certificates. The mapping from those statements to laboratory procedures, the use of external spectral functionals and the continuous completion remain mathematical or interpretive arguments. The companion sources identify the experiments and the assumptions behind each claim.
 
 Paper IX studies a separate question about ordered histories and complete language tables. The shared idea is that a later observation may forget distinctions between the histories producing it. Requiring those distinctions to survive can change the minimum representation cost.
 \notice

@@ -1,0 +1,48 @@
+@ATF.Review.marked : ∀ {R : Type u_1} [inst : CommSemiring R] (z : R) {n : ℕ} (u v w : ATF.Grammar.Word n),
+  ∑ h ∈ ATF.Grammar.histories u v w, z ^ Finset.card h = if u = v ∧ u = w then (1 + z) ^ Finset.card u else 0
+@ATF.Review.aggregate : ∀ {R : Type u_1} [inst : CommSemiring R] (z : R) (n : ℕ),
+  ∑ u ∈ ATF.Grammar.words n, ∑ h ∈ ATF.Grammar.histories u u u, z ^ Finset.card h = (2 + z) ^ n
+ATF.Review.total_histories : ∀ (n : ℕ), ∑ u ∈ ATF.Grammar.words n, (ATF.Grammar.histories u u u).card = 3 ^ n
+ATF.Review.Series.first : ∃ a, 3 - (7 ^ 10 + 2 * 7 ^ 4) = 16 * (2 * a + 1)
+ATF.Review.Series.tail : ∀ (m : ℕ),
+  0 < m → ∀ (u : ℤ) (a : ℕ → ℤ) (n : ℕ), 2 ^ (m + 5) ∣ ∑ j ∈ Finset.range n, (2 ^ m * u) ^ (j + 2) * (16 * a j)
+ATF.Review.Series.exact_digit : ∀ (m : ℕ),
+  0 < m →
+    ∀ (u b : ℤ) (a : ℕ → ℤ) (n : ℕ),
+      have t := 2 ^ m * (2 * u + 1);
+      have x := t * (16 * (2 * b + 1)) + ∑ j ∈ Finset.range n, t ^ (j + 2) * (16 * a j);
+      2 ^ (m + 4) ∣ x ∧ ¬2 ^ (m + 5) ∣ x
+ATF.Review.Time.period : ∀ (n : ℕ), ATF.Review.Time.power (n + 7) = ATF.Review.Time.power n
+ATF.Review.Time.reduce : ∀ (n : ℕ), ATF.Review.Time.power n = ATF.Review.Time.power (n % 7)
+ATF.Review.Time.finiteTest : ∀ (r : Fin 7),
+  ↑r ≠ 0 →
+    ∀ (a b d : Bool),
+      ATF.Review.Time.combine (ATF.Review.Time.power ↑r) (ATF.Review.Time.power (2 * ↑r)) (a, b, d) =
+          ATF.Review.Time.zero →
+        (a, b, d) = ATF.Review.Time.zero
+ATF.Review.Time.independent : ∀ (n : ℕ),
+  n % 7 ≠ 0 →
+    ∀ (c : ATF.Review.Time.Triple),
+      ATF.Review.Time.combine (ATF.Review.Time.power n) (ATF.Review.Time.power (2 * n)) c = ATF.Review.Time.zero →
+        c = ATF.Review.Time.zero
+ATF.Review.Time.twelve : ∀ (c : ATF.Review.Time.Triple),
+  ATF.Review.Time.combine (ATF.Review.Time.power 12) (ATF.Review.Time.power 24) c = ATF.Review.Time.zero →
+    c = ATF.Review.Time.zero
+ATF.Review.Twelve.valid : ATF.Witness.admissible 7 ATF.Review.Twelve.t ATF.Witness.e7 ATF.Witness.l7 = true
+ATF.Review.Twelve.first : ATF.Witness.eq
+    (ATF.Witness.mul ATF.Witness.l7 (ATF.Witness.mul ATF.Review.Twelve.block ATF.Witness.e7)) ATF.Witness.coarse =
+  true
+ATF.Review.Twelve.second : ATF.Witness.eq
+    (ATF.Witness.mul ATF.Witness.l7
+      (ATF.Witness.mul ATF.Review.Twelve.block (ATF.Witness.mul ATF.Review.Twelve.block ATF.Witness.e7)))
+    (ATF.Witness.mul ATF.Witness.coarse ATF.Witness.coarse) =
+  true
+ATF.Review.Twelve.third : ATF.Witness.eq
+    (ATF.Witness.mul ATF.Witness.l7
+      (ATF.Witness.mul ATF.Review.Twelve.block
+        (ATF.Witness.mul ATF.Review.Twelve.block (ATF.Witness.mul ATF.Review.Twelve.block ATF.Witness.e7))))
+    (ATF.Witness.mul ATF.Witness.coarse (ATF.Witness.mul ATF.Witness.coarse ATF.Witness.coarse)) =
+  false
+ATF.Review.Twelve.failedReturn : ATF.Witness.eq (ATF.Witness.mul ATF.Review.Twelve.block ATF.Witness.e7)
+    (ATF.Witness.mul ATF.Witness.e7 ATF.Witness.coarse) =
+  false

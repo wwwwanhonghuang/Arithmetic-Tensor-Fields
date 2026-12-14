@@ -17,7 +17,7 @@ sh lean/verify_p00.sh
 python3 rounds/03/check_round.py > "$scratch/round03"
 diff -u rounds/03/Checks.txt "$scratch/round03"
 cat "$scratch/round03"
-python3 rounds/05/replay.py "$@"
+python3 rounds/07/review_proofs.py "$@"
 python3 rounds/04/check_register.py
 python3 rounds/04/check_witnesses.py
 python3 rounds/05/check_audit.py > "$scratch/round05"
@@ -26,3 +26,6 @@ cat "$scratch/round05"
 python3 rounds/06/check_manuscripts.py > "$scratch/round06"
 diff -u rounds/06/Checks.txt "$scratch/round06"
 cat "$scratch/round06"
+python3 rounds/07/check_review.py > "$scratch/round07"
+diff -u rounds/07/Checks.txt "$scratch/round07"
+cat "$scratch/round07"

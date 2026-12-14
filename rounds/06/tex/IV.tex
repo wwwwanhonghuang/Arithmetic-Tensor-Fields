@@ -1,5 +1,5 @@
 \startstudy{IV}{Scale maps and time}{Compatible Markov Refinement, Continuous Time and the Arithmetic Cost of Coarse Graining}{
-We construct rational stochastic models of increasing resolution with exact encoding and decoding identities in both time directions of the comparison. On a finite divisibility diagram the encoders agree along all paths. On a prescribed infinite chain every earlier transition can be kept fixed. Its real norm completion supports a strongly continuous Markov semigroup whose distance from identity in operator norm is two at every nonintegral time. Separately, we minimize the common denominator of a three-state blocked channel under real and modular tolerances. A table near the uniform fixed point can require a denominator growing exponentially with the blocking length. These results separate compatibility across scales from the storage cost of an effective description.}
+We construct rational stochastic models of increasing resolution with exact encoding and decoding identities for both encoding and decoding under forward evolution. On any finite diagram of resolution one and even resolutions the encoders agree along all divisibility paths. Along a prescribed infinite chain starting at one and two every earlier transition can be kept fixed. We prove an obstruction to choosing the same consecutive, parent-independent splits on every branch. Its real norm completion supports a strongly continuous Markov semigroup whose distance from identity in operator norm is two at every nonintegral time. Separately, we minimize the common denominator of a three-state blocked channel under real and modular tolerances. A table near the uniform fixed point can require a denominator growing exponentially with the blocking length. These results separate compatibility across scales from the storage cost of an effective description.}
 \terms{Markov semigroups, coarse graining, inductive limits, rational approximation, scale consistency}
 
 \section{Introduction}
@@ -116,7 +116,11 @@ Each interior successor is distinct and its original mass exceeds the indicated 
  \norm{(U(t)-I)x}_1\le
  \frac{2(\ln7+7)}{\min_j w_{b,j}}\,t\norm x_1
 \end{equation}
-for every grid time, by passing to a later common level. Density and the uniform operator bound give continuity at zero on $X$. The semigroup law bounds increments by the corresponding difference at zero. Grid approximations are therefore Cauchy on each vector, which gives existence and uniqueness. Products pass to the limit by contractivity. Closedness of the cone and continuity of mass preserve the Markov properties.
+for every grid time, by passing to a later common level. In fact, for grid times $h,g$ and $y$ from level $b\ge2$, writing $C_b$ for the displayed constant gives
+\begin{equation}
+ \norm{U(h)x-U(g)x}_1\le2\norm{x-y}_1+C_b|h-g|\norm y_1.
+\end{equation}
+Apply contractivity to the two copies of $x-y$ and factor out the earlier time on $y$. Approximating $x$ first proves continuity at zero on $X$. The semigroup law bounds increments by the corresponding difference at zero. Grid approximations are therefore Cauchy on each vector, which gives existence and uniqueness. Products pass to the limit by contractivity. Closedness of the cone and continuity of mass preserve the Markov properties.
 
 \parthead{Preparations depending on scale}
 Fix nonintegral $t$ and choose $b$ so large that $1/b<\operatorname{dist}(t,\Z)$. Near $t$, at grid times $k/n$ on later levels, the cyclic translate of a block of $n/b$ descendants misses that block. With $P_{i,k}$ the product of the next $k$ factors from $i$, the exact column formula is
@@ -129,12 +133,12 @@ For $i\in J$ the moving term puts no mass in $J$ and the sum only subtracts ther
 The time scale is prescribed. The operator has a genuine strong limit while a maximization over successively finer preparations destroys uniform continuity. Residues of the finite rational tables have not been extended to arbitrary elements of the real completion.
 
 \section{Replacing a blocked channel by one table}
-An independent experiment charges the least odd common denominator $q$ of a nonnegative column-stochastic three-state table. Let $Q=7^L$, $L\ge1$, $M=2^k$, $k\ge1$. We require equality to $K(1/Q)$ modulo $M$ and column total variation distance at most $\eta$. There is no congruence assumption on $Q$ beyond oddness and its specified form.
+An independent experiment charges the least odd common denominator $q$ of a nonnegative column-stochastic three-state table. Let $Q=7^L$, $L\ge1$, $M=2^k$, $k\ge1$. We require equality to $K(1/Q)$ modulo $M$ and maximum column total variation distance at most $\eta$. There is no congruence assumption on $Q$ beyond oddness and its specified form.
 
 \begin{theorem}[Minimum effective denominator]
 For $0\le\eta\le 2/(3Q)$ the unique minimizing table is $K(1/q_*)$, where
 \begin{equation}
- q_*=\min\{q\ge1:q\equiv Q\pmod{3M},\
+ q_*=\min\{q\in\Z_{\ge1}:q\equiv Q\pmod{3M},\
  q\ge(1/Q+3\eta/2)^{-1}\}.
 \end{equation}
 \end{theorem}
@@ -165,6 +169,14 @@ The dimension result is sensitive to the centered spectrum. For a concrete test,
 It is positive and column-stochastic over $\Ro$. Indeed the off-diagonal baseline is $4/13$ and the perturbation has zero column sums. The contrast $u$ has multiplier $1/7$, while $(1,1,-2)^\top$ has multiplier $1/13$. For a rational exact return of $K'$ at subdivision $n$, the characteristic polynomial on fine contrasts must contain factors of degree $n$ from both multipliers. To see this, apply spectral mapping to each nonzero encoded contrast. The two reciprocal eigenvalues satisfy $X^n-7$ and $X^n-13$. These distinct polynomials are irreducible by Eisenstein, so their reciprocal factors are coprime. Thus $D\ge2n+1$. This is a lower bound. A positive compatible realization attaining it would require a separate construction.
 Under blocking by $r>1$, the equal-input parameter follows $t\mapsto t^r$. All $0<t<1$ flow to the uniform reset in real norm. Along $t=7^{-L}$ the residues stay periodic at each fixed precision. At the real endpoint tolerance considered above the minimum denominator still exceeds or equals $Q/2$. A program repeating a short exact rule avoids storing that expanded table. The storage theorem concerns the representation selected for the effective operation.
 
-The two-multiplier test also leaves a question of compatibility. Even for the scalar family, the existence of fixed rational choices on all divisibility branches at once remains open here.
+\ifdefined\ATFsingle\Needspace{32\baselineskip}\fi
+\subsection{An obstruction to fixed splits across all branches}
+Consider the particular encoders of Section 2. Every cycling copy splits into consecutive descendants with strictly positive rational probabilities independent of the parent copy for each fixed link. The link probabilities may depend on both resolutions. Require the same ordering and exact composition along every path. Under these assumptions one cannot choose a single consistent family over $R$ for all even levels.
 
-\checks{D5, D5a, D6, IV-A}{Lean verifies split identities, positivity margins and the cleared feasibility criterion including real tolerances. The compatible families, operator completion and norm formula are written arguments. Finite tests examine specific branching and chain resolutions.}
+Indeed let $(a,b)$ be the fixed split from 2 to 4. For odd $s\ge3$ write $y_0,\ldots,y_{2s-1}$ for the descendant probabilities at level $4s$ of one cycling state at level 2. Through level 4 there are two proportional blocks of length $s$, with $y_{s+h}/y_h=b/a$. Through level $2s$ the entries are consecutive pairs with the same positive ratio $q_s=y_{2j+1}/y_{2j}$. For $0\le h<s-1$ the adjacent ratios starting at $h$ and $s+h$ agree. Exactly one starts at an even index. Both ratios therefore equal $q_s$. The remaining ratio at $s-1$ also starts at an even index. Hence
+\begin{equation}
+ b/a=y_s/y_0=q_s^s\quad\text{for every odd }s\ge3.
+\end{equation}
+Every prime valuation of $b/a$ is divisible by all such $s$, so $b/a=1$. This forces $a=b=1/2$, outside $R$. The finite diagrams avoid this conclusion by changing the first split when the top level changes. A fixed chain never demands all the competing paths. More general encoders, including probabilities that vary with the parent, remain open here.
+
+\checks{D5, D5a, D6, IV-A}{Lean verifies split identities, positivity margins and the cleared feasibility criterion including real tolerances. The family constructions, completion, norm formula and two obstructions in Section 6 are written arguments. Finite tests examine specific branching and chain resolutions.}
