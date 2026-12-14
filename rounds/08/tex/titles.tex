@@ -1,0 +1,57 @@
+\newcounter{study}
+\newcommand{\frontpage}[3]{%
+  \begin{center}\vspace*{3.5mm}
+  {\fontsize{16.2}{19.2}\selectfont\bfseries\hyphenpenalty=10000\leftskip=0pt plus .42\linewidth\rightskip=0pt plus .42\linewidth\parfillskip=0pt\linepenalty=250 #1\par}
+  \vspace{6.5mm}
+  {\fontsize{14}{16.6}\selectfont Wanhong HUANG\par}
+  \vspace{1.8mm}
+  {\contact\par}
+  \end{center}
+  \vspace{7mm}
+  \begin{center}\textbf{Abstract}\end{center}\vspace{-2pt}
+  \begin{list}{}{\setlength{\leftmargin}{9.5mm}\setlength{\rightmargin}{9.5mm}
+     \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{1pt}}
+     \item\relax\fontsize{11.6}{14.05}\selectfont
+     \setlength{\parindent}{1.25em}\noindent#2\par
+  \end{list}
+  \vspace{6mm}\par
+  \begingroup\raggedright\hyphenpenalty=10000
+  \textbf{Keywords.}\enspace #3.\par
+  \textbf{Classification.}\enspace MSC 2020.\enspace\classification.\par\endgroup
+  \clearpage
+  \bookmark[page=2,level=1,keeplevel]{License, scope and authorship}
+  \editionnotice
+  \clearpage}
+\newcommand{\startstudy}[4]{\clearpage
+  \refstepcounter{study}\label{chapter:#1}%
+  \renewcommand{\shortname}{#2}%
+  \ifdefined\ATFsingle
+    \renewcommand{\headingprefix}{}%
+    \bookmarksetup{startatroot}\pdfbookmark[0]{#3}{article#1}%
+    \long\def\printstudy##1{\frontpage{#3}{#4}{##1}}%
+  \else
+    \renewcommand{\headingprefix}{\arabic{study}.}%
+    \bookmarksetup{startatroot}\pdfbookmark[0]{\arabic{study}. #3}{article#1}%
+    \long\def\printstudy##1{%
+      \begin{center}{\small\bfseries CHAPTER \arabic{study}}\par\medskip
+      {\fontsize{18.5}{21}\selectfont\bfseries\hyphenpenalty=10000\leftskip=0pt plus .42\linewidth\rightskip=0pt plus .42\linewidth\parfillskip=0pt\linepenalty=250 #3\par}
+      \medskip\textbf{Abstract}\end{center}
+      \begingroup\small #4\par\endgroup\smallskip}%
+  \fi
+  \label{study#1}\setcounter{theorem}{0}\setcounter{equation}{0}%
+  \setcounter{section}{0}\setcounter{table}{0}\setcounter{figure}{0}%
+  \renewcommand{\thesection}{\headingprefix\arabic{section}}}
+\newcommand{\terms}[1]{\printstudy{#1}}
+\newcommand{\appendixhead}[3]{\clearpage
+\renewcommand{\shortname}{#3}%
+\ifdefined\ATFsingle
+  \renewcommand{\headingprefix}{#2.}%
+  \bookmarksetup{startatroot}\pdfbookmark[0]{Appendix #2. #3}{app#1#2}%
+  \begin{center}{\large\bfseries Appendix #2.\quad #3}\end{center}
+\else
+  \renewcommand{\headingprefix}{\arabic{study}.#2.}%
+  \bookmarksetup{startatroot}\pdfbookmark[0]{\arabic{study}.#2. #3}{app#1#2}%
+  \begin{center}{\large\bfseries Appendix \arabic{study}.#2.\quad #3}\end{center}
+\fi
+\label{app#1#2}\setcounter{theorem}{0}\setcounter{equation}{0}%
+\setcounter{section}{0}\setcounter{table}{0}\setcounter{figure}{0}}

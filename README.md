@@ -2,6 +2,14 @@
 
 *Physical Realizability, Refinement, and Reconstruction*
 
+[Book manuscript, 339 pages](rounds/08/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [All nine standalone manuscripts](rounds/08/README.md) · [Result concordance](rounds/08/Results.csv) · [References](rounds/08/References.csv) · [BibTeX](rounds/08/Cite.bib)
+
+**Round 8.** The book integrates eight studies. The three foundational manuscripts are [Arithmetic Tensor Fields, Composition and the Cost of Preserving Observations](rounds/08/articles/Arithmetic_Tensor_Fields.pdf) (126 pages), [Arithmetic Tensor Fields, Group Field Theory and Quantum Spacetime](rounds/08/articles/Group_Field_Theory_and_Quantum_Spacetime.pdf) (136 pages) and [Arithmetic Tensor Fields for Formal and Computational Language](rounds/08/articles/Formal_and_Computational_Language.pdf) (133 pages). Each has its own mathematical, methods and calculation appendices.
+
+These are research drafts. The [edition guide](rounds/08/README.md) describes the evidence for 131 numbered results and identifies two limiting arguments awaiting specialist review. The [license for this edition](rounds/08/LICENSE.md) covers its original text and figures under CC BY-NC 4.0. The [MIT License](LICENSE) continues to apply to the software. Earlier permissions remain in effect. Please send corrections or discussion to [Wanhong Huang](mailto:huangwanhong@serendip.ngo).
+
+## Earlier research record
+
 The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.pdf) explores a finite gauge model and motivates a longer programme. Its preliminary roadmap is preserved as a historical record.
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
@@ -12,7 +20,7 @@ The revised foundational papers have 125, 134 and 132 pages, including their own
 
 **Round 7E.** [326-page book with Papers I–VIII](rounds/07E/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Paper I on ATF](rounds/07E/papers/Paper_I.pdf) · [Paper V on group field theory and quantum spacetime](rounds/07E/papers/Paper_V.pdf) · [Paper IX on formal and computational language](rounds/07E/papers/Paper_IX.pdf) · [All nine papers and reproduction guide](rounds/07E/README.md) · [Topic index](rounds/07E/Coverage.csv) · [14 new Lean statements](rounds/07E/Statements.txt).
 
-The standalone foundational papers I, V and IX have 122, 132 and 128 pages respectively, including their own appendices and references. The [page counts by section](rounds/07E/Pages.csv) separate mathematical work, methods, annotated calculations and references. Each of the six companion studies includes a technical appendix. The subsequent review appears in Round 7F.
+The standalone foundational papers I, V and IX have 122, 132 and 128 pages respectively, including their own appendices and references. The [page counts by section](rounds/07E/Pages.csv) separate mathematical work, methods, annotated calculations and references. Each of the six shorter studies includes a technical appendix. The subsequent review appears in Round 7F.
 
 **Round 7D.** [Observation and Evidence in Arithmetic Tensor Fields](rounds/07D/Round_7D.pdf) reviews attribution, tests the physical interpretation of the finite group field and develops two synthetic language experiments. The 32-page supplement adds 38 named Lean theorems. [Research guide](rounds/07D/README.md) · [25 comparisons](rounds/07D/Attribution.csv) · [Source records](rounds/07D/Sources.csv) · [Checks](rounds/07D/Checks.txt) · [Lean statements](rounds/07D/Statements.txt).
 
@@ -55,12 +63,15 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7D](rounds/07D/README.md) | Attribution, physical interpretation, language experiments and three Lean modules | `round-07D` |
 | [Round 7E](rounds/07E/README.md) | Three long studies, six expanded technical appendices and a proof module on hidden durations | `round-07E` |
 | [Round 7F](rounds/07F/README.md) | Internal review, corrected manuscripts, result register, transfer roots and statistical tests | `round-07F` |
+| [Round 8](rounds/08/README.md) | Book and nine independent manuscripts, academic citations, result concordance and distribution archives | `round-08` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7F are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7A–7F before final production in Round 8. Next is Round 8 at High for final typesetting and the publication package. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) and its [extension](rounds/07A/README.md#sequence) describe the trajectory through the completed editorial round.
 
 ## Reproduction
+
+To rebuild the ten manuscripts or generate the reader and source packages, follow the [XeLaTeX and PDF verification instructions](rounds/08/README.md#reproduction).
 
 From the repository root, run `sh verify.sh` with Python 3.10 or later, Lean 4.36.0 and its bundled Lake available. The Python suites use the standard library. The pilot and P00 use Std. Round 4 adds a separate pinned mathlib environment. Its first run needs Git, network access and space for the compiled dependency cache. See the [verification guide](rounds/04/README.md#reproduction). To include the [independent exported-term checks](rounds/05/README.md#reproduction) and their negative control, run `sh verify.sh --external`.
 

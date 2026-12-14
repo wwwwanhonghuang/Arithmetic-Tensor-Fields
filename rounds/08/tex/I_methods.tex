@@ -1,0 +1,222 @@
+\section{A detector with affine settings}
+\label{affine-study}
+\subsection{An experiment in which every setting may be used}
+
+Consider a source with two registers $x,y$ in the prime field $\F_p$. The encoder reads both registers once. A second observer chooses a slope $d\in\F_p$ and requests $y-dx$, or uses a vertical setting $\infty$ and requests $x$. One may want a machine which retains enough information to produce the entire response vector, even though an individual run ends with just one of these requests. For each setting the answer is a basis vector in a space of dimension $p$. Stack the $p+1$ response vectors into a column.
+
+This construction has two separate uses of the prime. It indexes the geometry of the source registers. It also specifies a family of audits of the numerical implementation through reduction modulo $p^k$. A reduction modulo a different prime is permitted as a control experiment. The labels themselves and the test for whether a point lies on a line are held fixed during such a change.
+
+\begin{definition}[Parallel-class detector]
+Put $X=\F_p^2$ and $\mathcal D=\F_p\cup\{\infty\}$. Define $L_d(x,y)=y-dx$ for finite $d$ and $L_\infty(x,y)=x$. For $b\in\F_p$ define the integral matrix
+\begin{equation}
+ H_{(d,b),(x,y)}=\one_{L_d(x,y)=b}.
+ \label{affine-H}
+\end{equation}
+A run with $n$ independent slots uses $H_n=H^{\otimes n}$. The observer may request any tuple of settings. Its entire response tensor includes every joint outcome for each such tuple.
+\end{definition}
+
+A width-$r$ linear representation factors the response table through $r$ coordinates. A column of the first factor records the encoded state. A row of the second reads a single displayed component. Neither factor has a nonnegativity requirement in this section unless added explicitly. A width-one factorization has a single scalar internal state. The cost counts coordinates, rather than bits used to transmit the index of a classical state.
+
+To see the smallest instance take $p=2$. In the column order $00,01,10,11$ and setting order $\infty,0,1$ the matrix is
+\begin{equation}
+ H=\begin{pmatrix}
+ 1&1&0&0\\0&0&1&1\\
+ 1&0&1&0\\0&1&0&1\\
+ 1&0&0&1\\0&1&1&0
+ \end{pmatrix}.
+\end{equation}
+The column sum as a sum of the four columns is zero modulo two. Three columns are independent modulo two, for instance those indexed by $00,01,10$. Over the reals their span misses the fourth column. The arithmetic dependence changes when one more digit is requested. This is a setting in which forgetting the distinction between the characteristic of the labels and that of the score can lead to a misleading rank calculation.
+
+\subsection{The elementary factors of the response}
+The general invariant factors of affine incidence matrices are treated by Chandler, Sin and Xiang~\cite{AffineFactors}. We give a direct derivation for one prime plane because both steps in the proof have interpretations in the detector. One step combines the outputs of a fixed setting. The other compares distinct settings on the same register.
+
+\begin{proposition}[Two elementary divisors]
+Write $v=p^2$ and $d=p(p+1)/2$. Over the integers the nonzero Smith entries of $H$ are $d$ copies of one and $v-d$ copies of $p$.
+\end{proposition}
+\begin{proof}
+Two different points share exactly one line. A point lies on $p+1$ lines. With $J$ denoting the all-ones matrix of size $v$ this gives
+\begin{equation}
+ H^\top H=pI_v+J .
+ \label{affine-gram}
+\end{equation}
+The all-ones row belongs to the row lattice because we may sum all rows at a fixed setting. Subtracting this row from each row of $H^\top H$ places $p e_i^\top$ in the row lattice for every coordinate $i$. Its quotient in $\Z^v$ is therefore killed by $p$. The lattice has full rank, and every Smith entry divides $p$.
+
+It remains to determine the dimension of the reduced row space over $\F_p$. For a fixed setting, functions of the output are spanned by its indicator rows. They in particular contain $L_d^s$ for $0\le s\le p-1$. Conversely the indicator is $1-(L_d-b)^{p-1}$. Thus every such row is a polynomial in the two registers of total degree at most $p-1$.
+
+For a fixed homogeneous degree $s$, choose $s+1$ distinct finite slopes. Express $(y-dx)^s$ in the ordered basis $x^j y^{s-j}$, $0\le j\le s$. Its coefficients as $d$ varies form a Vandermonde matrix with nonzero column factors $(-1)^j\binom{s}{j}$. Hence these powers span every homogeneous polynomial of degree $s$. Evaluation on the full square preserves independence. Indeed a polynomial of degree below $p$ in each variable vanishing on the square vanishes first as a polynomial in $x$ at each fixed $y$, and then every coefficient vanishes as a polynomial in $y$. The required dimension is $\sum_{s=0}^{p-1}(s+1)=d$.
+\end{proof}
+
+One control now costs little to analyze. If the geometry uses $p$ and the audit prime is $\ell\ne p$, every nonzero Smith entry is a unit. There is no reduction in the required number of coordinates at any $\ell$-adic precision. In particular a comparison using binary arithmetic on a ternary incidence matrix would miss the reduction at three.
+
+\subsection{Changing the output probabilities}
+One can insert a strictly positive readout without changing the arithmetic factors. At each setting mix the correct outcome with a uniform output according to
+\begin{equation}
+ S=(1-pu)I_p+uJ_p,\qquad 0<u<1/p,\quad u\in\Rp.
+\end{equation}
+Each column has mass one, diagonal $1-(p-1)u$ and off-diagonal $u$. This permits a fresh probability interpretation at the measurement. It is invertible over $\Rp$ because $1-pu$ is a unit there and its eigenvalue on the constant vector is one. In fact its inverse is $(I_p-uJ_p)/(1-pu)$. Applying it as an independent change to each row block does not change any elementary valuation at $p$. The inverse has negative entries. A simulation restricted to physical stochastic operations cannot invoke this inverse for free.
+
+There is a useful distinction between the singular spectrum of the smeared detector and that of the original. If the setting is fixed, summing its rows gives a constant row. Write $H_d$ for its $p$ rows. Then $H_d^\top J_p H_d=J_v$ independently of $d$. Expanding $S^2$ and setting $\alpha=1-pu$ gives the Gram matrix after smearing as
+\begin{equation}
+ \alpha^2(pI_v+J_v)+\frac{(p+1)(1-\alpha^2)}{p}J_v.
+\end{equation}
+Its eigenvalue on constants remains $p(p+1)$. On contrasts it becomes $\alpha^2 p$. By choosing $u$ near $1/p$ with denominator coprime to $p$ one may drive the real contribution from contrasts arbitrarily close to zero. The arithmetic cost in the original bases stays fixed. Exactly at $u=1/p$ the contrast modes vanish, and the individual entries no longer belong to $\Rp$. The endpoint falls outside the admitted arithmetic family.
+
+\section{A simultaneous rank formula for parallel observations}
+\subsection{Free width over a residue ring}
+
+Consider the original nonsmeared detector. Write $A_k=\Z/p^k\Z$ for $k\ge1$. The width of a matrix over $A_k$ means the least $r$ for which it is a product of matrices with common inner dimension $r$. The zero matrix admits dimension zero.
+\begin{proposition}
+For the full family of joint queries, the least width modulo $p^k$ is
+\begin{equation}
+ d_{n,k}=\sum_{0\le j\le\min(n,k-1)}\binom nj d^{n-j}(v-d)^j .
+ \label{affine-width}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Tensoring the two unimodular changes that diagonalize $H$ gives invertible changes for $H_n$. Each nonzero diagonal entry of the transformed matrix before reduction has the form $p^j$, with $j$ counting factors where the elementary divisor $p$ is used. Their multiplicities are those in \eqref{affine-width}. Terms with $j\ge k$ vanish. Keeping the remaining coordinates constructs the displayed width.
+
+For the reverse inequality suppose the image is contained in the image of an $r$-column matrix $B$. Diagonalize $B$ over the chain ring. Its image is a sum of at most $r$ cyclic modules. A submodule of such a sum needs at most $r$ generators. For an elementary proof project onto its first summand, lift a generator of the projected ideal and apply induction to the kernel. The image of our detector, on the other hand, needs one generator for every surviving diagonal entry. Indeed the quotient of each nonzero ideal $p^j A_k$ by $p^{j+1}A_k$ has dimension one over $\F_p$. The direct sum of these quotients gives the asserted lower bound.
+\end{proof}
+
+At $k=2$ and $n=2$, squaring the single-copy width gives $v^2$. The true width is $v^2-(v-d)^2$. Each slot alone can transmit an entry divisible by $p$, while the product of two such entries vanishes. The additional coordinates become necessary at $k=3$. A requirement to factor the encoders into products over individual slots could prohibit the joint construction.
+
+\subsection{Charging a real error on the same coordinates}
+For a real approximation $Y$ define the relative squared error $e_n(Y)=\norm{H_n-Y}_F^2/\norm{H_n}_F^2$. This weights every point tuple, setting tuple and answer tuple equally in the numerator. The denominator counts the nonzero entries of $H_n$. In particular this cost model gives no guarantee about the worst error at one chosen point. Let $\tau>0$ and require the strict test $e_n(Y)<\tau$.
+
+The eigenvalues of $H^\top H$ are $p(p+1)$ with multiplicity one and $p$ with multiplicity $v-1$. Put
+\begin{equation}
+ \lambda_j=p^n(p+1)^{n-j},\qquad m_j=\binom nj(v-1)^j,\qquad
+ E_n=(v(p+1))^n .
+\end{equation}
+Then $\lambda_j$ occurs $m_j$ times in the Gram matrix of $H_n$ and $\sum_j m_j\lambda_j=E_n$. In decreasing order with multiplicity, write the eigenvalues as $\gamma_1,\ldots,\gamma_{v^n}$. Define
+\begin{equation}
+ r_n(\tau)=\min\left\{r:\sum_{i=1}^r\gamma_i>(1-\tau)E_n,\quad 0\le r\le v^n\right\}.
+ \label{affine-real}
+\end{equation}
+For the least-squares criterion, the Eckart--Young theorem~\cite{LA05} gives this as the minimum unconstrained real width. One can also see it by projecting rows onto a proposed $r$-dimensional input subspace. The captured energy is the trace of the Gram matrix against its orthogonal projector. In the eigenbasis this is a weighted sum of the $\gamma_i$ with coefficients between zero and one and total at most $r$. Assigning them to the largest eigenvalues gives the maximum.
+
+\begin{theorem}[A strict joint test]
+Consider pairs of matrices with entries in $\Rp$ and a common inner dimension $r$. Evaluate their product over the reals and reduce its entries modulo $p^k$. Require $e_n(Y)<\tau$ and exact agreement with $H_n$ in $A_k$. The minimum is
+\begin{equation}
+ D_{n,k}(\tau)=\max\{d_{n,k},r_n(\tau)\}.
+ \label{affine-joint}
+\end{equation}
+There is no constraint on denominator length, intermediate signs or column masses.
+\end{theorem}
+
+\begin{proof}
+Each separate observation supplies a lower bound. At their maximum choose a factorization of the reduced matrix over $A_k$ and a real factorization meeting the strict test. If necessary add zero columns and matching rows to equalize widths. The factors obtained in the two problems need not have a common coordinate interpretation.
+
+For one scalar of either matrix let $z$ be the desired real value and $b$ an integer representative of its residue. For a positive denominator $q\equiv1\bmod p^k$, choose $a\equiv b\bmod p^k$ nearest to $qz$. Then $a/q$ has the prescribed residue and its real error is at most $p^k/(2q)$. A single denominator may serve all entries. Matrix multiplication is continuous in the finitely many real coordinates. For large enough $q$ the strict slack is preserved. The product after reduction agrees exactly because both factors do. The case of zero width is immediate when both target tests admit the zero matrix.
+\end{proof}
+
+The equality in \eqref{affine-joint} uses independent coordinates for the two factors. Demanding a common repeated transition at several occurrences imposes additional polynomial equations. Replacing all entries by nearby rationals in specified residue classes preserves strict real inequalities, but generally destroys exact nonlinear identities. Nor does this procedure give a nonnegative realization when a factor in the real decomposition is signed.
+
+\subsection{Choosing a sufficient denominator}
+There is a direct way to convert slack into a sufficient precision in the description of the device. Let the chosen factors be $A$ of size $m\times r$ and $B$ of size $r\times l$, and let
+\begin{equation}
+ \sigma=\sqrt{\tau}\norm{H_n}_F-\norm{H_n-AB}_F>0,\qquad
+ \xi=p^k/(2q).
+\end{equation}
+Round as above. By the Frobenius product inequality the increase in the error norm is bounded by
+\begin{equation}
+ \xi\left(\sqrt{mr}\norm B_F+\sqrt{rl}\norm A_F\right)
+      +\xi^2 r\sqrt{ml}.
+\end{equation}
+It suffices to choose an admissible $q$ making the last expression smaller than $\sigma$. This bound also depends on the way in which the optimal real matrix is factored. Rescaling $A$ by $s>0$ and $B$ by $1/s$ changes the two linear terms in opposite directions. For nonzero factors the minimum of their sum occurs when the two terms are equal. Real rescaling takes place before any residue classes are imposed. Rescaling the already rounded factors need not be a legal integral operation.
+
+For a closed tolerance the slack can be zero. For example, the unique best rank-one approximation of $H$ is the projection onto the constant input direction, giving the matrix with every entry $1/p$. Uniqueness follows from the strict gap between the first two eigenvalues and uniqueness of the least-squares projection onto the maximizing subspace. No entry of that matrix lies in $\Rp$. Rank-one products over $\Rp$ can nevertheless approximate it arbitrarily closely in the real norm, even if one assigns a fixed residue separately to both factors. The resulting sequence approaches an infimum. It supplies no device at equality. For the full-incidence joint test there is an independent arithmetic obstruction to rank one, since $d>1$. This example isolates the failure of the density argument at the boundary without purporting to disprove \eqref{affine-joint} under every choice of closed tolerance.
+
+\subsection{An obstruction at exact equality}
+
+Replacing the real test by a closed inequality can break the maximum formula even when the two separate minima agree. For one slot, replace $<$ by $\le$ in the error requirement and use the first arithmetic digit. At each exact spectral threshold
+\begin{equation}
+ \tau_r=\frac{p(v-r)}{v(p+1)},\qquad d\le r<v,
+ \label{affine-tie}
+\end{equation}
+the closed real minimum is $r$ and the arithmetic minimum is $d$. The closed joint minimum is $r+1$.
+
+To see this, a feasible product $Y$ of width $r$ would have to attain the best squared error $p(v-r)$. For a fixed row space the unique best matrix is the orthogonal projection of every target row onto that space. The maximizing row space must contain the constant vector, by the strict gap above the contrast eigenvalue. Thus $Y=HP$ with $P$ an orthogonal projector of rank $r$ fixing constants. Set $D=I-P$. The Gram identity and $JD=0$ imply
+\begin{equation}
+ (H-Y)^\top(H-Y)=D(pI+J)D=pD .
+\end{equation}
+All entries of $H-Y$ belong to $p\Rp$ by the required first digit. Hence $D$ has entries in $p\Rp$ even though we began with a real projection. The equation $D^m=D$ now puts every entry in $p^m\Rp$ for every $m\ge1$. This forces $D=0$, contradicting its positive rank. Width $r+1$ achieves even the strict tolerance by \eqref{affine-joint}. In particular at $r=d$ the maximum of the two separate closed minima underestimates the cost by one. The obstruction comes from preserving the residue of the \emph{product} and applies without any prescriptions on the individual factor residues.
+
+\section{Which test determines the width}
+\subsection{One explicit threshold}
+Set $p=3$, $n=2$ and $\tau=1/4$. The factor counts before reduction are $36,36,9$ at valuations $0,1,2$. The spectral data are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$j$ & $\lambda_j$ & $m_j$ & Cumulative energy\\
+\midrule
+0 & 144 & 1 & 144\\
+1 & 36 & 16 & 720\\
+2 & 9 & 64 & 1296\\
+\bottomrule
+\end{tabular}
+\end{center}
+The threshold requires more than 972 units. The first 17 coordinates and 28 additional ones capture exactly 972. The twenty-ninth additional coordinate is indispensable for the strict real test. Hence the real width is 46. The joint widths are 46, 72 and 81 at the first three arithmetic precisions. A single extra digit can change which constraint decides the optimum.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Slots & Real width & One digit & Two digits & Three digits\\
+\midrule
+1 & 7 & 6 & 9 & 9\\
+2 & 46 & 36 & 72 & 81\\
+3 & 298 & 216 & 540 & 702\\
+4 & 2,194 & 1,296 & 3,888 & 5,832\\
+8 & 8,016,706 & 1,679,616 & 8,398,080 & 20,155,392\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three right columns give the separate arithmetic widths. The joint answer is the maximum of the real column and the corresponding arithmetic column. The reference calculation explicitly eliminates matrices through two copies for $p=2,3$. The larger counts above are obtained directly from the two formulas. These are different kinds of checks.
+
+\subsection{Checking the two-slot tie with the contrast spaces}
+
+At the displayed two-slot threshold, would admitting exactly $972$ units of captured energy lower the first joint width to $45$? Here the two-slot Gram identity on the last eigenspace contains a factor $3^2$, so the preceding one-slot divisibility argument loses both available powers of three. A dimension test on that eigenspace still excludes equality.
+
+Suppose a width-$45$ product $Y$ attained the closed error bound with $H_2-Y$ zero modulo three. As above $Y=H_2(I-D)$ with $D$ an orthogonal projector, now of rank $81-45=36$. All omitted directions lie in the last eigenspace, the tensor square of the real zero-sum subspace. Therefore
+\begin{equation}
+ D=\tfrac19(H_2-Y)^\top(H_2-Y)
+       \in\operatorname{Mat}_{81}(\Z_{(3)}).
+\end{equation}
+Reducing this integral idempotent gives a symmetric projector $\bar D$ of rank $36$. Indeed the lattice splits into the image and kernel of $D$ by $x=Dx+(I-D)x$. Both summands are free over $\Z_{(3)}$, and their combined basis remains a basis after reduction. The image of $\bar D$ is nondegenerate for the dot product because its orthogonal complement is its kernel.
+
+In $E=\F_3^9$ write $W$ for the zero-sum subspace and $K=\ker\bar H$, where bars denote reduction modulo three. Summing one setting shows $K\subset W$. We have $\dim W=8$ and $\dim K=3$. Also $K\subseteq K^\perp$. To prove this last assertion lift $x,y\in K$ to integer columns $X,Y$. Then $HX,HY$ and the two coordinate sums are divisible by three. In
+\begin{equation}
+  (HX)^\top HY=3X^\top Y+(\one^\top X)(\one^\top Y)
+\end{equation}
+both the left side and the last term are divisible by nine. Reducing $X^\top Y$ modulo three proves the assertion.
+
+Each column of $D$ has zero sums in both slots, equations preserved by reduction. Thus $\im\bar D\subset W\otimes W$, as one sees by extending a basis of $W$ by a vector of sum one. Since $H_2D=H_2-Y$, the image also lies in
+\begin{equation}
+ N=\ker((\bar H|_W)^{\otimes 2})=K\otimes W+W\otimes K,
+ \qquad \dim N=8^2-(8-3)^2=39.
+\end{equation}
+The kernel formula follows by choosing a complement of $K$ in $W$ on which $\bar H$ is injective. Every vector of $K\otimes K$ is orthogonal to $N$ and belongs to $N$. A nondegenerate subspace of $N$ must miss this nine-dimensional space except at zero, so its dimension is at most $39-9=30$. This contradicts the required $36$. Hence the closed first-digit minimum is also $46$.
+
+The dimension bound can be checked more sharply. The pairing of $K$ with $W$ has rank two, since $W^\perp=\F_3\one$ and $\one\in K$. Pull the form on $N$ back to $(K\otimes W)\oplus(W\otimes K)$ by addition. Both diagonal blocks vanish by isotropy of $K$. Each off-diagonal block has rank $2\cdot2=4$ by the tensor product formula for matrix rank. Thus the pulled-back form has rank eight. A surjective pullback preserves the rank of a bilinear form, as a basis extending a basis of the kernel shows. In particular a direct elimination on $N$ should return Gram rank eight. These arguments use the last eigenspace and the particular cut in the spectrum. The strict theorem requires neither special feature.
+
+\subsection{Large numbers of slots}
+For fixed $k$, the arithmetic width in \eqref{affine-width} is $d^n$ times a polynomial in $n$ of degree $k-1$ for $n\ge k-1$. Its limiting exponential base is $d$. For the real comparison at fixed $0<\tau<1$, the energy fraction at level $j$ is exactly the probability of $j$ successes in $n$ independent trials with success probability $\theta=(p-1)/p$. This follows by dividing $m_j\lambda_j$ by $E_n$. In particular the energy levels and the uniform distribution over coordinates have different typical indices.
+
+\begin{proposition}
+With natural logarithms and $h(x)=-x\log x-(1-x)\log(1-x)$,
+\begin{equation}
+ \lim_{n\to\infty}\frac{\log r_n(\tau)}n
+     =h(\theta)+\theta\log(v-1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\delta>0$ such that $0<\theta-\delta<\theta+\delta<(v-1)/v$. The energy below $n(\theta-\delta)$ tends to zero and that through $n(\theta+\delta)$ tends to one, by the variance bound for the binomial distribution. Eventually all coordinates through the lower index must be taken and all through the upper index suffice. For $x<(v-1)/v$ the terms $\binom nj(v-1)^j$ increase through $\lfloor nx\rfloor$ for sufficiently large $n$. Their partial sum lies between its last term and $n+1$ times that term. The logarithmic factorial estimate gives the normalized logarithm $h(x)+x\log(v-1)$ in the limit. Send $\delta$ to zero.
+\end{proof}
+The real base simplifies to $p(p+1)^{(p-1)/p}$. Its ratio to $d$ is $2/(p+1)^{1/p}>1$, since $2^p>p+1$ for every prime $p$. Thus at any fixed positive number of arithmetic digits and fixed nontrivial strict real tolerance, the ordinary accuracy eventually sets the width. The two-digit column at eight slots is still larger than the real column. A conclusion about the limiting active constraint drawn from those finite examples alone would be incorrect.
+
+At the opposite extreme $k\ge n+1$, all factors survive, so the arithmetic base is $v$. If $k$ grows proportionally to $n$, the arithmetic side has its own binomial threshold with success probability $(v-d)/v$. Below this value the same partial-sum proof yields $\log d+h(x)+x\log((v-d)/d)$ for the normalized log width at $k/n\to x>0$. At or above the threshold one can bound from below using any fixed smaller $x$ and from above by $v^n$, then let $x$ increase to the threshold. This identifies the crossover with the ordinary accuracy by comparing the two rates. Equality of rates alone leaves the finite preference unresolved.
+
+\subsection{A boundary of the physical interpretation}
+An exact classical encoder needs $v^n$ labels. For any distinct input tuples a vertical or horizontal setting distinguishes them in at least one coordinate. Every memory label used with positive probability must produce the prescribed deterministic answer there. A shared label would have to give two different answers with certainty. The supports are therefore disjoint, and storing the tuple attains the bound.
+
+Arithmetic width counts generators over a residue ring. Least-squares width prices a signed approximation. The classical alphabet counts possible memory values. A laboratory comparison could fix the instruments and the storage budget, calibrate a noisy output channel and measure the least attainable error. The signed optimum supplies a relaxation. Establishing its physical cost would require a positive realization or a separating bound.

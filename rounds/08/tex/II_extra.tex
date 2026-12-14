@@ -1,0 +1,50 @@
+\section{A calibration and a damaged-table certificate}
+\subsection{Nine trials before conditioning}
+In a calibration with known input, record the shift, subtracting the input in $\F_3$. The rows and columns below are the two generated trits, in the order $0,1,2$. Crosses mark rejected trials on the right.
+\begin{equation}
+ \begin{pmatrix}0&0&0\\0&1&2\\0&2&1\end{pmatrix}
+ \quad\longrightarrow\quad
+ \begin{pmatrix}0&\times&\times\\0&1&2\\0&2&1\end{pmatrix}.
+\end{equation}
+With all pairs allowed the contrast multiplier is $5/9-2/9=1/3$. Rejection changes it to $3/7-2/7=1/7$. An independent redraw after rejection gives each surviving pair weight $\sum_{j\ge0}(2/9)^j/9=1/7$ and uses $18/7$ trits in expectation. A sampler aborting on rejection would report a subprobability law until the success flag was conditioned on. The unit $7/9$ permits the conditioning calculation at every binary precision.
+
+For comparison, let the hidden input be uniform. Translation of that input by any independent shift is uniform since each output has exactly one preimage per shift. The step distribution cannot be calibrated from that marginal, even with infinitely many repetitions. With two detectors the common offset cancels in the output difference. The shift distribution for $K(t)$ is invariant under negation, so subtracting two independent shifts gives the convolution for $K(t)^2=K(t^2)$. The contrast $t^2$ leaves a sign ambiguity if both $K(t)$ and $K(-t)$ are allowed. This requires $|t|\le1/2$ for both matrices to have nonnegative entries. For three detectors the equality probabilities contain a cubic term. For instance the probability that precisely two labels agree is $2(1-t^3)/3$. The third detector can therefore resolve the sign in that larger model whenever $t\ne0$.
+
+\subsection{A certificate using all 729 cells}
+Take three detector words of length two with $n=L=2$ and $h=2$. Write $a=(a_1,\ldots,a_6)$ for the two positions at each of three detectors, in detector order. For a center $b=(i,j)$ put $\widetilde b=(i,j,i,j,i,j)$. Let $w_b$ be nonnegative integers summing to nine. A common integer expression for all required laws is
+\begin{equation}
+ A(q,w)_a=\frac{\sum_b w_b\prod_{s=1}^6(q-1+3\one_{a_s=\widetilde b_s})}
+                    {9(3q)^6}.
+ \label{II-integer-table}
+\end{equation}
+Summing over one output slot cancels one factor $3q$. Six such sums leave $\sum_b w_b/9=1$. The target is $A(49,\one)$. A ternary word with weight zero is omitted altogether when charging the alphabet.
+
+Order centers from $00$ to $22$. For the two choices of $M$ take the following parameters, with all unlisted weights equal to one.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ & $w_{00}$ & $w_{01}$ & $w_{02}$ & $q$ & Active centers\\
+\midrule
+2 & 0 & 0 & 3 & $40\,361\,193\,478\,119$ & 7\\
+4 & 0 & 2 & 1 & $40\,361\,193\,478\,121$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the choices $q=1+M(\lfloor4D_0/M\rfloor+1)$ of the stopping rule. At either modulus every factor in the numerator in \eqref{II-integer-table} reduces to an equality test times three. Thus the only possible errors occur when all three detectors report the same word, which can itself have two different symbols. At modulus two the receiver's weight has unchanged parity. At modulus four both the removed word and the receiver change. Each construction uses exactly two erroneous cells.
+
+A separate real calculation finds 153 outputs on which the target exceeds $1/729$. These are precisely the cells where at least one of the two positions has all three detectors agreeing. To check the extremal mixed case put $t=1/49$. The largest one-position ratio times the smallest is
+\begin{equation}
+ (1+6t^2+2t^3)(1-3t^2+2t^3)>1 .
+\end{equation}
+The other two one-position ratios are below one. Counting gives $27^2-24^2=153$. The uniform distance is $557098048/1121144263281$. For either replacement the exact sign of every target-minus-replacement entry agrees with its target-minus-uniform sign. With $g(s)=(1+6s^2+2s^3)/9$ the resulting gain in total variation is exactly
+\begin{equation}
+  (1-g(0))^2-(1-g(1/q))^2>0.
+\end{equation}
+In particular this gain is of order $q^{-2}$. Treating a rounded numerical tie as evidence against the strict inequality would give the wrong conclusion at the denominators in the table.
+
+\subsection{What the factorization proves}
+For a latent value $i$ write the three private word laws as $a_i,b_i,c_i$ and its weight as $\pi_i$. The scaled flattening has left column $N\pi_i a_i$ and right row $(b_i\otimes c_i)^\top$ for each $i$ in a matrix product. If all factors reduce, this is exactly the type of factorization required for the formal lower bound \code{ATF.Alphabet.shared_lower}. With arbitrary real internal factors the scaled minors still vanish over the reals. Their expressions in final-table entries can be reduced after the fact when the entries are in $R$. This second justification is useful even when no reduced internal factorization has been provided.
+
+There is a separate issue when latent variables are shared between repetitions. The algorithm may cache a sample and consequently break the product law used by the likelihood test. A zero-entropy deterministic choice is also different from an arbitrarily concentrated nonconstant choice. A procedure whose only random resource is a fresh stream of fair bits makes the same decision to read or stop at the root on every run. To be nonconstant it must read at least one bit on every run. This gives a lower bound on expected consumption per fresh invocation, even along distributions whose Shannon entropies tend to zero. A batched sampler with a reservoir of unused randomness has a different accounting rule.
+
+The \href{\repo/blob/main/rounds/07E/companions.py}{calculation for this appendix} compares all six-slot cells using integer numerators and checks the Walsh sign matrix by the formula $H_{ij}=(-1)^{\langle i,j\rangle}$ for binary pairs. Orthogonality gives four independent rows before reduction. All four sign rows agree in characteristic two. The basis change illustrates the need to specify the lattice at which an arithmetic reading is made.

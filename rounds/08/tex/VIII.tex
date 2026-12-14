@@ -1,0 +1,184 @@
+\startstudy{VIII}{Microscopic reconstruction}{Boundary Probes and the Reconstruction of Microscopic Relations}{
+We study a boundary measurement that appends at most $b$ linear combinations of $m$ labels over a finite field and returns one flattening rank. The least number of adaptive queries for detecting a nontrivial relation is a finite subspace covering number. For reconstructing the entire relation space we derive information, covering and affine blocking lower bounds and give a constructive elimination algorithm. With at most one independent relation and $b\ge m-1$ we determine the exact cost of allowing the possibility of no relation.\par Without that promise we solve the scalar case and all cases with at most three coordinates. With three coordinates and width at least two, exactly $2q$ probes suffice. We enumerate decision trees for three small families. If the charge counts the nonzero probe labels, the detection advantage of wider queries disappears. An unmarked loop shows why exact recovery of boundary relations can leave the interior topology undetermined.\par The key reduction identifies the reply to a probe with a dimension involving the intersection of two subspaces. This permits one to compare adaptive search, which can use earlier replies, with a fixed collection of tests. We also examine two sources of uncertainty. A dimension promise changes the set of candidate subspaces, and a persistent measurement fault can survive repeated interrogation. Neither effect is captured by the width of a single probe.}
+\terms{inverse problems, boundary codes, finite geometry, rank queries, observability}
+
+\section{Introduction}\label{sec:VIII:1}
+Consider two candidate interiors of a finite region. Both allow exactly the same assignments on every marked boundary variable. An experiment that can only ask questions about those assignments cannot select the correct interior, even with arbitrarily many measurements. Before asking how expensive reconstruction is, one must specify what the observation protocol can reconstruct.
+
+We take the observable object to be a linear subspace $C\le\F_q^m$, with $q$ a prime power. The relations are the annihilator $C^\perp$ for the standard pairing. First we derive a probe that tests an entire subspace of possible relations in a single rank measurement. Then we distinguish two goals. Detection asks whether any relation exists. Reconstruction asks for all of them. We connect detection to the subspace covering theorem~\cite{Khare} and reconstruction to search for a hidden projective point~\cite{HegerSearch} and to affine blocking~\cite{Blocking}. We give proofs of the finite bounds needed here.
+
+\section{From an interior to a rank measurement}\label{sec:VIII:2}
+A finite gauge example uses ternary edge labels, a face map $D$ and a marked cycle map $B$. With counting measure and weights $3/7$ at zero face flux and $2/7$ otherwise, reduction modulo two leaves the flat solutions $Dx=0$. Each nonempty marked fiber is a translate of $\ker D\cap\ker B$ and has odd size. Thus the boundary indicator is $\one_C$ for $C=B(\ker D)$. This is an instance of the relation between graphical realizations and codes~\cite{ForneyGraphs}.
+
+Every ternary linear code can occur in this example if arbitrary attaching words are allowed. Take one vertex with $m$ marked loops. Choose a parity-check matrix for the code and attach one face per row, using integer representatives of the coefficients as signed loop multiplicities. Its flat assignments are exactly the code. The following query theory also applies to any given $\F_q$-linear code without a gauge realization.
+
+\begin{definition}[Probe of width $r$]
+Choose a matrix $A$ of $r$ linearly independent rows over $\F_q$, $1\le r\le b\le m$. Keep the original label $z$, append $y=Az$ and return only the rank over a fixed coefficient field of the matrix
+\begin{equation}
+ T_A[y,z]=\one_{z\in C}\one_{y=Az}.
+\end{equation}
+A protocol chooses its next matrix from the previous answers. We count the worst-case number of queries in a deterministic error-free protocol.
+\end{definition}
+
+A row can involve all input coordinates. Width restricts the number of output coordinates. Building the device, reading the whole array or estimating a noisy rank could each carry a separate charge.
+
+\begin{lemma}[Rank response]
+Writing $U$ for the row space of $A$, the returned rank is
+\begin{equation}
+ \rank T_A=|A(C)|=q^{r-\dim(U\cap C^\perp)} . \label{VIII-probe}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Different nonzero rows have disjoint supports because each retained $z$ selects just one $y$. They are linearly independent over any coefficient field. The dimension of the span of the restricted row forms on $C$ is $r$ less the dimension of the relations among them, which is $\dim(U\cap C^\perp)$ since the rows were independent in the ambient space.
+\end{proof}
+
+The two fields have separate roles. The combinatorics and dimension in \eqref{VIII-probe} are over $\F_q$. The numerical rank is an integer obtained from a zero-one matrix even when its coefficient field has a different characteristic.
+
+\subsection{A pair of interiors with indistinguishable cuts}
+On three ternary labels take the repetition code $(x,x,x)$ and the zero-sum code $(x,y,-x-y)$. Every nontrivial original flattening has rank three for both. With a single coordinate on the row side, in the first case each row has a distinct singleton support. In the second it has a disjoint set of three entries. Appending $z_1-z_2$ produces ranks one and three respectively. The new form detects a difference that no additional inspection of the old ranks could supply.
+
+If only coordinate projections of width $b<m$ are admitted, even the full space and the hyperplane $\sum_i z_i=0$ have the same responses. Every projection onto fewer than $m$ coordinates is surjective for both because one missing coordinate can absorb the sum. The availability of linear combinations is therefore essential.
+
+\section{Detection and covers}\label{sec:VIII:3}
+Write $N_q(m,b)$ for the least worst-case number needed to decide whether $C=\F_q^m$.
+
+\begin{theorem}[Detection]
+For every prime power $q$ and $1\le b\le m$,
+\begin{equation}
+ N_q(m,b)=\left\lceil\frac{q^m-1}{q^b-1}\right\rceil .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Follow the response path for the full code. If a nonzero vector $v$ belongs to none of the queried row spaces, $v^\perp$ gives the identical answers, even for adaptive choices. Consequently the queried subspaces must cover all nonzero vectors. Each covers at most $q^b-1$. Conversely any cover detects a relation by a rank drop. This reduces the upper bound to the known subspace cover problem~\cite[Theorem 1.2]{Khare} for $b<m$.
+
+Here is the construction. For $m=b$ take the whole space. For $m\ge2b$ identify the space with $\F_q^b\oplus\F_{q^{m-b}}$ and choose a linear injection $J$ of the first summand into the second. The graphs $y=aJx$, one per field element $a$, cover every vector with $x\ne0$. Recursively cover the second summand. The claimed count follows from
+\begin{equation}
+ \frac{q^m-1}{q^b-1}=q^{m-b}+\frac{q^{m-b}-1}{q^b-1}.
+\end{equation}
+For $b<m<2b$, quotient by a fixed $(2b-m)$-space. Identify the quotient with the plane over $\F_{q^{m-b}}$. Lift its $q^{m-b}+1$ lines to $b$-dimensional subspaces of the original space. The ceiling equals this number since the remaining fraction lies strictly between zero and one.
+\end{proof}
+
+\begin{plate}
+\begin{tikzpicture}
+\node[port,fill=black!9] (a) at (0,0){$100$};
+\foreach \j/\h/\x/\y in {1/1.4/010/110,2/0/001/101,3/-1.4/011/111}{
+\node[port] (b\j) at (3,\h){$\x$};
+\node[port] (c\j) at (5.1,\h){$\y$};
+\draw (a)--(b\j)--(c\j);
+\node[right] at (6.05,\h){$U_{\j}$};}
+\node[align=left,text width=35mm] at (9.75,0){Each row together with $100$ lists the three nonzero vectors of a plane.};
+\end{tikzpicture}
+\legend{A width-two detection cover in $\F_2^3$. The three planes intersect in the line generated by $100$. Every nonzero relation is tested. A rank drop can still leave several possible relations.}
+\end{plate}
+
+\section{Reconstruction}\label{sec:VIII:4}
+Let $T_q(m,b)$ denote the minimum worst-case depth for identifying $C$ exactly. Put $w_n=\min(b,n)$.
+
+\begin{theorem}[Recovery interval]
+For $m\ge2$ the recovery interval admits the following bounds.
+\begin{align}
+ T_q(m,b)&\ge\max\left\{N_q(m,b),\,
+ \left\lceil\frac{\lfloor m^2/4\rfloor\ln q}{\ln(b+1)}\right\rceil,\,
+ (m-1)(q-1)+2\right\}, \label{VIII-lb}\\
+ T_q(m,b)&\le\sum_{n=1}^m\big[N_q(n,w_n)+w_n+(q-2)(w_n-1)\big].
+\end{align}
+Moreover $T_q(m,1)=N_q(m,1)$ for every $m\ge1$, and $T_q(2,b)=q+1$ for both admissible widths.
+\end{theorem}
+
+\begin{proof}[Covering and information bounds]
+Recovery includes detection. The graphs of all linear maps from $\lfloor m/2\rfloor$ coordinates to $\lceil m/2\rceil$ coordinates give $q^{\lfloor m^2/4\rfloor}$ distinct codes. A query has at most $b+1$ responses by \eqref{VIII-probe}. Counting leaves gives the information bound. At width one test each projective direction. The lines lying in $C^\perp$ determine the space, achieving the covering lower bound.
+\end{proof}
+
+\subsection{The extra cost of resolving a line}
+Restrict $C^\perp$ to be zero or a single line. The query now asks whether the line is inside $U$, with the zero space always giving a miss. For a guaranteed line, H\'eger, Patk\'os and Tak\'ats give the upper bound $1+(m-1)(q-1)$ and the exact value $2q-1$ at $m=3$~\cite[Theorems 1.3 and 1.1]{HegerSearch}. We use the numbering of the arXiv version. Allowing zero requires a positive response on any branch that identifies a line.
+
+Keep all lines as candidates initially. Whenever some remaining line lies outside $U$, answer a miss and discard the lines inside. Otherwise answer a hit, which removes zero and retains every candidate line. This strategy always leaves a possible line. A correct finite decision must end with one line and at least one hit. Thus the missed query spaces cover all other lines while avoiding the survivor.
+
+Choose coordinates making the survivor $\langle e_1\rangle$. Each missed space extends to a hyperplane avoiding $e_1$, written $x_1+a\cdot x'=0$ with $x'=(x_2,\ldots,x_m)$. The possible normals $a$ must meet every affine hyperplane in $\F_q^{m-1}$. This is the affine blocking bound of Brouwer and Schrijver~\cite{Blocking}. For completeness, suppose there are $d$ misses. Then $d>0$ and the following functions on the field agree:
+\begin{equation}
+ \prod_{j=1}^d(x_1+a_j\cdot x')=
+ x_1^d\prod_{i=2}^m(1-x_i^{q-1}).
+\end{equation}
+For $x'\ne0$ the cover makes both sides vanish. On the surviving axis both equal $x_1^d$. Reduce each variable by $x_i^q=x_i$. This never raises total degree. The reduced polynomial of degree below $q$ in each variable is unique by the one-variable root bound applied successively. The right side reduces to degree
+\begin{equation}
+ 1+((d-1)\bmod(q-1))+(m-1)(q-1).
+\end{equation}
+The left side began with degree $d$. It follows that $d\ge1+(m-1)(q-1)$. Add the required hit to obtain the last term in \eqref{VIII-lb}. For $m=2$ this is $q+1$, attained by the scalar strategy at either width.
+
+\subsection{A matching search under the line promise}
+
+For $m\ge2$ and $b\ge m-1$ the preceding adversary gives the \emph{exact} worst-case depth if $H=C^\perp$ is promised to be zero or a line. To see this, write a nonzero vector on a potential line as $x$. A probe whose row space is a hyperplane returns a hit when $H$ is a line contained in it. It returns a miss for the zero space, even though the zero vector satisfies the hyperplane equation.
+
+Test the hyperplanes $x_i=0$ for $i=1,\ldots,m-1$, stopping at the first miss. If they all hit, the line is $\langle e_m\rangle$. If the first miss occurs at $i$, every surviving line has a unique representative with $x_i=1$ and earlier coordinates zero. For each $j>i$ test $x_j=t x_i$ for at most $q-1$ choices of $t$. A hit gives the ratio and otherwise the last value is forced under the line hypothesis. These tests are implemented by choosing bases of the indicated hyperplanes as probe rows.
+
+One line now remains. If every answer so far was a miss, query that line itself to separate it from zero. This last test has width one. The depth on a branch with first miss at $i$ is at most
+\begin{equation}
+ i+(m-i)(q-1)+1\ \le\ (m-1)(q-1)+2 .
+\end{equation}
+The all-hit branch is shorter. This matches the lower bound under the promise.
+
+If a line is guaranteed, omit the last confirmation. The same adversary still forces the missed queries to cover every line except the survivor, since each hit retains every current candidate. Thus at least $(m-1)(q-1)+1$ misses remain necessary. This meets the cited upper bound under the given width condition and explains the cost of admitting zero. For higher-dimensional $H$, a nonzero intersection with a hyperplane need not place all of $H$ in it. The search therefore does not resolve the general recovery problem.
+
+\subsection{Constructive upper bound}
+Maintain the projection of $C$ to $n$ live coordinates, initially all $m$. Every query on these coordinates extends by zeros to the original space. Test a cover of width $w_n$. If there is no drop the projection is full and the algorithm can stop. Otherwise choose a deficient block.
+
+Delete a row whenever the remaining restrictions are nonempty and still dependent. Stop at a singleton without making a width-zero query. One pass suffices since an independent family stays independent upon further deletion. This uses at most $w_n$ extra tests. If the minimal dependent family has one row, its restriction is already zero. Otherwise write the last restriction $v$ as $\sum_i a_i u_i$ in the other, independent restricted rows. Use the original ambient rows as representatives of $u_j$ and $v$. For each $i$, query the representatives of $u_j$ with $j\ne i$ together with the corresponding ambient difference representing $v-tu_i$. They are independent in the ambient space and deficient on the code exactly when $t=a_i$. Minimality forces each $a_i\ne0$. Otherwise deleting $u_i$ leaves the same dependence. Test only nonzero values and infer the last by exclusion, giving at most $q-2$ trials per coefficient. In particular a binary minimal dependence already specifies its coefficients.
+
+The extracted relation is nonzero in the ambient space. Solve it for one live coordinate, record the equation and project that coordinate away. Each vector in the new projection has a unique lift to the preceding projection because the deleted coordinate is determined. Stop if no live coordinates remain. Reversing the equations therefore recovers $C$. The per-stage cost is at most $N_q(n,w_n)+w_n+(q-2)(w_n-1)$, proving the upper bound. At fixed $q$ it is $O_q(q^{m-b}+mb)$ after summing over stages.
+
+\section{Exact small experiments}\label{sec:VIII:5}
+Enumerate every subspace by adding one independent vector to those already found. Deduplicate the resulting sets. For each query partition the candidates by their rank responses. On a candidate set $S$ the remaining depth is zero if every candidate has the same target answer. Otherwise compute
+\begin{equation}
+ D(S)=1+\min_U\ \max_{a:S_{U,a}\ne\varnothing}D(S_{U,a}),\qquad
+ S_{U,a}=\{C\in S:\rank T_A=a\}.
+\end{equation}
+Only partitions with at least two nonempty classes are considered. Every such class is smaller, so the recursion terminates. Memoization over sets gives the exact optimum over deterministic decision trees. The detection target has two values and the recovery target is the code itself.
+
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$q$ & $m$ & Codes & Width 1 & Width 2 & Width 3\\
+\midrule
+2 & 3 & 16 & $7\,/\,7$ & $3\,/\,4$ & $1\,/\,4$\\
+3 & 3 & 28 & $13\,/\,13$ & $4\,/\,6$ & $1\,/\,6$\\
+4 & 2 & 7 & $5\,/\,5$ & $1\,/\,5$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first number in each pair is detection and the second recovery. In the ternary three-label experiment, widening a probe from two rows to three reduces detection from four queries to one. Full reconstruction stays at six. The affine bound is tight there. These cases do not settle optimal recovery at general intermediate width.
+
+\subsection{Three coordinates over every finite field}
+\begin{theorem}\label{VIII-plane}
+For every prime power $q$ one has $T_q(3,2)=T_q(3,3)=2q$.
+\end{theorem}
+\begin{proof}
+The lower bound is \eqref{VIII-lb}. For the upper bound use widths one and two. Write $H=C^\perp$ and regard one- and two-dimensional subspaces as points and lines in the projective plane. From a query with row space $U$ one reads $\dim(H\cap U)$, always in vector-space dimensions. Begin with a line $U$ chosen as the line at infinity. Its $q+1$ points label the parallel classes in the affine plane.
+
+\parthead{Answer two}
+Either $H=U$ or $H$ is the whole space. One affine point distinguishes these.
+
+\parthead{Answer zero}
+The possibilities are zero and the affine points. Query the $q$ parallel lines in a fixed direction. All misses give zero. A hit leaves $q$ affine points on that line, distinguished by at most $q-1$ point tests.
+
+\parthead{Answer one}
+The possibilities are a point at infinity or an affine line completed by its point at infinity. Test $q-2$ distinct points at infinity, stopping at a hit. A hit leaves that point and the $q$ lines of its direction. Test those lines for equality by looking for answer two. This branch uses at most $1+(q-2)+q$ queries.
+
+After all misses three directions remain. Choose $q-1$ distinct affine points on a line of one excluded direction. For $q=2$ simply choose one arbitrary affine point. A hit leaves one line in each surviving direction through the point, resolved by at most two equality tests. If all miss, exactly one affine line of each direction survives, since the tested points lie on distinct parallels in each of these directions. For $q=2$ one point excludes one parallel in each direction.
+
+Call the remaining three points at infinity $P_i$ and their respective lines $L_i$. Test $L_1$. Answer two gives $L_1$. Answer zero leaves $P_2,P_3$, distinguished by testing $P_2$. Answer one leaves $P_1,L_2,L_3$, which give zero, two and one respectively on $L_2$. Thus this branch uses at most $1+(q-2)+(q-1)+2=2q$ tests.
+\end{proof}
+
+This solves the three-coordinate cases left open by the general interval. The independent decision trees above agree at $q=2,3$. The next protocol illustrates why full width is sometimes convenient even when the optimum already holds at a smaller width.
+
+\subsection{An explicit four-query protocol}
+For $q=2$, $m=b=3$ write $H=C^\perp$. Query all three rows of the identity. The answer is $2^{3-\dim H}$. Dimensions zero and three settle the problem at once. If $H$ is a line, identify its unique nonzero vector $x$. If $H$ is a plane, identify the unique nonzero normal $x$ such that $H=x^\perp$.
+
+In either case one more query can test whether the $i$th bit of $x$ is zero. For a line take the coordinate plane $U=e_i^\perp$. The returned rank is two for a zero bit and four for a one bit. For a plane take $U=\Span(e_i)$. The returned rank is one for a zero bit and two for a one bit. Three such tests recover $x$ and hence $C$. For example, a full-width answer four followed by the plane answers $4,2,4$ identifies $H=\Span(101)$. This explicit protocol reaches the enumerated full-width depth. The initial dimension query uses all three rows, so it does not prove the same depth for width two.
+
+\Needspace{18\baselineskip}
+\section{Discussion}\label{sec:VIII:6}
+If a query costs $q^r-1$ for its nonzero output labels, detection and full reconstruction each cost exactly $q^m-1$ in the worst case at every width. The full-code path must cover that many vectors. The scalar strategy attains equality. A reduction in the number of apparatus settings need not reduce the total number of exposed labels.
+
+Finally, attach a completely unmarked free loop at a vertex of a ternary interior. The new variable is unconstrained. It multiplies every unnormalized fiber size by three, which leaves parity and normalized boundary probabilities unchanged. It also adds a generator to first homology. Every probe of \eqref{VIII-probe} returns its former answer. Even perfect identification of the relation space cannot infer this change of topology. To test it one must change the accessible variables or enlarge the class of observables. That is an experimental prescription for a future inverse problem.
+
+\checks{Lean checks the no-relation branch of the detection lower bound. The cover, blocking bound, elimination algorithm and projective search are written results. The width-two algorithm was tested on 1,052 codes over eight fields. The small decision depths use exhaustive enumeration, including the extension field of order four.}

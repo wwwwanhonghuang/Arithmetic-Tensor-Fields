@@ -1,0 +1,56 @@
+\section{A complete elimination in four coordinates}
+
+\subsection{A record with two independent relations}
+Consider a ternary interface with four live labels. We record the dimension of the image of each row query in the label field. The experimental flattening instead returns three raised to that dimension. Use $e_i$ for the $i$th coordinate row, indexed from one. The unknown code used to generate the answers is
+\begin{equation}
+ C=\{(a,b,2a+b,2b):a,b\in\F_3\}.
+\end{equation}
+Only the responses are supplied to the reconstruction procedure. All tuples of query rows below are independent in the ambient live space. This ensures that any rank drop conveys information about the measured code.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rYcl@{}}
+\toprule
+Step & Rows & Dimension & Consequence\\
+\midrule
+1 & $e_1,e_2,e_3$ & 2 & Relation present\\
+2--4 & Each deletion of one of these rows & $2,2,2$ & Minimal support\\
+5--6 & $e_2,e_3-te_1$ for $t=0,1$ & $2,2$ & First coefficient two\\
+7--8 & $e_1,e_3-te_2$ for $t=0,1$ & $2,1$ & Second coefficient one\\
+9 & $e_2,e_4$ & 1 & Second relation present\\
+10--11 & $e_2$ alone, then $e_4$ alone & $1,1$ & Both nonzero\\
+12--13 & $e_4-te_2$ for $t=0,1$ & $1,1$ & Coefficient two\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For the first coefficient, the restricted row $e_3-te_1$ is $(2-t)a+b$. Together with $b$ it spans a plane until $t=2$. The last value is forced by two negative tests. The second coefficient is found from $2a+(1-t)b$ paired with $a$. This specifies $x_3=2x_1+x_2$. Delete coordinate three and retain the original representatives $e_1,e_2,e_4$. The second relation gives $x_4=2x_2$. Steps 2--4 already certified that $(x_1,x_2)$ has dimension two. Thus no further search in two coordinates is needed.
+
+To invert the eliminations begin with each of the nine ordered pairs of elements of $\F_3$. Restore $x_4$ and then $x_3$. Each extension is unique because the stored equation has a nonzero leading coefficient. Conversely every vector in the original code projects to one of the nine pairs. This proves that the reconstructed object is the entire code. The transcript deliberately includes three redundant comparisons. At steps 5, 7 and 12 the test $t=0$ repeats independence already established by deletion. Omitting those three tests yields a ten-query certificate for this code. This agrees with the nonzero coefficient restriction in the general elimination argument. Further savings by reusing earlier responses are possible.
+
+\subsection{Necessary negative tests}
+If the first restricted singleton had dimension zero, its coordinate equation would be $x_i=0$. Removing that coordinate would suffice. Querying the zero-row matrix would add no information and is outside the admitted widths. With the full space as the answer, every nonzero singleton is instead nonzero on the code. Even that observation for all coordinate rows fails to rule out a relation such as $x_1+x_2+x_3=0$. Testing all one-dimensional row spaces would detect it.
+
+A distinction between label and measurement fields is visible with a one-row probe $x_1-x_2$. On the ternary repetition code its image has one element. On the zero-sum code the assignments $(a,0,-a)$ supply every trit. The corresponding ranks of the retained-label flattenings are one and three over any coefficient field with nonzero unit entries, including the binary field. The row subtraction is done in the ternary field first. Reducing an integer matrix encoding this subtraction modulo two before constructing the image would give a different query.
+
+\section{A controlled change of the invisible interior}
+
+Let a connected finite graph carry an unconstrained trit on each admissible assignment of a new loop attached at one vertex. Assume unit weight for all three choices and no new face relation. The boundary ignores the loop. For any previously admissible assignment there are exactly three extensions. Thus for raw and normalized counts at a fixed boundary $x$,
+\begin{equation}
+ N'(x)=3N(x),\quad Z'=3Z,\quad \frac{N'(x)}{Z'}=\frac{N(x)}{Z}.
+\end{equation}
+The raw counts agree in parity, and the normalized laws agree whenever the quotient is defined. The support of boundary measurements is unchanged. The cellular boundary of the new edge is zero and no two-cell kills its cycle. In the chain complex the new generator supplies a direct summand of dimension one to first homology over a field. This gives a specific failure of topological identifiability even after perfect recovery of all accessible linear relations.
+
+Now provide a matched port for the loop in both models. In the original model attach a fixed zero to that port. In the extended model pass out the freely chosen loop label. The full support becomes $C\times\{0\}$ or $C\times\F_3$, respectively. Querying only this coordinate yields rank one or three. The full normalized probabilities at each accessible value are concentrated at zero in the first case and divided into three equal parts in the second. The distinction was obtainable from raw mass if that scale was preserved. It becomes obtainable from relative frequencies once a mark is exposed.
+
+\subsection{Recovering a noisy rank by repetition}
+Suppose each physical measurement returns the exact integer rank with probability at least $1-\eta$, independently conditional on the query, where $0<\eta<1/2$. We require this conditional guarantee after every history of the adaptive experiment. A faulty answer can be any integer. Run each query an odd number $l$ of times and use its majority if present. On a failure at least half the trials were faulty. For any $t>0$ the probability is at most
+\begin{equation}
+ e^{-tl/2}(1-\eta+\eta e^t)^l .
+\end{equation}
+This follows by applying the exponential expectation bound to the count of faults. Setting $e^t=(1-\eta)/\eta$ gives $(2\sqrt{\eta(1-\eta)})^l$. Along a deterministic decision tree of depth $H$ the probability of the first wrong majority is bounded by $H$ times this quantity. Condition at each step on the preceding correct responses. The next query is then fixed and the bound remains valid. A missing majority counts as an error.
+
+At $\eta=1/10$ the base is $3/5$. For the eight-query tree with $l=15$ the bound is $8(3/5)^{15}<0.004$. The maximum number of physical readings is 120. This estimate assumes the fault probability still holds given previous readings. A fixed calibration error can persist across every repetition, in which case the bound does not apply. The optimal tradeoff between width, depth and noisy readings in larger dimensions remains open.
+
+The \href{\repo/blob/main/rounds/07E/companions.py}{elimination calculation} obtains image sizes by listing all nine input words. The \href{\repo/blob/main/rounds/07/check_r7inverse.py}{projective tests} follow the proposed search for all 1,052 small codes in the given field list. Exact optimization by enumeration of decision trees is restricted to the smaller instances described in the paper.
+
+A separate \href{\repo/blob/main/rounds/07F/checks/IX_app_VIII.py}{test with raw images} enumerates every code over the prime fields of orders two and three in dimensions two through four, and over the field of order five in dimensions two and three. There are 406 codes in total. The test recovers each one at every permitted width by counting distinct outputs on its actual words. It also runs the two promised searches at width $m-1$, with and without zero among the candidates. The measured worst depths match the bounds in Section~\ref{sec:VIII:4}. These tests concern particular algorithms. They supply no optimality result for the general elimination procedure.

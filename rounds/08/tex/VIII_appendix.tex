@@ -1,0 +1,99 @@
+\section{Eight identical ranks that determine a boundary code}
+\label{VIII-supplement}
+
+Suppose an instrument returns the integer four on eight successive queries. The implications depend on the rows submitted. On a one-row query over $\F_4$ this answer means that every output label occurs. On a two-row query it means that only a quarter of the possible labels occur. By varying the rows one can identify a particular code among all 44 subspaces of $\F_4^3$ along a branch with just this constant numerical response. We derive the search, give the actual rows and check the branch by counting attainable outputs.
+
+\subsection{From an integer rank to a geometric query}
+
+The unknown is a linear subspace $C\le\F_q^3$, where $q$ is a prime power. A probe specifies a matrix $A$ of $r$ independent rows and retains the original input $z$. Its matrix has rows indexed by outputs $y$, columns indexed by inputs $z$, and entry one exactly when $z\in C$ and $y=Az$. The observed integer $R$ is the rank of this zero-one matrix over a fixed coefficient field. Each nonzero row has a private column, so its rank counts the distinct possible outputs.
+
+Put $H=C^\perp$ for the ordinary bilinear dot product, and let $U$ be the row space of $A$. Restricting these forms to $C$ has kernel $U\cap H$. Consequently
+\begin{equation}
+ R=|A(C)|=q^{r-d(U)},\qquad d(U)=\dim_{\F_q}(U\cap H).
+ \label{VIII-supp-response}
+\end{equation}
+The logarithm implicit in recovering $d(U)$ is an exact integer lookup. The coefficient field enters only through the independence of rows with disjoint support. All intersections use the field of the boundary labels.
+
+A one-dimensional subspace is a projective point. A two-dimensional subspace is a projective line containing $q+1$ points. Write an affine point as the span of $(x,y,1)$ and take $U_\infty$ to be the plane of vectors whose last coordinate is zero. Its projective points are the directions
+\begin{equation}
+ P_d=\langle(1,d,0)\rangle\quad(d\in\F_q),\qquad
+ P_\infty=\langle(0,1,0)\rangle .
+\end{equation}
+The completed line $y=dx+b$ has basis $(1,d,0),(0,b,1)$. A vertical line $x=b$ has basis $(0,1,0),(b,0,1)$. These bases specify implementable two-row probes. We use vector dimensions for every reported intersection, including zero.
+
+\subsection{A search using widths one and two}
+
+\begin{proposition}
+Every $H\le\F_q^3$ can be recovered in at most $2q$ queries with at most two rows each.
+\end{proposition}
+\begin{proof}
+Query $U_\infty$ first. If the intersection has dimension two, then $H$ contains this whole plane. Testing one affine point separates the plane itself from the full space.
+
+If the dimension is zero, then $H$ is zero or an affine point. Indeed any two planes in a three-dimensional vector space meet nontrivially. Test the $q$ vertical lines until one meets $H$. If none does, return zero. On a hit, the point lies among the $q$ affine points of that line. At most $q-1$ individual point tests determine it by exclusion. The total is at most $1+q+(q-1)$.
+
+Suppose the dimension is one. Each possible direction now contributes one point at infinity and its $q$ completed parallel lines. Query $q-2$ different directions individually, stopping if a point lies in $H$. A hit determines the direction. For each parallel line of that direction a two-dimensional intersection is equivalent to equality with $H$. If all $q$ fail this equality test, $H$ is the point at infinity alone. This uses at most $1+(q-2)+q$ probes.
+
+After $q-2$ misses, three directions remain. Choose an affine line of a discarded direction and test $q-1$ of its affine points. In each remaining direction those points lie on distinct parallels, since two shared points would force equality of lines. For $q=2$ there is no discarded direction. Choose one affine point instead. A hit leaves the three lines through that point, one in each remaining direction, and two equality tests suffice.
+
+After all misses the six surviving candidates are three points $P_i,P_j,P_k$ at infinity and three lines $L_i,L_j,L_k$ of the corresponding directions. The table gives the two intersection dimensions that one could read by testing $L_i$ and $L_j$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Candidate & $P_i$ & $P_j$ & $P_k$ & $L_i$ & $L_j$ & $L_k$\\
+\midrule
+$d(L_i)$ &1&0&0&2&1&1\\
+$d(L_j)$ &0&1&0&1&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+All six columns differ. Two fixed line probes therefore finish this branch, with no need to change the second probe after seeing the first answer. Its depth is at most $1+(q-2)+(q-1)+2=2q$.
+\end{proof}
+
+\subsection{Why a wider last query cannot beat the bound}
+
+The following adversary permits even three-row probes. Restrict $H$ to zero or a single projective point. Maintain the set of candidate points. Whenever some candidate is outside the queried space, answer dimension zero and discard the points inside it. Otherwise answer one, retaining every remaining point. At least one point survives. A correct protocol must isolate one point and receive at least one positive response to eliminate the zero space.
+
+Choose coordinates making the survivor $\langle e_1\rangle$. Extend every missed space to a plane avoiding this point. Such a plane is the kernel of a form $x+ay+bz$ because a linear functional vanishing on the space can be chosen to take value one on $e_1$. With $s$ missed probes, the following equality holds as functions on $\F_q^3$.
+\begin{equation}
+ \prod_{\nu=1}^{s}(x+a_\nu y+b_\nu z)
+     =x^s(1-y^{q-1})(1-z^{q-1}).
+\end{equation}
+Away from the surviving axis some missed plane contains the vector. On the axis both sides give $x^s$. Reduce powers in each variable using $t^q=t$. The reduced representative is unique, since a polynomial of degree below $q$ in each variable vanishing everywhere is zero by applying the univariate root bound successively. Reduction cannot increase total degree. The left side began at degree $s$ and the right side retains a term of degree at least $1+2(q-1)$ because $s>0$. Thus $s\ge2q-1$. Counting the positive response gives $2q$ queries in the worst case.
+
+\subsection{A full transcript over four elements}
+
+Use $\F_4=\F_2[\alpha]/(\alpha^2+\alpha+1)$ with $\beta=\alpha+1$. Thus $\alpha^2=\beta$, $\beta^2=\alpha$ and $\alpha\beta=1$. Addition is coefficientwise modulo two. Arithmetic modulo four would give different incidence relations.
+
+Run the first query, discard directions zero and one, and test the three points of the horizontal axis with abscissae $0,1,\alpha$. Assume every rank so far equals four. The only untested point of that axis is $(\beta,0)$. The surviving affine lines pass through it and have slopes $\alpha,\beta$ or the vertical direction. Their equations are
+\begin{equation}
+ y=\alpha x+1,\qquad y=\beta x+\alpha,\qquad x=\beta.
+\end{equation}
+Test the first two lines in that order. The following table records all eight matrices by listing their rows. A blank second row means a width-one query.
+\begin{center}
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+Step & First row & Second row & $R$ & $d(U)$ & Candidates left\\
+\midrule
+1 & $(1,0,0)$ & $(0,1,0)$ & 4 & 1 & 25\\
+2 & $(1,0,0)$ & & 4 & 0 & 20\\
+3 & $(1,1,0)$ & & 4 & 0 & 15\\
+4 & $(0,0,1)$ & & 4 & 0 & 12\\
+5 & $(1,0,1)$ & & 4 & 0 & 9\\
+6 & $(\alpha,0,1)$ & & 4 & 0 & 6\\
+7 & $(1,\alpha,0)$ & $(0,1,1)$ & 4 & 1 & 3\\
+8 & $(1,\beta,0)$ & $(0,\alpha,1)$ & 4 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two intersection dimensions are $(1,1)$, identifying the vertical line. Taking its annihilator gives
+\begin{equation}
+ H=\langle(\beta,0,1),(0,1,0)\rangle,\qquad
+ C=\{(t,0,\beta t):t\in\F_4\}.
+\end{equation}
+One can check every rank directly. The scalar queries return $t,t,\beta t,\alpha t,t$ respectively as $t$ varies. The first paired output is $(t,0)$ and the last two are $(t,\beta t)$. Each has exactly four distinct values. A rank of four is consistent with a fully surjective scalar query and a deficient paired query on this same code.
+
+\subsection{Two independent ways to check the result}
+
+There are $(4^3-1)/(4-1)=21$ one-dimensional subspaces and as many planes by duality. Include zero and the full space. The \href{\repo/blob/main/rounds/07A/check_search.py}{enumeration program} generates all 44 codes by scalar multiplication and kernels, counts distinct outputs and retains the codes giving four at each step. The successive candidate counts in the table follow without invoking \eqref{VIII-supp-response}. At the final query each possible rank $1,4,16$ occurs once among the three surviving codes.
+
+The earlier \code{rounds/07/check_r7inverse.py} follows every branch by projective incidence over eight fields, covering 1,052 codes. Its last decision can adapt the second test to the first reply. The fixed pair above gives the same depth bound by a separate six-column check. The lower bound and the search proof here are written arguments. The formal detection bound addresses the full-code branch. Neither observation protocol determines how many unobserved internal labels a physical realization carried.

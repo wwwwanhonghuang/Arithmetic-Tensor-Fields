@@ -1,0 +1,16 @@
+\hypersetup{pdfdisplaydoctitle=true,pdflang={en},bookmarksdepth=4}
+\newcommand{\resultmark}[3]{\leavevmode\label{review:#1}%
+  \hypertarget{result.#2}{}\bookmark[dest=result.#2,rellevel=1,keeplevel]{#3}}
+\newcommand{\checks}[1]{\par\Needspace{5\baselineskip}\smallskip\hrule\smallskip
+  {\small\textbf{Evidence and scope.} #1\enspace
+  \href{\repo/tree/\evidencerevision/rounds/05}{\textsf{Proof audit.}}
+  \href{\repo/tree/\evidencerevision/rounds/07F}{\textsf{Review and calculations.}}\par}}
+\newcommand{\readpoint}[1]{\hypertarget{read.#1}{}\label{read:#1}}
+\newcommand{\readpages}[1]{\begingroup\def\prevpage{0}%
+  \sffamily\fontsize{9.3}{11.1}\selectfont\textcolor{black!72}{Cited on}%
+  \foreach \markid [remember=\pagenum as \prevpage (initially 0)] in {#1}{%
+    \edef\pagenum{\getpagerefnumber{read:\markid}}%
+    \ifnum\prevpage=\pagenum\relax\else
+      \ifnum\prevpage=0\relax~\else, \fi
+      \hyperlink{read.\markid}{\pagenum}%
+    \fi}\endgroup}
