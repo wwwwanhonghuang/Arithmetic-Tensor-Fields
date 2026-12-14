@@ -6,9 +6,13 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
+**Round 7F.** [Review and result index](rounds/07F/Round_7F.pdf) · [336-page book, Papers I–VIII](rounds/07F/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Paper I](rounds/07F/papers/Paper_I.pdf) · [Paper V](rounds/07F/papers/Paper_V.pdf) · [Paper IX](rounds/07F/papers/Paper_IX.pdf) · [All nine papers and reproduction guide](rounds/07F/README.md).
+
+The revised foundational papers have 125, 134 and 132 pages, including their own appendices and references. The review covers [131 numbered results](rounds/07F/ClaimIndex.csv) and adds [25 named Lean theorems](rounds/07F/Statements.txt). It includes a positive rational sixth root of the finite bare transfer, a strict sample comparison between calibration records and a sharper rate for the language model. The manuscripts remain research drafts, with two limiting arguments in V marked for additional review.
+
 **Round 7E.** [326-page book with Papers I–VIII](rounds/07E/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Paper I on ATF](rounds/07E/papers/Paper_I.pdf) · [Paper V on group field theory and quantum spacetime](rounds/07E/papers/Paper_V.pdf) · [Paper IX on formal and computational language](rounds/07E/papers/Paper_IX.pdf) · [All nine papers and reproduction guide](rounds/07E/README.md) · [Topic index](rounds/07E/Coverage.csv) · [14 new Lean statements](rounds/07E/Statements.txt).
 
-The standalone foundational papers I, V and IX have 122, 132 and 128 pages respectively, including their own appendices and references. The [page counts by section](rounds/07E/Pages.csv) separate mathematical work, methods, annotated calculations and references. Each of the six companion studies includes a technical appendix. All nine manuscripts await adversarial review.
+The standalone foundational papers I, V and IX have 122, 132 and 128 pages respectively, including their own appendices and references. The [page counts by section](rounds/07E/Pages.csv) separate mathematical work, methods, annotated calculations and references. Each of the six companion studies includes a technical appendix. The subsequent review appears in Round 7F.
 
 **Round 7D.** [Observation and Evidence in Arithmetic Tensor Fields](rounds/07D/Round_7D.pdf) reviews attribution, tests the physical interpretation of the finite group field and develops two synthetic language experiments. The 32-page supplement adds 38 named Lean theorems. [Research guide](rounds/07D/README.md) · [25 comparisons](rounds/07D/Attribution.csv) · [Source records](rounds/07D/Sources.csv) · [Checks](rounds/07D/Checks.txt) · [Lean statements](rounds/07D/Statements.txt).
 
@@ -50,10 +54,11 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7C](rounds/07C/README.md) | Formal proofs, independent replay and remaining obligations for all 25 entries | `round-07C` |
 | [Round 7D](rounds/07D/README.md) | Attribution, physical interpretation, language experiments and three Lean modules | `round-07D` |
 | [Round 7E](rounds/07E/README.md) | Three long studies, six expanded technical appendices and a proof module on hidden durations | `round-07E` |
+| [Round 7F](rounds/07F/README.md) | Internal review, corrected manuscripts, result register, transfer roots and statistical tests | `round-07F` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7E are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7A–7F before final production in Round 8. Next is Round 7F at Ultra for adversarial review of the nine manuscripts, their claims and their evidence. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7F are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7A–7F before final production in Round 8. Next is Round 8 at High for final typesetting and the publication package. The user changes the effort setting at each boundary.
 
 ## Reproduction
 

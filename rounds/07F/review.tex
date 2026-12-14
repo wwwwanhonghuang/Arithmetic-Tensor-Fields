@@ -1,0 +1,133 @@
+\renewcommand{\partid}{R}
+\renewcommand{\shortname}{Review of Papers I--IX}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\studyref}[1]{\href{\repo/blob/main/rounds/07F/papers/Paper_#1.pdf}{\textbf{#1}}}
+\newcommand{\filelink}[2]{\href{\repo/blob/main/rounds/07F/#1}{#2}}
+\hypersetup{pdftitle={Arithmetic Tensor Fields and Quantum Spacetime. Review of Papers I to IX},pdfauthor={ATF project}}
+\begin{document}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill INTERNAL REVIEW\quad / \quad 7F}\par
+\vspace{2pt}\hrule\vspace{11pt}
+{\fontsize{23}{26}\selectfont\bfseries Evidence and Revisions in Arithmetic Tensor Fields and Quantum Spacetime\par}
+\medskip
+{\sffamily\small Review of the nine manuscripts by Wanhong HUANG\quad\textbullet\quad 14 December 2026}\par
+\bigskip
+\textbf{Assessment.} The revised manuscripts are suitable for circulation to specialist readers as research drafts. The strongest results specify a finite experiment, a restricted family of replacements and an observable that can refute the replacement. A general claim about the emergence of spacetime, a physical role for congruences or a claim about human parsing would require more evidence. The two proposed analytic limits in V deserve independent scrutiny before they are used as premises.
+
+\section{Scope of the review}
+
+The starting point was the \href{\repo/tree/807d4d34ce4e328f9c9e6ef89799d9418ac79767/rounds/07E}{previous edition}. The review compared definitions across papers, challenged the proposed bounds, recomputed examples, checked selected claims against their original sources and replayed the formal evidence. Reviewers worked across papers so that the principal derivations received a second reading. All of this work was AI-assisted and internal to the project. Independent academic peer review remains outstanding.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lYrrrrr@{}}
+\toprule
+Study & Central question & Main & Technical & Code & Refs. & Total\\
+\midrule
+%PAGETABLE%
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Reading the counts.} The table reports the standalone editions. Technical pages include the mathematical and methods appendices. Code pages contain annotated calculations, source listings and formal extracts. The three longer works exceed 100 pages each before the references when their own appendices are included. The \filelink{Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf}{336-page volume} includes I--VIII, a comparison of the models and one bibliography. IX stands separately. This report contributes no pages to those counts.
+
+\textbf{Reading the evidence.} The \filelink{ClaimIndex.csv}{result register} locates 131 numbered results, including 45 theorems, 61 propositions, 18 lemmas and seven corollaries. Of the earlier statements, 122 retain their wording under whitespace normalization and five have textual changes. Four entries were added. This comparison concerns statement text. Several proofs, unnumbered deductions and interpretations also changed. The seven linked notes address those differences.
+
+\clearpage
+\section{A common test for the physical papers}
+A small difference between probabilities need not imply agreement of an arithmetic record. Conversely, agreement modulo a large integer need not imply a small physical error. The two tests become operationally connected when a preparation protocol supplies extra information. Two calculations quantify the consequences of changing that information.
+
+\subsection{A grid and a cap}
+Paper II, Theorem II.A.1, concerns a laboratory that observes one binary event in independent trials. A known odd grid denominator $D$ means that the probability is among $0,1/D,\ldots,1$. Under the weaker promise the reduced denominator may be any odd number up to $D$. In each case the goal is to report the probability modulo $2^k$ for a fixed $k\ge1$, with worst-case error at most one third. Write $H=1$ for the grid and $H=D-2$ for the cap, with $D\ge3$ odd. The least trial count satisfies
+\begin{equation}
+ \frac{(D^2-1)H^2}{12}\ \le\ N_k(D,H)\ \le\ 3D^2H^2.
+\end{equation}
+The mechanism is visible at $D=9$. On the known grid, $4/9$ and $5/9$ are neighbors. Under the cap, $3/7$ lies only $1/63$ from $4/9$ and their first digits differ. A guarantee of 243 trials for the grid suffices to recover the entire probability. The cap needs at least 327 even for parity. This is a comparison of guarantees, with no claim that either constant is optimal.
+
+The upper bound selects a nearest admissible probability and applies a variance estimate. The lower bound controls the power of a randomized decision on a pair of full binary transcripts. The \filelink{review/Calibration.md}{formal review} distinguishes the inequalities proved over rational data from the real-valued and statistical steps.
+
+\subsection{Three marginals and a full table}
+In Paper VII the laboratory receives an exact record and then draws independent joint triples. Each detector has a persistent name. The pairwise sums of the positive arm lengths are at most ten. At six bits the full record leaves a class of four competing triples. The pair summaries add a fifth candidate $(5,5,5)$. Under that additional law, the probabilities of reporting the three permutations of $(1,1,9)$ must share one error budget. At least one report can have probability at most $1/30$ if the total error is at most $1/10$.
+
+Theorem VII.A.4 uses this common constraint and the likelihood ratio of the entire reference transcript. Exact integer sums verify the tails used for the converse and for explicit decision rules. The resulting intervals are disjoint.
+\begin{equation}
+ 3983\le m_{\mathrm{full}}\le8400<11601\le m_{\mathrm{pairs}}\le16500 .
+\end{equation}
+Both laboratories observe whole triples during sampling. Only the certified information differs. The original worst-case threshold for bounded errors in the three correlations is the same for both records. That threshold therefore misses a distinction visible in the trial counts. Exact multiclass optima and the cost of obtaining the certified tables are open. See the \filelink{review/V-app-VII.md}{derivation review}.
+
+\clearpage
+\section{The role of symmetry in discrete dynamics}
+\subsection{An endpoint with a positive sixth root}
+
+A comparison of Papers III, IV, V and VI turned up an important qualification. A rational obstruction to subdividing one slot leaves other realizations possible. Paper V, Theorem V.13, fixes the bare transfer on nine translation orbits. It has eigenvalues $1,7^{-2},7^{-3}$ with multiplicities $1,6,2$. A rational $m$th root must preserve the last eigenspace. Its determinant on that plane has $m$th power $7^{-6}$. The valuation at seven consequently forces $m\mid6$.
+
+The first cycle construction permitted negative transition weights. A positive construction uses a different basis. Split the nine positions into three groups of three using the sum of the raw labels. On group means use a three-state transition. On the six within-group contrasts use a weighted cycle in a basis generated by a permutation. Five factors of $11/21$ and a closing factor chosen to make the product $1/49$ give the exact sixth power. In the position basis the least probability is $2/189$. Both row and column sums are one.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Constraint & Result for the specified transfer\\
+\midrule
+Rational stochastic steps & Exact possibilities $m=1,2,3,6$. Powers of the sixth root supply all four.\\
+Translation symmetry on the quotient & The ratio of two Fourier multipliers would have $m$th power $1/7$ in the third cyclotomic field. Its norm excludes $m>2$ and reality excludes $m=2$.\\
+Simultaneous shifts of raw labels & Uniform resampling within each orbit lifts the positive root to all 27 labels.\\
+Continuous homogeneous dynamics & The constructed sixth root has a simple negative eigenvalue and cannot itself be a real exponential. The embedding test for the first interacting order is a separate calculation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Suggested measurement.} Translate a preparation and its detector together. Compare the two responses after one step and after six. Some translated experiment must differ after one step. At step six the difference disappears. The observable can discriminate a choice of intermediate dynamics even with exact agreement at the endpoint.
+
+The \filelink{Review7F/Sixth.lean}{formal table certificate} verifies 81 entries at a common odd scale and the cleared power identity. The \filelink{checks/sixth.py}{independent computation} begins with the formula in the text and compares all 729 lifted entries with the three-channel walk. The connection between the two spaces and the argument excluding symmetric roots are written deductions.
+
+\subsection{Limits of the field interpretation}
+The unmodified positive interaction at nonzero conjugate coupling has infinite mass. A radial quartic subtraction has a sharp threshold $|u|/8$ in this finite model. A stable modified law changes the problem of recovering the original coefficients. The review keeps large-order and critical-cutoff claims separate from the finite results. See the \filelink{review/V-VI.md}{field review}.
+
+\clearpage
+\section{Interpretation and language}
+\subsection{Changing a question after compression}
+
+Paper IX takes generation, interpretation and recursion from the \href{https://philarchive.org/rec/HUATGF}{earlier language proposal} and asks which information a finite grammar must retain. A shared syntax state can answer one question well and fail another. With untagged commuting creation operators and no intermediate record, the order of insertion is lost. A position tag or an ordered boundary changes the possible questions.
+
+The revised Proposition IX.26 settles a gap between two width-three rates. Fix the rational bilinear update, the single leaf vector, the linear output, the all-tree accuracy condition and precision $k\ge4$ in the paper. Let $B_r=3$ for $1\le r\le3$ and $B_r=2^{r-2}+1$ thereafter. The minimum asymptotic growth rates of the reduced output denominator for leaf-count parity and leftmost-depth parity are
+\begin{equation}
+ \gamma_C(k)=\log_2 B_{k-3},\qquad \gamma_S(k)=\log_2 B_{k-1}.
+\end{equation}
+At $k=5$ these give $\log_2 3$ and $\log_2 5$ bits per leaf. The storage dimension alone conceals this difference. The lower bound tests arbitrary pairs of right siblings after projecting onto two persistent comb modes. A fixed finite set of trees cannot justify that passage to all lengths. The proof and its stress tests are discussed in the \filelink{review/IX-II.md}{language review}.
+
+\subsection{A failed deletion rule}
+For the ternary lexical example of Appendix IX.A4, retaining every word visible to either prime gives an attractive count. It can lose most of the ordinary squared mass. At eight positions and tolerance $1/10$ the three constructions differ as follows.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YrY@{}}
+\toprule
+Construction & Count & What the comparison measures\\
+\midrule
+Retain the visible union & 1,527 & Fails the ordinary test, losing over 71 percent of squared mass.\\
+Retain visible words and fill by weight & 2,284 & Least feasible count for deletion from the diagonal.\\
+Allow arbitrary rational products & 1,280 & The real optimum has slack at the arithmetic threshold.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The original rate argument already used an additional high-probability set. The corrected example gives a reason for this extra step. See the \filelink{review/IX-app-VIII.md}{appendix review}.
+
+\subsection{A constraint on the decoder}
+In the four-position experiment, uniform even-parity cue masks and a uniform position give one-bit error $1/4$. Requiring the entire vector of majority predictions to come from a single permitted cue mask raises the optimum to $3/8$. Every attachment vector can still occur in every forest. The restriction concerns a consistent prediction vector. The synthetic paired trees and mask experiments give no measured accuracy for human judgments.
+
+\clearpage
+\section{Remaining checks for the reader}
+\subsection{Scope and attribution}
+The \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{December arithmetic tensor geometry preprint} supplies the planar estimate for its specified decomposition. The finite prefactor acts on the entire difference of prices. Paper I restores that form and separates dyadic denominator bounds from reduction of odd-denominator rationals. The distinction matters for the ternary channel. The \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{Euclidean spectral preprint} assigns a cost given positions. Neither result selects a physical spacetime metric from a field history. These sources give no derivation of gravitational dynamics.
+
+The \filelink{review/I-III.md}{review of I and III} documents the distinction between permitted runs and arbitrary compositions, the tests of reusable encodings and the limits of a cubic criterion. The \filelink{review/I-app-IV.md}{review of the integral and scale arguments} identifies the allowed mask quotients, the corrected balanced profile and the obstruction to extending a strict approximation formula to closed tolerance. For VIII the line-search result assumes a specified promise on the dimension of the invisible space and a sufficiently large query width. The exact answer in that setting is independent of the open general query complexity.
+
+\subsection{Two analytic candidates}
+\begin{enumerate}
+\item \textbf{V.A.5, standalone page 69.} Recheck the tail of the occupation expansion, the factorial normalization and the removal of disconnected terms. Test the uniformity required of the estimates before dividing by the vacuum series. Computations at low order cannot supply the error terms.
+\item \textbf{V.A.7, standalone page 74.} At the critical cutoff the ordinary maximizing argument must control the relative volume of a neighborhood of the wall and of the origin. Check the scale of the angular neighborhood, the radial thickness and the passage from the normalized law to the marked expectation.
+\end{enumerate}
+The proposed refinement of the $111$-mode coefficient in the mathematical review note remains outside the manuscript theorem. An independent reader can examine either candidate without presupposing the other or relying on it for the finite root construction.
+
+\subsection{Editorial recommendation}
+Retain the longer works as research manuscripts with their reproducible appendices. For specialist review, send the precise hypotheses, the relevant pages and the tests that could expose a failed inference. Priorities are the two limiting arguments, the use of all sibling contexts in IX and the interpretation of exact residues in a physically calibrated experiment. Claims of priority remain open. The work establishes neither a continuum theory of gravity nor experimental confirmation of an arithmetic law.
+
+\smallskip\hrule\smallskip
+{\small\textbf{Verification record.} The two new Lean modules contain 25 named theorems. Five further declarations were generated. The independent proof replay includes 4,864 declarations with dependencies. These counts describe formal statements. They do not give a fraction of the papers that has been formally proved. See \filelink{Statements.txt}{statements}, \filelink{ProofChecks.txt}{replay}, \filelink{Checks.txt}{finite checks} and \filelink{README.md}{reproduction guide}.}

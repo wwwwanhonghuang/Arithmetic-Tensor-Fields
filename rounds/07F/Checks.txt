@@ -1,0 +1,84 @@
+--- I_III.py ---
+I. Restricted contexts and both split counterexamples pass.
+I. Stable spans checked for 288 primitive row and transition pairs.
+I. Direct source powers agree with 68 width decisions.
+I. Binary 81/27 cuts, six partial cuts and mark-query widths pass.
+I. Complete and path matching widths and eight calibrated periods pass.
+I and III. Two positive square roots, a signed root and cubic return pass.
+III. Seven-state interpolation and 36-step error profile pass.
+III. All binary cubics for 168 exponents and the four-state failures pass.
+III. Full companion matrices pass 5,460 tests and five prime witnesses.
+--- I_app_IV.py ---
+I normalization: pairwise valuation allowance versus direct finite congruence tests.
+I closure: four sweeps of actual preparations, contexts and paired windows.
+I affine: four primes, all five width rows, ternary two-slot N dimension 39, Gram rank 8.
+I gauge: seven cuts, five parameter and prime choices, raw and unit-normalized profiles.
+I repeated interfaces: multinomial counts and class lengths through 16 copies.
+I masks: three tested sites, nonsplit class quotient and all 256 outputs exactly once.
+IV branches: all route products through 12 and 20, including both decoders and a negative control.
+IV chain: first successful odd numerators and split perturbations, exact column identities through 60.
+IV effective tables: all integer columns for 174 target, depth and denominator triples.
+--- V_VI.py ---
+V/VI: direct local table matching through order three, truncations and list witnesses
+V/VI: 129 raw powers, retained intervals, conditioning and hidden durations
+V: direct four-increment clock, all three phases at lengths 1, 7, ..., 97
+V methods: inverse row valuation costs through 13 durations and displayed real norms
+V: exact binomial tails and chi-square bounds for two phase laws
+V: 300 direct Weyl returns, nine common commuting-basis records per law
+V: 49,152 direct placements and an exceptional sixth-order line at 12 depths
+V: exact linear roots m=1,2,3,6. Negative entries encountered at [2, 3, 6]
+V: 1,024 direct face comparisons {'visible': 544, 'masked': 477, 'exact': 3}
+--- V_app_VII.py ---
+V    24 marked occupations of size 7, weights 18 + 2*6, endpoint 24
+V    binary trace ranks 3 and 6 by unrestricted product search
+V    22 affine supports at six depths, Gram minors and partial transpose signs
+V    seam gaps through length 9, including four-line ties at length 2
+VII  binary threshold 3,983 verified by independent score tails
+VII  8,400 full-record trials suffice, maximum certified risk below 0.098
+VII  11,600 pair-record trials fail by a simultaneous testing obstruction
+VII  16,500 pair-record trials suffice by agreement counts
+--- IX_II.py ---
+II. Independent likelihood cutoffs bracket 2/3 between sample sizes 305 and 306.
+II. Modulo four, scaled odd weights 1 and 3 give minima 8,14. Identical arms give 9,15.
+II. Five entropy witnesses pass all 2241 cell comparisons with strict endpoint improvement.
+IX. 65,536 partitions, losses (0,1 bits) = (1/4,3/16) and (49/160,209/960).
+IX. Even-mask restriction changes the one-bit minimum from 8/32 to 12/32.
+IX. Reduced multiplier minima checked through r=12. Structural scores checked: 2304
+IX. Both directions of the sibling coupling and mixed finite-horizon control: 2955 trees.
+--- IX_app_VIII.py ---
+IX words 1 visible union, diagonal, products 3 3 2
+IX words 2 visible union, diagonal, products 7 9 5
+IX words 3 visible union, diagonal, products 15 21 12
+IX words 4 visible union, diagonal, products 31 52 30
+IX words 5 visible union, diagonal, products 63 122 74
+IX words 6 visible union, diagonal, products 127 278 177
+IX words 8 visible union, diagonal, products 1527 2284 1280
+IX visible-only loss per million, floor 2 367346
+IX visible-only loss per million, floor 8 715141
+IX visible-only loss per million, floor 32 733958
+IX visible-only loss per million, floor 128 839469
+IX visible-only loss per million, floor 256 910303
+IX denominator caps 1 through 15, full loss box passed
+IX completed-context blocks, orders 0 through 3 passed
+VIII q, m, codes, line depths without and with zero, elimination depths 2 2 5 2 3 4 4
+VIII q, m, codes, line depths without and with zero, elimination depths 3 2 6 3 4 5 5
+VIII q, m, codes, line depths without and with zero, elimination depths 5 2 8 5 6 7 7
+VIII q, m, codes, line depths without and with zero, elimination depths 2 3 16 3 4 10 7 8
+VIII q, m, codes, line depths without and with zero, elimination depths 3 3 28 5 6 17 9 10
+VIII q, m, codes, line depths without and with zero, elimination depths 5 3 64 9 10 37 13 14
+VIII q, m, codes, line depths without and with zero, elimination depths 2 4 67 4 5 23 11 12 13
+VIII q, m, codes, line depths without and with zero, elimination depths 3 4 212 7 8 54 17 15 16
+VIII one persistent fault exceeds the independent repetition bound
+--- calibration.py ---
+Odd caps and grids through 129, six residue precisions. All exact gaps attained.
+D 3 H 1 insufficient 0 sufficient 27
+D 5 H 3 insufficient 17 sufficient 675
+D 5 H 1 insufficient 1 sufficient 75
+D 7 H 5 insufficient 99 sufficient 3675
+D 7 H 1 insufficient 3 sufficient 147
+D 9 H 7 insufficient 326 sufficient 11907
+D 9 H 1 insufficient 6 sufficient 243
+With D=9 even first-bit recovery under the cap needs more samples than exact grid recovery.
+--- sixth.py ---
+V  Positive sixth root. Minimum 2/189, scale 30438639 and exact 9-by-9 Lean tables.
+V  All 729 raw entries match independent three-arm walks at m=1,2,3,6.

@@ -1,0 +1,100 @@
+\section{Exact discrimination at one step}\label{II-app}
+A single array of 27 probabilities supports two experiments. In the first, a statistician receives independently generated triples and decides which of two specified laws produced the sample. In the second, a designer supplies the exact probabilities of a candidate generator and an auditor compares their residues cell by cell. We will compute the first sample size that passes the statistical test and the fewest residue discrepancies possible with two shared labels. Keeping the array fixed makes it possible to trace the difference between the two experiments to the information supplied to each observer.
+
+\subsection{Reconstructing the likelihood from observed symbols}
+Use the alphabet $\{0,1,2\}$. Each trial under $T$ starts with a fresh uniform symbol $c$. Three detectors report independently given $c$, each reporting $c$ with probability $3/7$ and either other symbol with probability $2/7$ apiece. Under $U$ all reports are independent and uniform. In particular, the marginal of any single detector gives the same law in both experiments. Multiplying the probability of an ordered triple by $3\cdot 7^3$ clears the hidden-symbol average and the three channel denominators. For instance, for $(0,0,1)$ the three possible centers contribute $3^2\cdot2$, $2^2\cdot3$ and $2^3$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pattern & Cells & $3\cdot 7^3 T$ per cell & $T$ mass & $U$ mass\\
+\midrule
+$D$ (distinct) & 6 & $3(3\cdot2^2)=36$ & $72/343$ & $2/9$\\
+$B$ (one equal pair) & 18 & $18+12+8=38$ & $228/343$ & $6/9$\\
+$E$ (all equal) & 3 & $27+8+8=43$ & $43/343$ & $1/9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are three choices of the repeated symbol in $B$, two choices for the singleton, and three places to put it. This accounts for all eighteen cells. Conditional on the pattern, the ordered triple is uniform on its row under either hypothesis. A statistician given only the pattern can therefore reproduce the missing symbols by choosing a uniform cell of that row. This randomization is independent of the true hypothesis. Across independent trials, a uniform permutation similarly recovers the sequence of patterns from their counts. These two reconstructions establish sufficiency constructively.
+
+Let $(i,j,l)$ count occurrences of $(D,B,E)$. Multiplicities cancel from the likelihood ratio, giving
+\begin{equation}\label{II-app-odds}
+\Lambda(i,j,l)=
+  (324/343)^i(342/343)^j(387/343)^l.
+\end{equation}
+With equal prior probabilities, choose $T$ if $\Lambda>1$. For positive sample sizes equality is impossible since none of the three numerators is divisible by seven. For one trial only $E$ favors $T$. This observation might suggest counting $E$ alone in a longer run. At four trials, the two records $EDDD$ and $EBBB$ each contain a single $E$. Cross multiplication gives
+\begin{equation}
+  387\cdot324^3 < 343^4 < 387\cdot342^3 .
+\end{equation}
+The first record leads to $U$ and the second to $T$. The distinction between the two kinds of unequal triple thus affects an actual decision.
+
+\subsection{An integer certificate of minimal sample size}
+For each $m$ there are $(m+1)(m+2)/2$ count vectors. At $m=306$ this leaves 47,278 cases. Each case represents
+$b_{ij}=\binom mi\binom{m-i}j$ ordered pattern records. Define $l=m-i-j$ inside the sum and compute the integer
+\begin{equation}\label{II-app-score}
+ S_m=\sum_{i=0}^m\sum_{j=0}^{m-i}
+ b_{ij}\max\left\{
+ 9^m72^i228^j43^l,\ 343^m2^i6^j
+ \right\}.
+\end{equation}
+Each argument of the maximum is the probability of one pattern record multiplied by $3087^m$. In particular, replacing the maximum throughout by its first argument must yield $3087^m$, and using only the second must give the same result. These are useful independent checks on the multiplicities. Failure of either check can arise from counting the eighteen ordered cells twice after their probabilities have already been pooled.
+
+Precompute the powers of $2,6,72,228,43$ up to $m$. Start the row for $i$ with $b_{i0}=\binom mi$. After each summand with $j<m-i$, update
+\begin{equation}
+ b_{i,j+1}=\frac{b_{ij}(m-i-j)}{j+1}.
+\end{equation}
+Multiply before dividing to keep every intermediate result integral. For equal priors the success probability is $p_m=S_m/(2\cdot3087^m)$. The decision about the target level uses the sign in the last column below. The decimal column can be produced independently by integer division.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & Vectors & $\lfloor10^8 p_m\rfloor$ & $\operatorname{sign}(3S_m-4\cdot3087^m)$\\
+\midrule
+305 & 46,971 & 66,648,730 & $-$\\
+306 & 47,278 & 66,674,403 & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A procedure at sample size $m+1$ can discard the last triple and apply any procedure designed for $m$. The optimum therefore increases weakly with sample size. The two signs certify that 306 is the first size giving success at least $2/3$. This is an average over the specified priors. A constraint on the larger of the two conditional error rates would require a separate decision calculation.
+
+As a check using less information, record agreement of the first two detectors. Given any center, agreement has probability $(3^2+2^2+2^2)/49=17/49$. The null value is $1/3$. The midpoint is $50/147$, so at $m=2401$ the rule selects $T$ for at least 817 agreements. Writing $B_m(p)$ for a binomial variable, its success is
+\begin{equation}
+ \tfrac12\left[
+ \Pr\{B_m(17/49)\ge817\}+\Pr\{B_m(1/3)\le816\}\right].
+\end{equation}
+Summing the binomial terms gives a value between $0.7591$ and $0.7592$. This larger sample count is a check at one operating point of a specified rule. The minimum above allowed the statistician to use all three reports.
+
+\subsection{An exhaustive control away from the return period}
+Keep the same triple law and let the auditor use modulus four. All weights and conditional probabilities now belong to $\Z_{(2)}$, the rationals with odd denominator. Multiplying both tables by three preserves every discrepancy because three is a unit. The target is particularly easy to check directly from the first table. Divide its third column by $343$, whose inverse modulo four is three. In row order the scaled target $3T$ has residues $(0,2,1)$. Thus all eighteen cells of type $B$ enter the comparison with a nonzero residue. Here $7\equiv3\pmod4$ and the assumption of a returning channel fails.
+
+For a generator with two labels, write $a$ and $3-a$ for the scaled weight residues. Exactly one is odd. Put that label first so $a$ is either one or three. A normalized conditional vector can take any of the sixteen values
+\begin{equation}
+ \mathcal V=\{(x,y,1-x-y)\bmod4 : 0\le x,y\le3,\ x,y\in\Z\}.
+\end{equation}
+To see attainability, take the least nonnegative representatives of the three coordinates. Their sum $q$ is positive and congruent to one modulo four. Dividing each by $q$ gives a probability vector with the desired reduction. For the weights first multiply the two scaled residues by the inverse of three and use the same construction. This lifting argument concerns normalization and residue agreement. A prescribed distance in real probability space imposes an additional test.
+
+Form the list $\mathcal P$ of all $16^3=4096$ products $u\otimes v\otimes w$ from $\mathcal V$, in the same lexicographic cell order as the target. For each $P$ in the list subtract $aP$ from the target modulo four. Compare this remainder with every distinct table in $(3-a)\mathcal P$ and count unequal cells. At $a=3$ the comparison table is zero. At $a=1$ the multiplier two keeps only the parity of each factor. Each parity vector has either one or three ones, giving four possible vectors and $4^3=64$ distinct products. Retaining the smallest count yields
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$a$ & $3-a$ & Comparisons & Minimum errors\\
+\midrule
+3 & 0 & $4\,096$ & 14\\
+1 & 2 & $262\,144$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One can verify the eight-error result on the attaining side by hand. Choose the odd term's conditional residue vectors to be $(0,0,1)$, $(2,3,0)$ and $(2,3,0)$. Use the uniform law in each arm of the even term, which then contributes two everywhere. The odd term changes only the slice with first coordinate two. On that slice the candidate and target, respectively, are
+\begin{equation}
+ \begin{pmatrix}2&0&2\\0&3&2\\2&2&2\end{pmatrix},
+ \qquad
+ \begin{pmatrix}2&0&2\\0&2&2\\2&2&1\end{pmatrix}.
+\end{equation}
+The slice costs two errors. Each other slice costs three, one on the diagonal and two on distinct triples. The witness uses different conditional factors on different arms. To establish the cost of requiring identical factors one must also exclude equally good symmetric competitors.
+
+Repeat the enumeration with $\mathcal P$ replaced by the sixteen cubes $v^{\otimes3}$, $v\in\mathcal V$. At $a=3$ there are sixteen comparisons with zero and the minimum is fifteen errors. At $a=1$ there are four possible parity cubes for the second term. The $16\cdot4$ comparisons have minimum nine. For example the vectors $(0,0,1)$ and $(1,1,3)$ give nine errors. The second term contributes two everywhere and the first adds one at the last diagonal cell, which remains incorrect. Thus imposing identical arms \emph{within each label} raises the minimum number of residue errors from eight to nine when there is no real-distance constraint. Permutation symmetry of the target alone does not warrant that constraint. A mixture whose entire output is permutation invariant is a different restriction.
+
+Consequently a budget of three errors excludes every two-label generator, including a padded single label. The original three-center experiment is exact at every tolerance. For reproduction, run \code{python3 rounds/07/r7channel.py} from the repository root. Its functions \code{optimal_numerator} and \code{nonreturning} independently implement the two finite sums. The formal lower bound \code{ATF.Alphabet.shared_lower} concerns the returning diagonal setting. The finite calculations here test a sampling rule and a separate case outside that setting. A \href{\repo/blob/main/rounds/07F/checks/IX_II.py}{second calculation} fixes the number of all-equal trials and finds the likelihood cutoff among the remaining trials. It also compares both residue searches by packing the two binary digits of all 27 cells separately.

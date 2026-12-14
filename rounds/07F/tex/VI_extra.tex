@@ -1,0 +1,44 @@
+\section{A protocol for comparing two subdivisions}
+
+\subsection{Two different choices of what to retain}
+Consider the path at fine multiplicity $ms$. Label its vertices $0,\ldots,dms$. Retaining every $s$th vertex leaves $0,s,\ldots,dms$. Retaining every $m$th member of that list gives exactly $0,ms,\ldots,dms$. Reversing the order yields the same retained tuple. Between neighboring retained vertices the omitted sums give the corresponding matrix power by the definition of matrix multiplication. This argument is an identity about the pullbacks of tests. A distributional invariance assertion requires the resulting powers to give the same readings.
+
+With integral test $f=1$ and counting initial measure, every terminal sum equals one by column normalization, leaving 27 initial states. The reading has no dependence on $d,m,s$. Fix the first two retained labels instead. Summing over subsequent labels still contributes one but the first segment now yields $(C^{ms})_{yx}$. A single probe at $000,001$ is sufficient to reject several proposed agreements. Agreement at one probe is generally weaker than agreement on the entire matrix.
+
+On the translation-invariant modes there is a second way to keep track of successive tests. An eigenvalue $z^l$ on an original segment becomes $z^{lm}$ after the first refinement and $z^{lms}$ after the second. The difference from the starting value decomposes as
+\begin{equation}
+ z^{lms}-z^l=z^{lm}\bigl(z^{lm(s-1)}-1\bigr)+z^l\bigl(z^{l(m-1)}-1\bigr).
+\end{equation}
+With $l=m=s=3$ both summands have valuation four. Their sum has valuation six, since $l(ms-1)=24$ has valuation three and $z=1/7$. Certifying only four digits locally is therefore safe here, although the endpoint is more accurate. Multiplying the two local digit counts or treating them as independent noise estimates would misdescribe this cancellation.
+
+\subsection{Two routes to a limiting comparison}
+In the nonnested schedule $m_j=1+2^j$ and the nested squaring schedule $m_j=3^{2^{j-1}}$, the first three observations give
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Protocol & $m$ & Passing bits & Weight at $012$ & Weight at $111$\\
+\midrule
+Direct &3&4&$7^{-6}$&$7^{-9}$\\
+Direct &5&5&$7^{-10}$&$7^{-15}$\\
+Direct &9&6&$7^{-18}$&$7^{-27}$\\
+Nested &3&4&$7^{-6}$&$7^{-9}$\\
+Nested &9&6&$7^{-18}$&$7^{-27}$\\
+Nested &81&7&$7^{-162}$&$7^{-243}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two labels denote character sectors. The passing bits in each row compare that depth directly to the initial bare line. For example the direct $81$-step comparison passes seven bits, whereas replacing each of nine retained intervals by nine steps passes six on all retained vertices. The readings at raw boundary labels require the inverse transform. Since the nonzero projectors are orthogonal, the real operator norm distance to the constant projector is exactly $7^{-2m}$ in the Euclidean norm. The two-adic comparison with $C$ improves at the same time. There is no contradiction between the two limits because the first compares sizes of real coefficients while the second tests divisibility.
+
+There is an experimental obstruction to a simultaneous scalar retuning at every precision. A rational odd-denominator $t$ with $t^m=1/7$ would have $m\,\nu_7(t)=-1$, impossible for $m>1$. Even if one asks just for the one-slot congruence $t^m\equiv1/7\bmod4$, an even $m$ cannot work since the square of an odd residue is one. The quotient still tests both $t^{2m}$ and $t^{3m}$ against $7^{-2}$ and $7^{-3}$ respectively. Dividing these unit congruences recovers the one-slot requirement. These obstructions concern a fixed one-slot rule. Enlarging the state space or changing the preparation leads to a different control problem.
+
+\subsection{A three-entry check of normalized orders}
+For the connected orders we use $B_j=A_j/\lambda_j(0)$ and write $t_j=\lambda_j(111)/\lambda_j(0)$. Translation invariance and the vanishing sum of the six $012$ characters at $001$ give the displacement of that raw entry from $C$ as $(z^3-\prod_i t_{j_i})/27$. Normalization is performed separately on each segment. The product of zero-mode multipliers is then one. Substitution gives
+\begin{align}
+ C^3-C &: \quad \frac{13072}{121060821},\\
+ C^2B_1-C &: \quad \frac{1230870204448}{11399088963393957},\\
+ B_2-C &: \quad \frac{6895711684036480}{63861185905863525753}.
+\end{align}
+All three denominators are odd. After removing the maximal power of two in each numerator the remaining factor is odd. The first failed digits at this entry are consequently five, six and eight. To prove agreement through the preceding digit on every entry one must also check the $012$ sector. The \href{\repo/blob/main/rounds/05/check_diagrams.py}{finite checks} invert the complete spectra and check all lists of lengths one through five with each order from zero through four. There are $5+5^2+5^3+5^4+5^5=3905$ lists. Their agreement with the criterion at the tested orders does not extend the list quantifier to arbitrary mixtures over diagrams.
+
+\subsection{Assumptions carried across the field calculation}
+The arithmetic identities for the bare comparison and normalized fixed orders use \code{ATF.Wire.bare} and \code{ATF.Wire.fixed_orders} at their stated hypotheses. They require the corresponding spectral and normalization inputs. A formal connected coefficient can supply a nonzero zero mode without producing a positive unregulated path measure. In particular a conjugate quartic tilt with a growing real direction has no probability normalization. Interpreting a normalized segment as a stochastic step requires entrywise nonnegativity as an additional check. The raw Gaussian covariance passes this check directly from its averaging formula. A signed weighted graph sum needs a new analysis before applying a conditional frequency protocol.

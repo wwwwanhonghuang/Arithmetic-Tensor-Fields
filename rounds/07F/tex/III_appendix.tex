@@ -1,0 +1,92 @@
+\section{Building the seven-state experiment at twelve subdivisions}\label{III-app}
+Suppose a detector distinguishes three outcomes and the laboratory can schedule readings at fine times twelve and twenty-four. How small can the internal state space be if a single rational stochastic matrix runs throughout the experiment? The construction below gives the entire transition rule using three small matrices. An additional test at time thirty-six exposes the information lost by the first two readings.
+
+\subsection{Preparing the experiment and counting dimensions}
+Use column distributions and write $\one$ for a column of ones of the indicated dimension. Put
+\begin{equation}
+ P=\one\one^\top/3,\qquad c=1/7,\qquad K=P+c(I-P).
+\end{equation}
+The coarse dynamics fixes the uniform distribution and multiplies each vector of total mass zero by $c$. Denote the fine transition by $T$, the encoder by $E$, and the decoder by $L$. Their entries are nonnegative rationals with odd denominators, and each column sums to one. The tests are
+\begin{equation}\label{III-app-tests}
+ LT^{12j}E=K^j,\qquad j=0,1,2.
+\end{equation}
+For each input letter, prepare the corresponding column of $E$ afresh for each observation time. Read the state only at the end of that run. This protocol measures three matrices of conditional probabilities. In particular the experiment for $j=2$ includes no intervention at time twelve.
+
+Here is a dimension check specialized to this design. Write $U$ for the two-dimensional coarse space of zero mass, $V$ for its fine counterpart of dimension $D-1$, and $A=T^{12}|_V$. All these spaces and maps are defined over $\Q$. If $A$ has eigenvalue $c$, some eigenvalue $\lambda$ of $T|_V$ over an algebraic closure satisfies $\lambda^{12}=1/7$. Its reciprocal has degree twelve by Eisenstein's criterion for $X^{12}-7$. The characteristic polynomial of the rational restriction then requires $D-1\ge12$.
+
+Otherwise $A-cI$ is invertible. Suppose there is a nonzero relation
+$\sum_{i=0}^s A^iEu_i=0$ with $u_i\in U$, $u_s\ne0$, and $s\le2$. Choose one of least degree. The test at zero gives $LE=I$, excluding $s=0$. Decoding the relation using \eqref{III-app-tests} gives $\sum c^iu_i=0$. Hence the vector polynomial $\sum X^iu_i$ is divisible by $X-c$, coordinate by coordinate. Writing the quotient as $\sum_{i=0}^{s-1}X^iv_i$ gives
+\begin{equation}
+ 0=(A-cI)\sum_{i=0}^{s-1}A^iEv_i,\qquad v_{s-1}=u_s .
+\end{equation}
+Cancelling the invertible factor yields a shorter nonzero relation. Thus $EU,AEU,A^2EU$ form a direct sum of dimension six in $V$. Adding the mass coordinate gives the lower bound seven. The observation at time twelve enters the polynomial evaluation even when the original question concerns time twenty-four.
+
+\subsection{Finding three independent auxiliary vectors}
+A cyclic permutation of three coordinates returns to the identity after twelve powers. Sampling at that interval would repeatedly present the same vector for interpolation. To obtain three independent samples, work first in the binary field defined by $g=X^3+X+1$. Neither binary element is a root and a reducible cubic would have a linear factor. The class of $X$ therefore belongs to a multiplicative group of order seven and has order seven itself. In the ordered basis $1,X,X^2$ multiplication by $X$ has matrix $C$ below. Lift its entries to integers and set
+\begin{equation}
+ C=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
+ \qquad B=\frac{44I+C}{53},\qquad v=e_1,\qquad
+ M=[\,v\ \ B^{12}v\ \ B^{24}v\,].
+\end{equation}
+Here $e_1,e_2,e_3$ are the standard auxiliary vectors. Reduction modulo two sends $B$ to $C$. Since $X^3=1+X$ in the binary field, the last two columns represent $X^5=1+X+X^2$ and $X^3=1+X$. Consequently
+\begin{equation}\label{III-app-binary}
+ M\bmod2=\begin{pmatrix}1&1&1\\0&1&1\\0&1&0\end{pmatrix},
+ \qquad \ell=(1,c,c^2)M^{-1}.
+\end{equation}
+The displayed determinant is one modulo two. Thus $\det M$ is a unit in $\Z_{(2)}$ and the adjugate formula keeps $\ell$ in that ring. In particular $\ell_1=1$ exactly because $v$ is the first column. The binary test ensures that division during interpolation introduces no factor two in the reduced denominators. Positivity will require a further check over the ordered rationals.
+
+\subsection{Turning an interpolated row into a detector}
+The equation $\ell B^{12j}v=c^j$ gives the desired three numbers. To read them by summing probabilities within a physical block, change coordinates using the matrices below.
+\begin{equation}
+ \alpha=\tfrac15(1,2,2)^\top,\qquad
+ S=[\,\alpha\ \ e_2-e_1+\ell_2\alpha\ \ e_3-e_1+\ell_3\alpha\,],
+ \qquad F=SBS^{-1}.
+\end{equation}
+Subtract $\ell_2$ and $\ell_3$ multiples of the first column from the last two, respectively. The remaining determinant is $\alpha_1+\alpha_2+\alpha_3=1$. The column sums of the original $S$ give $\one^\top S=\ell$, and $Sv=\alpha$. Thus the elementary detector that adds three coordinates measures
+\begin{equation}\label{III-app-scalar}
+ \one^\top F^{12j}\alpha=\ell B^{12j}v=c^j
+ \quad (j=0,1,2).
+\end{equation}
+The intermediate maps act on signed deviations. Checking their columns as if they were probability distributions would impose an extraneous restriction.
+
+Order the seven fine states as a singleton followed by two blocks of three. The encoder sends letter zero to the singleton and each other letter to $\alpha$ in its own block. The decoder sums each block, keeping the singleton as the first component. Write $w=E\one/3$ for the encoded uniform distribution. For a fine vector $x$, let $x_*$ collect the last six coordinates and $m=\one^\top x$. Define $Jz=(-\one^\top z,z)^\top$ in block notation, so $J$ restores a first component making total mass zero. With $W=F\oplus F$ the transition is
+\begin{equation}\label{III-app-transition}
+ Tx=mw+JW(x_*-mw_*).
+\end{equation}
+The two terms have total masses $m$ and zero, respectively. Also $Tw=w$ and $TJ=JW$. For a coarse contrast $(-u-v',u,v')^\top$, the encoded tail is $(u\alpha,v'\alpha)^\top$. Equation \eqref{III-app-scalar} shows that the two decoded tail masses after $12j$ steps are $uc^j,v'c^j$. The singleton supplies their negative sum. Together with stationarity this proves all three identities on the entire coarse space.
+
+\subsection{Checking positivity and reconstructing the columns}
+A compact numerical check uses $z=(I-F)\alpha/3$ and $H=F+z\one^\top$. The six bottom rows of $T$ have block form
+\begin{equation}
+ \begin{pmatrix}
+ z&H&z\one^\top\\
+ z&z\one^\top&H
+ \end{pmatrix}.
+\end{equation}
+Complete every column by subtracting its bottom sum from one. The table gives the entries in millionths, rounded to the nearest integer. The first row is the completed singleton probability for each of the four column types. Exchanging the two blocks produces the last three columns.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Output & Singleton input & Block input 1 & Block input 2 & Block input 3\\
+\midrule
+Singleton & 900486 & 55982 & 61589 & 34813\\
+First coordinate of block & 16241 & 830601 & 964 & 2533\\
+Second coordinate of block & 13613 & 45579 & 852984 & 56160\\
+Third coordinate of block & 19903 & 18082 & 34707 & 856738\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a block input the other block receives the same three entries as for a singleton input. To reproduce the check exactly, compute $B^{12}$ by squaring $B^6$, obtain $B^{24}$ by one more square, and solve $\ell M=(1,c,c^2)$ over fractions. Form $S,F,z,H$ in order. For each table value $r$ and corresponding exact entry $a/b$ with $b>0$, check $2|10^6a-rb|\le b$. Even the smallest displayed value, 964, then gives a strictly positive lower bound. Rounded columns may lose normalization in the last digit. Use the fractions throughout the power tests.
+
+\subsection{A third reading and the role of a clock}
+The same binary computation detects two different failures. Modulo two, \eqref{III-app-binary} gives $\ell=(1,0,0)$. At time twelve, $B^{12}v$ reduces to $(1,1,1)^\top$. Multiplying by $S$ gives
+\begin{equation}
+ F^{12}\alpha-c\alpha\equiv (0,1,1)^\top \pmod2.
+\end{equation}
+This is a nonzero block discrepancy for a contrast between the first block and the singleton. Its coordinates sum to zero modulo two, and the exact sum vanishes by \eqref{III-app-scalar}. Thus $T^{12}E\ne EK$ despite correct decoding. At time thirty-six, $X^{36}=X$ in the binary field. Hence $\ell B^{36}v$ reduces to zero while $c^3$ reduces to one. The discrepancy now survives block summation. Explicitly, set $\tau_j=\ell B^{12j}v$ at any integer $j\ge0$. The contrast and stationarity calculation gives $LT^{12j}E=P+\tau_j(I-P)$ even beyond the prescribed horizon. Thus the error at the third reading is $(\tau_3-c^3)(I-P)$. The scalar is a unit at two. Every off-diagonal entry of the error has valuation zero, while the diagonal entries have valuation one.
+
+One could decode and re-encode every twelve steps. The resulting coarse evolution would be $(LT^{12}E)^j=K^j$ for every $j$, because the intervention discards within-block deviations. An external clock could also prescribe eleven identity operations followed by $K$ on three states. Both procedures require a scheduled operation. In the autonomous model the same matrix acts at every tick, and the seven states achieve exactly the two requested readings. Full encoded return would force $A Eu=cEu$ for every $u\in U$, invoking the thirteen-state lower bound above.
+
+From the repository root run \code{python3 rounds/07/r7_time.py} with the option \code{--lean rounds/07/Review7/Twelve.lean}. This reconstructs the exact tables, compares the cleared entries with the formal witness and evolves each encoded column one step at a time. In \code{ATF.Review.Twelve} the checks \code{valid}, \code{first}, \code{second}, \code{third} and \code{failedReturn} certify the finite instance. The binary calculation explains where the discrepancies arise.

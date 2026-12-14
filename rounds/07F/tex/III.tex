@@ -1,0 +1,220 @@
+\startstudy{III}{Refinement and memory}{Hidden State Dimension under Repeated Stochastic Refinement}{
+Replace one ternary Markov step by $n$ repetitions of one finer transition. An encoder prepares the fine state and a fixed decoder reads it. Over rational probabilities with odd denominators the smallest dimension for exact encoded return is $\max(3,n+1)$. At any fixed positive real tolerance with at least two binary residue digits, the corresponding dimension is $\max(3,1+2^{\nu_2(n)})$. If only the first $H$ sampled transitions are prescribed, we derive a lower bound and attain it under a binary polynomial criterion that includes two coprimality tests. Eight subdivisions require five, seven and nine states for one readout, two readouts and full return. A modular obstruction shows why the horizon formula can fail at other subdivisions.}
+\terms{stochastic refinement, hidden states, finite horizons, rational matrices, Markov dynamics}
+
+\section{Introduction}
+A time step can be subdivided by a root of its transition matrix when the state space and coefficient system permit such a root. Alternatively, a device can use more internal states than a detector resolves. Then an experiment that validates the first reading need not validate the second. We ask how much memory is required when a device runs autonomously and its transition probabilities belong to a fixed arithmetic ring.
+
+Stochastic roots on the given space are studied by Higham and Lin \cite{HighamLin}. The target here belongs to the equal-input family \cite{BaakeSumner}. Finite-horizon tests also occur in operator dilations \cite{Dilation}, and divisibility of quantum channels raises related questions in a different operation class \cite{WolfCirac}. Our variables are the number of classical states, the coefficient ring, and the number of specified powers after encoding and decoding. No external clock selects a different matrix at successive fine times.
+
+We solve the full-return problem first, then show how projecting away the hidden state changes the lower bound. A constructive interpolation argument makes the bound exact on all dyadic subdivisions. A second arithmetic argument shows the cost can be unbounded at horizon two if other subdivisions are allowed.
+
+\section{Three observation protocols}
+All physical matrices have column sums one and nonnegative entries in $R=\Ro$, the rationals with odd reduced denominator. The order is the ordinary real one and residue comparisons reduce those same entries. Let $P=\one\one^\top/3$ on three states, $c=1/7$, and $K=K(c)$ where $K(t)=P+t(I-P)$. An encoder $E$ maps three states to $D$ states, a decoder $L$ maps back and $LE=I_3$. The fine transition $T$ is $D$ by $D$. We charge $D$ without a height bound on the entries. For $n,H\ge1$ compare
+\begin{align}
+ LT^{nj}E&=K^j \quad(1\le j\le H), \label{III-hor}\\
+ T^nE&=EK. \label{III-ret}
+\end{align}
+The first protocol uses separately prepared runs at each time. No readout is fed back into the process. It specifies transition tables, leaving joint paths unspecified. The second restores the encoded distribution after applying the target. It makes a block available for reuse on all prepared inputs.
+
+\begin{plate}
+\begin{tikzpicture}
+\foreach \x/\lab in {0/0,4.8/1,9.6/2}{
+\node[box] (u\lab) at (\x,1.8){fine state};
+\node[box] (v\lab) at (\x,0){coarse state};}
+\foreach \i/\j in {0/1,1/2}{
+\draw[flow] (u\i)--node[above]{$T^n$}(u\j);
+\draw[flow] (v\i)--node[below]{$K$}(v\j);}
+\draw[flow] (v0)--node[left]{$E$}(u0);
+\draw[flow] (u1)--node[right]{$L$}(v1);
+\draw[flow] (u2)--node[right]{$L$}(v2);
+\draw[guide,flow] ([xshift=-4mm]v1.north)--node[left]{$E$}([xshift=-4mm]u1.south);
+\end{tikzpicture}
+\legend{The second observation follows two consecutive fine blocks. Taking the dashed route would prepare a new state after the first reading. Full return makes the encoded distributions agree at the intermediate time.}
+\end{plate}
+
+Let $B=T^nE-EK$. A telescoping identity gives
+\begin{equation}
+ T^{nj}E-EK^j=\sum_{i=0}^{j-1}T^{n(j-1-i)}BK^i .
+\end{equation}
+Expand the sum and cancel adjacent products. Stochastic matrices are contractions in the maximum absolute column sum norm, so the defect is bounded by $j\norm B_1$. The same bound holds after applying $L$. Entrywise congruence of $B$ to zero modulo $2^k$ persists at all horizons.
+
+\begin{example}[A failure and a sharp estimate]
+Consider two symbols and an identity target. Encode the symbols at positions 0 and 2 of a four-cycle. Decode the blocks $\{0,1\}$ and $\{2,3\}$. One shift gives the identity after decoding. Two shifts exchange the labels. For a second example, encode each symbol uniformly on its own block of size $m$, using two successive blocks on a $2m$-cycle, with $m$ odd. After $0\le j\le m$ shifts exactly $j/m$ of the mass crosses each boundary. Against identity, the full and decoded errors are both $2j/m$. The linear bound is attained.
+\end{example}
+
+\section{Full return at exact and finite precision}
+\begin{theorem}[Dimension of a reusable block]
+Write $m=2^{\nu_2(n)}$. For fixed $\varepsilon>0$ and finite precision $k$, the following minima hold. A positive transition and deterministic decoder suffice.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Required full defect & Least $D$ & $n=12$\\
+\midrule
+$B=0$ & $\max(3,n+1)$ & 13\\
+$\norm B_1\le\varepsilon$, with or without parity & 3 & 3\\
+$\norm B_1\le\varepsilon$, $B\equiv0\bmod 2^k$, $k\ge2$ & $\max(3,m+1)$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\subsection{Degree and a modular obstruction}
+The split requires $D\ge3$. The fine contrast space $V=\ker\one^\top$ is free with basis $f_i=e_i-e_0$, $1\le i<D$. Its coordinate map drops entry zero, so it commutes with reduction. The vector $v=E(e_1-e_2)$ is primitive modulo two since $Lv=e_1-e_2$. All mass-preserving maps restrict to contrast spaces. Since $K(e_1-e_2)=c(e_1-e_2)$, the return condition at precision $k$ implies $T^nv\equiv cv\pmod{2^k}$ in the fine contrast coordinates.
+
+For exact return $T^nv=cv$. Over an algebraic closure, $T|_V$ has an eigenvalue $\lambda$ with $\lambda^n=1/7$. Its inverse has degree $n$ by Eisenstein at seven for $X^n-7$. Thus $D-1\ge n$. This argument uses rationality. Over the reals $K(c^{1/n})$ works directly on three states.
+
+For two or more digits, write $n=ms$ with $s$ odd and let $A=T^s|_V-I$. Since $c\equiv-1\bmod4$,
+\begin{equation}
+ (A^m+2u(A))v=0\bmod4,\qquad
+ u(X)=\frac{(1+X)^m+1-X^m}{2}.
+\end{equation}
+The polynomial has integral coefficients by binomial parity and $u(0)=1$. Suppose $D-1<m$. Write the characteristic polynomial of $A$ as $X^a h(X)+2g(X)$ with $a<m$ and $h(0)$ odd, by factoring the largest power of $X$ modulo two. Multiply Cayley--Hamilton by $A^{m-a}$ and apply it to $v$. Substitution gives
+\begin{equation}
+ 2\bigl[u(A)h(A)-A^{m-a}g(A)\bigr]v=0\bmod4 .
+\end{equation}
+After cancellation modulo two, the bracket has constant coefficient one as a polynomial in $A$. On the cyclic space of the reduced $v$, $A^m=0$. The bracket is invertible there by a finite geometric expansion. This contradicts primitivity. The proof used no field rank at modulus four.
+
+\subsection{A positive realization}
+We give the construction in detail since an algebraic root on signed contrasts alone would not describe a Markov experiment. Let $b\ge2$ and let $0<t<1$ be a rational unit at two. On $0,\ldots,b$ interpret the positive indices cyclically. Choose a positive probability vector $w$ with three blocks of mass $1/3$. Take factors $p_i>0$ with product $t$, and put
+\begin{equation}
+ z=w-\sum_{i=1}^b w_i p_i f_{i+1},\qquad
+ Te_0=z,\qquad Te_i=z+p_i f_{i+1}. \label{III-cycle}
+\end{equation}
+The columns sum to one, $Tw=w$, and $Tf_i=p_i f_{i+1}$. It follows that $T^b=tI+(1-t)w\one^\top$. Encode each coarse label as three times the restriction of $w$ to its block. Decode by block membership. Direct multiplication gives
+\begin{equation}
+ LE=I,\qquad T^b E=EK(t),\qquad LT^b=K(t)L .
+\end{equation}
+The last relation holds on every fine state.
+
+For even $b$ first set $w_0=1/3$ and $w_i=2/(3b)$ for $i>0$, splitting the cycle in half. For odd $b\ge5$ set $w_i=2/(3(b-1))$ on the cycle and $w_0=1/3-w_b$, grouping $0,b$ and splitting the rest equally. In these even and odd cases, at $p_i=t^{1/b}=a$ every cycle entry of $z$ is $(1-a)w_i>0$ and $z_0=a+(1-a)w_0>a$. Approximate the free weights in each block by elements of $R$ and impose the last by subtraction. Approximate the first $b-1$ factors by odd-over-odd rationals, imposing the last by the product. These choices are dense. Strict margins persist. For $b=3$ we only need $t=c$. Use
+\begin{equation}
+ w=(2/15,1/3,1/3,1/5)^\top,\qquad
+ p=(5/9,81/175,5/9).
+\end{equation}
+The blocks are $\{0,3\},\{1\},\{2\}$. The factors multiply to $1/7$. The least cycling margin is $1/5-81/525>0$ and $z_0>5/9$. In each construction the zeroth coordinate of column $i>0$ is $z_0-p_i$, so this margin too must be strict.
+
+For exact return take $b=n,t=c$, or just $K$ if $n=1$. For mixed precision take $b=m$. The odd power $s$ permutes the units modulo $2^k$ because this group has power-of-two order. Choose $t$ in the root class for $c$ arbitrarily near $c^{1/s}$. Indeed, for any large odd denominator $q$ the numerator can be chosen in a prescribed congruence class within $2^k$ of $qc^{1/s}$. If $m=1$ use $K(t)$ directly. The returned kernel is $K(t^s)$. In fact $B=(t^s-c)E(I-P)$, and $\norm B_1=4|t^s-c|/3$ since $\norm{I-P}_1=4/3$ and the stochastic left inverse makes $E$ an $\ell^1$ isometry. For parity alone take an odd-over-odd rational close to $c^{1/n}$ and stay on three states. This proves the theorem. Passing each finite precision with a newly chosen realization does not supply one realization at all precisions.
+
+\section{A finite number of readings}
+Let $D_H(n)$ be the minimum for \eqref{III-hor}. The contrast dimension two becomes important when the detector can forget hidden coordinates.
+
+\begin{theorem}[Observation horizon]
+For $d=H+1$,
+\begin{equation}
+ D_H(n)\ \ge\ \min\{\max(3,n+1),\,2H+3\}. \label{III-lower}
+\end{equation}
+Equality holds if some monic binary polynomial $g$ of degree $d$ makes
+\begin{equation}
+ 1,X^n,\ldots,X^{(d-1)n}\quad\text{a basis of }\F_2[X]/(g).
+ \label{III-criterion}
+\end{equation}
+Sufficient cases are $\gcd(n,d)=1$ or $\gcd(n,d-1)=1$. In particular, it holds at every power of two and at every $n$ when $H=1$.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Let $U$ be the two-dimensional coarse contrast space and $A=T^n|_V$ over $\Q$. If $c$ is an eigenvalue of $A$, the degree argument gives the first branch. Otherwise $A-cI$ is invertible. Suppose $\sum_{i=0}^s A^iEu_i=0$ is a nonzero relation of least degree $s\le H$, $u_i\in U$. Applying $L$ gives $\sum c^iu_i=0$ because the split covers time zero. The vector polynomial $\sum u_i X^i$ is divisible by $X-c$. Encoding its quotient coefficients and evaluating at $A$ gives a shorter relation after cancellation of $A-cI$. Degree zero is excluded by the split. Thus $H+1$ copies of $U$ are independent and $D-1\ge2(H+1)$.
+\end{proof}
+
+\subsection{Interpolating a projected return}
+We build a realization with $2d+1$ states. Its auxiliary matrices can have signed entries. Let $v=e_1$ in dimension $d$. Send $e_i$ to $e_{i+1}$ for $i<d$ by $C$. Choose the last column so that reduction modulo two gives multiplication by $X$ in the power basis of \eqref{III-criterion}. This is possible by lifting the coefficients of $X^d\bmod g$ to zero or one. For the two simpler cases use $g=X^d-1$ or $g=X^d-X$ respectively. These choices send $e_d$ to $e_1$ when $\gcd(n,d)=1$ and otherwise to $e_2$ when $\gcd(n,d-1)=1$. In the first case multiplication by $n$ permutes the cyclic offsets. In the second the first state is transient and the other positions reached at multiples $jn$ are $2+((jn-1)\bmod(d-1))$, $1\le j<d$. In these cases $v,C^nv,\ldots,C^{n(d-1)}v$ form a permutation basis. The general criterion needs their independence only modulo two.
+
+Let $t=c^{1/n}$, let $q$ grow through odd integers and set $\delta=1/q$. Take $b$ with even numerator over $q$ within $2/q$ of $t$. Define
+\begin{align}
+ B_0&=bI+\delta C,\quad A_0=B_0^n,\quad
+ M=[v,A_0v,\ldots,A_0^{d-1}v],\\
+ \ell&=(1,c,\ldots,c^{d-1})M^{-1}.
+\end{align}
+Reduction of $M$ modulo two gives the basis in \eqref{III-criterion}, so the inverse exists over $R$. Although $M$ becomes singular in the real limit, $\ell$ stays bounded. Indeed
+\begin{equation}
+ G=(A_0-b^nI)/\delta\ \longrightarrow\ nt^{n-1}C,\qquad
+ \ell G^jv=((c-b^n)/\delta)^j \quad(0\le j<d).
+\end{equation}
+The vectors $G^jv$ tend to a basis because the first $d$ consecutive powers of $C$ produce the standard basis. The right side stays bounded by the mean value theorem.
+
+Let $\alpha=(1,2,\ldots,2)^\top/(2d-1)$ and let $S$ have columns $\alpha$ and $e_i-e_1+\ell_i\alpha$ for $i>1$. Removing multiples of column one gives determinant one since $\one^\top\alpha=1$. Thus $S$ and its inverse lie in $R$ and stay bounded. We have $\one^\top S=\ell$, $Sv=\alpha$. The conjugate $F=SB_0S^{-1}$ satisfies
+\begin{equation}
+ F\longrightarrow tI,\qquad \one^\top F^{nj}\alpha=c^j\quad(0\le j\le H).
+\end{equation}
+
+Use a singleton 0 and two blocks of size $d$. Encode by the singleton and by $\alpha$ on either block. Decode by block. Set $w=E\one/3$ for the three-vector $\one$. Let $Jz=\sum_i z_i f_i$ on fine contrast coordinates and $V_0=F\oplus F$. Define
+\begin{equation}
+ Te_0=w-JV_0w_{\rm tail},\qquad Te_i=Te_0+JV_0e_i^{\rm tail}\quad(i>0).
+\end{equation}
+The columns have sum one and $Tw=w$. They converge to those of $tI+(1-t)w\one^\top$, a strictly positive matrix. For large odd $q$ they are therefore positive. The interpolation gives \eqref{III-hor} on the two contrasts, and stationarity gives it on the uniform vector. Taking the smaller realization proves equality in \eqref{III-lower} under the stated conditions. If the entries may be arbitrary rationals, including those with even denominators, end the shift $C$ at zero. The basis argument for $G$ still implies invertibility of $M$ over $\Q$ for large $q$ by the triangular change of powers, removing the binary basis requirement.
+
+\subsection{Two observations at twelve subdivisions}
+For irreducible $g$, condition \eqref{III-criterion} holds exactly when the class $X^n$ has degree $d$ over $\F_2$, by the definition of the minimal polynomial. At $H=2$ use $g=X^3+X+1$, irreducible since it has no binary root. The nonzero class $X$ has order seven. For $7\nmid n$, the class $X^n$ also has order seven and cannot lie in a field of size two or four. Its degree is three. Together with the two coprimality tests this proves equality whenever $42\nmid n$.
+
+The complementary case shows a limit of the criterion itself. If $42\mid n$, no monic binary cubic satisfies \eqref{III-criterion}. Indeed any nonzero root of such a cubic has order dividing $1$, $3$ or $7$. Apart from $(X+1)^3$, each nonzero root has multiplicity at most two. Since $n$ is even, $X^n-1$ vanishes there to at least that multiplicity. The zero root, if present, is covered by $X^n$. Thus $X^{2n}=X^n$ in the quotient. For $(X+1)^3$, we have $X^{2n}=1$ instead, since $4\mid 2n$ and $X^4-1=(X+1)^4$ in characteristic two. Neither relation permits a basis of three sampled powers. This excludes the binary basis argument for cubics at those counts. A lower bound on all devices needs a separate argument.
+
+At $n=12$ the earlier cycle and transient tests both fail. The construction works with the following parameters.
+\begin{equation}
+ C=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
+ \quad b=\frac{44}{53},\quad\delta=\frac1{53},\quad
+ M\bmod2=\begin{pmatrix}1&1&1\\0&1&1\\0&1&0\end{pmatrix}.
+\end{equation}
+Here $\alpha=(1,2,2)^\top/5$. The accompanying certificate checks positivity of $T$, odd denominators, normalization, the split and both decoded identities by integer arithmetic. At step 36 the decoded identity fails, and at step 12 the encoded distribution already fails full return. The lower bound and the first two readings give $D_2(12)=7$.
+
+\section{Eight steps and a failure at larger subdivision}
+For $n=8$, $H=1$ gives $d=2$ and $H=2$ gives $d=3$. The first uses a transient shift and the second can use a cycle. Full return requires nine states. The finite realizations stored with this paper's verification record have the following behavior when the same device continues running.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+States & Step 8 & Step 16 & Step 24 & Encoded return at 8\\
+\midrule
+5 & yes & no & no & no\\
+7 & yes & yes & no & no\\
+9 & yes & yes & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each time the test multiplies all three encoded basis columns, then compares the decoded probabilities to $(7^j-1+3\one_{i=x})/(3\cdot7^j)$ for output $i$, input $x$, $j$ intervals. The table records the particular witnesses. The lower bounds show that no device with fewer states can meet the corresponding requirements.
+
+\begin{proposition}[An obstruction at the second reading]
+$D_2(156240)>7$. Over unrestricted subdivision counts $D_2(n)$ is unbounded.
+\end{proposition}
+\begin{proof}
+For $D\le7$ restrict the transition to the contrast module of dimension at most six. Write $A$ for that matrix. Put
+\begin{equation}
+ r=8\,\operatorname{lcm}_{1\le i\le6}(2^i-1)=78120,\qquad n=2r .
+\end{equation}
+Every monic binary polynomial of degree at most six divides $X^{2r}-X^r$. Each nonzero root of degree $i$ has order dividing $2^i-1$, the eighth power supplies enough multiplicity, and the zero root is covered by $X^r$. By Cayley--Hamilton $B=A^r$ satisfies $C=B^2-B\equiv0\bmod2$. Hence
+\begin{equation}
+ B^4-B^2=C^2+2BC\equiv0\pmod4 .
+\end{equation}
+The first two sampled powers therefore agree modulo four. Applying both to $E(e_1-e_2)$, then applying $L$ and reading coordinate one, would have to give $c\equiv3$ and $c^2\equiv1$, a contradiction. For any fixed dimension ceiling replace six by the largest contrast dimension and eight by a power of two at least that large.
+\end{proof}
+
+The separate finite certificate checks $X^{2n}=X^n$ modulo all 5,460 monic polynomials over $\Z/4\Z$ of degrees one through six. For each prime $p=2,3,5,7,31$ dividing $n$, an invertible companion has $n$th power identity and $(n/p)$th power different from identity. Their orders have least common multiple $n$. Thus $156240$ is the least positive exponent for this universal matrix test. Earlier stochastic obstructions could exist.
+
+\subsection{Two checks on the dimension formulas}
+The obstruction at exact return allows nontrivial rational roots even when a scalar multiplier would be irrational. For $n=2$ take uniform $w$ and $p_1=1/3$, $p_2=3/7$ in \eqref{III-cycle}. With $E=L=I$ the full calculation is
+\begin{equation}
+ T=\frac1{63}\begin{pmatrix}37&16&10\\12&12&39\\14&35&14\end{pmatrix},
+ \qquad
+ T^2=\frac17\begin{pmatrix}3&2&2\\2&3&2\\2&2&3\end{pmatrix}.
+\end{equation}
+The two contrast eigenvalues are $\pm 1/\sqrt7$. Their pairing permits a rational matrix. An equal-input square root with rational parameter would instead require the square of that parameter to be $1/7$.
+
+A second check compares two observations with full return. Each entry gives a minimum over the prescribed class of devices.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Subdivision $n$ & 3 & 4 & 6 & 8 & 12 & 16\\
+\midrule
+$D_1(n)$ & 4 & 5 & 5 & 5 & 5 & 5\\
+$D_2(n)$ & 4 & 5 & 7 & 7 & 7 & 7\\
+Full return & 4 & 5 & 7 & 9 & 13 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+At six and twelve subdivisions both coprimality tests fail for $H=2$. At six, the exact returning device meets the lower bound anyway. At twelve, the cubic criterion closes the gap from seven to thirteen left by these two tests. In particular the eight-step experiment alone cannot justify a uniform seven-state prescription.
+
+\ifdefined\ATFsingle\Needspace{22\baselineskip}\fi
+\section{Discussion}
+The observable here is a response at selected times. An experiment that resets by $EL$ between intervals can use any successful one-reading construction repeatedly. A controller that chooses different fine matrices can implement $I,\ldots,I,K$ using three states. Both procedures supply a resource excluded from the model. Likewise, a quantum apparatus can encode distinguishability and discard environments in ways these classical matrices do not describe.
+
+The result leaves an exact classification at the remaining pairs $(n,H)$ open. It also leaves a dynamical question. Even if each resolution separately uses the minimum dimension, its encoders may be inconsistent with those chosen at intermediate resolutions. A limit in time requires compatible maps.
+
+\checks{F05, D1--D4}{Lean proves the contrast-space lower bounds, the modular obstruction, the cubic binary basis test and individual eight- and twelve-step certificates. The identification of the stochastic operations with their restricted linear maps and the general positive constructions are written arguments. Minimality of the universal exponent uses the separate finite computation.}

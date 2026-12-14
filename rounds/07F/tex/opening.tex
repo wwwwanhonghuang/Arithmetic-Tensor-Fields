@@ -1,0 +1,58 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Arithmetic Tensor Fields and Quantum Spacetime}{title}
+{\sffamily\small\bfseries MATHEMATICAL PHYSICS\hfill PAPERS I--VIII}\par
+\hrule height .8pt
+\vspace{18mm}
+{\raggedright\fontsize{34}{37.7}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+\vspace{3mm}
+{\fontsize{19}{22}\selectfont\itshape Physical Realizability, Refinement, and Reconstruction\par}
+\vspace{7mm}
+{\Large Wanhong HUANG\par}
+\contact
+\vfill
+\begin{center}
+\begin{tikzpicture}[scale=1.07]
+\foreach \y in {0,1.35,2.7}{
+\draw[line width=.65pt] (0,\y)--(11,\y);
+\foreach \x in {0,11}{\node[pointnode,inner sep=3pt] at (\x,\y){};}}
+\foreach \x in {0,2.75,5.5,8.25,11}{\draw[guide] (\x,0)--(\x,1.35);}
+\foreach \x in {0,5.5,11}{\draw[guide] (\x,1.35)--(\x,2.7);}
+\foreach \i in {1,...,7}{\node[port,minimum size=3.4mm,inner sep=0pt] at (1.375*\i,0){};}
+\foreach \i in {1,...,3}{\node[port,minimum size=3.4mm,inner sep=0pt] at (2.75*\i,1.35){};}
+\node[port,minimum size=3.4mm,inner sep=0pt] at (5.5,2.7){};
+\node[above] at (0,2.86){\sffamily\footnotesize PREPARATION};
+\node[above] at (11,2.86){\sffamily\footnotesize READOUT};
+\end{tikzpicture}
+\end{center}
+\vfill
+\begin{minipage}{.9\linewidth}
+\large Two descriptions can agree at a detector and disagree when the same operation is used again. These studies ask which features of a finite model must survive a change of description, and how much internal structure that agreement costs.
+\end{minipage}
+\vfill
+\hrule
+\smallskip
+{\sffamily\small RESEARCH MANUSCRIPT\hfill DRAFT FOR REVIEW}
+\clearpage
+\pdfbookmark[0]{The common experiment}{prologue}
+{\sffamily\small\bfseries SYNOPSIS\hfill THE COMMON EXPERIMENT}\par\hrule
+\section*{A signal, an interface and a second reading}
+Send a signal with three possible labels down a line. At each step it stays unchanged in three of seven equally likely trials. Each of the other labels occurs in two. An observer at the far end sees an almost uniform outcome after a long enough line. A second observer with the preparation record can still exploit the integer counts. A third observer can ask to attach another copy of the device without resetting its interior. The same apparatus now faces three distinct tests.
+
+This book develops a finite version of arithmetic tensor fields around these tests. Its starting point is a compatible assignment of tensors to local operations, together with integral information that can be followed through a network. The boundary still available for composition can carry more information than the boundary that is measured. The distinction allows us to ask how much of the interior is recoverable, how much can be discarded and how much must be kept for a future interaction.
+
+\subsection*{Four linked comparisons}
+\begin{tabularx}{\linewidth}{@{}p{22mm}Yp{18mm}@{}}
+\toprule
+Studies & Experimental change & Pages\\
+\midrule
+I and II & Hide some settings at one port, then restrict coordination among three detectors. Compare the surviving code and the required shared alphabet. & \pageref{studyI}, \pageref{studyII}\\
+III and IV & Replace a step by repeated fine transitions. Ask first for successful observations, then for a family of consistent encoders and a continuous parameter. & \pageref{studyIII}, \pageref{studyIV}\\
+V and VI & Generate colored histories perturbatively. Change the graph ensemble or subdivide a line while keeping specified probes fixed. & \pageref{studyV}, \pageref{studyVI}\\
+VII and VIII & Infer calibrated distances, then vary the set of queries to recover relations without assuming that they specify a unique interior. & \pageref{studyVII}, \pageref{studyVIII}\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Scope and use}
+Each study is self-contained. Its local definitions control the interpretation of its results. The shared notation uses columns for inputs, $\Ro$ for rationals with odd denominator, and $\rho_k$ for reduction modulo $2^k$ unless another prime is specified. The same symbol $P$ denotes the relevant averaging projector in each model. All reported lengths and costs are dimensionless.
+
+The \href{\repo/tree/main/rounds/07F}{verification record} separates checked Lean statements from the arguments relating them to physical models. Each study identifies its proof scope. The book develops mathematical experiments relevant to quantum spacetime. No gravitational field equation, physical spacetime dimension or observed arithmetic effect is assumed to follow from them. The independent language study uses the same finite history calculus with a different observation protocol.

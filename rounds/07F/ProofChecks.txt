@@ -1,0 +1,5 @@
+Review7F.Calibration compiled, 18 named theorems.
+Review7F.Sixth compiled, 7 named theorems.
+Checked 30 public theorem dependencies. Union = Classical.choice, Quot.sound, propext.
+Round 7F matched 25 names and 5 generated theorems.
+Lean and Nanoda accepted 30 public theorems, 4864 declarations including dependencies.

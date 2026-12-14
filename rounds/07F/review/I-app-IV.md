@@ -1,0 +1,33 @@
+# Mathematical review of the appendices to I and Paper IV
+
+Reviewed `I_math.tex`, `I_methods.tex`, `IV.tex`, `IV_appendix.tex` and `IV_extra.tex`. Section titles below locate the arguments independently of pagination. I found no counterexample to the stated strict width formula, bulk and lattice limits, two-site transfer, compatible chain, semigroup or capped minimum denominator. Two statements about the gauge data needed qualification. The affine endpoint also admits a stronger conclusion.
+
+## I · Diagram identities and integral algorithms
+
+- The quotient precision bound uses the smaller of the two denominator valuations. The reverse test takes the output depth one above the valuation of its difference. I checked that identical outputs drop out and that this logic gives no decision budget for discontinuous branch choices.
+- The rational realization proof requires actual contexts and independently fillable siblings. In the descended coordinates, all integral tests place the generated module inside a fixed finite free module. Without this inclusion the ascending chain argument would fail. The parallel search for one bad finite test covers the failure case. I made the exponent in the scaled readout integral.
+- In the stopping argument a short witness must be derived from the sweeps themselves. An arbitrary valid basis certificate may use deeper trees. The revision specifies the derivations, including stabilization at the initial sweep. Direct enumeration of actual preparation and effect windows gives final pairing exponents 0, 2, 5.
+
+## I · Repeated interfaces and gauge tables
+
+- I checked the strict boundary against the aligned exponent below the cutoff, including the empty subsequence at the minimum cost. The local estimate uses uniform absolute Fourier error on compact tilt intervals. In the interior the geometric tail dominates both the width and its weighted first moment. At the mean a separate variance bound controls the tails of the class statistic. I excluded constant profiles from the assertion about superpolynomial excess growth after division by the minimum multiplicity.
+- **Common balanced profile.** The normalized tensor permutes to one ninth of the channel product. It cannot permute to the original product because their total masses differ. The local Smith profile survives exactly when that normalization is a unit in the stated setting. I separated the binary flat indicator from reinterpretation of its zero-one array over another field and supplied the local maps for the rectangular star. At seven the cleared input-site minor has determinant 425. The output sites have a different profile.
+- **Several settings with a common quotient.** Translation of a class and uniform sampling of its fiber require compatible group operations. The text now specifies homomorphisms and proves that the subgroup condition itself supplies a common quotient law when only set labels are given. The zero-mass case is handled before forming a type. Only the tested sites need to know the class. The analytic price still assumes the stated external spectral system.
+
+## I · Affine detector
+
+- The strict proof may approximate the two factors separately because they have independent entries and the tolerance has positive slack. The rank-one illustration alone could not show a failure of the closed maximum rule, since the first arithmetic width already exceeds one.
+- **An obstruction at exact equality.** For a single slot and one residue digit I added a direct failure at each exact spectral threshold of rank r from d to v−1. If D is the omitted orthogonal projector, the residual Gram matrix is pD. Congruence makes D an idempotent divisible by p, forcing zero. The closed minimum is r+1.
+- **Checking the two-slot tie.** At p=3, two slots and tolerance 1/4, the same divisibility test yields only an integral projector. Rank 45 would require a nondegenerate omitted space of dimension 36 inside a space of dimension 39 whose restricted dot product has rank eight. The first-digit minimum stays 46 even at equality. I checked the kernel and Gram ranks independently by eliminating the incidence and slot-sum equations. These are written proofs for specific thresholds. They do not classify arbitrary closed tolerances.
+
+## IV · Scale maps, time and effective tables
+
+- I expanded the rational dimension lower bound on the invariant mass-zero space, the decoder check on arbitrary child contrasts and the fixed-block event used for the nonintegral-time norm. The displacement bound is passed to the real limit with the preparation fixed before taking smaller blocks. The argument only requires a norm limit of vectors. It does not extend coefficient reduction by continuity.
+- **Compatibility and successive extensions.** I checked both routes through 12 and 20. The latter uses a different pair of factors, so the numerical positivity certificate through 12 cannot be copied verbatim. I added the inequality using their actual sum and product. I specified the integral hypothesis in the encoder converse and located the positive and negative binary examples relative to the chain search interval. The obstruction assumes a common split on ordered children. Parent-dependent encoders remain outside that argument.
+- **Minimum effective denominator.** I made the conversion of ternary total variation to three integer singleton constraints explicit. I checked the source of `ATF.Audit.real_feasible` and distinguished its equivalence for a fixed odd denominator from minimization and lowest terms. The unique minimum proof uses the cap. The negative-contrast example remains feasible beyond it.
+
+## Independent finite checks
+
+Run `python3 -B rounds/07F/checks/I_app_IV.py` from the repository root. It uses the standard library with assertions enabled, reads no project data and passed locally. In addition to the controls above it tests nine finite quotient families, four detector primes, all five detector width rows, seven cuts in five gauge cases, multinomial counts through 16 copies and a three-mask example over the nonsplit quotient of the cyclic group of order four by parity. An untested fourth site changes under the lifts. Every one of the 256 target words has exactly one preimage. The IV checks include both intertwining identities, exact margin searches through resolution 60 and enumeration of every integer column in 174 triples of target, depth and candidate denominator.
+
+The calculations test finite instances. They do not establish the asymptotic estimates, time completion, external spectral hypotheses or a general closed detector formula. No Lean claims were added or extended.

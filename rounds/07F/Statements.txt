@@ -1,0 +1,71 @@
+ATF.Round7F.Calibration.affine : ∀ (n : ℕ) (p a b : ℚ) (f : List Bool → ℚ),
+  (ATF.Round7F.Calibration.mean n p fun l => a * f l + b) = a * ATF.Round7F.Calibration.mean n p f + b
+ATF.Round7F.Calibration.monotone : ∀ (n : ℕ) (p : ℚ),
+  0 ≤ p →
+    p ≤ 1 →
+      ∀ (f g : List Bool → ℚ),
+        (∀ (l : List Bool), f l ≤ g l) → ATF.Round7F.Calibration.mean n p f ≤ ATF.Round7F.Calibration.mean n p g
+ATF.Round7F.Calibration.one_step : ∀ (p q a b : ℚ),
+  0 < p → p < 1 → (q * a + (1 - q) * b) ^ 2 ≤ (1 + ATF.Round7F.Calibration.excess p q) * (p * a ^ 2 + (1 - p) * b ^ 2)
+ATF.Round7F.Calibration.product_bound : ∀ (n : ℕ) (p q : ℚ),
+  0 < p →
+    p < 1 →
+      ∀ (f : List Bool → ℚ),
+        ATF.Round7F.Calibration.mean n q f ^ 2 ≤
+          (1 + ATF.Round7F.Calibration.excess p q) ^ n * ATF.Round7F.Calibration.mean n p fun l => f l ^ 2
+ATF.Round7F.Calibration.growing : ∀ (n : ℕ) (x : ℚ), 0 ≤ x → (1 - ↑n * x) * (1 + x) ^ n ≤ 1
+ATF.Round7F.Calibration.necessary : ∀ (n : ℕ) (p q : ℚ),
+  0 < p →
+    p < 1 →
+      ∀ (f : List Bool → ℚ),
+        (∀ (l : List Bool), 0 ≤ f l ∧ f l ≤ 1) →
+          ATF.Round7F.Calibration.mean n p f ≤ 1 / 3 →
+            2 / 3 ≤ ATF.Round7F.Calibration.mean n q f → p * (1 - p) ≤ 3 * ↑n * (q - p) ^ 2
+ATF.Round7F.Calibration.count_mean : ∀ (n : ℕ) (p : ℚ),
+  ATF.Round7F.Calibration.mean n p ATF.Round7F.Calibration.count = ↑n * p
+ATF.Round7F.Calibration.linear : ∀ (n : ℕ) (p : ℚ) (f g : List Bool → ℚ),
+  (ATF.Round7F.Calibration.mean n p fun l => f l + g l) =
+    ATF.Round7F.Calibration.mean n p f + ATF.Round7F.Calibration.mean n p g
+ATF.Round7F.Calibration.shifted : ∀ (n : ℕ) (p a : ℚ),
+  (ATF.Round7F.Calibration.mean n p fun l => (a + ATF.Round7F.Calibration.count l) ^ 2) =
+    (ATF.Round7F.Calibration.mean n p fun l => ATF.Round7F.Calibration.count l ^ 2) + 2 * a * (↑n * p) + a ^ 2
+ATF.Round7F.Calibration.count_square : ∀ (n : ℕ) (p : ℚ),
+  (ATF.Round7F.Calibration.mean n p fun l => ATF.Round7F.Calibration.count l ^ 2) = (↑n * p) ^ 2 + ↑n * p * (1 - p)
+ATF.Round7F.Calibration.centered : ∀ (n : ℕ) (p : ℚ),
+  (ATF.Round7F.Calibration.mean n p fun l => (-(↑n * p) + ATF.Round7F.Calibration.count l) ^ 2) = ↑n * p * (1 - p)
+ATF.Round7F.Calibration.sufficient : ∀ (n : ℕ) (p d : ℚ),
+  0 ≤ p →
+    p ≤ 1 →
+      0 < d →
+        3 ≤ ↑n * d ^ 2 →
+          ∀ (err : List Bool → ℚ),
+            (∀ (l : List Bool), err l ≤ 1) →
+              (∀ (l : List Bool), 0 < err l → (↑n * d) ^ 2 ≤ 4 * (-(↑n * p) + ATF.Round7F.Calibration.count l) ^ 2) →
+                ATF.Round7F.Calibration.mean n p err ≤ 1 / 3
+ATF.Round7F.Calibration.capped_witness : ∀ (r : ℕ),
+  0 < r → ↑r / (2 * ↑r + 1) - (↑r - 1) / (2 * ↑r - 1) = 1 / ((2 * ↑r + 1) * (2 * ↑r - 1))
+ATF.Round7F.Calibration.fixed_witness : ∀ (r : ℕ), (↑r + 1) / (2 * ↑r + 1) - ↑r / (2 * ↑r + 1) = 1 / (2 * ↑r + 1)
+ATF.Round7F.Calibration.different_digit : ∀ (r : ℕ), (r + 1) % 2 ≠ r % 2
+ATF.Round7F.Calibration.denominator_product : ∀ (a b D : ℕ), Odd a → Odd b → a < b → b ≤ D → a * b ≤ D * (D - 2)
+ATF.Round7F.Calibration.separation : ∀ (a b c d M : ℕ),
+  0 < b → 0 < d → a * d < c * b → b * d ≤ M → 1 / ↑M ≤ ↑c / ↑d - ↑a / ↑b
+ATF.Round7F.Calibration.grid_lower : ∀ (n : ℕ) (p q D H : ℚ),
+  2 * D * p = D - 1 → (q - p) ^ 2 * (D * H) ^ 2 = 1 → p * (1 - p) ≤ 3 * ↑n * (q - p) ^ 2 → (D ^ 2 - 1) * H ^ 2 ≤ 12 * ↑n
+ATF.Round7F.Sixth.dimensions : ATF.Round7F.Sixth.shaped ATF.Round7F.Sixth.step = true ∧
+  ATF.Round7F.Sixth.shaped ATF.Round7F.Sixth.two = true ∧
+    ATF.Round7F.Sixth.shaped ATF.Round7F.Sixth.four = true ∧ ATF.Round7F.Sixth.shaped ATF.Round7F.Sixth.endpoint = true
+ATF.Round7F.Sixth.positivity : (List.all ATF.Round7F.Sixth.step fun row => row.all fun x => decide (322102 ≤ x)) = true
+ATF.Round7F.Sixth.sums : List.map List.sum ATF.Round7F.Sixth.step = List.replicate 9 ATF.Round7F.Sixth.D ∧
+  List.map List.sum (ATF.Round7F.Sixth.columns ATF.Round7F.Sixth.step) = List.replicate 9 ATF.Round7F.Sixth.D ∧
+    ATF.Round7F.Sixth.D % 2 = 1
+ATF.Round7F.Sixth.square : ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.step ATF.Round7F.Sixth.step = ATF.Round7F.Sixth.two
+ATF.Round7F.Sixth.fourth : ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.two ATF.Round7F.Sixth.two = ATF.Round7F.Sixth.four
+ATF.Round7F.Sixth.return_six : ATF.Round7F.Sixth.scale 343
+    (ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.four ATF.Round7F.Sixth.two) =
+  ATF.Round7F.Sixth.scale (ATF.Round7F.Sixth.D ^ 6) ATF.Round7F.Sixth.endpoint
+ATF.Round7F.Sixth.six_steps : ATF.Round7F.Sixth.scale 343
+    (ATF.Round7F.Sixth.mul
+      (ATF.Round7F.Sixth.mul (ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.step ATF.Round7F.Sixth.step)
+        (ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.step ATF.Round7F.Sixth.step))
+      (ATF.Round7F.Sixth.mul ATF.Round7F.Sixth.step ATF.Round7F.Sixth.step)) =
+  ATF.Round7F.Sixth.scale (ATF.Round7F.Sixth.D ^ 6) ATF.Round7F.Sixth.endpoint

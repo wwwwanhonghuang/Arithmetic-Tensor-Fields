@@ -1,0 +1,182 @@
+\startstudy{VI}{Discrete dynamics}{Subdivision Tests for Discrete Dynamics in a Finite Group Field Model}{
+We compare boundary functionals before and after subdividing a propagator. The comparison retains the original vertices and sums the inserted labels. For a ternary translation-invariant covariance, $m>1$ identical bare steps agree with one through exactly $\nu_2(7^{m-1}-1)$ binary digits. Allowing arbitrary lists of separately normalized connected two-point coefficients imposes a uniform ceiling of four digits. Individual lists can do better. The result gives an explicit family of comparison maps, a set of probes sufficient to detect failure and a distinction between consistency of retained observables and a stronger claim of background independence.}
+\terms{discrete dynamics, cylindrical consistency, group field theory, subdivision, observables}
+
+\section{Introduction}
+Replacing one edge of a diagram by three edges leaves its endpoints in place. A detector confined to those endpoints may still distinguish the two diagrams. A comparison requires a decision about which observables are retained, which weights the new edges carry and how their intermediate variables are summed. Even the statement that two diagrams are indistinguishable depends on whether the comparison uses the full real values or a finite arithmetic record.
+
+Cylindrical consistency offers a framework for comparing dynamics across discretizations \cite{DittrichConsistency}. In background-independent renormalization the absence of a preferred length scale makes the comparison maps particularly important \cite{BahrRenormalization}. Tensor methods offer ways to track additional labels through coarse graining \cite{DittrichMizeraSteinhaus}. We isolate a single class of moves so that both success and failure can be calculated exactly. The calculation will also show why passing a finite precision test does not imply real convergence to the original covariance.
+
+\section{An explicit comparison of observables}
+Use $G=\Z/3\Z$, $X=G^3$ and $R=\Ro$. Let $J$ be the three-by-three all-ones matrix, $U=J/3$, $W=I-U$ and $K=U+7^{-1}W$. Define the averaging projector $P$ and covariance $C$ by
+\begin{equation}
+ P[y,x]=\frac13\sum_{h\in G}\prod_{i=1}^3\one_{y_i=x_i+h},
+ \qquad C=PK^{\otimes3}.
+\end{equation}
+The counting contraction is over all 27 raw labels. In contrast to the uniform initial law used in Paper V, here each initial label has mass one. This changes the functional by an odd unit. Each column of $C$ sums to one. The projector commutes with the product kernel and removes the modes of nonzero total momentum.
+
+On a path of length $d\ge1$ allow every $R$-valued function on $X^{d+1}$ and set
+\begin{equation}
+ F_d(f)=\sum_{x_0,\ldots,x_d}f(x_0,\ldots,x_d)
+             \prod_{i=1}^d C[x_i,x_{i-1}] .
+\end{equation}
+This is an unnormalized functional with $F_d(1)=27$. Normalizing the initial label uniformly would multiply every value by the same unit $1/27$. For $e=md$ put
+\begin{equation}
+ (E_{d,e}f)(y_0,\ldots,y_e)=f(y_0,y_m,\ldots,y_e).
+\end{equation}
+Every coarse sequence has extensions, so these embeddings are injective. Retaining every $m$th vertex and then every $s$th retained vertex selects every $ms$th vertex. Thus $E_{e,l}E_{d,e}=E_{d,l}$ whenever $d\mid e\mid l$.
+
+\begin{plate}
+\begin{tikzpicture}
+\foreach \y/\step/\lab in {2.45/9/{d=1},1.22/3/{d=3},0/1/{d=9}}{
+\node[left] at (-.98,\y){$\lab$};\draw (0,\y)--(9,\y);
+\foreach \i in {0,...,9}{\pgfmathtruncatemacro{\res}{mod(\i,\step)}
+\ifnum\res=0 \node[circle,inner sep=2.2pt,draw,fill=white] at (\i,\y){};\fi}}
+\foreach \x in {0,9}{\draw[guide] (\x,-.1)--(\x,2.7);
+\foreach \y in {0,1.22,2.45}{\node[pointnode] at (\x,\y){};}}
+\foreach \x in {3,6}{\draw[guide] (\x,.10)--(\x,1.11);}
+\node[left] at (-.2,2.45){$x$};\node[right] at (9.2,2.45){$y$};
+\end{tikzpicture}
+\legend{The same endpoint test can be pulled back directly or through the middle path. The maps agree exactly. The amplitudes assigned to the three paths have different real eigenvalues.}
+\end{plate}
+
+\begin{lemma}[Sufficient probes]
+Fix any $d\ge1$. Then $F_{md}E_{d,md}\equiv F_d\bmod 2^k$ on all tests if and only if $C^m\equiv C\bmod 2^k$ entrywise. The same equivalence holds for exact equality.
+\end{lemma}
+\begin{proof}
+Sum the omitted labels between successive retained labels. The result is the path functional with $C^m$ on every interval. This proves sufficiency. For necessity, choose the indicator of $x_0=a,x_1=b$ and leave the other retained labels unrestricted. Every later column sums to one. The two values are $C[b,a]$ and $(C^m)[b,a]$.
+\end{proof}
+
+The statement still has content for a path with many hidden vertices. A constant test alone would always pass. At a fixed modulus the matrix equality also implies equality inside any finite integral tensor contraction in which this chain replaces a selected line, by substitution in a finite sum of products. A later division by a nonunit can reduce the surviving precision.
+
+\section{The bare precision}
+Put $\nu_2(0)=+\infty$. For an array, the least valuation of an entry counts the number of common binary digits with the zero array.
+\begin{theorem}[Subdivision criterion]
+For $m>1$ the greatest passing precision of the bare replacement is
+\begin{equation}
+ h(m)=\min_{x,y}\nu_2((C^m-C)[y,x])
+ =\nu_2(7^{m-1}-1)
+ =\begin{cases}
+ 1 & m\ \text{even},\\
+ 3+\nu_2(m-1) & m\ \text{odd}.
+ \end{cases}
+ \label{VI-bare}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take the eight tensor products of $U$ and $W$ in three slots and multiply by $P$. They are mutually orthogonal idempotents over $R$ summing to $P$. Group them by the number $s$ of $W$ factors, calling the result $P_s$. A single nonconstant slot is killed by the translation average, so only $s=0,2,3$ contribute. Then
+\begin{equation}
+ C^m-C=\sum_{s=2,3} 7^{-sm}(1-7^{s(m-1)})P_s .
+\end{equation}
+This proves divisibility of every entry by $7^{m-1}-1$ in $R$. Consider the integral function $v(x)=3\one_{x_1+x_2+x_3=0}-1$. Simultaneous translation leaves it fixed, and averaging any slot gives zero. It belongs to the $s=3$ group and has a unit entry. On this vector the difference has valuation $\nu_2(7^{m-1}-1)$, since the other factor in the difference of cubes is odd. If all entries had larger valuation this would be impossible.
+
+For positive odd $a$, $\nu_2(7^a-1)=1$ and $\nu_2(7^a+1)=3$ by factorization or reduction modulo sixteen. The first doubling adds three and each subsequent doubling adds one because the squared base is one modulo eight. This proves \eqref{VI-bare}.
+\end{proof}
+
+\subsection{Admissible paths of refinement}
+For a fixed $k$, include $m=1$ and all factors with $7^{m-1}\equiv1\bmod2^k$. They are closed under multiplication, by $ms-1=s(m-1)+(s-1)$. If subdivisions by three and five are compared at $k=4$, both routes from one edge to fifteen agree on every retained test. At $k=5$ the factor five passes and the factor three fails. The entire factor fifteen fails too. Direct comparison and comparison through intermediate steps ask different questions. For example, two successive triplings give nine, which passes through six bits as a direct move although either tripling alone passes only four.
+
+For a local witness at the first failed digit of tripling,
+\begin{equation}
+ (C^3-C)[001,000]=\frac{13072}{121060821}\equiv16\pmod {32}.
+\end{equation}
+A real probe can detect every nontrivial subdivision. On $v$, the eigenvalue changes from $7^{-3}$ to $7^{-3m}$. This suggests examining a sequence of successively finer descriptions even when agreement holds to increasing arithmetic precision.
+
+\begin{corollary}[Incompatible limiting observations]
+Along $m_j=1+2^j$, $j\ge1$, the least valuation of $C^{m_j}-C$ tends to infinity. In the ordinary real norm the matrices tend instead to $P_0=U^{\otimes3}$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{VI-bare}. In the idempotent expansion $7^{-sm_j}\to0$ for $s=2,3$ and the constant term is unchanged.
+\end{proof}
+
+This sequence compares each path with its endpoints directly. A nested sequence is also possible. Start with $m_1=3$ and put $m_{j+1}=m_j^2$. Then $m_j=3^{2^{j-1}}$ and for $j\ge2$ the valuation of $m_j-1$ increases by one at each squaring. In both examples the real limit erases the two nonconstant sectors. A scale-dependent real rule $P(U+7^{-1/m}W)^{\otimes3}$ would instead give exact return after $m$ steps. Changing that rule changes the admissible arithmetic coefficients.
+
+\section{Inserting connected orders}
+For clarity we specify the input from the finite colored model. Take four independent centered circular complex Gaussian fields $\phi_i$ with covariance $C$ on the invariant subspace. With $g_{ij}=g_{ji}$ and each tuple ordered by the other colors, set
+\begin{equation}
+ V=\sum_{g\in G^6}\prod_{i=0}^3\phi_i((g_{ij})_{j\ne i}).
+\end{equation}
+Let $A_j$ be the coefficient of $(u\bar u)^j$ in the formal quotient
+\begin{equation}
+ \frac{\E[\phi_0(y)\overline{\phi_0(x)}\exp(uV+\bar u\overline V)]}
+      {\E[\exp(uV+\bar u\overline V)]}.
+\end{equation} Treat $u,\bar u$ as independent formal symbols. Set $B_j=A_j/\lambda_j(0)$ for its zero-mode eigenvalue $\lambda_j(0)$, with $B_0=C$.
+
+\parthead{Input from the connected calculation}
+We use two properties. First, $B_j\equiv C\bmod16$ for every $j$. Second, at momentum $111$,
+\begin{equation}
+ \lambda_1(111)=3z^{13},\qquad \lambda_1(0)=1+2z^6,\qquad z=1/7 .
+ \label{VI-first}
+\end{equation}
+For the counting argument, the component of the first mark contains equal numbers of interaction vertices of both signs by color-one pairing. Color-zero balance then puts both marks in that component. Selecting its vertices from the two labeled sets and canceling the binomial factors against the expansion factorials factors the numerator into a connected marked series times the vacuum series. The connected component has no nontrivial color-preserving automorphism fixing its ordered marks, by propagation along the unique neighboring edge of each color. Its label orbits therefore cancel its two factorials. With all contractions counted at weight one the vacuum and marked counts after division by the expansion factorials are $(j!)^2$ and $(j+1)(j!)^2$. Their series reduce modulo two to $1+t$ and $1$ in the order variable $t$, so the formal quotient has every coefficient odd.
+
+For the weight calculation, expand each slot in characters $3^{-1/2}\omega^{ar}$ of $G$, where $\omega$ is a primitive complex cube root. At a vertex six shared-label sums cancel the twelve half-powers of three and enforce opposite momenta at paired slots. At a propagator both ends carry the same triple in the convention with conjugate characters at the negative end. Each triple sums to zero, and every nonzero slot contributes one factor $z$. Strands alternate between two colors. The closed ones have even length, while the three open ones begin and end in color zero and have odd length, including the external legs. Their even numbers of vertex sign reversals ensure that the two external triples agree.
+
+Every allowed boundary triple $k$ extends. Use the same antisymmetric table $q$ at every vertex, with row $i$ on the line of color $i$, and set
+\begin{equation}
+ q_{0j}=k_j\quad (1\le j\le3),\qquad
+ q_{12}=0,\qquad q_{13}=k_1,\qquad q_{23}=k_2 .
+\end{equation}
+All rows sum to zero. Since the constraints are linear over $\F_3$, the fiber size in each graph is a power of three independent of $k$. Every extension has weight congruent modulo sixteen to $z^{s(k)}$ by the strand parities and $z^2\equiv1\bmod16$, where $s(k)$ counts nonzero components. Summing gives a common odd multiplier of the bare eigenvalues, canceled by the actual zero mode at this precision. Pairing opposite modes in the inverse transform uses only the integer character sums $2,-1$ and the unit divisor $27$, so this is also an entrywise comparison. Outside the invariant space both kernels vanish.
+
+At order one varying $q_{12}=a$ forces $q_{13}=k_1-a$ and $q_{23}=k_2+a$. For $111$ exactly two of these three internal entries are active for every $a$, contributing four powers in addition to nine on the open paths. The zero-mode exponents are $0,6,6$. This gives \eqref{VI-first}. Paper V develops the full field calculation. The criterion uses only $B_0=C$, $B_j\equiv C\bmod16$ and $B_1v=3z^{13}v/(1+2z^6)$ on the integral vector $v$ of Section 3. Changing the common order weights before a single normalization defines a different problem.
+
+\begin{theorem}[Uniform substitution test]
+For integers $m,k\ge1$, agreement
+\begin{equation}
+ B_{j_m}\cdots B_{j_1}\equiv C\bmod 2^k
+ \quad\text{for every }(j_1,\ldots,j_m)\in\N_0^m
+\end{equation}
+holds exactly when $k\le4$ and $7^{m-1}\equiv1\bmod2^k$.
+\end{theorem}
+\begin{proof}
+Through four bits each product agrees with $C^m$. The all-bare list tests necessity of the bare criterion. At the fifth digit, $1+2z^6\equiv3\bmod32$ and the normalized first coefficient on the paired $111$ mode is congruent to $z^{13}$. Its difference from $z^3$ has valuation four since $\nu_2(7^{10}-1)=4$. The real integral vector $v$ above combines the two opposite modes and witnesses this discrepancy. The other $m-1$ bare factors act there by a unit. Thus the all-bare product and the product with one first-order insertion cannot both agree with the target modulo 32.
+\end{proof}
+
+The quantifier is necessary. Inverse transforms of the first two spectra give the following exact single-list comparisons. The last column exhibits an entry of the difference at output $001$ and input $000$.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Selected product & Passing bits & First failure\\
+\midrule
+$C^3$ & 4 & $16\bmod32$\\
+$C^2B_1$ & 5 & $32\bmod64$\\
+$B_2$ & 7 & $128\bmod256$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second order we use the following inputs from the low-order enumeration in Paper V, Section 6. The coefficients are displayed here to specify this finite check independently of the uniform theorem.
+\begin{align}
+ \lambda_2(0)&=7+10z^6+16z^{12}+6z^{14}+6z^{16},\\
+ \lambda_2(012)&=z^8+8z^{14}+7z^{16}+12z^{18}+6z^{20}+11z^{22},\\
+ \lambda_2(111)&=6z^{19}+6z^{21}+33z^{23}.
+\end{align}
+The missing first-order sector is $\lambda_1(012)=z^8+z^{10}+z^{12}$. A direct way to reproduce the entries is to take the three eigenvalues on $000,012,111$, subtract the bare ones after multiplying the chosen normalized spectra, and use orbit sums. At $001$ these sums are $1,0,-1$ respectively, divided by 27. Checking all 27 outputs of input $000$ suffices by translation symmetry. The calculation was also tested for 3,905 lists of lengths one through five and orders zero through four.
+
+\ifdefined\ATFsingle\Needspace{27\baselineskip}\fi
+\subsection{The effect of a conditional reading}
+A reference selection can itself consume precision. Fix the initial label $000$ and retain the event
+\begin{equation}
+ S=\{000,111,001,002\}
+\end{equation}
+at the other endpoint. The recorded event inside $S$ is the singleton $001$. Write $t=7^{-m}$. Averaging the product channel over translations gives the probability of each of the first two outcomes and of each of the last two outcomes respectively,
+\begin{equation}
+ a_m=(1+6t^2+2t^3)/27,\qquad b_m=(1-t^3)/27 .
+\end{equation}
+For $m=1,3$ the two selection probabilities $2(a_m+b_m)$ are $54/343$ and $17935394/121060821$. Both have valuation one. The singleton conditional probability still has an odd denominator, and its values are
+\begin{equation}
+ \frac{b_1}{2(a_1+b_1)}=\frac{19}{81}\equiv3\pmod{16},
+ \qquad
+ \frac{b_3}{2(a_3+b_3)}=\frac{2241867}{8967697}\equiv11\pmod{16}.
+\end{equation}
+Before conditioning every entry agrees through four bits by \eqref{VI-bare}. The selected statistic agrees through precisely three. Other conditional entries can even leave $R$, since $a_m$ is a unit. A conditional experiment therefore needs its own admissibility and precision test.
+
+\ifdefined\ATFsingle\Needspace{32\baselineskip}\fi
+\section{Scope of a background-independence claim}
+The functional comparison removes inserted labels in a precise way. It is insensitive to their names and to the route used to pull back a test. It still refers to a selected line, a chosen integral basis, a rule for retaining observations and a specified covariance. The bivalent insertions enlarge the class of presentations beyond the original tetrahedral Wick graphs. A comparison under arbitrary changes of cells, or under a sum over refinements, would require additional maps.
+
+In a relational experiment the observation might itself be a dynamical variable. One would then compare conditional responses to a reference system, as in proposals for relational observables in group field theory \cite{MarchettiWilsonEwing}. Here the retained labels are specified externally. A concrete next test would replace them with a marked reference field, derive the normalization of its conditional distribution and check whether the divisor is a unit. Equality of the unnormalized residues at a fixed precision can lose digits after conditioning. Equality as rational masses, including the same nonzero acceptance mass, would give identical conditional readings.
+
+The operational conclusion is that a regulator change can preserve a stated family of arithmetic data while strongly damping ordinary correlations. This provides a diagnostic for proposed replacements. The calculation does not construct a continuum spacetime or a probability law on perturbative orders.
+
+\checks{VI-A, VI-B}{Lean verifies the bare entry and period tests, the fixed-list implication under the common matrix hypothesis and the fifth-digit scalar witness. The use of that witness on the paired mode is a written argument. The identification of physical probes, the graph inputs and the two limiting examples use mathematical arguments.}
