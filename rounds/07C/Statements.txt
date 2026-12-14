@@ -1,0 +1,744 @@
+ATF.Controls7A.plane_changes_pair : ATF.Controls7A.plane 0 1 0 + ATF.Controls7A.plane 0 1 1 +
+    ATF.Controls7A.plane 0 1 2 =
+  -1
+ATF.Controls7A.cube_preserves_xy : ∀ (i j : Fin 3),
+  ATF.Controls7A.cube i j 0 + ATF.Controls7A.cube i j 1 + ATF.Controls7A.cube i j 2 = 0
+ATF.Controls7A.cube_preserves_xz : ∀ (i z : Fin 3),
+  ATF.Controls7A.cube i 0 z + ATF.Controls7A.cube i 1 z + ATF.Controls7A.cube i 2 z = 0
+ATF.Controls7A.cube_preserves_yz : ∀ (j z : Fin 3),
+  ATF.Controls7A.cube 0 j z + ATF.Controls7A.cube 1 j z + ATF.Controls7A.cube 2 j z = 0
+ATF.Controls7A.cube_cells : ATF.Controls7A.cube 0 0 1 = 0 ∧ ATF.Controls7A.cube 0 0 0 = 1
+ATF.Controls7A.flow_parameters : ∀ (a b d c e f : ATF.Controls7A.T),
+  ATF.Controls7A.conserved a b d c e f ↔ d = 0 - (a + b) ∧ e = a - c ∧ f = b + c
+ATF.Controls7A.recover_right : ∀ (a b c : ATF.Controls7A.T),
+  0 - (0 - (a + b)) + (0 - b) = a ∧ 0 - (0 - b) = b ∧ 0 - (0 - c) = c
+@ATF.Closure7B.derivative_support : ∀ {p k i a : ℕ}, p.Coprime a → p ^ k ∣ i * a → p ^ k ∣ i
+ATF.Closure7B.sum_divisible : ∀ (p : ℕ) (w : ℕ → ℕ) (indices : List ℕ),
+  (∀ i ∈ indices, p ∣ w i) → p ∣ (List.map w indices).sum
+ATF.Closure7B.degree_obstruction : ∀ (p k N d : ℕ) (w : ℕ → ℕ) (indices : List ℕ),
+  1 < p →
+    (∀ (a : ℕ), ¬p ∣ a → p.Coprime a) →
+      (∀ i ∈ indices, 0 < i ∧ N * i < d) →
+        (∀ i ∈ indices, p ^ k ∣ i * w i) → p ∣ 1 + (List.map w indices).sum → 1 + N * p ^ k ≤ d
+ATF.Closure7B.example_at_three_digits : 8 ∣ 8 * 7 ∧ 2 ∣ 1 + 7 ∧ 1 + 3 * 2 ^ 3 = 25
+ATF.Round7C.ClosureSteps.quotient_step : ∀ (a : ℤ) (h : ℕ → ℤ) (n : ℕ),
+  ATF.Round7C.ClosureSteps.step a h (n + 1) =
+    a * ATF.Round7C.ClosureSteps.step a h n +
+      (ATF.Round7C.ClosureSteps.flux a h (n + 1) - ATF.Round7C.ClosureSteps.flux a h n + (a - 1) * h (n + 1))
+@ATF.Round7C.ClosureSteps.step_vanishes : ∀ {m a : ℤ} {h : ℕ → ℤ},
+  ATF.Round7C.ClosureSteps.projected m a h → ∀ (n : ℕ), m ∣ ATF.Round7C.ClosureSteps.step a h n
+@ATF.Round7C.ClosureSteps.derivative_vanishes : ∀ {m a : ℤ} {h : ℕ → ℤ},
+  ATF.Round7C.ClosureSteps.projected m a h → ∀ (n : ℕ), m ∣ ↑n * ATF.Round7C.ClosureSteps.w a h n
+@ATF.Round7C.ClosureSteps.same_reduction : ∀ {p a : ℤ},
+  p ∣ a - 1 → ∀ (h : ℕ → ℤ) (n : ℕ), p ∣ ATF.Round7C.ClosureSteps.w a h n - h n
+@ATF.Round7C.ClosureSteps.telescope : ∀ {m a : ℤ} {h : ℕ → ℤ},
+  ATF.Round7C.ClosureSteps.projected m a h →
+    ∀ (n : ℕ), m ∣ ATF.Round7C.ClosureSteps.flux a h n + (a - 1) * ATF.Round7C.ClosureSteps.total h n
+@ATF.Round7C.ClosureSteps.evaluation_at_one : ∀ {p k n : ℕ} {a u : ℤ} {h : ℕ → ℤ},
+  1 < p →
+    2 ≤ k →
+      a - 1 = ↑p * u →
+        p.Coprime u.natAbs →
+          ATF.Round7C.ClosureSteps.projected (↑(p ^ k)) a h →
+            h n = 0 → h (n + 1) = 0 → ↑p ∣ ATF.Round7C.ClosureSteps.total h n
+@ATF.Round7C.ClosureSteps.support : ∀ {p k : ℕ} {a : ℤ} {h : ℕ → ℤ},
+  (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+    ↑p ∣ a - 1 → ATF.Round7C.ClosureSteps.projected (↑(p ^ k)) a h → ∀ (i : ℕ), ¬↑p ∣ h i → p ^ k ∣ i
+@ATF.Round7C.ClosureSteps.sum_before_precision : ∀ {p k : ℕ} {a : ℤ} {h : ℕ → ℤ},
+  (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+    ↑p ∣ a - 1 →
+      ATF.Round7C.ClosureSteps.projected (↑(p ^ k)) a h → ∀ n < p ^ k, ↑p ∣ ATF.Round7C.ClosureSteps.total h n - h 0
+@ATF.Round7C.ClosureSteps.projected_degree_bound : ∀ {p k N d : ℕ} {a u : ℤ} {h : ℕ → ℤ},
+  1 < p →
+    (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+      2 ≤ k →
+        a - 1 = ↑p * u →
+          p.Coprime u.natAbs →
+            h 0 = 1 →
+              (∀ (i : ℕ), d ≤ N * i → h i = 0) → ATF.Round7C.ClosureSteps.projected (↑(p ^ k)) a h → 1 + N * p ^ k ≤ d
+ATF.Round7C.ClosureSteps.inverse_linear_term : ∀ (p : ℤ) (n : ℕ), p * p ∣ 1 - (1 + p) ^ n * (1 - p * ↑n)
+@ATF.Round7C.ClosureSteps.first_digit : ∀ {p k N : ℕ} {a : ℤ},
+  (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+    2 ≤ k → ¬p ∣ N → ↑(p ^ k) ∣ a * (1 + ↑p) ^ N - 1 → ∃ u, a - 1 = ↑p * u ∧ p.Coprime u.natAbs
+ATF.Round7C.ClosureSteps.sparse_flux_scaling : ∀ (N : ℕ) (a : ℤ) (H : ℕ → ℤ) (n : ℕ),
+  ATF.Round7C.ClosureSteps.sparseFlux N a H (N * n + N) = ↑N * ATF.Round7C.ClosureSteps.flux a (fun i => H (N * i)) n
+@ATF.Round7C.ClosureSteps.cancel_spacing : ∀ {p k N : ℕ} {t : ℤ}, p.Coprime N → ↑(p ^ k) ∣ ↑N * t → ↑(p ^ k) ∣ t
+@ATF.Round7C.ClosureSteps.projection : ∀ {p k N : ℕ} {a : ℤ} {H : ℕ → ℤ},
+  p.Coprime N →
+    ATF.Round7C.ClosureSteps.cleared (↑(p ^ k)) N a H →
+      ATF.Round7C.ClosureSteps.projected (↑(p ^ k)) a fun i => H (N * i)
+@ATF.Round7C.ClosureSteps.cleared_degree_bound : ∀ {p k N d : ℕ} {a : ℤ} {H : ℕ → ℤ},
+  1 < p →
+    (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+      2 ≤ k →
+        ¬p ∣ N →
+          ↑(p ^ k) ∣ a * (1 + ↑p) ^ N - 1 →
+            H 0 = 1 →
+              (∀ (j : ℕ), d ≤ j → H j = 0) → ATF.Round7C.ClosureSteps.cleared (↑(p ^ k)) N a H → 1 + N * p ^ k ≤ d
+@ATF.Round7C.ClosureSteps.sampled_equation : ∀ {p k N : ℕ} {a : ℤ} {H : ℕ → ℤ},
+  p.Coprime N →
+    ATF.Round7C.ClosureSteps.traceSamples (↑(p ^ k)) N a H →
+      ∀ (n : ℕ),
+        ↑(p ^ k) ∣
+          ↑n * H (N * n) +
+            (ATF.Round7C.ClosureSteps.geometric a (fun i => H (N * i)) n -
+              ATF.Round7C.ClosureSteps.geometric 1 (fun i => H (N * i)) n)
+@ATF.Round7C.ClosureSteps.first_difference : ∀ {m a : ℤ} {h : ℕ → ℤ},
+  (∀ (n : ℕ), m ∣ ↑n * h n + (ATF.Round7C.ClosureSteps.geometric a h n - ATF.Round7C.ClosureSteps.geometric 1 h n)) →
+    ∀ (n : ℕ), m ∣ ATF.Round7C.ClosureSteps.flux a h n + (a - 1) * ATF.Round7C.ClosureSteps.geometric 1 h (n + 1)
+@ATF.Round7C.ClosureSteps.second_difference : ∀ {m a : ℤ} {h : ℕ → ℤ},
+  (∀ (n : ℕ), m ∣ ↑n * h n + (ATF.Round7C.ClosureSteps.geometric a h n - ATF.Round7C.ClosureSteps.geometric 1 h n)) →
+    ATF.Round7C.ClosureSteps.projected m a h
+@ATF.Round7C.ClosureSteps.trace_degree_bound : ∀ {p k N d : ℕ} {a : ℤ} {H : ℕ → ℤ},
+  1 < p →
+    (∀ (x : ℕ), ¬p ∣ x → p.Coprime x) →
+      2 ≤ k →
+        ¬p ∣ N →
+          ↑(p ^ k) ∣ a * (1 + ↑p) ^ N - 1 →
+            H 0 = 1 →
+              (∀ (j : ℕ), d ≤ j → H j = 0) → ATF.Round7C.ClosureSteps.traceSamples (↑(p ^ k)) N a H → 1 + N * p ^ k ≤ d
+ATF.Round7C.ClosureSteps.one_digit_control : have H := fun j => if j = 0 then 1 else 0;
+2 ∣ 1 * (1 + 2) ^ 3 - 1 ∧
+  H 0 = 1 ∧ (∀ (j : ℕ), 1 ≤ j → H j = 0) ∧ ATF.Round7C.ClosureSteps.traceSamples 2 3 1 H ∧ ¬1 + 3 * 2 ^ 1 ≤ 1
+@ATF.Round7C.Contexts.unary_respects : ∀ {P U B T R V O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup O] [inst_4 : Module R O] (M : ATF.Round7C.Contexts.Model P U B T R V O)
+  {x y : V}, ATF.Round7C.Contexts.equiv M x y → ∀ (u : U), ATF.Round7C.Contexts.equiv M ((M.step u) x) ((M.step u) y)
+@ATF.Round7C.Contexts.binary_respects : ∀ {P U B T R V O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup O] [inst_4 : Module R O] (M : ATF.Round7C.Contexts.Model P U B T R V O)
+  {x x' y y' : V},
+  ATF.Round7C.Contexts.equiv M x x' →
+    ATF.Round7C.Contexts.equiv M y y' →
+      x' ∈ ATF.Round7C.Contexts.reach M →
+        y ∈ ATF.Round7C.Contexts.reach M →
+          ∀ (b : B), ATF.Round7C.Contexts.equiv M (((M.join b) x) y) (((M.join b) x') y')
+@ATF.Round7C.Contexts.paired_prep : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O) (p : P),
+  (M.prep p, N.prep p) ∈ ATF.Round7C.Contexts.paired M N
+@ATF.Round7C.Contexts.paired_unary : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O) (u : U) {x : V × W},
+  x ∈ ATF.Round7C.Contexts.paired M N → ((M.step u) x.1, (N.step u) x.2) ∈ ATF.Round7C.Contexts.paired M N
+@ATF.Round7C.Contexts.paired_binary : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O) (b : B) {x y : V × W},
+  x ∈ ATF.Round7C.Contexts.paired M N →
+    y ∈ ATF.Round7C.Contexts.paired M N → (((M.join b) x.1) y.1, ((N.join b) x.2) y.2) ∈ ATF.Round7C.Contexts.paired M N
+@ATF.Round7C.Contexts.paired_read : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O) (t : T),
+  (∀ (s : ATF.Round7C.Contexts.Tree P U B),
+      (M.read t) (ATF.Round7C.Contexts.run M s) = (N.read t) (ATF.Round7C.Contexts.run N s)) →
+    ∀ {x : V × W}, x ∈ ATF.Round7C.Contexts.paired M N → (M.read t) x.1 = (N.read t) x.2
+@ATF.Round7C.Contexts.paired_images : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O),
+  Submodule.map (LinearMap.fst R V W) (ATF.Round7C.Contexts.paired M N) = ATF.Round7C.Contexts.reach M ∧
+    Submodule.map (LinearMap.snd R V W) (ATF.Round7C.Contexts.paired M N) = ATF.Round7C.Contexts.reach N
+@ATF.Round7C.Contexts.onto_iff : ∀ {P U B T R V W O : Type} [inst : CommRing R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] [inst_3 : AddCommGroup W] [inst_4 : Module R W] [inst_5 : AddCommGroup O] [inst_6 : Module R O]
+  (M : ATF.Round7C.Contexts.Model P U B T R V O) (N : ATF.Round7C.Contexts.Model P U B T R W O),
+  (∀ (y : W), ∃ x, (x, y) ∈ ATF.Round7C.Contexts.paired M N) ↔ ATF.Round7C.Contexts.reach N = ⊤
+ATF.Round7C.Fibers.three_shifts : ∀ (a b : ZMod 3),
+  ATF.Round7C.Fibers.bit a + ATF.Round7C.Fibers.bit (a + b) + ATF.Round7C.Fibers.bit (a - b) =
+    if b = 0 then ATF.Round7C.Fibers.bit a else 0
+@ATF.Round7C.Fibers.erase : ∀ {L I : Type} [inst : AddCommGroup L] (f : I → L →+ ZMod 3) (s : Finset I),
+  (∀ (x : L), ∑ i ∈ s, ATF.Round7C.Fibers.bit ((f i) x) = 0) →
+    ∀ (v x : L), ∑ i ∈ s with (f i) v = 0, ATF.Round7C.Fibers.bit ((f i) x) = 0
+@ATF.Round7C.Fibers.independence : ∀ {L I : Type} [inst : AddCommGroup L] (f : I → L →+ ZMod 3) (s : Finset I),
+  ∀ i ∈ s,
+    (∃ x, (f i) x ≠ 0) →
+      (∀ j ∈ s, j ≠ i → ∃ v, (f i) v = 0 ∧ (f j) v ≠ 0) →
+        (∀ (x : L), ∑ j ∈ s, ATF.Round7C.Fibers.bit ((f j) x) = 0) → False
+@ATF.Round7C.Fibers.hidden : ∀ {L H : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H] [inst_2 : Fintype H]
+  (k : H →+ L) (f : L →+ ZMod 3) (v : H), f (k v) ≠ 0 → ∀ (x : L), ∑ h, ATF.Round7C.Fibers.bit (f (x + k h)) = 0
+@ATF.Round7C.Fibers.visible : ∀ {L H : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H] [inst_2 : Fintype H]
+  (k : H →+ L) (f : L →+ ZMod 3),
+  ATF.Round7C.Fibers.descends k f →
+    ∑ x, 1 = 1 → ∀ (x : L), ∑ h, ATF.Round7C.Fibers.bit (f (x + k h)) = ATF.Round7C.Fibers.bit (f x)
+@ATF.Round7C.Fibers.project : ∀ {L H I : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H] [inst_2 : Fintype H]
+  (k : H →+ L) (f : I → L →+ ZMod 3) (s : Finset I),
+  ∑ x, 1 = 1 →
+    ∀ (x : L) [inst_3 : DecidablePred fun i => ATF.Round7C.Fibers.descends k (f i)],
+      ATF.Round7C.Fibers.digit k f s x =
+        ∑ i ∈ s with ATF.Round7C.Fibers.descends k (f i), ATF.Round7C.Fibers.bit ((f i) x)
+@ATF.Round7C.Fibers.detection : ∀ {L H I : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H] [inst_2 : Fintype H]
+  (k : H →+ L) (f : I → L →+ ZMod 3) (s : Finset I),
+  ∑ x, 1 = 1 →
+    (∀ i ∈ s, ∃ x, (f i) x ≠ 0) →
+      (∀ i ∈ s, ∀ j ∈ s, j ≠ i → ∃ v, (f i) v = 0 ∧ (f j) v ≠ 0) →
+        ((∃ x, ATF.Round7C.Fibers.digit k f s x ≠ 0) ↔ ∃ i ∈ s, ATF.Round7C.Fibers.descends k (f i))
+@ATF.Round7C.Fibers.first_product : ∀ {I : Type} (q : ℤ),
+  ↑q = 0 →
+    ∀ (a b : I → ℤ) (s : Finset I),
+      (∀ i ∈ s, ↑(a i) = 1) → ∃ c, ∏ i ∈ s, (a i + q * b i) = ∏ i ∈ s, a i + q * c ∧ ↑c = ∑ i ∈ s, ↑(b i)
+@ATF.Round7C.Fibers.odd_coeff : ∀ {L H I : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H] [inst_2 : Fintype H]
+  (k : H →+ L) (s : Finset I) (a : L → I → ℤ) (x : L),
+  ∑ x, 1 = 1 → (∀ (y : L), ∀ i ∈ s, ↑(a y i) = 1) → ↑(ATF.Round7C.Fibers.coeff k s a x) = 1
+@ATF.Round7C.Fibers.first_coefficient : ∀ {L H I : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H]
+  [inst_2 : Fintype H] (k : H →+ L) (f : I → L →+ ZMod 3) [inst_3 : DecidableEq I] (s t : Finset I),
+  t ⊆ s →
+    ∀ (q : ℤ),
+      ↑q = 0 →
+        ∀ (a b : L → I → ℤ),
+          (∀ (y : L), ∀ i ∈ s, ↑(a y i) = 1) →
+            (∀ (y : L), ∀ i ∈ s, ↑(b y i) = if i ∈ t then ATF.Round7C.Fibers.bit ((f i) y) else 0) →
+              ∀ (x : L),
+                ∃ c,
+                  ATF.Round7C.Fibers.coeff k s (ATF.Round7C.Fibers.update q a b) x =
+                      ATF.Round7C.Fibers.coeff k s a x + q * c ∧
+                    ↑c = ATF.Round7C.Fibers.digit k f t x
+ATF.Round7C.Fibers.next_digit : ∀ (q c : ℤ), q ≠ 0 → (¬q * 2 ∣ q * c ↔ ↑c ≠ 0)
+@ATF.Round7C.Fibers.boundary_precision : ∀ {L H I : Type} [inst : AddCommGroup L] [inst_1 : AddCommGroup H]
+  [inst_2 : Fintype H] (k : H →+ L) (f : I → L →+ ZMod 3) [inst_3 : DecidableEq I] (s t : Finset I),
+  t ⊆ s →
+    ∀ (q : ℤ),
+      q ≠ 0 →
+        ↑q = 0 →
+          ∑ x, 1 = 1 →
+            ∀ (a b : L → I → ℤ),
+              (∀ (y : L), ∀ i ∈ s, ↑(a y i) = 1) →
+                (∀ (y : L), ∀ i ∈ s, ↑(b y i) = if i ∈ t then ATF.Round7C.Fibers.bit ((f i) y) else 0) →
+                  (∀ i ∈ t, ∃ x, (f i) x ≠ 0) →
+                    (∀ i ∈ t, ∀ j ∈ t, j ≠ i → ∃ v, (f i) v = 0 ∧ (f j) v ≠ 0) →
+                      have u := ATF.Round7C.Fibers.coeff k s a;
+                      have v := ATF.Round7C.Fibers.coeff k s (ATF.Round7C.Fibers.update q a b);
+                      (∀ (x : L), q ∣ v x - u x ∧ q ∣ ATF.Round7C.Fibers.cross u v x) ∧
+                        ((∃ x, ¬q * 2 ∣ v x - u x) ↔ ∃ i ∈ t, ATF.Round7C.Fibers.descends k (f i)) ∧
+                          ((∃ x, ¬q * 2 ∣ ATF.Round7C.Fibers.cross u v x) ↔
+                            ∃ i ∈ t, ATF.Round7C.Fibers.descends k (f i))
+@ATF.Round7C.Graphs.exactAt_spec : ∀ {n : ℕ} {x : ℤ}, ATF.Round7C.Graphs.exactAt n x → 2 ^ n ∣ x ∧ ¬2 ^ (n + 1) ∣ x
+ATF.Round7C.Graphs.corrections : ∀ (s z : ATF.Round7C.Graphs.Terms) {h : ℕ} {T Y : ℤ},
+  16 ∣ T - 1 →
+    2 ^ h ∣ Y - 1 →
+      2 ^ (h + 4) ∣ ATF.Round7C.Graphs.raw s T Y - ATF.Round7C.Graphs.raw s 1 Y ∧
+        2 ^ (h + 4) ∣ ATF.Round7C.Graphs.cross s z T Y - ATF.Round7C.Graphs.cross s z 1 Y
+ATF.Round7C.Graphs.mode_unit : ∀ (s : ATF.Round7C.Graphs.Terms) {T Y : ℤ},
+  16 ∣ T - 1 →
+    ATF.Round7C.Graphs.odd Y →
+      ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.F s 1 1) →
+        ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.F s T 1) ∧ ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.F s T Y)
+@ATF.Round7C.Graphs.common_counts : ∀ {s z : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y : ℤ},
+  16 ∣ T - 1 →
+    2 ^ h ∣ Y - 1 →
+      (∀ (y : ℤ), ATF.Round7C.Graphs.F s 1 y = ATF.Round7C.Graphs.F z 1 y) →
+        2 ^ (h + 4) ∣ ATF.Round7C.Graphs.cross s z T Y
+@ATF.Round7C.Graphs.plane_bounds : ∀ {s z : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y N : ℤ},
+  16 ∣ T - 1 →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        ATF.Round7C.Graphs.odd N →
+          ATF.Round7C.Graphs.Plane s N →
+            ATF.Round7C.Graphs.Plane z N →
+              ATF.Round7C.Graphs.exactAt (h + 1) (ATF.Round7C.Graphs.raw s T Y) ∧
+                2 ^ (h + 4) ∣ ATF.Round7C.Graphs.cross s z T Y
+@ATF.Round7C.Graphs.constant_through_zero : ∀ {s : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y N : ℤ},
+  16 ∣ T - 1 →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        ATF.Round7C.Graphs.odd N →
+          ATF.Round7C.Graphs.ThroughZero s N → ATF.Round7C.Graphs.exactAt (h + 1) (ATF.Round7C.Graphs.raw s T Y)
+@ATF.Round7C.Graphs.constant_translated : ∀ {s z : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y N : ℤ},
+  16 ∣ T - 1 →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        ATF.Round7C.Graphs.odd N →
+          ATF.Round7C.Graphs.Translated s N →
+            ATF.Round7C.Graphs.ThroughZero z N →
+              2 ^ (h + 1) ∣ ATF.Round7C.Graphs.raw s T Y ∧
+                2 ^ min (2 * h) (h + 4) ∣ ATF.Round7C.Graphs.cross s z T Y ∧
+                  (h < 4 → ATF.Round7C.Graphs.exactAt (2 * h) (ATF.Round7C.Graphs.cross s z T Y))
+ATF.Round7C.Graphs.all_lifts : ∀ (u v A J X : ATF.Round7C.Graphs.K),
+  ATF.Round7C.Graphs.paired (ATF.Round7C.Graphs.ra u v A J) (ATF.Round7C.Graphs.rb v J) (ATF.Round7C.Graphs.rc v X J)
+ATF.Round7C.Graphs.recover_lift : ∀ (a b c : ATF.Round7C.Graphs.Row),
+  ATF.Round7C.Graphs.paired a b c →
+    a = ATF.Round7C.Graphs.ra (a 0) (b 0) (a 1) (b 1) ∧
+      b = ATF.Round7C.Graphs.rb (b 0) (b 1) ∧ c = ATF.Round7C.Graphs.rc (b 0) (c 0) (b 1)
+ATF.Round7C.Graphs.selected_at_zero : ∀ (a b c : ATF.Round7C.Graphs.Row),
+  ATF.Round7C.Graphs.paired a b c → a 0 = 0 ∧ b 0 = 0 → (a 5, b 5, 0 - (a 5 + b 5)) = (0 - b 1, 0 - b 1, 0 - b 1)
+ATF.Round7C.Graphs.sixth_counts : ∀ (u v : ATF.Round7C.Graphs.K)
+  (q : ATF.Round7C.Graphs.Row → ATF.Round7C.Graphs.Row → ATF.Round7C.Graphs.Row → ℕ),
+  if u = v then ATF.Round7C.Graphs.ThroughZero (ATF.Round7C.Graphs.sixth u v q) 9
+  else ATF.Round7C.Graphs.Translated (ATF.Round7C.Graphs.sixth u v q) 9
+@ATF.Round7C.Graphs.doubling_failure : ∀ {T Y : ℤ},
+  32 ∣ 49 * T - 1 →
+    32 ∣ 7 * Y - 1 →
+      ∀ (q : ATF.Round7C.Graphs.Row → ATF.Round7C.Graphs.Row → ATF.Round7C.Graphs.Row → ℕ),
+        have s := ATF.Round7C.Graphs.sixth 1 0 q;
+        have z := ATF.Round7C.Graphs.sixth 0 0 q;
+        ATF.Round7C.Graphs.exactAt 2 (ATF.Round7C.Graphs.raw z T Y) ∧
+          ATF.Round7C.Graphs.exactAt 2 (ATF.Round7C.Graphs.cross s z T Y) ∧ ¬32 ∣ ATF.Round7C.Graphs.cross s z T Y
+@ATF.Round7C.Graphs.parity_test : ∀ {s z : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y : ℤ},
+  16 ∣ T - 1 →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.R s) →
+          2 ∣ ATF.Round7C.Graphs.R z →
+            ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.F z 1 1) →
+              ATF.Round7C.Graphs.exactAt h (ATF.Round7C.Graphs.raw s T Y) ∧
+                ATF.Round7C.Graphs.exactAt h (ATF.Round7C.Graphs.cross s z T Y)
+@ATF.Round7C.Graphs.mixed_test : ∀ {s z : ATF.Round7C.Graphs.Terms} {h : ℕ} {T Y : ℤ},
+  ATF.Round7C.Graphs.exactAt 4 (T - 1) →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        (∀ (y : ℤ), ATF.Round7C.Graphs.F s 1 y = ATF.Round7C.Graphs.F z 1 y) →
+          ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.F z 1 1) →
+            2 ∣ ATF.Round7C.Graphs.R s →
+              ATF.Round7C.Graphs.odd (ATF.Round7C.Graphs.P s - ATF.Round7C.Graphs.P z) →
+                ATF.Round7C.Graphs.exactAt (h + 4) (ATF.Round7C.Graphs.cross s z T Y)
+@ATF.Round7C.Graphs.order_two : ∀ {h : ℕ} {T Y : ℤ},
+  ATF.Round7C.Graphs.exactAt 4 (T - 1) →
+    0 < h →
+      ATF.Round7C.Graphs.exactAt h (Y - 1) →
+        ATF.Round7C.Graphs.exactAt (h + 1) (ATF.Round7C.Graphs.raw ATF.Round7C.Graphs.inside T Y) ∧
+          ATF.Round7C.Graphs.exactAt (h + 4)
+            (ATF.Round7C.Graphs.cross ATF.Round7C.Graphs.inside ATF.Round7C.Graphs.origin T Y)
+@ATF.Round7C.Graphs.tripling : ∀ {T : ℤ},
+  512 ∣ 49 * T - 1 →
+    ATF.Round7C.Graphs.exactAt 5 (ATF.Round7C.Graphs.raw ATF.Round7C.Graphs.inside T T) ∧
+      ATF.Round7C.Graphs.exactAt 8 (ATF.Round7C.Graphs.cross ATF.Round7C.Graphs.inside ATF.Round7C.Graphs.origin T T)
+ATF.Round7C.Language.index_comb : ∀ (n : ℕ), ATF.Round7C.Language.index (ATF.Round7C.Language.comb n) = n
+@ATF.Round7C.Language.comb_run : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] (v : V)
+  (B : V →ₗ[ℚ] V →ₗ[ℚ] V) (n : ℕ), ATF.Round7C.Language.run v B (ATF.Round7C.Language.comb n) = (B.flip v ^ n) v
+@ATF.Round7C.Language.polynomial_section : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V]
+  (A : Module.End ℚ V) (v : V), ∃ g, ∀ (n : ℕ), ((Polynomial.aeval A) (g ((A ^ n) v))) v = (A ^ n) v
+@ATF.Round7C.Language.bilinear_table : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] (A : Module.End ℚ V)
+  (v : V), ∃ B, ∀ (i j : ℕ), (B ((A ^ i) v)) ((A ^ j) v) = (A ^ (i + j + 1)) v
+@ATF.Round7C.Language.transfer : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] (A : Module.End ℚ V)
+  (v : V), ∃ B, ∀ (t : ATF.Round7C.Language.Tree), ATF.Round7C.Language.run v B t = (A ^ ATF.Round7C.Language.index t) v
+@ATF.Round7C.Language.same_width : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V] (v : V) (l : V →ₗ[ℚ] ℚ)
+  (S : ℕ → ℚ → Prop),
+  (∃ A, ∀ (n : ℕ), S n (l ((A ^ n) v))) ↔
+    ∃ B, ∀ (t : ATF.Round7C.Language.Tree), S (ATF.Round7C.Language.index t) (l (ATF.Round7C.Language.run v B t))
+ATF.Round7C.Language.shape_control : ∀ (u : ℕ → ℚ),
+  ¬(u
+          (ATF.Round7C.Language.index
+            ((ATF.Round7C.Language.Tree.leaf.fork ATF.Round7C.Language.Tree.leaf).fork
+              ATF.Round7C.Language.Tree.leaf)) =
+        0 ∧
+      u
+          (ATF.Round7C.Language.index
+            (ATF.Round7C.Language.Tree.leaf.fork
+              (ATF.Round7C.Language.Tree.leaf.fork ATF.Round7C.Language.Tree.leaf))) =
+        1)
+ATF.Round7C.Language.pulse_invertible : ∀ (L : ℕ),
+  0 < L →
+    ∀ (y : ℕ → ℝ),
+      (∀ n < 2 * L - 1, |y n - ATF.Round7C.Language.pulse L n| < 1 / ↑L) → IsUnit (ATF.Round7C.Language.block L y)
+ATF.Round7C.Language.midpoint_control : (∀ (n : ℕ), |1 / 2 - ATF.Round7C.Language.pulse 2 n| ≤ 1 / 2) ∧
+  ¬IsUnit (ATF.Round7C.Language.block 2 fun x => 1 / 2)
+@ATF.Round7C.Language.shift_power : ∀ {K : Type} [inst : Field K] (u : ℕ → K) (i n : ℕ),
+  (ATF.Round7C.Language.shift K ^ i) u n = u (n + i)
+@ATF.Round7C.Language.filter_sum : ∀ {K : Type} [inst : Field K] (q : Polynomial K) (u : ℕ → K) (n : ℕ),
+  ((Polynomial.aeval (ATF.Round7C.Language.shift K)) q) u n =
+    ∑ i ∈ Finset.range (q.natDegree + 1), q.coeff i * u (n + i)
+@ATF.Round7C.Language.trajectory_filter : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V]
+  (A : Module.End ℚ V) (v : V) (l : V →ₗ[ℚ] ℚ) (q : Polynomial ℚ) (n : ℕ),
+  ((Polynomial.aeval (ATF.Round7C.Language.shift ℚ)) q) (ATF.Round7C.Language.trajectory A v l) n =
+    l (((Polynomial.aeval A) q) ((A ^ n) v))
+@ATF.Round7C.Language.filtered_recurrence : ∀ {V : Type} [inst : AddCommGroup V] [inst_1 : Module ℚ V]
+  [inst_2 : Module.Finite ℚ V] (A : Module.End ℚ V) (v : V) (l : V →ₗ[ℚ] ℚ) (q r : Polynomial ℚ),
+  r * q = LinearMap.charpoly A →
+    ((Polynomial.aeval (ATF.Round7C.Language.shift ℚ)) r)
+        (((Polynomial.aeval (ATF.Round7C.Language.shift ℚ)) q) (ATF.Round7C.Language.trajectory A v l)) =
+      0
+@ATF.Round7C.Language.drift_identity : ∀ {K : Type} [inst : Field K] (L : ℕ) (a q : Polynomial K),
+  a * q = Polynomial.X ^ L - 1 →
+    ∀ (u y w : ℕ → K),
+      ((Polynomial.aeval (ATF.Round7C.Language.shift K)) q) y = 0 →
+        ((Polynomial.aeval (ATF.Round7C.Language.shift K)) q) u = w →
+          ∀ (n : ℕ), (u - y) (n + L) - (u - y) n = ((Polynomial.aeval (ATF.Round7C.Language.shift K)) a) w n
+ATF.Round7C.Language.geometric_filter : ∀ (a : Polynomial ℝ) (w : ℕ → ℝ) (η : ℝ),
+  0 ≤ η →
+    (∀ (n : ℕ), |w n| ≤ η * (1 / 2) ^ n) →
+      ∀ (n : ℕ),
+        |((Polynomial.aeval (ATF.Round7C.Language.shift ℝ)) a) w n| ≤ ATF.Round7C.Language.weight a * η * (1 / 2) ^ n
+ATF.Round7C.Language.drift_bound : ∀ (L : ℕ),
+  0 < L →
+    ∀ (e : ℕ → ℝ) (b c : ℝ),
+      0 ≤ c → (∀ i < L, |e i| ≤ b) → (∀ (n : ℕ), |e (n + L) - e n| ≤ c * (1 / 2) ^ n) → ∀ (n : ℕ), |e n| ≤ b + 2 * c
+ATF.Round7C.Language.uniform_error : ∀ (L : ℕ),
+  0 < L →
+    ∀ (a q : Polynomial ℝ),
+      a * q = Polynomial.X ^ L - 1 →
+        ∀ (u y w : ℕ → ℝ),
+          ((Polynomial.aeval (ATF.Round7C.Language.shift ℝ)) q) y = 0 →
+            ((Polynomial.aeval (ATF.Round7C.Language.shift ℝ)) q) u = w →
+              ∀ (b η : ℝ),
+                0 ≤ η →
+                  (∀ i < L, |u i - y i| ≤ b) →
+                    (∀ (n : ℕ), |w n| ≤ η * (1 / 2) ^ n) →
+                      ∀ (n : ℕ), |u n - y n| ≤ b + 2 * (ATF.Round7C.Language.weight a * η)
+ATF.Round7C.Language.residue_transfer : ∀ (D : AddSubgroup ℚ) (q : Polynomial ℚ),
+  q.Monic →
+    (∀ i < q.natDegree, ∃ z, q.coeff i = ↑z) →
+      ∀ (e : ℕ → ℚ),
+        (∀ (n : ℕ), e n ∈ D) ↔
+          (∀ i < q.natDegree, e i ∈ D) ∧ ∀ (n : ℕ), ((Polynomial.aeval (ATF.Round7C.Language.shift ℚ)) q) e n ∈ D
+@ATF.Round7C.Precision.all_trees : ∀ {R S X Y : Type} {d : ATF.Round7C.Precision.Device R X}
+  {e : ATF.Round7C.Precision.Device S Y} {ρ : R → S} {f : X → Y},
+  ATF.Round7C.Precision.Transfer d e ρ f →
+    ∀ (t : ATF.Round7C.Precision.Tree),
+      f (ATF.Round7C.Precision.eval d t) = ATF.Round7C.Precision.eval e t ∧
+        ρ (d.read (ATF.Round7C.Precision.eval d t)) = e.read (ATF.Round7C.Precision.eval e t)
+@ATF.Round7C.Precision.decode_high : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (n : ℕ) (p q : R),
+  ATF.Round7C.Precision.Transfer (ATF.Round7C.Precision.high n p q) (ATF.Round7C.Precision.base n p q) id
+    (ATF.Round7C.Precision.decode p)
+@ATF.Round7C.Precision.project_low : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (n : ℕ) (p q : R),
+  q * p = 0 →
+    ATF.Round7C.Precision.Transfer (ATF.Round7C.Precision.high n p q) (ATF.Round7C.Precision.low q) id
+        ATF.Round7C.Precision.Lift.z ∧
+      ∀ (y : R), ∃ x, x.z = y
+@ATF.Round7C.Precision.red_cast : ∀ {H L : ℕ} [inst : NeZero H] [inst_1 : NeZero L],
+  L ∣ H → ∀ (a : ℕ), ATF.Round7C.Precision.red L ↑a = ↑a
+@ATF.Round7C.Precision.red_add : ∀ {H L : ℕ} [inst : NeZero L],
+  L ∣ H →
+    ∀ (x y : Fin H), ATF.Round7C.Precision.red L (x + y) = ATF.Round7C.Precision.red L x + ATF.Round7C.Precision.red L y
+@ATF.Round7C.Precision.red_mul : ∀ {H L : ℕ} [inst : NeZero L],
+  L ∣ H →
+    ∀ (x y : Fin H), ATF.Round7C.Precision.red L (x * y) = ATF.Round7C.Precision.red L x * ATF.Round7C.Precision.red L y
+@ATF.Round7C.Precision.red_onto : ∀ {H L : ℕ} [NeZero H] [inst : NeZero L],
+  L ∣ H → ∀ (y : Fin L), ∃ x, ATF.Round7C.Precision.red L x = y
+@ATF.Round7C.Precision.base_to_base : ∀ {H L : ℕ} [inst : NeZero H] [inst_1 : NeZero L] (n p q : ℕ),
+  L ∣ H →
+    ATF.Round7C.Precision.Transfer (ATF.Round7C.Precision.base n ↑p ↑q) (ATF.Round7C.Precision.base n ↑p ↑q)
+        (ATF.Round7C.Precision.red L) (ATF.Round7C.Precision.redBase L) ∧
+      ∀ (y : ATF.Round7C.Precision.Base (Fin L) n), ∃ x, ATF.Round7C.Precision.redBase L x = y
+@ATF.Round7C.Precision.high_to_low : ∀ {H L : ℕ} [inst : NeZero H] [inst_1 : NeZero L] (n p q : ℕ),
+  L ∣ H →
+    L ∣ q * p →
+      (ATF.Round7C.Precision.Transfer (ATF.Round7C.Precision.high n ↑p ↑q) (ATF.Round7C.Precision.low ↑q)
+          (ATF.Round7C.Precision.red L) fun x => ATF.Round7C.Precision.red L x.z) ∧
+        ∀ (y : Fin L), ∃ x, ATF.Round7C.Precision.red L x.z = y
+@ATF.Round7C.Precision.unary_control : ∀ {H L : ℕ} [inst : NeZero H] [inst_1 : NeZero L] (n p q : ℕ),
+  L ∣ H →
+    L ∣ q * p →
+      1 < p →
+        p ∣ L →
+          p ∣ q →
+            have d := ATF.Round7C.Precision.base n ↑p ↑q;
+            have f := fun x => ATF.Round7C.Precision.unaryMap L q x;
+            f d.prep = ↑q ∧
+              (∀ (x : ATF.Round7C.Precision.Base (Fin H) n), f (d.step x) = 0) ∧
+                (∀ (x : ATF.Round7C.Precision.Base (Fin H) n), ATF.Round7C.Precision.red L (d.read x) = f x) ∧
+                  ∀ (x : ATF.Round7C.Precision.Base (Fin H) n), f x ≠ 1
+@ATF.Round7C.Precision.primitive : ∀ {R X : Type} [inst : Lean.Grind.CommRing R] (d : ATF.Round7C.Precision.Device R X)
+  (act : R → X → X),
+  (∀ (c : R) (x y : X), d.join (act c x) y = act c (d.join x y)) →
+    (∀ (c : R) (x y : X), d.join x (act c y) = act c (d.join x y)) →
+      (∀ (a b : R) (x : X), act a (act b x) = act (a * b) x) →
+        (∀ (c : R) (x : X), d.read (act c x) = c * d.read x) →
+          ∀ (p : R) (a : ℕ),
+            p ^ (a + 1) = 0 →
+              d.read (ATF.Round7C.Precision.eval d (ATF.Round7C.Precision.comb a)) ≠ 0 → ¬∃ x, d.prep = act p x
+ATF.Round7C.Precision.one_term : ∀ (f : ℕ → ℤ) (s : List ℕ),
+  s.Nodup → ∀ i ∈ s, (∀ j ∈ s, j ≠ i → f j = 0) → (List.map f s).sum = f i
+ATF.Round7C.Precision.coefficient_constraints : ∀ (r a : ℕ) (p : ℤ),
+  2 ≤ r →
+    p ≠ 0 →
+      ∀ (c : ℕ → ℤ),
+        (∀ j < r,
+            p ^ (a + 2) ∣
+              ATF.Round7C.Precision.pulse r a p (j + r) +
+                (List.map (fun i => c i * ATF.Round7C.Precision.pulse r a p (j + i)) (List.range r)).sum) →
+          p ^ 2 ∣ c 0 + p ∧ ∀ (i : ℕ), 0 < i → i < r → p ∣ c i
+@ATF.Round7C.Precision.walk_step : ∀ {X : Type} (step : X → X) (k : ℕ) (x : X),
+  ATF.Round7C.Precision.walk step k (step x) = ATF.Round7C.Precision.walk step (k + 1) x
+@ATF.Round7C.Precision.stable_chain : ∀ {X : Type} (N : X → Prop) (step P U : X → X) (z v : X) (m : ℕ),
+  (∀ (x : X), N x → N (step x)) →
+    N v →
+      (¬∃ y, v = P y) →
+        (∀ (x : X), ATF.Round7C.Precision.walk step (m + 1) x = P (U x)) →
+          (∀ (x : X), P (U x) = z ↔ ∃ y, x = P y) →
+            ∃ w,
+              N (P w) ∧ ATF.Round7C.Precision.walk step m (P w) ≠ z ∧ ATF.Round7C.Precision.walk step (m + 1) (P w) = z
+@ATF.Round7C.Precision.chain_injective : ∀ {X F : Type} (step : X → X) (act : F → X → X) (add : X → X → X) (z : X),
+  step z = z →
+    (∀ (c : F), act c z = z) →
+      (∀ (x : X), add x z = x) →
+        (∀ (x y : X), step (add x y) = add (step x) (step y)) →
+          (∀ (c : F) (x : X), step (act c x) = act c (step x)) →
+            (∀ (x y w : X), add x y = add x w → y = w) →
+              ∀ (m : ℕ) (x : X),
+                ATF.Round7C.Precision.walk step (m + 1) x = z →
+                  (∀ (a b : F),
+                      act a (ATF.Round7C.Precision.walk step m x) = act b (ATF.Round7C.Precision.walk step m x) →
+                        a = b) →
+                    ∀ (c d : ℕ → F),
+                      ATF.Round7C.Precision.series step act add z (m + 1) x c =
+                          ATF.Round7C.Precision.series step act add z (m + 1) x d →
+                        ∀ i < m + 1, c i = d i
+ATF.Round7C.Precision.prime_power_pairs : ∀ (n p a K : ℕ) [inst : NeZero p],
+  a + 1 ≤ K →
+    let H := p ^ K;
+    let L := p ^ (a + 1);
+    have q := p ^ a;
+    have d := ATF.Round7C.Precision.base n ↑p ↑q;
+    have e := ATF.Round7C.Precision.high n ↑p ↑q;
+    ATF.Round7C.Precision.OntoTransfer d (ATF.Round7C.Precision.base n ↑p ↑q) (ATF.Round7C.Precision.red L)
+        (ATF.Round7C.Precision.redBase L) ∧
+      (ATF.Round7C.Precision.OntoTransfer e (ATF.Round7C.Precision.low ↑q) (ATF.Round7C.Precision.red L) fun x =>
+          ATF.Round7C.Precision.red L x.z) ∧
+        ∀ (t : ATF.Round7C.Precision.Tree),
+          e.read (ATF.Round7C.Precision.eval e t) = d.read (ATF.Round7C.Precision.eval d t)
+@ATF.Round7C.Precision.primitive_at_precision : ∀ {X : Type} (p a : ℕ) [inst : NeZero p],
+  1 < p →
+    ∀ (d : ATF.Round7C.Precision.Device (Fin (p ^ (a + 1))) X) (act : Fin (p ^ (a + 1)) → X → X),
+      (∀ (c : Fin (p ^ (a + 1))) (x y : X), d.join (act c x) y = act c (d.join x y)) →
+        (∀ (c : Fin (p ^ (a + 1))) (x y : X), d.join x (act c y) = act c (d.join x y)) →
+          (∀ (u v : Fin (p ^ (a + 1))) (x : X), act u (act v x) = act (u * v) x) →
+            (∀ (c : Fin (p ^ (a + 1))) (x : X), d.read (act c x) = c * d.read x) →
+              d.read (ATF.Round7C.Precision.eval d (ATF.Round7C.Precision.comb a)) = ↑(p ^ a) →
+                ¬∃ x, d.prep = act (↑p) x
+ATF.Round7C.Probes.parameterization : ∀ (L : Option ATF.Round7C.Probes.H) (u : ATF.Round7C.Probes.H),
+  ATF.Round7C.Probes.label L u =
+    ATF.Round7C.Probes.combine (ATF.Round7C.Probes.label L (1, 0), ATF.Round7C.Probes.label L (0, 1)) u
+ATF.Round7C.Probes.independent : ∀ (L : Option ATF.Round7C.Probes.H) (u v : ATF.Round7C.Probes.H),
+  ATF.Round7C.Probes.label L u = ATF.Round7C.Probes.label L v → u = v
+ATF.Round7C.Probes.commuting : ∀ (L : Option ATF.Round7C.Probes.H) (u v : ATF.Round7C.Probes.H),
+  ATF.Round7C.Probes.bracket (ATF.Round7C.Probes.label L u) (ATF.Round7C.Probes.label L v) = 0
+ATF.Round7C.Probes.self_orthogonal : ∀ (L : Option ATF.Round7C.Probes.H) (w : ATF.Round7C.Probes.V),
+  (∀ (u : ATF.Round7C.Probes.H), ATF.Round7C.Probes.bracket w (ATF.Round7C.Probes.label L u) = 0) ↔
+    ATF.Round7C.Probes.member L w
+ATF.Round7C.Probes.slope_solution : ∀ (u v : ATF.Round7C.Probes.H),
+  u ≠ ATF.Round7C.Probes.zero → ATF.Round7C.Probes.matrix (ATF.Round7C.Probes.slope u v) u = v
+ATF.Round7C.Probes.slope_unique : ∀ (u s : ATF.Round7C.Probes.H),
+  u ≠ ATF.Round7C.Probes.zero → ATF.Round7C.Probes.slope u (ATF.Round7C.Probes.matrix s u) = s
+ATF.Round7C.Probes.spread : ∀ (w : ATF.Round7C.Probes.V),
+  w ≠ (ATF.Round7C.Probes.zero, ATF.Round7C.Probes.zero) →
+    ∀ (L : Option ATF.Round7C.Probes.H), ATF.Round7C.Probes.member L w ↔ L = ATF.Round7C.Probes.setting w
+ATF.Round7C.Probes.sign_reps : ∀ (u : ATF.Round7C.Probes.H),
+  (u ∈ ATF.Round7C.Probes.reps → ATF.Round7C.Probes.opp u ∉ ATF.Round7C.Probes.reps ∧ u ≠ ATF.Round7C.Probes.zero) ∧
+    (u ≠ ATF.Round7C.Probes.zero → u ∈ ATF.Round7C.Probes.reps ∨ ATF.Round7C.Probes.opp u ∈ ATF.Round7C.Probes.reps)
+ATF.Round7C.Probes.pool_count : ATF.Round7C.Probes.pool.Nodup ∧ ATF.Round7C.Probes.pool.length = 36
+ATF.Round7C.Probes.pool_sign : ∀ z ∈ ATF.Round7C.Probes.pool, z.1 ∈ ATF.Round7C.Probes.reps
+ATF.Round7C.Probes.conjugate_twice : ∀ (z : ATF.Round7C.Probes.V),
+  ATF.Round7C.Probes.conjugate (ATF.Round7C.Probes.conjugate z) = z
+ATF.Round7C.Probes.opposite_label : ∀ (p : ATF.Round7C.Probes.V × ATF.Round7C.Probes.V) (u : ATF.Round7C.Probes.H),
+  ATF.Round7C.Probes.combine p (ATF.Round7C.Probes.opp u) =
+    ATF.Round7C.Probes.conjugate (ATF.Round7C.Probes.combine p u)
+ATF.Round7C.Probes.zero_label : ∀ (p : ATF.Round7C.Probes.V × ATF.Round7C.Probes.V),
+  ATF.Round7C.Probes.combine p ATF.Round7C.Probes.zero = (ATF.Round7C.Probes.zero, ATF.Round7C.Probes.zero)
+ATF.Round7C.Probes.seen_of_reached : ∀ (p : ATF.Round7C.Probes.V × ATF.Round7C.Probes.V) (z : ATF.Round7C.Probes.V),
+  z.1 ∈ ATF.Round7C.Probes.reps →
+    ATF.Round7C.Probes.reaches p z ∨ ATF.Round7C.Probes.reaches p (ATF.Round7C.Probes.conjugate z) →
+      z ∈ ATF.Round7C.Probes.seen p
+ATF.Round7C.Probes.budget : ∀ (ps : List (ATF.Round7C.Probes.V × ATF.Round7C.Probes.V)),
+  (List.flatMap ATF.Round7C.Probes.seen ps).length = 4 * ps.length
+ATF.Round7C.Probes.at_least_four : ∀ (ps : List (ATF.Round7C.Probes.V × ATF.Round7C.Probes.V)),
+  ps.length ≤ 8 → (ATF.Round7C.Probes.hidden ps).Nodup ∧ 4 ≤ (ATF.Round7C.Probes.hidden ps).length
+ATF.Round7C.Probes.missed : ∀ (ps : List (ATF.Round7C.Probes.V × ATF.Round7C.Probes.V)),
+  ∀ z ∈ ATF.Round7C.Probes.hidden ps,
+    ATF.Round7C.Probes.conjugate z ∉ ATF.Round7C.Probes.hidden ps ∧
+      ¬ATF.Round7C.Probes.member none z ∧
+        ¬ATF.Round7C.Probes.member none (ATF.Round7C.Probes.conjugate z) ∧
+          ∀ p ∈ ps, ¬ATF.Round7C.Probes.reaches p z ∧ ¬ATF.Round7C.Probes.reaches p (ATF.Round7C.Probes.conjugate z)
+ATF.Round7C.Probes.two_missing_pairs : ∀ (ps : List (ATF.Round7C.Probes.V × ATF.Round7C.Probes.V)),
+  ps.length ≤ 8 →
+    ∃ z y,
+      z ≠ y ∧
+        ATF.Round7C.Probes.conjugate z ≠ y ∧
+          z ≠ ATF.Round7C.Probes.conjugate z ∧
+            y ≠ ATF.Round7C.Probes.conjugate y ∧
+              ATF.Round7C.Probes.unread ps z ∧
+                ATF.Round7C.Probes.unread ps (ATF.Round7C.Probes.conjugate z) ∧
+                  ATF.Round7C.Probes.unread ps y ∧ ATF.Round7C.Probes.unread ps (ATF.Round7C.Probes.conjugate y)
+ATF.Round7C.Probes.level_exact : ∀ (k : ℕ) (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.level k z → ATF.Round7C.Probes.congruent k z ∧ ¬ATF.Round7C.Probes.congruent (k + 1) z
+ATF.Round7C.Probes.square_step : ∀ (k : ℕ) (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.level (k + 2) z → ATF.Round7C.Probes.level (k + 2 + 1) (ATF.Round7C.Probes.mul z z)
+ATF.Round7C.Probes.successive_squares : ∀ (j k : ℕ) (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.level (k + 2) z → ATF.Round7C.Probes.level (k + 2 + j) (ATF.Round7C.Probes.squares j z)
+ATF.Round7C.Probes.first_order : ∀ (k n : ℕ) (a b : ℤ),
+  ∃ i j,
+    ATF.Round7C.Probes.power (1 + 2 ^ (k + 1) * a, 2 ^ (k + 1) * b) n =
+      (1 + 2 ^ (k + 1) * (↑n * a + 2 * i), 2 ^ (k + 1) * (↑n * b + 2 * j))
+ATF.Round7C.Probes.odd_power : ∀ (k n : ℕ) (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.level (k + 1) z → ATF.Round7C.Probes.level (k + 1) (ATF.Round7C.Probes.power z (2 * n + 1))
+ATF.Round7C.Probes.even_power : ∀ (n : ℕ) (a b : ℤ),
+  ∃ i j, ATF.Round7C.Probes.power (2 * a, 2 * b) (n + 1) = (2 * i, 2 * j)
+ATF.Round7C.Probes.nonunit_ceiling : ∀ (k n : ℕ) (a b : ℤ),
+  a % 2 = 1 ∨ b % 2 = 1 →
+    have z := (2 ^ (k + 1) * a, 2 ^ (k + 1) * b);
+    have w := ATF.Round7C.Probes.power z (n + 2);
+    ATF.Round7C.Probes.level (k + 1) (1 + (w.1 - z.1), w.2 - z.2)
+ATF.Round7C.Probes.power_add : ∀ (z : ATF.Round7C.Probes.Eis) (m n : ℕ),
+  ATF.Round7C.Probes.power z (m + n) =
+    ATF.Round7C.Probes.mul (ATF.Round7C.Probes.power z m) (ATF.Round7C.Probes.power z n)
+ATF.Round7C.Probes.power_mul : ∀ (z : ATF.Round7C.Probes.Eis) (m n : ℕ),
+  ATF.Round7C.Probes.power z (m * n) = ATF.Round7C.Probes.power (ATF.Round7C.Probes.power z m) n
+ATF.Round7C.Probes.dyadic_power : ∀ (z : ATF.Round7C.Probes.Eis) (j : ℕ),
+  ATF.Round7C.Probes.power z (2 ^ j) = ATF.Round7C.Probes.squares j z
+ATF.Round7C.Probes.dyadic_odd_lift : ∀ (z : ATF.Round7C.Probes.Eis) (k j n : ℕ),
+  ATF.Round7C.Probes.level (k + 2) z →
+    have w := ATF.Round7C.Probes.power z (2 ^ j * (2 * n + 1));
+    ATF.Round7C.Probes.congruent (k + 2 + j) w ∧ ¬ATF.Round7C.Probes.congruent (k + 2 + j + 1) w
+ATF.Round7C.Probes.residue_mul : ∀ (z w : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.residue (ATF.Round7C.Probes.mul z w) =
+    ATF.Round7C.Probes.residue (ATF.Round7C.Probes.mul (ATF.Round7C.Probes.residue z) (ATF.Round7C.Probes.residue w))
+ATF.Round7C.Probes.residue_cases : ∀ (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.residue z ≠ (0, 0) →
+    ATF.Round7C.Probes.residue z = (1, 0) ∨
+      ATF.Round7C.Probes.residue z = (0, 1) ∨ ATF.Round7C.Probes.residue z = (1, 1)
+ATF.Round7C.Probes.residue_power : ∀ (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.residue z ≠ (0, 0) →
+    ∀ (n : ℕ),
+      ATF.Round7C.Probes.residue (ATF.Round7C.Probes.power z n) =
+        ATF.Round7C.Probes.cycle (ATF.Round7C.Probes.residue z) (n % 3)
+ATF.Round7C.Probes.residue_order : ∀ (z : ATF.Round7C.Probes.Eis),
+  ATF.Round7C.Probes.residue z ≠ (0, 0) →
+    ∀ (n : ℕ),
+      ATF.Round7C.Probes.residue (ATF.Round7C.Probes.power z n) = (1, 0) ↔ ATF.Round7C.Probes.residue z = (1, 0) ∨ 3 ∣ n
+ATF.Round7C.Probes.offset_numerators : ATF.Round7C.Probes.sixth (1, 2) = (-27, 0) ∧
+  ATF.Round7C.Probes.sixth (5, 0) = (15625, 0) ∧ ATF.Round7C.Probes.sixth (1, 0) = (1, 0)
+ATF.Round7C.Probes.offset_denominator : ∀ (q : ℤ),
+  q % 32 = 1 → (4 ∣ -27 - q ^ 6 ∧ ¬8 ∣ -27 - q ^ 6) ∧ (8 ∣ 15625 - q ^ 6 ∧ ¬16 ∣ 15625 - q ^ 6) ∧ 32 ∣ 1 - q ^ 6
+@ATF.Round7C.Rank.count_twice : ∀ {α : Type} (p : α → ATF.Round7C.Rank.E) (L : List α),
+  (List.filter (fun t => p t != 0) L).length + (List.filter (fun t => p t != 1) L).length +
+      (List.filter (fun t => p t != 2) L).length =
+    2 * L.length
+ATF.Round7C.Rank.cover_two : ∀ (L : List ATF.Round7C.Rank.Triple) (p q : ATF.Round7C.Rank.Triple → ATF.Round7C.Rank.E)
+  (x : ATF.Round7C.Rank.E),
+  (∀ (y : ATF.Round7C.Rank.E), ∃ s ∈ L, p s ≠ x ∧ q s ≠ y) → 2 ≤ (List.filter (fun s => p s != x) L).length
+@ATF.Round7C.Rank.covered : ∀ {u : ATF.Round7C.Rank.E} {L : List ATF.Round7C.Rank.Triple},
+  ATF.Round7C.Rank.realizes3 u L →
+    ∀ (x y z : ATF.Round7C.Rank.E), ATF.Round7C.Rank.trBit u (x, y, z) = 1 → ∃ s ∈ L, s.1 ≠ x ∧ s.2.1 ≠ y ∧ s.2.2 ≠ z
+@ATF.Round7C.Rank.slice_bounds : ∀ {u : ATF.Round7C.Rank.E} {L : List ATF.Round7C.Rank.Triple},
+  ATF.Round7C.Rank.realizes3 u L →
+    ∀ (a : ATF.Round7C.Rank.E),
+      2 ≤ (List.filter (fun t => t.1 != a) L).length ∧
+        2 ≤ (List.filter (fun t => t.2.1 != a) L).length ∧ 2 ≤ (List.filter (fun t => t.2.2 != a) L).length
+@ATF.Round7C.Rank.rank3_lower : ∀ {u : ATF.Round7C.Rank.E} {L : List ATF.Round7C.Rank.Triple},
+  ATF.Round7C.Rank.realizes3 u L → 3 ≤ L.length
+@ATF.Round7C.Rank.kernel_zero : ∀ {u : ATF.Round7C.Rank.E} {L : List ATF.Round7C.Rank.Triple},
+  ATF.Round7C.Rank.realizes3 u L →
+    L.length = 3 → ∀ {t : ATF.Round7C.Rank.Triple}, t ∈ L → ATF.Round7C.Rank.trBit u t = 0
+@ATF.Round7C.Rank.disjoint_count : ∀ {α : Type} (L : List α) (p q : α → Bool),
+  (∀ t ∈ L, p t = true → q t = true → False) → (List.filter p L).length + (List.filter q L).length ≤ L.length
+@ATF.Round7C.Rank.optimal_slices : ∀ {L : List ATF.Round7C.Rank.Quad},
+  ATF.Round7C.Rank.realizes4 L →
+    ∀ {x y : ATF.Round7C.Rank.E},
+      x ≠ y → (ATF.Round7C.Rank.slice x L).length = 3 → (ATF.Round7C.Rank.slice y L).length = 3 → 6 ≤ L.length
+@ATF.Round7C.Rank.rank4_lower : ∀ {L : List ATF.Round7C.Rank.Quad}, ATF.Round7C.Rank.realizes4 L → 6 ≤ L.length
+ATF.Round7C.Rank.rank3_exact : (∀ (L : List ATF.Round7C.Rank.Triple), ATF.Round7C.Rank.realizes3 0 L → 3 ≤ L.length) ∧
+  ∃ L, ATF.Round7C.Rank.realizes3 0 L ∧ L.length = 3
+ATF.Round7C.Rank.rank4_exact : (∀ (L : List ATF.Round7C.Rank.Quad), ATF.Round7C.Rank.realizes4 L → 6 ≤ L.length) ∧
+  ∃ L, ATF.Round7C.Rank.realizes4 L ∧ L.length = 6
+ATF.Round7C.Rank.row_coding : (∀ (a b : Bool),
+    a = false ∧ b = false ∨ ∃ k, ∀ (x : ATF.Round7C.Rank.E), ATF.Round7C.Rank.row a b x = (x != k)) ∧
+  ∀ (k : ATF.Round7C.Rank.E), ∃ a b, ∀ (x : ATF.Round7C.Rank.E), ATF.Round7C.Rank.row a b x = (x != k)
+ATF.Round7C.Rank.orbit_partition : ∀ (a b c : ATF.Round7C.Rank.E),
+  (List.count (a, b, c) ATF.Round7C.Rank.orbits +
+        List.count (ATF.Round7C.Rank.opposite (a, b, c)) ATF.Round7C.Rank.orbits =
+      if (a, b, c) = (0, 0, 0) then 0 else 1) ∧
+    ATF.Round7C.Rank.active (a, b, c) = ATF.Round7C.Rank.active (ATF.Round7C.Rank.opposite (a, b, c))
+ATF.Round7C.Rank.orbit_counts : ATF.Round7C.Rank.orbits.length = 13 ∧
+  (List.filter (fun t => ATF.Round7C.Rank.active t == 3) ATF.Round7C.Rank.orbits).length = 4 ∧
+    (List.filter (fun t => ATF.Round7C.Rank.active t == 4) ATF.Round7C.Rank.orbits).length = 9
+ATF.Round7C.Rank.price_exact : (∀ (U : ATF.Round7C.Rank.Triple → List ATF.Round7C.Rank.Triple)
+    (V : ATF.Round7C.Rank.Triple → List ATF.Round7C.Rank.Quad),
+    ATF.Round7C.Rank.feasible U V → 67 ≤ ATF.Round7C.Rank.price U V) ∧
+  ∃ U V, ATF.Round7C.Rank.feasible U V ∧ ATF.Round7C.Rank.price U V = 67
+ATF.Round7C.Rank.nonzero_coordinates : (∀ (x y : Bool),
+    (x, y) = (false, false) ∨ ∃ i, ATF.Round7C.Rank.power i = (x, y)) ∧
+  (∀ (i j : ATF.Round7C.Rank.E),
+      ATF.Round7C.Rank.mulBits (ATF.Round7C.Rank.power i) (ATF.Round7C.Rank.power j) = ATF.Round7C.Rank.power (i + j)) ∧
+    ∀ (i : ATF.Round7C.Rank.E), (ATF.Round7C.Rank.power i).2.toNat = if i = 0 then 0 else 1
+ATF.Round7C.Rank.trace_coordinates : ∀ (u x y z : ATF.Round7C.Rank.E),
+  (ATF.Round7C.Rank.mulBits
+          (ATF.Round7C.Rank.mulBits (ATF.Round7C.Rank.mulBits (ATF.Round7C.Rank.power u) (ATF.Round7C.Rank.power x))
+            (ATF.Round7C.Rank.power y))
+          (ATF.Round7C.Rank.power z)).2.toNat =
+    ATF.Round7C.Rank.trBit u (x, y, z)
+ATF.Round7C.Rank.integral_three : ∀ (x y z : ATF.Round7C.Rank.Pair),
+  ATF.Round7C.Rank.trace (ATF.Round7C.Rank.mul (ATF.Round7C.Rank.mul x y) z) =
+    ATF.Round7C.Rank.term0 x y * (2 * z.1 - z.2) + ATF.Round7C.Rank.term1 x y * (-z.1 - z.2) +
+      ATF.Round7C.Rank.term2 x y * (2 * z.2 - z.1)
+ATF.Round7C.Rank.integral_six : ∀ (x y z w : ATF.Round7C.Rank.Pair),
+  ATF.Round7C.Rank.trace (ATF.Round7C.Rank.mul (ATF.Round7C.Rank.mul x y) (ATF.Round7C.Rank.mul z w)) =
+    ATF.Round7C.Rank.term0 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term0 z w -
+              ATF.Round7C.Rank.term0 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term2 z w -
+            ATF.Round7C.Rank.term1 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term1 z w +
+          ATF.Round7C.Rank.term1 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term2 z w -
+        ATF.Round7C.Rank.term2 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term0 z w +
+      ATF.Round7C.Rank.term2 (ATF.Round7C.Rank.scale x) y * ATF.Round7C.Rank.term1 z w
+ATF.Round7C.Sheets.units : ∀ (s m : ℕ),
+  ATF.Round7C.Graphs.odd (7 ^ s * 7 ^ m) ∧ ATF.Round7C.Graphs.odd (ATF.Round7C.Sheets.total s (7 ^ m))
+ATF.Round7C.Sheets.differences : ∀ (s h : ℕ) (x : ℤ),
+  ATF.Round7C.Graphs.exactAt h (x - 7) →
+    ATF.Round7C.Graphs.exactAt (h + 1) (7 * ATF.Round7C.Sheets.center s x - x * ATF.Round7C.Sheets.center s 7) ∧
+      ATF.Round7C.Graphs.exactAt (h + s) (7 * ATF.Round7C.Sheets.side s x - x * ATF.Round7C.Sheets.side s 7) ∧
+        ATF.Round7C.Graphs.exactAt (h + s)
+            (ATF.Round7C.Sheets.side s x * ATF.Round7C.Sheets.total s 7 -
+              ATF.Round7C.Sheets.side s 7 * ATF.Round7C.Sheets.total s x) ∧
+          ATF.Round7C.Graphs.exactAt (h + s + 1)
+            (ATF.Round7C.Sheets.center s x * ATF.Round7C.Sheets.total s 7 -
+              ATF.Round7C.Sheets.center s 7 * ATF.Round7C.Sheets.total s x)
+ATF.Round7C.Sheets.doubling : ∀ (s : ℕ),
+  ATF.Round7C.Graphs.exactAt 2 (7 * ATF.Round7C.Sheets.center (s + 1) 49 - 49 * ATF.Round7C.Sheets.center (s + 1) 7) ∧
+    ATF.Round7C.Graphs.exactAt (s + 2)
+        (7 * ATF.Round7C.Sheets.side (s + 1) 49 - 49 * ATF.Round7C.Sheets.side (s + 1) 7) ∧
+      ATF.Round7C.Graphs.exactAt (s + 2)
+          (ATF.Round7C.Sheets.side (s + 1) 49 * ATF.Round7C.Sheets.total (s + 1) 7 -
+            ATF.Round7C.Sheets.side (s + 1) 7 * ATF.Round7C.Sheets.total (s + 1) 49) ∧
+        ATF.Round7C.Graphs.exactAt (s + 3)
+          (ATF.Round7C.Sheets.center (s + 1) 49 * ATF.Round7C.Sheets.total (s + 1) 7 -
+            ATF.Round7C.Sheets.center (s + 1) 7 * ATF.Round7C.Sheets.total (s + 1) 49)
+@ATF.Round7C.Windows.lin_congr : ∀ {n : ℕ} {x y : ℕ → ℤ} (a : ℕ → ℤ),
+  (∀ i < n, x i = y i) → ATF.Round7C.Windows.lin n a x = ATF.Round7C.Windows.lin n a y
+@ATF.Round7C.Windows.lin_mod : ∀ {m : ℤ} {n : ℕ} {x y : ℕ → ℤ} (a : ℕ → ℤ),
+  (∀ i < n, m ∣ x i - y i) → m ∣ ATF.Round7C.Windows.lin n a x - ATF.Round7C.Windows.lin n a y
+ATF.Round7C.Windows.lin_combination : ∀ (n : ℕ) (a x y : ℕ → ℤ) (b : ℤ),
+  (ATF.Round7C.Windows.lin n a fun i => x i + b * y i) =
+    ATF.Round7C.Windows.lin n a x + b * ATF.Round7C.Windows.lin n a y
+@ATF.Round7C.Windows.follows_combination : ∀ {m : ℤ} {D start : ℕ} {a x y : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D start a x →
+    ATF.Round7C.Windows.follows m D start a y →
+      ∀ (b : ℤ), ATF.Round7C.Windows.follows m D start a fun i => x i + b * y i
+@ATF.Round7C.Windows.follows_shift : ∀ {m : ℤ} {D start : ℕ} {a x : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D start a x →
+    ∀ (r s : ℕ), start + r ≤ s → ATF.Round7C.Windows.follows m D s a fun j => x (j - r)
+@ATF.Round7C.Windows.product_follows : ∀ {m : ℤ} {D start : ℕ} {a x : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D start a x →
+    ∀ (d : ℕ) (c : ℕ → ℤ), ATF.Round7C.Windows.follows m D (start + d) a (ATF.Round7C.Windows.openCoeff d c x)
+@ATF.Round7C.Windows.zero_window : ∀ {m : ℤ} {D s : ℕ} {a x : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D s a x → (∀ (j : ℕ), s ≤ j → j < s + D → m ∣ x j) → ∀ (j : ℕ), s ≤ j → m ∣ x j
+ATF.Round7C.Windows.beyond_derivative : ∀ (d : ℕ) (c z : ℕ → ℤ) (j : ℕ),
+  d < j → ATF.Round7C.Windows.traceCoeff d c z j = ATF.Round7C.Windows.openCoeff d c z j
+@ATF.Round7C.Windows.finite_windows : ∀ {m : ℤ} {D : ℕ} {a b f z : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D 0 a f →
+    ATF.Round7C.Windows.follows m D 1 b z →
+      ∀ (d : ℕ) (c : ℕ → ℤ),
+        ((∀ (j : ℕ), d ≤ j → j < d + D → m ∣ ATF.Round7C.Windows.openCoeff d c f j) ∧
+            ∀ (j : ℕ), 1 ≤ j → j ≤ d + D → m ∣ ATF.Round7C.Windows.traceCoeff d c z j) ↔
+          (∀ (j : ℕ), d ≤ j → m ∣ ATF.Round7C.Windows.openCoeff d c f j) ∧
+            ∀ (j : ℕ), 1 ≤ j → m ∣ ATF.Round7C.Windows.traceCoeff d c z j
+@ATF.Round7C.Windows.trace_unique : ∀ {m : ℤ} {d : ℕ} {c u v : ℕ → ℤ},
+  (∀ (j : ℕ), 1 ≤ j → m ∣ ATF.Round7C.Windows.traceCoeff d c u j) →
+    (∀ (j : ℕ), 1 ≤ j → m ∣ ATF.Round7C.Windows.traceCoeff d c v j) → ∀ (j : ℕ), 1 ≤ j → m ∣ u j - v j
+@ATF.Round7C.Windows.companion_step : ∀ {m : ℤ} {d : ℕ} {c f : ℕ → ℤ},
+  (∀ (j : ℕ), d ≤ j → m ∣ ATF.Round7C.Windows.openCoeff d c f j) →
+    ∀ (n : ℕ) (i : Fin d),
+      m ∣ ATF.Round7C.Windows.state f (n + 1) i - ATF.Round7C.Windows.companion c (ATF.Round7C.Windows.state f n) i
+@ATF.Round7C.Windows.companion_mod : ∀ {m : ℤ} {d : ℕ} {u v : Fin d → ℤ} (c : ℕ → ℤ),
+  (∀ (i : Fin d), m ∣ u i - v i) →
+    ∀ (i : Fin d), m ∣ ATF.Round7C.Windows.companion c u i - ATF.Round7C.Windows.companion c v i
+@ATF.Round7C.Windows.run_window : ∀ {m : ℤ} {d : ℕ} {c f : ℕ → ℤ},
+  (∀ (j : ℕ), d ≤ j → m ∣ ATF.Round7C.Windows.openCoeff d c f j) →
+    ∀ (n : ℕ) (i : Fin d),
+      m ∣ ATF.Round7C.Windows.state f n i - ATF.Round7C.Windows.run c (ATF.Round7C.Windows.state f 0) n i
+@ATF.Round7C.Windows.readings : ∀ {m : ℤ} {D d : ℕ} {a b c f z : ℕ → ℤ},
+  ATF.Round7C.Windows.follows m D 0 a f →
+    ATF.Round7C.Windows.follows m D 1 b z →
+      ∀ (hd : 0 < d),
+        (∀ (j : ℕ), d ≤ j → j < d + D → m ∣ ATF.Round7C.Windows.openCoeff d c f j) →
+          (∀ (j : ℕ), 1 ≤ j → j ≤ d + D → m ∣ ATF.Round7C.Windows.traceCoeff d c z j) →
+            (∀ (n : ℕ), m ∣ f n - ATF.Round7C.Windows.run c (ATF.Round7C.Windows.state f 0) n ⟨0, hd⟩) ∧
+              ∀ (v : ℕ → ℤ),
+                (∀ (j : ℕ), 1 ≤ j → m ∣ ATF.Round7C.Windows.traceCoeff d c v j) → ∀ (j : ℕ), 1 ≤ j → m ∣ z j - v j
+ATF.Round7C.Windows.derivative_control : have x := fun x => 0;
+have c := fun x => 1;
+ATF.Round7C.Windows.follows 2 1 0 x x ∧
+  ATF.Round7C.Windows.follows 2 1 1 x x ∧
+    (∀ (j : ℕ), 1 ≤ j → 2 ∣ ATF.Round7C.Windows.openCoeff 1 c x j) ∧
+      (∀ (j : ℕ), 1 < j → 2 ∣ ATF.Round7C.Windows.traceCoeff 1 c x j) ∧ ¬2 ∣ ATF.Round7C.Windows.traceCoeff 1 c x 1

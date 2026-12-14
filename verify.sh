@@ -39,3 +39,5 @@ diff -u rounds/07B/Checks.txt "$scratch/round07B"
 cat "$scratch/round07B"
 lean --trust=0 -DwarningAsError=true rounds/07B/Closure.lean
 echo "Round 7B integer degree obstruction checked in Lean."
+python3 rounds/07C/verify_proofs.py "$@"
+python3 rounds/07C/check_scope.py

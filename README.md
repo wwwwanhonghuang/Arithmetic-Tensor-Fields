@@ -6,6 +6,8 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
+**Round 7C.** [Formal Proofs and Remaining Questions](rounds/07C/Round_7C.pdf) adds 164 named Lean theorems. The [25-entry register](rounds/07C/Scope.csv) distinguishes exact results in restricted models, partial proofs, written arguments, finite evidence and open problems. [Statements](rounds/07C/Statements.txt) · [Ten proof modules](rounds/07C/Review7C) · [Verification and limits](rounds/07C/README.md).
+
 **Round 7B.** [The Cost of Preserving Observations](rounds/07B/Round_7B.pdf) develops eight studies for the long editions. The new comparisons cover compatible state spaces, open and closed readings, binary tensor rank, refinement of finite complexes and Wick diagrams, quantum probes and recursive grammars. [Results and limits](rounds/07B/README.md) · [25 entries](rounds/07B/Results.csv) · [Calculations](rounds/07B/Checks.txt) · [Formalization priorities](rounds/07B/Formalization.md).
 
 **Round 7A.** [Foundations, research questions and applications](rounds/07A/Round_7A.pdf) · [72-page book with six worked appendices](rounds/06/Arithmetic_Tensor_Fields_and_Quantum_Spacetime.pdf) · [Technical appendices](rounds/07A/Technical_Appendices.pdf) · [Paper IX](rounds/06/Paper_IX.pdf) · [The projected tetrahedral vertex and the limits of the geometric comparison](rounds/07A/geometry.md) · [Evidence and next steps](rounds/07A/README.md).
@@ -41,10 +43,11 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7](rounds/07/README.md) | Stage 10, internal referee review, revisions, counterexamples and proof supplement | `round-07` |
 | [Round 7A](rounds/07A/README.md) | Foundational scope, six worked appendices, tetrahedral rank comparison and finite checks | `round-07A` |
 | [Round 7B](rounds/07B/README.md) | Mathematical development, counterexamples and independent checks | `round-07B` |
+| [Round 7C](rounds/07C/README.md) | Formal proofs, independent replay and remaining obligations for all 25 entries | `round-07C` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7, 7A and 7B are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7C–7F before final production in Round 8. Next is Round 7C at Max for selected Lean proofs. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–7 and 7A–7C are complete. The [extended sequence](rounds/07A/README.md#sequence) places 7C–7F before final production in Round 8. Next is Round 7D at Ultra for literature, attribution, physical interpretation and language experiments. The user changes the effort setting at each boundary.
 
 ## Reproduction
 

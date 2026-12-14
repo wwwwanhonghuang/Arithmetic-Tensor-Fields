@@ -1,0 +1,339 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.81]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,tikz,titlesec,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Proofs and Remaining Questions}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\topic}{Decision}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 7C\qquad\textcolor{black!65}{\topic}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.6}{14.7}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#2}{\sffamily\small\bfseries #1\hfill\MakeUppercase{#2}}\par\vspace{2pt}\hrule\section{#3}}
+\newcommand{\code}[1]{\mbox{\small\ttfamily\detokenize{#1}}}
+\newcommand{\audit}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/07C/#1}{\textbf{#2}}}
+\newcommand{\note}[2]{\par\medskip\hrule\smallskip\sffamily\small\textbf{Supporting record}\quad \audit{#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\status}[1]{\par\medskip\hrule\smallskip{\sffamily\small #1\par}}
+\newcommand{\refpaper}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/06/#1}{#2}}
+\linespread{1.083}\begin{document}
+\newcommand{\proofs}[2]{\par\medskip\hrule\smallskip{\sffamily\small
+\textbf{Lean}\quad \audit{Review7C/#1.lean}{#1}\quad #2\par}}
+\newcommand{\partnote}[1]{\subsection{Remaining argument}#1}
+\newcommand{\prev}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/rounds/07B/#1}{\textbf{#2}}}
+\pdfbookmark[0]{Formal verification}{first}
+\renewcommand{\topic}{Scope of verification}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{3pt}\hrule\vspace{10pt}
+{\fontsize{22}{25}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{17}{21}\selectfont\itshape Formal Proofs and Remaining Questions\par}
+\vspace{5pt}{\large Wanhong HUANG}\quad\href{mailto:huangwanhong@serendip.ngo}{\sffamily\small huangwanhong@serendip.ngo}\par
+\medskip\hrule\smallskip
+\subsection{Introduction}
+What information about an internal construction survives a change in the experiment? Three exact answers illustrate the reach of the formal results. A hidden ternary shift can cancel a whole contribution at the first observable binary digit. A restriction on how one pays for products fixes a tensor cost of 67. And a rational unary machine can reproduce its entire sequence on every binary tree of the corresponding leaf count, using its original state space.
+
+These statements concern specific observation rules. This report gives the hypotheses and the proof ideas a reader needs to interpret them. Each section links to the underlying Lean source. The \audit{Statements.txt}{statement file} preserves the quantifiers, including assumptions about signals and operators which still need mathematical justification in the applications.
+
+\subsection{Scope of the 25 entries from Round 7B}
+\begin{center}
+\begin{tabular}{@{}lrp{100mm}@{}}\toprule
+\textbf{Evidence here}&\textbf{Count}&\textbf{Meaning for the manuscripts}\\\midrule
+Restricted proof & 5 & A specified model or comparison has an exact theorem.\\
+Partial proof & 13 & Selected steps have proofs. Further deductions are needed for the claim.\\
+Written argument & 4 & The derivation in the preceding studies remains the available argument.\\
+Finite computation & 1 & The search supporting the lower bound 39 still needs a completeness proof.\\
+Open question & 2 & Sums of diagrams and bounded storage costs remain research problems.\\\bottomrule
+\end{tabular}
+\end{center}
+The ten modules contribute 164 named theorems. This counts intermediate lemmas and counterexamples. The unit of assessment in the table is a research entry, which can involve many such lemmas.
+
+\status{Research supplement to Papers I, III, V, VI and IX. The \audit{Scope.csv}{claim register} records the assumptions, the supporting theorems and the missing arguments for every entry. The final page explains how the checks can be repeated.}
+
+\leaf{PAPER I \quad / \quad B01--B03}{Changes of precision}{Compatible State Spaces}
+A comparison can preserve completed answers and still fail when the receiving device must continue a calculation on an arbitrary input. To test the stronger condition, fix a preparation, a unary step, a binary operation and a scalar readout. Ask for commutation with each table on its entire domain. Induction then gives agreement on every tree.
+
+\subsection{Reachable states and their images}
+In a one-sort model let $U$ be the span of all tree evaluations. Two states are equivalent when every test with one hole gives the same answer on them. For a binary operation, substituting a tree in the second slot produces a test on the first slot. Linearity extends the equality to all second inputs in $U$. Switching the slots proves that both arguments can be replaced independently.
+
+For two models $M,N$ over a common scalar ring, form the submodule
+\begin{equation}
+ W=\operatorname{span}\{(M(t),N(t))\mid t\text{ a tree}\}.
+\end{equation}
+The paired operations preserve $W$, and agreement of completed readings on trees extends to $W$. Both projections have exactly the corresponding reachable spans as images. In particular, the projection to $N$ is onto precisely when those runs span its state space. These statements hold for families of operation symbols.
+
+\subsection{An explicit transfer between residue rings}
+Take $r\ge2$, $q=p^a$ and a high state with first coordinate $x_1$ and tail $x_2,\ldots,x_r$. The step moves $p x_r$ into the first position and shifts the other coordinates. The product returns $x_1y_1e_1$ and the readout is $qx_1$. A second implementation writes $x_1=z+pw$. At a join it uses
+\begin{equation}
+ z''=zz',\qquad w''=zw'+wz'+pww'.
+\end{equation}
+The cross terms make decoding commute with the join. Reduction to $z$ alone preserves the product, and $qp=0$ at precision $a+1$ preserves the readout. The step sends $z$ to zero. The low and high widths $(r,r)$ and $(1,r+1)$ thus have explicit onto comparisons over the stated prime powers.
+
+\partnote{To establish optimality one must deduce the stable row-space hypotheses from the matrix of every competing realization. Separate proofs cover the pulse constraints, primitive preparation and chain independence. The general free-cover and dimension arguments remain to be joined.}
+\proofs{Contexts}{\code{binary_respects}, \code{paired_images}, \code{onto_iff}. See also \audit{Review7C/Precision.lean}{Precision}, \code{prime_power_pairs} and \code{unary_control}.}
+
+\leaf{PAPERS I AND III \quad / \quad B04--B06}{Open and closed tests}{The Degree Forced by a Loop}
+Write $f_j$ for an open reading and $z_j$ for a trace at positive length. The joint experiment uses a common polynomial $P=1+\sum_{i=1}^{d}c_i X^i$. In the coefficient test below $F=\sum_{j\ge0}f_jX^j$ and $Z=\sum_{j\ge1}z_jX^j$. No empty-loop value enters the calculation.
+
+\subsection{Two finite windows}
+Suppose the source sequences satisfy recurrences of length $D$ modulo $m$, starting at 0 and 1 respectively. For a fixed candidate $P$, the finite conditions
+\begin{equation}
+ \begin{aligned}
+ {}[X^j]PF&=0 &&(d\le j<d+D),\\
+ {}[X^j](PZ+XP')&=0 &&(1\le j\le d+D)
+ \end{aligned}
+ \pmod m
+\end{equation}
+are equivalent to the conditions with both upper limits removed. After degree $d$, each trace residual satisfies the inherited recurrence. The earlier terms must be checked individually. With $P=1+X$ and both readings zero, the entire trace tail vanishes. The coefficient at one equals one and fails modulo two. This example explains the two different window lengths.
+
+\subsection{A sampled recurrence with a dimension consequence}
+Take $p$ prime, $k\ge2$, $p\nmid N$ and $a(1+p)^N\equiv1\bmod p^k$. Assume $H_0=1$, $H_j=0$ for $j\ge d$. Put $h_n=H_{Nn}$, $g_0(t)=0$ and $g_{n+1}(t)=t(g_n(t)+h_n)$. The new proof starts from the sampled trace equations
+\begin{equation}
+ Nn h_n+N\bigl(g_n(a)-g_n(1)\bigr)\equiv0\pmod{p^k}
+ \quad(n\ge0).
+\end{equation}
+Taking successive differences gives the projected derivative recurrence. For $w_0=1$, $w_{n+1}=a w_n+h_{n+1}-h_n$ it yields $p^k\mid n w_n$. Also $w_n\equiv h_n\bmod p$. Telescoping at the cutoff gives $\sum_n h_n\equiv0\bmod p$. Some positive index with $h_n$ a unit must therefore occur, and $p^k$ divides that index. Hence $d\ge 1+Np^k$. At one digit $H=1$, $p=2$, $N=3$ satisfies the sampled equations and violates that bound.
+
+\partnote{The determinant-to-sequence step, the positive stochastic construction and the loop-only minimum require independent proofs.}
+\proofs{Windows}{\code{finite_windows}, \code{readings}, \code{derivative_control}.\par\smallskip\textbf{Lean}\quad \audit{Review7C/ClosureSteps.lean}{ClosureSteps}\quad \code{trace_degree_bound} and \code{one_digit_control}.}
+
+\leaf{PAPERS I AND V \quad / \quad B07--B11}{Rank under an explicit restriction}{The Separate Cost of Flow Orbits}
+The one-copy calculation has a sharp answer when every conjugate pair of flows must be paid for separately. The restriction matters because a decomposition of the total tensor can use a product that contributes to more than one pair.
+
+\subsection{A trace table on three nonzero vectors}
+Use $1,\omega,\omega^2$ for the three nonzero vectors of $\F_4$ over $\F_2$, with $\omega^2+\omega+1=0$. Every nonzero binary linear functional vanishes at exactly one of them. Code a row by this kernel label. For an input $(x,y,z)$ of exponents modulo three, the required output is
+\begin{equation}
+ T_u(x,y,z)=\one_{u+x+y+z\ne0}.
+\end{equation}
+A product contributes one when each input avoids its corresponding kernel. A list adds these contributions modulo two. Repetitions are allowed. Each first-slot contraction requires at least two products, since a single remaining row always vanishes on some nonzero input. Each product survives twice across the three contractions. Thus $2r\ge6$. The list $000,111,222$ attains three for $T_0$.
+
+\subsection{The obstruction to five products}
+In four slots, fixing the first input gives a table $T_u$. Five products could supply only ten surviving terms across the three slices. Each slice needs three terms, so at least two slices would have exactly three. In a length-three decomposition the kernel triple of each term is a zero of its target table. The other two terms both survive at that triple and cancel. Distinct $u$ have disjoint zero sets. Two optimal slices therefore need disjoint sets of three terms, contradicting a total of five. The four-slot list
+\begin{equation}
+ 0001,\ 0010,\ 0100,\ 1000,\ 1111,\ 2222
+\end{equation}
+attains six. The proofs cover arbitrary list lengths.
+
+\subsection{The restricted minimum}
+Among thirteen nonzero sign orbits of ternary flow parameters, four have three active sites and nine have four. With one constant term the exact minimum in the independent-table model is
+\begin{equation}
+ 1+4\cdot3+9\cdot6=67.
+\end{equation}
+The Fourier identification of the vertex and its descent still require justification. The analytic bound 37, the search yielding 39 and the all-copy rate 27 retain their separate 7B evidence.
+
+\proofs{Rank}{\code{rank3_exact}, \code{rank4_exact}, \code{orbit_counts}, \code{price_exact}. The integral identities are stated separately in \code{integral_three} and \code{integral_six}.}
+\leaf{PAPERS V AND VI \quad / \quad B12}{Detection at a boundary}{A Three-Translation Proof}
+A ternary face label may contribute to individual summands while leaving no trace in the leading binary digit of their sum. The proof below eliminates the hidden directions by translation. It gives an alternative to the projective incidence inverse used in the \prev{7b_complexes.md}{face calculation}.
+
+\subsection{The experiment after clearing denominators}
+Let $L$ and $H$ be additive abelian groups with $H$ finite of odd order. A homomorphism $\kappa:H\to L$ supplies the hidden shifts. A finite set $S$ indexes integer factors $a_i(y)$, all odd. Change them to $a_i(y)+q b_i(y)$, with $q$ even and nonzero. For each representative $x$ compare
+\begin{equation}
+ U(x)=\sum_{h\in H}\prod_{i\in S}a_i(x+\kappa h)
+\end{equation}
+with the corresponding changed coefficient $V(x)$. On a critical subset $C\subseteq S$ assume $b_i(y)\equiv\one_{f_i(y)\ne0}\bmod2$ for additive $f_i:L\to\F_3$. Outside $C$ the changes $b_i$ are even. Each critical form is nonzero. For distinct $i,j\in C$ assume some $v$ satisfies $f_i(v)=0$ and $f_j(v)\ne0$.
+
+\subsection{Cancellation and separation}
+Every difference is divisible by $q$. After division, only one changed factor at a time survives modulo two. Write $\beta(t)=\one_{t\ne0}$ with values in $\F_2$. For $a,b\in\F_3$,
+\begin{equation}
+ \label{eq:trans}\beta(a)+\beta(a+b)+\beta(a-b)=
+ \begin{cases}\beta(a)&b=0,\\0&b\ne0.\end{cases}
+\end{equation}
+For example, when $a=0$ and $b=1$, the three indicator values are $0,1,1$, with sum zero modulo two. When $a=1$ and $b=0$ they are $1,1,1$, with sum one. This contrast gives a direct way to isolate the critical forms.
+
+If $f_i(\kappa h_0)\ne0$, translate the sum over $H$ by $\pm h_0$. The three copies have the same sum and cancel pointwise by~\eqref{eq:trans}. A form vanishing on the hidden shifts leaves one copy of its support because $|H|$ is odd.
+
+Suppose the surviving supports sum to zero. Keep one form $i$ and choose a direction in its kernel outside a second kernel. Adding three translates preserves $i$ and erases the second form. Repeat until only $i$ remains, contradicting its nonzero support. Thus some residual fails divisibility by $2q$ precisely when a critical form vanishes on all hidden shifts.
+
+\proofs{Fibers}{\code{three_shifts}, \code{hidden}, \code{independence}, \code{detection}. The proof assumes the kernel separation property explicitly.}
+
+\leaf{PAPERS V AND VI \quad / \quad B12--B13}{Normalization}{The First Visible Digit and Later Loss}
+\subsection{The first digit survives normalization}
+For the sums on the preceding page, define the cross product
+\begin{equation}
+ D(x)=V(x)U(0)-U(x)V(0).
+\end{equation}
+All original and changed factors are odd, so $U(0)$ and $V(0)$ are odd. Each surviving form vanishes at zero, which gives $2q\mid V(0)-U(0)$. Consequently
+\begin{equation}
+ \frac{D(x)}q\equiv\frac{V(x)-U(x)}q\pmod2.
+\end{equation}
+This proves the same visibility criterion for the normalized readings. If the digit cancels in both tests, the argument gives no equality between their subsequent precisions.
+
+\subsection{Many sheets on one rim}
+For $s\ge1$ unchanged disks and one refined disk, write $x=7^m$ for the new denominator. Before applying the collar, the three cleared weights have a central value $A$ and two equal side values $B$. Their common denominator is $7^s x$. Set
+\begin{equation}
+ A(x)=9^s(x+2),\quad B(x)=6^s(x-1),\quad M(x)=A(x)+2B(x).
+\end{equation}
+Relative to $x=7$ the raw numerators after cancellation of the common odd factor are $-2\cdot 9^s(x-7)$ and $6^s(x-7)$. The normalized side numerator has the form
+\begin{equation}
+ B(x)M(7)-B(7)M(x)=3\cdot 6^s9^s(x-7).
+\end{equation}
+The central cross product equals minus twice this one. The proof checks odd denominators as well as exact divisibility. Doubling gives $x=49$ and $\nu_2(x-7)=1$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Unchanged disks $s$&1&2&3&4&8\\\midrule
+Raw minimum in bits&2&2&2&2&2\\
+Normalized minimum in bits&2&3&4&5&9\\\bottomrule
+\end{tabular}
+\end{center}
+Each extra unchanged disk can add one further bit of agreement. The proof concerns these three entries before the collar. Passing to the observed boundary requires the invertible convolution and the identification of the disk weights.
+
+\proofs{Sheets}{\code{units}, \code{differences}, \code{doubling}. See \audit{Review7C/Fibers.lean}{Fibers}, \code{boundary_precision} for the general first-digit result.}
+
+\leaf{PAPERS V AND VI \quad / \quad B14--B16}{Local changes of a graph}{Two Tests on Wick Diagrams}
+Fix a list $s$ of exponent pairs $(j,r)$. The first exponent measures the old strand contribution. The second measures the change from replacing one selected line. For a second list $z$ corresponding to the zero mode, put
+\begin{equation}
+ \begin{aligned}
+ F_s(T,Y)&=\sum_{(j,r)\in s}T^jY^r,\\
+ C_{s,z}(T,Y)&=F_s(T,Y)F_z(T,1)-F_s(T,1)F_z(T,Y).
+ \end{aligned}
+\end{equation}
+If the counts give $F_s(1,Y)=F_z(1,Y)$ identically, the cross product vanishes at $T=1$ and at $Y=1$. Hence its integer value is divisible by $(T-1)(Y-1)$. This product law also follows by subtracting the two one-variable differences, keeping their mixed remainder.
+
+\subsection{An interior insertion at order two}
+For the two nine-entry lists in the source, each weight polynomial at $T=1$ is $1+6Y^2+2Y^3$. The raw change there is $2(Y-1)(Y+2)^2$. The mixed moments $\sum jr$ are 145 and 112. Their difference is odd, which proves that the normalized bound is sharp. If $\nu_2(T-1)=4$ and $\nu_2(Y-1)=h>0$, the raw exponent is $h+1$ and the cross exponent is $h+4$. At tripling one may take $Y=T$ with $49T\equiv1\bmod512$. The two exponents are then 5 and 8.
+
+\subsection{A constant line at order six}
+The paired row equations have a verified three-parameter lift for each boundary pair. At zero and at $(1,0)$ the polynomials for the selected line become
+\begin{equation}
+ F_z(1,Y)=9(1+2Y^3),\qquad F_s(1,Y)=27Y^2.
+\end{equation}
+The unequal polynomials prevent the common-count argument from supplying the extra factor $T-1$. With $49T\equiv7Y\equiv1\bmod32$, the cross product has exact exponent 2 for every choice of the first exponent function. In particular $T=17$, $Y=23$ defeats the proposed five-bit divisibility.
+
+\partnote{The changes refer to specified lists and matchings. An application to an entire kernel still needs the contraction argument and all relevant modes. Signed sums of connected graph types are open in B24.}
+\proofs{Graphs}{\code{mixed_test}, \code{tripling}, \code{recover_lift}, \code{sixth_counts}, \code{doubling_failure}.}
+
+\leaf{PAPERS V AND VI \quad / \quad B17--B20}{Quantum probes}{Ten Planes and Four Missing Pairs}
+The finite geometry and the power calculation can be checked independently of a physical claim about measurements. This distinction matters whenever an algebraic label is interpreted as a measurable mode.
+
+\subsection{Exactly one plane through each nonzero label}
+Write a label as $(u,v)\in\F_3^2\times\F_3^2$ and use the alternating form
+$[(u,v),(x,y)]=v\cdot x-u\cdot y$. In addition to the position plane $u=0$, take nine graphs
+\begin{equation}
+ v=M_{a,b}u,\qquad M_{a,b}=
+ \begin{pmatrix}a&b\\b&-a\end{pmatrix},
+ \qquad (a,b)\in\F_3^2 .
+\end{equation}
+The matrices are symmetric, so each graph is isotropic. Each plane equals its symplectic orthogonal. For $u\ne0$, solving for $(a,b)$ has a unique answer because $u_1^2+u_2^2$ is nonzero in $\F_3$. These ten planes partition the nonzero labels.
+
+The 72 nonzero labels outside position give 36 opposite pairs. Any further span of two generators can cover at most four pairs. Eight such spans leave at least four pairs unseen. The proof constructs a duplicate-free list of missed representatives and extracts two distinct pairs. It allows overlapping planes, repeated generators and even dependent generators.
+
+\subsection{Lifting the arithmetic of a single mode}
+Use integer coordinates in $\Z[\omega]$, $\omega^2+\omega+1=0$. Say that $z-1$ has finite level $e$ when both coordinates are multiples of $2^e$ and at least one quotient is odd. For $e\ge2$, $j,n\ge0$, the proof gives
+\begin{equation}
+ \nu_2\bigl(z^{2^j(2n+1)}-1\bigr)=e+j.
+\end{equation}
+It also gives the order of a nonzero residue modulo two and a ceiling for every nonzero even input. If $\nu_2(z)=c\ge1$, then $\nu_2(z^m-z)=c$ for every $m\ge2$.
+
+\partnote{Passing to channels needs the transform and its inverse, positivity and treatment of odd denominators and exceptional levels. No measurement outcome or statistical recovery guarantee follows directly from the missed-label count. The alternative measurement and density results remain written arguments.}
+\proofs{Probes}{\code{spread}, \code{at_least_four}, \code{two_missing_pairs}, \code{dyadic_odd_lift}, \code{nonunit_ceiling}.}
+\leaf{PAPER IX \quad / \quad B21--B23}{Recursive language models}{A Tree Transfer at Fixed Width}
+Take a rational vector space $V$, initial vector $v$ and scalar linear readout $\ell$. A unary device has transition $A$. A full ordered binary tree device assigns $v$ to each leaf and one bilinear operation $B$ to every fork. Set $i(t)$ equal to the number of leaves minus one.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\tikzset{branch/.style={circle,fill=black,inner sep=1.6pt}, leaf/.style={circle,fill=white,draw=black,inner sep=2pt}}
+\foreach \side in {-1,1}{
+\begin{scope}[shift={(3.8*\side,0)},xscale=\side]
+\draw (0,0) -- (-.9,-.8) node[leaf]{} (0,0) node[branch]{} -- (.9,-.8) node[branch]{} -- (.35,-1.58) node[leaf]{};
+\draw (.9,-.8) -- (1.45,-1.58) node[leaf]{};
+\end{scope}}
+\draw[->] (-3.35,-.24) -- (-1.15,-.68);
+\draw[->] (3.35,-.24) -- (1.15,-.68);
+\node at (0,-.71) {\large $A^2v$};
+\node at (0,-1.34) {\sffamily\footnotesize Three leaves};
+\end{tikzpicture}
+\end{center}
+\subsection{One state space for every shape}
+For any predicate $S(n,u)$ on an index and a rational score, the following equivalence holds with $V,v,\ell$ fixed.
+\begin{equation}
+ \begin{aligned}
+ &\exists A\in\operatorname{End}_{\Q}(V),\quad \forall n\ge0,\quad S(n,\ell A^n v)\\[-1pt]
+ &\quad\Longleftrightarrow\quad
+ \exists B\text{ bilinear},\quad \forall t,\quad S(i(t),\ell\,\mathrm{run}_B(t)).
+ \end{aligned}
+\end{equation}
+The predicate can require a specified residue and a real accuracy bound simultaneously. For strict uniform tolerance, first choose a common error margin smaller than the tolerance and then use that same margin throughout the equivalence.
+
+\subsection{Construction and proof}
+Let $\phi:\Q[X]\to V$ send $p$ to $p(A)v$. Split $\phi$ over its image and extend the resulting section linearly to $g:V\to\Q[X]$. Thus $\phi(g(x))=x$ for every reachable power $x=A^i v$. Define
+\begin{equation}
+ B(x,y)=A\,g(x)(A)y .
+\end{equation}
+The rule is bilinear on the whole space. Since polynomial evaluations commute with $A^j$, it gives $B(A^i v,A^j v)=A^{i+j+1}v$. Induction on the tree now gives $\mathrm{run}_B(t)=A^{i(t)}v$. Conversely, evaluate along the comb that appends one leaf on the right at each step. Its linear transition is $x\mapsto B(x,v)$. Both constructions include the zero-dimensional space.
+
+\subsection{A limitation on the interpreter}
+The trees $((\bullet\,\bullet)\,\bullet)$ and $(\bullet\,(\bullet\,\bullet))$ both have index two. Requiring the first to return zero and the second to return one rules out every count-only score. A shape-sensitive grammar requires a separate model of the queries. The transfer proves an exact representational equivalence for a restricted interpreter. It makes no claim about comprehension of natural language.
+
+\proofs{Language}{\code{polynomial_section}, \code{bilinear_table}, \code{same_width}, \code{shape_control}.}
+
+\leaf{PAPER IX \quad / \quad B22--B23}{Simultaneous readings}{The Role of a Uniform Tolerance}
+For a shift $S$ on sequences, write $(Su)_n=u_{n+1}$. The proposed minimum in the \prev{7b_language.md}{language study} balances the degree of a polynomial $q$ against the arithmetic cost of the filtered target $q(S)f$. The proof now covers the following components of that argument.
+
+\subsection{A pulse and its threshold}
+Let $h_n=\one_{L\mid n}$, $L>0$. If $|y_n-h_n|<1/L$ for every $0\le n<2L-1$, then the matrix $(y_{i+j})_{0\le i,j<L}$ is invertible. After reversing indices modulo $L$ in one slot, the pulse matrix is the identity. Every row of the perturbation has absolute sum below one. A nonzero kernel vector would give a contradiction at its largest component.
+At $L=2$ a constant $1/2$ has error exactly $1/2$ and its matrix is singular. Dropping strictness at the threshold changes the test.
+
+\subsection{Filtering over two coefficient systems}
+If $r q$ is the characteristic polynomial of a finite-dimensional rational transition $A$ and $u_n=\ell A^n v$, the formal proof gives $r(S)q(S)u=0$. This step uses Cayley--Hamilton. For any additive subgroup $D$ of $\Q$ and monic integral $q$ of degree $s$, it also proves
+\begin{equation}
+ \bigl(\forall n,\ e_n\in D\bigr)
+ \ \Longleftrightarrow\
+ \bigl(\forall i<s,\ e_i\in D\bigr)\ \land\
+ \bigl(\forall n,\ (q(S)e)_n\in D\bigr).
+\end{equation}
+In particular $D=p^k\Z_{(p)}$ supplies the residue condition. Only the completed scalar errors appear in this equivalence.
+
+\subsection{An error bound at every depth}
+Over the reals let $a q=X^L-1$, $q(S)y=0$ and $w=q(S)u$. For $e=u-y$, the identity $e_{n+L}-e_n=(a(S)w)_n$ controls the accumulated drift. Assume $|e_i|\le b$ for $i<L$ and $|w_n|\le\eta 2^{-n}$, $\eta\ge0$. Summing along each residue class gives
+\begin{equation}
+ |e_n|\le b+2\eta\sum_j|a_j|\qquad(n\ge0).
+\end{equation}
+Existence of a suitably small rational realization, periodic averaging and the arithmetic dimension bound remain necessary to prove the proposed minimum. The tree equivalence transfers any eventual minimum under its hypotheses.
+
+\proofs{Language}{\code{pulse_invertible}, \code{filtered_recurrence}, \code{residue_transfer}, \code{uniform_error}.}
+
+\leaf{RESEARCH RECORD \quad / \quad B01--B25}{Independent checks}{Reading the Proof Record}
+\subsection{Three different counts}
+Lean 4.36.0 rebuilt the source files in a fresh temporary directory at trust level zero with warnings treated as errors. The audit compared the public declarations in the compiled environment with the recorded inventory. The proof terms were exported with their dependencies and replayed by Lean and Nanoda.
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}\toprule
+\textbf{Supplement}&\textbf{Named}&\textbf{Principal test}\\\midrule
+Contexts and Precision&26&Comparisons on all inputs\\
+Windows and ClosureSteps&35&Finite windows and the degree bound\\
+Rank&19&Trace costs under separate pricing\\
+Fibers, Sheets and Graphs&31&Detection, loss and local counterexamples\\
+Probes&35&Plane coverage and arithmetic levels\\
+Language&18&Tree transfer and periodic signals\\\midrule
+New named statements&164&Ten source modules\\
+Previous named controls&11&Seven from 7A and four from 7B\\
+Generated declarations&142&Equations and structural theorems\\\bottomrule
+\end{tabular}
+\end{center}
+The new export contains 317 public theorems and uses 21,031 declarations including dependencies. The permitted axiom union was propositional extensionality, classical choice and quotient soundness. Counts of imported dependencies overlap across exports. Earlier exports of 251 and 16 selected theorems passed again. Both checkers rejected a deliberately damaged control proof.
+
+\subsection{Reproduction and interpretation}
+Run \code{sh verify.sh --external} from the repository root using the pinned environment and the \audit{README.md}{reproduction guide}. The two negative checks in this round challenge the derivative test and the five-bit assertion. The \audit{ProofIndex.csv}{proof index} links each public name to a source. The \audit{Scope.csv}{research register} lists the missing mathematical steps. These checks cannot decide whether a particular physical system obeys the model or whether a proposed contribution is original.
+
+\subsection{Questions for the next review}
+Which claims follow from earlier work on representation theory, coding and trace identities? Which experimental resources support the quantum comparison? Which grammar tasks distinguish the proposed interpreter from a count-only baseline? The literature and interpretation review should resolve the attribution and design issues before the long manuscripts are drafted.
+
+\status{OpenAI tools assisted with the mathematics, writing, implementation and checks. This working research supplement awaits author review and external assessment. Its pages are separate from the length targets for Papers I, V and IX.}
+\end{document}

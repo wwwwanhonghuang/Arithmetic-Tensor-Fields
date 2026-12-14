@@ -1,0 +1,19 @@
+Review7C.Controls compiled, 7 named theorems.
+Review7C.Closure compiled, 4 named theorems.
+Review7C.ClosureSteps compiled, 20 named theorems.
+Review7C.Contexts compiled, 8 named theorems.
+Review7C.Fibers compiled, 12 named theorems.
+Review7C.Graphs compiled, 16 named theorems.
+Review7C.Language compiled, 18 named theorems.
+Review7C.Precision compiled, 18 named theorems.
+Review7C.Probes compiled, 35 named theorems.
+Review7C.Rank compiled, 19 named theorems.
+Review7C.Sheets compiled, 3 named theorems.
+Review7C.Windows compiled, 15 named theorems.
+Checked 317 public theorem dependencies. Union = Classical.choice, Quot.sound, propext.
+Round 7C matched 164 new names, 11 earlier names and 142 generated theorems.
+Rejected: The first derivative test can be dropped.
+Rejected: Five normalized bits for the constant line at doubling.
+Lean and Nanoda accepted 317 public theorems, 21031 declarations including dependencies.
+Matched 25 entries to the 7B register. All selected theorem names resolve.
+Round 7C scope counts 5 restricted, 13 partial, 4 written, 1 finite, 2 open
