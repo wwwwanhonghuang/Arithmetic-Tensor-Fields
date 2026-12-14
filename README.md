@@ -6,7 +6,9 @@ The [initial research note](preliminary/Arithmetic_Tensor_Fields_Research_Note.p
 
 The history through Round 1 was assembled retrospectively from the completed project materials. Commits mark research milestones. They do not reproduce every editing step or establish priority.
 
-**Round 3.** [Theorem Candidates and Counterexamples](rounds/03/Round_3.pdf) collects the nine technical notes. The [claim register and checks](rounds/03/README.md) distinguish finite evidence, general arguments and external inputs. The new claims await formal proof.
+**Round 4.** [Proofs and Lean Implementation](rounds/04/Round_4.pdf) covers the five shared obligations and selected application results. [Scope and reproduction](rounds/04/README.md) · [26 research claims](rounds/04/Status.csv) · [147 public theorem declarations](rounds/04/ProofIndex.csv). The independent statement audit is pending.
+
+**Round 3.** [Theorem Candidates and Counterexamples](rounds/03/Round_3.pdf) collects the nine technical notes. The [claim register and checks](rounds/03/README.md) distinguish finite evidence, general arguments and external inputs. The claims describe the starting point for Round 4.
 
 **Common specification.** [P00 · Common Foundations, Model Assumptions and Proof Dependencies](rounds/02/P00.pdf) defines the finite framework shared by Papers I–IX. [Source and verification guide](rounds/02/README.md).
 
@@ -21,14 +23,15 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 1](rounds/01/README.md) | Literature review, 72 sources, finite checks and next steps | `round-01` |
 | [Round 2](rounds/02/README.md) | Stages 1–2, notation, dependencies and Lean interface | `round-02` |
 | [Round 3](rounds/03/README.md) | Stages 3–4, theorem candidates, counterexamples and competing approaches | `round-03` |
+| [Round 4](rounds/04/README.md) | Stages 5–6, proofs, finite certificates and remaining obligations | `round-04` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 
-The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–3 are complete. Next is Round 4, Stages 5–6 at Max for proofs and Lean implementation. The user changes the effort setting at each boundary.
+The [round schedule](rounds/01/Rounds.csv) records the intended effort changes. Rounds 1–4 are complete. Next is Round 5, Stage 7 at Ultra for independent verification and a statement audit. The user changes the effort setting at each boundary.
 
 ## Reproduction
 
-From the repository root, run `sh verify.sh` with Python 3.10 or later, Lean 4.36.0 and its bundled Lake available. The Python suites use the standard library. The Lean project uses Std.
+From the repository root, run `sh verify.sh` with Python 3.10 or later, Lean 4.36.0 and its bundled Lake available. The Python suites use the standard library. The pilot and P00 use Std. Round 4 adds a separate pinned mathlib environment. Its first run needs Git, network access and space for the compiled dependency cache. See the [verification guide](rounds/04/README.md#reproduction).
 
 The PDFs are included. For the Round 3 report follow the [build guide](rounds/03/README.md#reproduction). To regenerate the earlier reports and bibliographies in the ignored `build/` directory, use a Python environment with the packages in `requirements-render.txt`. The renderers look under `/usr/share/fonts/truetype` for Liberation Serif, Lato and DejaVu Sans. Set `ATF_FONT_DIR` to a different font tree if needed.
 

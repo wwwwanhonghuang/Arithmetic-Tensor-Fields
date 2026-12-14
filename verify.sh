@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reproduce all finite suites and the existing Lean checks without rendering.
+# Reproduce the finite suites and Lean proofs without rendering.
 set -eu
 cd "$(dirname "$0")"
 scratch=$(mktemp -d)
@@ -17,3 +17,8 @@ sh lean/verify_p00.sh
 python3 rounds/03/check_round.py > "$scratch/round03"
 diff -u rounds/03/Checks.txt "$scratch/round03"
 cat "$scratch/round03"
+python3 lean/check_proofs.py > "$scratch/round04"
+diff -u rounds/04/Checks.txt "$scratch/round04"
+cat "$scratch/round04"
+python3 rounds/04/check_register.py
+python3 rounds/04/check_witnesses.py

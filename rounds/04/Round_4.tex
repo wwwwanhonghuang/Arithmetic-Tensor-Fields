@@ -1,0 +1,293 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=17.5mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,fontspec,unicode-math}
+\setmainfont{Liberation Serif}
+\setsansfont{Lato}
+\setmonofont{DejaVu Sans Mono}[Scale=.81]
+\setmathfont{Latin Modern Math}
+\usepackage{array,booktabs,tikz,titlesec,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksopen=true,pdfauthor={ATF research project},pdftitle={Arithmetic Tensor Fields and Quantum Spacetime | Proofs and Lean Implementation}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\newcommand{\topic}{Scope of the results}
+\fancyfoot[L]{\sffamily\footnotesize ATF\quad / \quad ROUND 4\qquad\textcolor{black!65}{\topic}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\setlength{\parskip}{4.6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setcounter{secnumdepth}{0}\raggedbottom
+\titleformat{\section}{\fontsize{20}{22}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\fontsize{12.6}{14.7}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\topic}{#2}{\sffamily\small\bfseries #1\hfill\MakeUppercase{#2}}\par\vspace{2pt}\hrule\section{#3}}
+\newcommand{\code}[1]{\mbox{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/lean/advanced/ATFProofs/#1.lean}{\code{#1.#2}}}
+\newcommand{\stdsrc}[2]{\href{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/blob/main/lean/ATF/#1.lean}{\code{#1.#2}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Review}[1]{\par\medskip\hrule\smallskip{\sffamily\small\textbf{For the independent audit.} #1\par}}
+\begin{document}
+\pdfbookmark[1]{Scope of the results}{overview}
+{\sffamily\bfseries\small ARITHMETIC TENSOR FIELDS\hfill 14 DECEMBER 2026}\par
+\vspace{2pt}\hrule\vspace{9pt}
+{\fontsize{22}{25}\selectfont\bfseries Arithmetic Tensor Fields and Quantum Spacetime\par}
+{\fontsize{16}{19}\selectfont\itshape Physical Realizability, Refinement, and Reconstruction\par}
+\vspace{5pt}
+{\sffamily\bfseries ROUND 4\quad / \quad STAGES 5--6\quad / \quad PROOFS AND LEAN IMPLEMENTATION}
+\subsection{A finite experiment with three different memory requirements}
+Let a three-state channel keep the current label with probability $3/7$ and move to either other label with probability $2/7$ each. We replace one step by eight applications of a single transition. We prepare once, use a fixed decoder and allow rational probabilities with odd denominators. How many states must the fine system have?
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.76cm,font=\sffamily\small]
+\foreach \y/\d/\lab in {2/5/{Read at step 8},1/7/{Read at steps 8 and 16},0/9/{Return the full encoded state}}{
+\node[anchor=west] at (0,\y) {\lab};
+\foreach \i in {1,...,9}{\draw[black!37] (6.05+\i*.80,\y) circle (2mm);}
+\foreach \i in {1,...,\d}{\fill (6.05+\i*.80,\y) circle (2mm);}
+\node[anchor=west,font=\sffamily\bfseries\small] at (13.78,\y){\d\ states};}
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} The lower bounds agree with exact witnesses. Each observation time uses a separately prepared run, with no intermediate reset. The five-state witness fails at step 16 and the seven-state witness fails at step 24. The nine-state witness satisfies the stronger return identity. Page 3 separates the two kinds of Lean evidence.}
+\subsection{What changed in this round}
+The finite calculus now has machine-checked composition, coefficient transport, reduction and error estimates. For the group field example we obtained an exact subdivision criterion on all 27 labels. For the language example a direct elimination argument controls rational sums of slices, including sums whose terms use different orientations.
+\begin{center}
+\begin{tabular}{@{}p{.43\linewidth}rp{.405\linewidth}@{}}
+\toprule
+\textbf{Round 3 records} & \textbf{Count} & \textbf{Round 4 evidence}\\\midrule
+Shared obligations & 5 & Proofs under the P00 laws\\
+Application records with Lean results & 16 & Explicit statements and limits\\
+Application records with written work only & 5 & Separate verification required\\\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Reading the proofs}
+Pages 2--4 develop the calculus and the memory bounds. Pages 5--7 cover the shared alphabet, the finite group field and reconstruction. Page 8 gives the elimination proof for grammar counts. Page 9 explains how to reproduce the checks.
+
+The 147 public theorems include supporting lemmas and finite tests. Their number does not measure novelty. The register identifies open steps in each application. The tests concern finite models. Neither emergent gravitational dynamics nor empirical validity follows from them.
+\Review{Read the hypotheses and the executable definitions alongside each theorem. All nine studies remain in the research phase. The project has made no determination of priority.}
+
+\leaf{F01--F05}{Common foundations}{A proof for the evaluator used in P00}
+\begingroup\setlength{\parskip}{3pt}
+\subsection{Assignments and sums}
+A boundary is empty, a labeled port, or a pair. An empty boundary admits one assignment. A port with parameter $d$ admits $d+1$. The implementation forms pairs by a nested traversal of two lists. Induction proves coverage, absence of duplicates and the product formula for the length. The bridge to a mathematical sum is
+\begin{equation}
+ \operatorname{sumOver}(a,f)=\sum_{i\in\operatorname{Idx}(a)} f(i).
+\end{equation}
+The result justifies changing the order of index traversal. Distinct histories can have identical boundary values. Removing one such history changes the weight. See \stdsrc{Enumeration}{uniqueIndices} and \src{Bridge}{evaluator_sum}.
+
+\subsection{Composition and change of coefficients}
+Rows label outputs. Gluing is $(YX)_{ki}=\sum_jY_{kj}X_{ji}$. Folding in either order proves associativity and the two identity laws. For two independent processes, interchanging the two inner factors uses commutative multiplication. The formalization carries explicit bijections of index types, so a change of bracketing never silently identifies two types.
+
+Suppose an entrywise map preserves zero, one, binary alternatives and all typed gluing operations. At the empty boundary a table has a single entry. The alternative of two such tables gives addition, and the single intermediate assignment in gluing gives multiplication. This proves necessity of the four coefficient laws. Sufficiency follows by sum induction. The converse requires unrestricted scalar tables. See \stdsrc{Transport}{transport_iff}.
+
+\subsection{Precision at an exact division}
+Let $R=\Z_{(p)}$ for a prime $p$ and write $\rho_k$ for reduction modulo $p^k$. The denominator of a representative is coprime to $p$. Its residue has an inverse. For $x,y\in R$ the cancellation statement is
+\begin{equation}
+ \rho_{k+a}(p^a x)=\rho_{k+a}(p^a y)
+ \quad\Longleftrightarrow\quad \rho_k(x)=\rho_k(y).
+\end{equation}
+For a total $p^a u$ with $u$ a unit, cancel $p^a$ in numerator and total, then invert the surviving unit. One fewer input digit cannot suffice in general. Take $p=2$, $a=2$, $k=3$ and total 4. Numerators 0 and 16 coincide modulo 16. Their quotients 0 and 4 differ modulo 8. See \src{Precision}{quotient_precision} and \src{Precision}{one_digit_short}.
+
+\subsection{Repeated use}
+Let $LE=I$ and put $B=T^nE-EK$. Over a ring, direct telescoping gives
+\begin{equation}
+ T^{nj}E-EK^j=\sum_{i=0}^{j-1}(T^n)^{j-1-i} B K^i .
+\end{equation}
+For real column-stochastic $T,K,L$, an absolute column sum bound $\varepsilon$ on $B$ gives $j\varepsilon$ after $j$ observations, also after decoding. Exact full return propagates under the semiring laws alone. A four-state cycle shows why a first successful readout is weaker. See \src{Stochastic}{decoded_error} and \stdsrc{Return}{no_iteration}.
+\Review{Check the coefficient laws at the empty boundary, the unit hypothesis at normalization and the position of the decoder in the error estimate.}
+
+
+\endgroup
+\leaf{III\quad / \quad D1 and D3}{Observation horizon}{A lower bound and three witnesses}
+Let $K=P+c(I-P)$ with $P=\one\one^\top/3$ and $c=1/7$. Let $D$ be the number of fine states. The encoder $E$, decoder $L$ and fine transition $T$ preserve mass and satisfy $LE=I$. In the stochastic example they are nonnegative. For the lower bound the maps may be rational and signed. At $H$ observation times the condition is
+\begin{equation}
+ LT^{nj}E=K^j,\qquad 0\le j\le H.
+\end{equation}
+Here $n\ge1$ and time zero includes the split. Write $U,V$ for the spaces of mass-zero vectors on the coarse and fine states. They have dimensions 2 and $D-1$. On $U$ the target acts by $c$.
+
+\subsection{The two ways the bound arises}
+Put $A=T^n$ on $V$. If $(A-cI)v=0$ for some nonzero $v$, set $B=7T^{n-1}$. Then $B^nv=7v$. Eisenstein at seven gives irreducibility of $X^n-7$ over $\Q$. If it did not divide the characteristic polynomial of $B$, a Bézout identity evaluated at $B$ and applied to $v$ would imply $v=0$. Cayley--Hamilton therefore gives $n\le\dim V$. This argument also applies to full return $T^nE=EK$, since $E$ preserves a nonzero contrast.
+
+Otherwise $A-cI$ is injective. Start with $G_0=E$ on $U$ and recursively define
+\begin{equation}
+ G_{d+1}(x,y)=Ex+(A-cI)G_d y .
+\end{equation}
+Applying $L$ recovers $x$. The second term disappears because consecutive observed outputs differ by the scalar factor $c$. After recovering $x$, injectivity recovers $y$. Each step consumes one observation and adds another independent copy of $U$. At $d=H$ this gives $2(H+1)\le\dim V$. Restoring the mass direction and using the split yields
+\begin{equation}
+ D\ge \min\{\max(3,n+1),\,2H+3\},\qquad
+ D_{\rm full}\ge\max(3,n+1).
+\end{equation}
+See \src{Dimension}{states} and \src{Dimension}{full_states}.
+
+\subsection{Attainment at eight fine steps}
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+\textbf{States} & \textbf{Step 8} & \textbf{Step 16} & \textbf{Step 24} & \textbf{Full return at 8}\\\midrule
+5 & Pass & Fail & Fail & Fail\\
+7 & Pass & Pass & Fail & Fail\\
+9 & Pass & Pass & Pass & Pass\\\bottomrule
+\end{tabular}
+\end{center}
+Each table uses natural numerators and an odd common denominator. The kernel checks dimensions, positive fine entries, column sums, the split, required readouts and the first failure for each shorter horizon. It checks full return for all three. A separate rational replay checks every cell of the table above. The nine-state readouts follow also from full return. See \stdsrc{Witness}{full9}.
+\Review{The abstract dimension theorems and the lists of integer entries use different representations. Review the matrix interpretation of the finite tests. The general positive constructions for arbitrary $n,H$ remain written arguments.}
+
+\leaf{III--IV\quad / \quad D2 and D4--D6}{Arithmetic restrictions}{Two distinct obstructions modulo four}
+\subsection{Full return and the power of two in the step count}
+Write $n=s\,2^a$ and $m=2^a$. On the centered module $(\Z/4)^b$, suppose $T^nv=-v$ and $2v\ne0$. This is the target relation because $1/7\equiv-1\pmod4$. The split supplies a primitive contrast when a decoder recovers a difference of two basis vectors. Lean takes the primitive contrast and its return equation as hypotheses.
+
+Put $B=T^s$ and $N=I-B$. Repeated squaring gives $N^my=y-B^my$ whenever $N(2y)=0$. Apply this first to $2v$. Then $N^m(2v)=0$. Choose the last vector $y=N^iv$ whose double is nonzero. It still satisfies $B^my=-y$. Consequently
+\begin{equation}
+ 2Ny=0,\qquad N^my=2y\ne0,\qquad N^{m+1}y=0.
+\end{equation}
+The $m$ vectors $Ny,\ldots,N^my$ admit $2^m$ distinct binary sums. To see independence, apply the highest power of $N$ that isolates the first differing coefficient. All sums lie in the subgroup killed by two, which has $2^b$ elements. Hence $b\ge m$. At $n=12$ this gives four centered coordinates and at least five states, while exact rational return needs at least 13. See \src{Mixed}{mixed_lower}.
+
+\subsection{Two readouts can cost more than the general bound}
+For any $b\le6$, let $T$ be a $b$-dimensional matrix over $\Z/4$. Choose $M=9765$, a multiple of $2^i-1$ for $1\le i\le6$, and $r=8M=78120$. Over $\F_2$ every irreducible factor of the characteristic polynomial divides $X^{2M}-X^M$. Raising to the eighth power covers multiplicities. Cayley--Hamilton gives idempotence of $B=T^r$ modulo two.
+\begin{equation}
+ C=B^2-B,\qquad B^4-B^2=C^2+B(C+C)=0\pmod4.
+\end{equation}
+Every entry of $C$ is even. Thus the same readout of $T^{156240}$ and its square must agree. A recovered contrast would have to give 3 and 1 respectively. This rules out seven or fewer states once the stochastic problem has been restricted to centered coordinates. For any fixed dimension ceiling, a larger common exponent gives the same obstruction. See \src{Obstruction}{two_times} and \src{Obstruction}{every_ceiling}.
+
+\subsection{Compatibility across resolutions}
+For $S_r(x)=\sum_{j<r}x^j$, \src{Refinement}{compose_total} proves $S_r(x^s)S_s(x)=S_{rs}(x)$. The corresponding normalized weights multiply to the direct offset weight. On one chain the formal results include the wrap product, interior positivity and the reset bound under explicit inequalities. They leave open the simultaneous rational perturbation and the inductive construction of every transition.
+
+The distinction matters for the limiting claim. A fixed preparation can change very little in a short interval even if a preparation chosen anew at each finer scale changes almost maximally. Proving both statements calls for separate estimates on the completed space.
+\Review{Distinguish one finite diagram, one indefinitely extensible chain and the completed real state space. The extension to a strongly continuous semigroup and the separate operator norm claim in D6 still require review.}
+
+\leaf{II and IV\quad / \quad II-A, II-B and IV-A}{Resources in a fixed basis}{Two costs of preserving a residue}
+\subsection{The size of a shared alphabet}
+Flatten a three-detector table so that the first detector labels the rows and the other two label the columns. There are $N$ rows. After reduction modulo $M>1$, rescale the target so that each row has one 1 in its own distinct marked column. All other entries are zero. Suppose the candidate admits a factorization through $d\ge1$ hidden labels over $\Z/M$ and has the same total mass $N$ in that ring. If at most $h$ cells disagree, then
+\begin{equation}
+ d\ge N-h+\one_{M\nmid h},\qquad 0\le h\le N .
+\end{equation}
+For $N=9$ and $h=2$ the lower bound is seven at modulus two and eight at modulus four. The second bound uses the total mass. Looking solely for an undamaged minor misses that correction.
+
+\subsection{Counting at a composite modulus}
+Let $u$ be the number of intact rows. On their marked columns the factorization gives $RS=I_u$. Thus $R$ maps the $M^d$ hidden vectors onto all $M^u$ row vectors. Hence $d\ge u\ge N-h$. If $d=N-h$, all inequalities are equalities. Each damaged row has just one error. The finite surjection is bijective, so a column vanishing on every clean row has zero hidden vector. This applies to the marked column of each damaged row. Its single error is therefore the deleted 1. The total mass condition forces $h=0$ in $\Z/M$. See \src{Alphabet}{shared_lower}.
+
+For the original probabilistic problem, one must still justify the factorization from conditional independence and verify the construction at the prescribed strict total variation tolerance. The calculation of sample complexity in II-B is separate.
+
+\subsection{The denominator of a returned table}
+Let $Q=7^L=3a+1$, $M=2^k$, $k\ge1$, and $0\le\eta\le 2/(3Q)$. For odd $0<q\le Q$, let $b_{ij}$ be the two off-diagonal integer counts in each of three columns. The diagonal is fixed by the column total $q$. In three outcomes the total variation distance is the largest absolute singleton deviation. With $\tau=\eta qQ$, the off-diagonal conditions are
+\begin{equation}
+ M\mid Qb_{ij}-qa,\qquad |Qb_{ij}-qa|\le\tau .
+\end{equation}
+The diagonal has the analogous absolute error bound. These conditions and nonnegativity force all six counts to equal $t$ with $q=3t+1$. The cleared constraints are feasible precisely when
+\begin{equation}
+ 3M\mid q-Q \quad\text{and}\quad 2(Q-q)\le 3\tau .
+\end{equation}
+The least such $q$ gives the candidate cost. For $Q=49$, $\eta=2/147$, the threshold is $q\ge24.5$. The minima are 25 and 49 for $M=2$ and $16$. See \src{ChannelCost}{classify} and \src{ChannelCost}{feasible}.
+\Review{Check the passage from total variation to the three singleton inequalities. A cost for storing one explicit channel has a different operational meaning from the cost of executing a repeated instruction.}
+
+
+\leaf{V--VI\quad / \quad V-A to VI-B}{Finite group field model}{An exact subdivision test on 27 labels}
+\subsection{A direct calculation in the label basis}
+Use triples of ternary labels with simultaneous translation. Apply the three independent copies of $K$ and average over the three shifts. For a label $(x,y,u)$ introduce the invertible coordinates
+\begin{equation}
+ (\sigma,\delta,o)=(x+y+u,\ x-y,\ x).
+\end{equation}
+Let $w=1/3$, $z=1/7$ in the coefficient ring. For two labels put $b=1$ if their totals agree and $b=0$ otherwise. Put $e=1$ if both totals and differences agree and $e=0$ otherwise. Direct summation gives the covariance entry
+\begin{equation}
+ C(w,z)_{ij}=w^3(1-z^3)+b\,w^2(z^3-z^2)+e\,wz^2.
+\end{equation}
+The proof clears the odd denominator $27\cdot7^3$ and checks all 27 possible differences, then proves the identity for arbitrary pairs of labels. Multiplying two such block matrices contracts over all 27 raw labels. The two variable coefficients $z^2,z^3$ multiply independently. Thus $C(w,z)^m=C(w,z^m)$ for $m\ge1$. The entry classes recover both powers. A unit $z$ is determined by $z^3/z^2$.
+
+\subsection{Preservation of the whole matrix}
+For $k\ge1$ define $M(1)=1$ and $M(k)=2^{\max(1,k-3)}$ for $k\ge2$. Working modulo $2^k$, Lean proves
+\begin{equation}
+ C^m=C \quad\Longleftrightarrow\quad 7^{m-1}=1
+ \quad\Longleftrightarrow\quad M(k)\mid m-1 .
+\end{equation}
+For $m>1$ the last passing precision is 1 if $m$ is even and $3+\nu_2(m-1)$ if $m$ is odd. An odd exponent of seven gives 3 modulo four. The even-exponent proof uses mathlib's lifting result. Tripling passes modulo 16 and fails modulo 32. Nine successive copies pass modulo 64 and fail modulo 128. See \src{Covariance}{all_entries}, \src{Covariance}{bare} and \src{Dyadic}{digits}.
+
+\subsection{Connected coefficients and the scope of the result}
+With $3^d$ momentum assignments of lengths congruent to $s$ modulo two, the eigenvalue sum reduces to $3^d7^{-s}$ modulo 16. Every term contributes because $7^2=1$ there. The marked recurrence from Round 3 implies an odd count at every order. If each reduced graph is the indicated odd multiple of the orbit matrix, the sum has rank nine over $\F_2$. The rank proof factors through the nine translation orbits.
+
+For a list of individual orders with the same reduced covariance, the fixed-order product criterion follows. Modulo 32 the proposed normalized order-one mode $23^{13}$ differs from $23^3$ by 16. Multiplying by further units preserves that difference. See \src{Orders}{connected_rank} and \src{Orders}{distinguish_orders}.
+\Review{The graph-to-recurrence derivation, the strand hypotheses and the normalization of the order-one mode remain inputs. Check the reduction of the path functional to the endpoint matrix. The result concerns this move and this covariance.}
+
+\leaf{I and VII--VIII}{Reconstruction}{What the boundary determines}
+\subsection{A linear boundary with a complete join}
+Let $F$ project a finite space of flat ternary assignments onto marked data. Every point of its image has $3^{\dim\ker F}$ preimages by translation along the kernel. Points outside it have none. The parity of the fiber size is the indicator of the image. For a join with common interface, the constraint $f(x)=g(y)$ is the kernel of $f\pi_1-g\pi_2$. The same counting argument applies to that linear solution space. See \src{Boundary}{parity} and \src{Boundary}{join_iff}. The cost of observing selected rows in I-B still depends on the separate spectral comparison.
+
+\subsection{Three calibrated arms}
+Take positive integral arm lengths $a,b,c$. Let $d_{ij}$ be the pair sums bounded by $D$, and let $s=a+b+c$. Put $z=1/7$ and $h(x)=3\one_{x=0}-1$ on the ternary group. Averaging the three products of conditional laws gives
+\begin{equation}
+ 27P(x)=1+\sum_{i<j} h(x_i-x_j)z^{d_{ij}}+
+     h(x_1+x_2+x_3)z^s .
+\end{equation}
+Four entries, $001,010,100,012$, recover the four coefficients. For example, after the constant is subtracted, the negative sum of the last three gives $3z^{a+b}$. Only a unit at two must be inverted. Thus equality of the complete residues is equivalent to equality of the three pair powers and the total power. This calculation works even at parity.
+
+Suppose each real pair correlation $7^{-d}$ is observed within absolute error $\varepsilon$. With $M=M(k)$ from page 6, uniform identification of the ordered arms holds precisely when
+\begin{equation}
+ D<M+2\quad\text{or}\quad 2\varepsilon<7^{-(D-M)}-7^{-D}.
+\end{equation}
+For $D\ge M+2$ use $b=\lfloor(D-M)/2\rfloor$, $a=D-M-b$, $c=b+M$. Swapping $b,c$ swaps the two distances $D-M,D$ and preserves the total. At equality the real intervals touch at their midpoint. Below it, distinct compatible distances cannot share a reading. At $D=10$, six digits give $M=8$, with alternatives $(1,1,9)$ and $(1,9,1)$. A seventh digit suffices alone. See \src{Recovery}{center}, \src{Recovery}{separate}, \src{Recovery}{residue_table} and \src{Recovery}{sharp}.
+
+\subsection{Adaptive detection}
+On the branch with no hidden relation, a query can test at most $q^b-1$ nonzero vectors in a space of width $b$. A missed vector produces the same branch if it is the only generating relation. For an ambient dimension $m$, the number $t$ of queries on that branch satisfies
+\begin{equation}
+ t(q^b-1)\ge q^m-1 .
+\end{equation}
+The Lean proof works for a binary decision tree. See \src{Boundary}{budget}.
+\Review{For VII, verify the calibration of the real observations. For VIII, justify the one-relation restriction of the rank oracle, the matching cover and the distinction between detection and full recovery.}
+
+\leaf{IX\quad / \quad IX-A and IX-B}{Formal and computational language}{Ambiguity and the cost of arithmetic precision}
+\subsection{One language, different counts}
+At depth $n$, a rule prefixes the same bit to three ordered words. There is one rule for zero and two distinguishable rules for one. Encode a word $u$ by its set of one-positions. A derivation of $u\#u\#u$ chooses the subset at which the second rule for one is used. With $s(u)=|u|$,
+\begin{equation}
+ T(u,v,w)=\one_{u=v=w}2^{s(u)},\qquad \|T\|_F^2=\sum_u4^{s(u)}=5^n .
+\end{equation}
+At depth three the words $000$ and $111$ have one and eight derivations. They are both recognized. At precision $k=2$ only the four words with fewer than two ones contribute nonzero residues. The most heavily weighted word disappears modulo four. This illustrates the difference between preserving membership, count energy and arithmetic residues.
+
+\subsection{A proof by eliminating one slice}
+A slice is a product such as $f(x)g(y,z)$, with any of the three positions singled out. Let $Z$ be a sum of $r$ rational slices approximating a diagonal table with diagonal entries $d_x$. Assume an entrywise $p$-adic error at most $\delta$. On a subset $S$ with $|d_x|_p>\delta$ for each $x$, Lean proves $r\ge |S|$.
+
+Rotate the first slice into the displayed orientation. Choose $i\in S$ maximizing $|f(i)|_p$. On the remaining indices replace each table $A$ by
+\begin{equation}
+ A'(x,y,z)=A(x,y,z)-\frac{f(x)}{f(i)} A(i,y,z).
+\end{equation}
+If the maximum is zero, take the multiplier to be zero. Delete $i$ from all three positions. The first slice vanishes, and each other slice remains a slice. The deleted plane has zero target values on the surviving square. The multiplier has norm at most one, so the ultrametric inequality keeps every error within $\delta$. Induction removes one label per slice. The argument allows all three orientations in the same decomposition and places no integrality restriction on individual factors.
+
+\subsection{Returning to the triangle of pairwise indices}
+An alternative with three index sizes $a_j,b_j,c_j$ needs at most $r_j=\min(a_j b_j,b_j c_j,c_j a_j)$ slices. Each alternative can use a different orientation, and $r_j^3\le(a_jb_jc_j)^2$. For the count table above, take $p=2$ and $\delta=2^{-k}$. The resulting bound is
+\begin{equation}
+ \sum_{\substack{0\le t\le n\\t<k}}\binom nt\le \sum_j r_j .
+\end{equation}
+See \src{Slices}{robust_diagonal}, \src{Grammar}{grammar_lower} and \src{Triangle}{alternatives}. The ordered history model is a finite specialization motivated by \href{https://philarchive.org/rec/HUATGF}{Huang's group field-theoretical linguistics draft}. The count weights carry no probabilistic assumption.
+\Review{The exact energy identity gives a total. A real approximation lower bound requires a further projection argument. The entropy rate, concentration step and progression-free construction in IX-B remain outside this Lean result.}
+
+
+\leaf{Round 4\quad / \quad Verification record}{Reproduction and audit}{A guide to the evidence}
+\subsection{What the checks establish}
+The proof run uses Lean 4.36.0 with trust level zero and warnings treated as errors. It compiles P00 and the new modules into a fresh temporary directory. The five shared modules and the integer witnesses use Std. The matrix, number theory and application proofs use the separately pinned mathlib environment.
+
+The recorded run inspected the axiom dependencies of 147 named public theorems across 23 modules. The union was \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Two additional false statements were rejected by reduction. One gives the empty boundary zero assignments. The other gives the four-state cycle a successful second return. Earlier checks include rejection of an ill-typed port composition.
+\subsection{Reading the repository}
+The links in this report open the implementation modules. The files below give stable names for checking a particular revision of the repository.
+\begin{center}
+\begin{tabular}{@{}p{.365\linewidth}p{.58\linewidth}@{}}
+\toprule
+\textbf{File} & \textbf{Purpose}\\\midrule
+\code{rounds/03/Claims.csv} & Original wording, dependencies and competing obligations\\
+\code{rounds/04/Status.csv} & One row per claim, with scope and outstanding checks\\
+\code{rounds/04/ProofIndex.csv} & Full Lean names and source files for the short references\\
+\code{rounds/04/Checks.txt} & Expected proof inventory and negative control results\\
+\code{lean/check_proofs.py} & Build, dependency audit and rejection tests\\
+\code{rounds/04/check_witnesses.py} & Exact comparison with the earlier rational matrices\\\bottomrule
+\end{tabular}
+\end{center}
+Run \code{sh verify.sh} at the repository root with Python 3.10 or later, Git, Lean and Lake. A first run needs the pinned dependencies and their compiled cache. Rendering is separate. The verification compares the saved results with the new run and checks every theorem reference against the source inventory.
+
+\subsection{Independent review priorities}
+\textbf{First, audit the mathematical statements.} Translate the eight-step witnesses to linear maps on rational columns. Verify the mass-zero restriction, the primitive vector modulo four and the single readout used at both observation times.
+
+\textbf{Second, audit the physical inputs.} Recover the Wick weights, extension counts and normalization from the graph model. Check which exact arithmetic data are available to the observer. Keep the choice of lattice, basis and allowed probes explicit.
+
+\textbf{Third, test the remaining general arguments.} The five rows carrying written evidence alone are I-B, II-B, D6, VIII-B and IX-B. Several other rows have outstanding directions of proof. Review the external assumptions and limiting arguments before citing a general theorem.
+\Review{Round 5 covers Stage 7. Independent verification and a statement audit precede interpretation and the drafting of Papers I--IX.}
+\end{document}

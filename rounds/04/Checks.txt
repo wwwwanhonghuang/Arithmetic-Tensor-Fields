@@ -1,0 +1,28 @@
+Lean 4.36.0 with trust level 0 and warnings treated as errors.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+ATF.Enumeration (5) covers uniqueIndices size_indices injective enumerates
+ATF.Sums (14) addZero mulZero mulOne foldSeed total_cons total_zero total_add total_mul mul_total total_swap total_perm total_single total_pair total_relabel
+ATF.Composition (10) entry_glue glue_assoc ident_glue glue_ident interchange permutation_refl permutation_comp permutation_inverse reindex_glue reindex_permutation
+ATF.Transport (9) map_total map_glue gluingLaw map_beside map_alternatives map_ident map_reindex map_steps transport_iff
+ATF.Return (8) steps_add full_decoded full_repeat read_every_time full_chain split_chain read_reduced no_iteration
+ATF.Witness (11) valid5 once5 twice5 full5 valid7 once7 twice7 thrice7 full7 valid9 full9
+ATFProofs.Alphabet (1) shared_lower
+ATFProofs.Boundary (5) fiber_size parity join_iff indistinguishable budget
+ATFProofs.Bridge (8) ringLaws hom_preserves evaluator_sum mat_injective mat_glue mat_ident mat_steps full_matrix
+ATFProofs.ChannelCost (2) classify feasible
+ATFProofs.Dimension (5) eisenstein_seven full_lower horizon_lower states full_states
+ATFProofs.Dyadic (5) seven_order digits period_iff seven_unit residues
+ATFProofs.Covariance (8) raw_offsets blocks_mul modes_mul raw_entry all_entries cov_pow distinguish bare
+ATFProofs.Mixed (2) shifted mixed_lower
+ATFProofs.Obstruction (4) binary mod_four two_times every_ceiling
+ATFProofs.Orders (7) strand_sum count_parity orbit_rank connected_rank fixed_orders fifth_digit distinguish_orders
+ATFProofs.Precision (9) denom_unit reduce_integer reduce_fraction unit_iff normalize reduce_glue cancel_digits quotient_precision one_digit_short
+ATFProofs.Recovery (6) decreasing overlap_symm sharp center separate residue_table
+ATFProofs.Refinement (8) compose_total direct_split normalization unit_total wrap_product interior wrap_margin reset_margin
+ATFProofs.Slices (4) turn_closed cut_closed rotate robust_diagonal
+ATFProofs.Grammar (6) count same_language energy visible_count weight_norm grammar_lower
+ATFProofs.Stochastic (7) defect_sum comp power left right error_after decoded_error
+ATFProofs.Triangle (3) to_slices cost_cube alternatives
+Checked 147 public theorem dependencies. Union = Classical.choice, Quot.sound, propext.
+Rejected: Empty boundary has no assignments.
+Rejected: Second decoded return follows in the cycle.
