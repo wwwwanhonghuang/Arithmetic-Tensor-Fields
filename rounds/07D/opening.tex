@@ -1,0 +1,74 @@
+\usepackage{longtable,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\hypersetup{pdftitle={Observation and Evidence in Arithmetic Tensor Fields},pdfsubject={Prior results, physical interpretation and language experiments}}
+\renewcommand{\thesection}{\partid.\arabic{section}}
+\newcommand{\startnote}[6]{\clearpage
+\renewcommand{\partid}{#1}\renewcommand{\shortname}{7D\quad/\quad #3}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}
+\bookmarksetup{startatroot}\pdfbookmark[0]{#1. #4}{note#1}\label{n#1}
+{\sffamily\bfseries\small #2\hfill STUDY\quad #1}\par
+\vspace{2pt}\hrule\vspace{8pt}
+{\raggedright\fontsize{21.4}{24}\selectfont\bfseries #4\par}
+{\sffamily\footnotesize\href{\repo/blob/main/rounds/07D/#5.md}{Written argument}\quad/\quad
+\href{\repo/blob/main/rounds/07D/#6.py}{Executable checks}}\par\smallskip}
+\renewcommand{\thefigure}{\arabic{figure}}
+\begin{document}
+\renewcommand{\shortname}{7D\quad/\quad Introduction}
+\pdfbookmark[0]{Introduction}{intro}
+{\sffamily\small\bfseries ARITHMETIC TENSOR FIELDS\hfill ROUND 7D}\par
+\vspace{2pt}\hrule\vspace{14pt}
+{\raggedright\fontsize{23.5}{26}\selectfont\bfseries Observation and Evidence in \mbox{Arithmetic Tensor Fields}\par}
+{\fontsize{15}{18}\selectfont\itshape Prior Results, Physical Interpretation and Language Experiments\par}
+\vspace{7pt}
+{\large Wanhong HUANG}\quad\contact\par
+\medskip\hrule\medskip
+\textbf{Abstract.} A generator may preserve the total number of histories and still discard the answer to a later question. We study how the choice of question changes the cost of a representation. We compare interval and trace measurements, examine the rank of a projected finite group vertex and compute how a local replacement survives summation over graphs. A stability check rules out a direct probability interpretation of the proposed quartic interaction at nonzero conjugate coupling. Two controlled grammar experiments isolate the costs of remembering tree shape and of answering a query revealed after compression. We identify antecedents of the mathematical ingredients and give exact hypotheses for the deductions that have been checked in Lean.
+\par\medskip
+\terms{tensor rank, group field theory, quantum channels, weighted automata, parsing}
+\section*{Introduction}
+A parser reports 27 possible histories for a three-word input. A user then asks which two words were combined first. If each leaf admits three choices, either bracketing gives 27 histories. Even exact knowledge of the count at every arithmetic precision fails to recover the bracketing. A field calculation faces a related problem when an observer asks to close a line after its internal labels have been summed out.
+
+We study this loss of information under a specified set of subsequent operations. In one case the operations are linear measurements on an open system. In another they include a change of graph followed by normalization. These choices determine what counts as agreement. They also determine which older results can be applied. A theorem about products of shared indices, for example, needs a separate argument before it applies to a tensor after gauge projection.
+
+The seven studies connect the \href{\repo/blob/main/rounds/07B/Results.csv}{25 research entries} to the \href{\repo/blob/main/rounds/07C/Scope.csv}{earlier proof register}. Each gives a calculation that illustrates the role of a hypothesis. The physical questions concern finite observations and the mathematical conditions for extending them. The language experiments use generated inputs with known answers.
+\notice
+\clearpage
+\pdfbookmark[0]{Two equal counts}{introtest}
+{\sffamily\small\bfseries A WORKED COMPARISON\hfill ORDERED TREES}\par\smallskip\hrule\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\side in {0/1,7/2}{
+\begin{scope}[xshift=\dx cm]
+\node[pointnode] (r) at (0,0) {};
+\foreach \x/\id in {-1.65/a,0/b,1.65/c}{\node (\id) at (\x,-2.25) {$a$};}
+\ifnum\side=1
+\node[pointnode] (s) at (-.825,-1.0) {};
+\draw[very thick] (r)--(s)--(a);\draw (r)--(c) (s)--(b);
+\node at (0,-2.95) {Depth $2$\qquad $S=1$};
+\else
+\node[pointnode] (s) at (.825,-1.0) {};
+\draw[very thick] (r)--(a);\draw (r)--(s)--(c) (s)--(b);
+\node at (0,-2.95) {Depth $1$\qquad $S=0$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\legend{Two bracketings with the same yield and 27 histories. The heavy path ends at the first leaf. The structural interpreter $S$ returns one at even depth.}
+\end{center}
+\section*{What an Interpreter Retains}
+Let $C$ read the parity of the leaf count, returning one for an even count. Both trees have $C=0$. To answer $S$ from the same input, a device must distinguish the two trees. The need to distinguish them is already apparent without modular arithmetic. The cost of doing so becomes more interesting when a single scalar must serve two readers.
+
+One reader needs a real number within $1/16$ of the interpreter's answer. The other needs the number of histories modulo $2^k$. A rational with odd denominator can serve both. A device must produce this scalar from its leaf vector, its bilinear rule for joining two subtrees and a linear output map, uniformly over all trees.
+
+\begin{center}\small
+\begin{tabularx}{.97\linewidth}{@{}Ycc@{}}
+\toprule
+Required observation & Width for $C$ & Width for $S$\\\midrule
+Real answer and residue modulo $2$ & 2 & 2\\
+Real answer and residue modulo $4$ or $8$ & 2 & 3\\
+Real answer and residue modulo $16$ or higher powers of two & 3 & 3\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These minima come from upper constructions and impossibility arguments in Study 6. Finite test accuracy by itself gives no lower bound on the width of every possible device. In particular, a model with many states can fail through its choice of readout alone.
+
+Study 7 changes the resource. A parser now keeps one binary message about an entire sequence of clauses and learns the queried position later. The optimal message for that problem depends on how often errors are allowed. Width of an exact rational representation, bit length of a message and the number of samples needed to estimate a probability are distinct quantities throughout.

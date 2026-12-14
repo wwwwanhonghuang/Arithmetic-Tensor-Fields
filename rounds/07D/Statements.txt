@@ -1,0 +1,157 @@
+@ATF.Round7D.Arc.rank_one_cols : ∀ {K : Type} [inst : Field K] (A : Matrix (Fin 3) (Fin 3) K),
+  A.rank ≤ 1 → ∃ v, ∀ (i : Fin 3), ∃ c, ∀ (j : Fin 3), A j i = c * v j
+@ATF.Round7D.Arc.triple : ∀ {K : Type} [inst : Field K] (σ : K ≃+* K) (x y : Fin 3 → ATF.Round7D.Arc.V K),
+  (LinearIndependent K fun i => ATF.Round7D.Arc.prod (x i) (ATF.Round7D.Arc.tw σ (y i))) →
+    LinearIndependent K fun i => ATF.Round7D.Arc.prod (x i) (y i)
+@ATF.Round7D.Arc.pencil : ∀ {K : Type} [inst : Field K] (u : ATF.Round7D.Arc.V K),
+  u ≠ 0 →
+    ∃ lines,
+      (∀ (a : Option K), (lines a) u = 0 ∧ ∃ z, (lines a) z ≠ 0) ∧ ∀ (x : ATF.Round7D.Arc.V K), ∃ a, (lines a) x = 0
+@ATF.Round7D.Arc.collinear : ∀ {K : Type} [inst : Field K] {n : ℕ},
+  6 < n + 1 →
+    ∀ [inst_1 : Fintype K],
+      Fintype.card K = 4 →
+        ∀ (x : Fin (n + 1) → ATF.Round7D.Arc.V K),
+          x 0 ≠ 0 → ∃ f p, (∃ z, f z ≠ 0) ∧ Function.Injective p ∧ ∀ (i : Fin 3), f (x (p i)) = 0
+@ATF.Round7D.Arc.on_prod : ∀ {K : Type} [inst : Field K] (f : ATF.Round7D.Arc.V K →ₗ[K] K) (x y : ATF.Round7D.Arc.V K),
+  (ATF.Round7D.Arc.test f) (ATF.Round7D.Arc.prod x y) = f x • y
+@ATF.Round7D.Arc.onto : ∀ {K : Type} [inst : Field K] (σ : K ≃+* K) (x y : Fin 9 → ATF.Round7D.Arc.V K),
+  (LinearIndependent K fun i => ATF.Round7D.Arc.prod (x i) (ATF.Round7D.Arc.tw σ (y i))) →
+    ∀ (W : Submodule K (ATF.Round7D.Arc.M K)),
+      (∀ (i : Fin 9), ATF.Round7D.Arc.prod (x i) (y i) ∈ W) →
+        ∀ (f : ATF.Round7D.Arc.V K →ₗ[K] K), (∃ z, f z ≠ 0) → ((ATF.Round7D.Arc.test f).domRestrict W).range = ⊤
+@ATF.Round7D.Arc.six : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K],
+  Fintype.card K = 4 →
+    ∀ (σ : K ≃+* K) (x y : Fin 9 → ATF.Round7D.Arc.V K),
+      (LinearIndependent K fun i => ATF.Round7D.Arc.prod (x i) (ATF.Round7D.Arc.tw σ (y i))) →
+        ∀ (W : Submodule K (ATF.Round7D.Arc.M K)),
+          (∀ (i : Fin 9), ATF.Round7D.Arc.prod (x i) (y i) ∈ W) → 6 ≤ Module.finrank K ↥W
+@ATF.Round7D.Arc.projected_bound : ∀ {K : Type} [inst : Field K] [inst_1 : Fintype K],
+  Fintype.card K = 4 →
+    ∀ (σ : K ≃+* K) {r : ℕ} {ι κ : Type} [inst_2 : Fintype κ] (X : Matrix ι (Fin r) K) (Y : Matrix (Fin r) κ K),
+      (X * Y).rank = 27 →
+        ∀ (x y z w : Fin 9 → ATF.Round7D.Arc.V K),
+          (LinearIndependent K fun i => ATF.Round7D.Arc.prod (x i) (ATF.Round7D.Arc.tw σ (y i))) →
+            (LinearIndependent K fun i => ATF.Round7D.Arc.prod (z i) (ATF.Round7D.Arc.tw σ (w i))) →
+              ∀ (U W : Submodule K (ATF.Round7D.Arc.M K)),
+                (∀ (i : Fin 9), ATF.Round7D.Arc.prod (x i) (y i) ∈ U) →
+                  (∀ (i : Fin 9), ATF.Round7D.Arc.prod (z i) (w i) ∈ W) →
+                    27 + Module.finrank K ↥U ≤ X.rank → 27 + Module.finrank K ↥W ≤ Y.rank → 39 ≤ r
+@ATF.Round7D.PairRigidity.near_unit : ∀ {X : ATF.Round7D.PairRigidity.Mat}, ATF.Round7D.PairRigidity.near X → IsUnit X
+ATF.Round7D.PairRigidity.bounded_drift : ∀ (f : ℕ → ℚ) (b δ : ℚ),
+  (∀ (n : ℕ), f n ≤ b) → (∀ (n : ℕ), δ ≤ f (n + 1) - f n) → δ ≤ 0
+ATF.Round7D.PairRigidity.fixed_step : ∀ (f : ℕ → ℚ) (c w : ℚ),
+  (∀ (n : ℕ), |f n - c| ≤ 1 / 16) → (∀ (n : ℕ), |f (n + 1) - f n - w| ≤ |w| / 8) → w = 0
+ATF.Round7D.PairRigidity.largest_entry : ∀ (X W : ATF.Round7D.PairRigidity.Mat),
+  ATF.Round7D.PairRigidity.near X →
+    ∀ (i j : Fin 2), (∀ (k : Fin 2), |W i k| ≤ |W i j|) → |(W * X) i j - W i j| ≤ |W i j| / 8
+ATF.Round7D.PairRigidity.drift_zero : ∀ (X : ℕ → ATF.Round7D.PairRigidity.Mat) (W : ATF.Round7D.PairRigidity.Mat),
+  (∀ (n : ℕ), ATF.Round7D.PairRigidity.near (X n)) → (∀ (n : ℕ), X (n + 1) - X n = W * X n) → W = 0
+ATF.Round7D.PairRigidity.rigidity : ∀ (F P E : ATF.Round7D.PairRigidity.Mat),
+  (∀ (n : ℕ), ATF.Round7D.PairRigidity.near (F * P ^ n * E)) → P = 1
+@ATF.Round7D.PairRigidity.sibling_independence : ∀ {Y : Type} (F E : ATF.Round7D.PairRigidity.Mat)
+  (A : Y → ATF.Round7D.PairRigidity.Mat),
+  (∀ (y z : Y) (n : ℕ), ATF.Round7D.PairRigidity.near (F * (A y * A z) ^ n * E)) → ∀ (y z : Y), A y = A z
+@ATF.Round7D.PairRigidity.common_denominator : ∀ {x : ℚ} {m a b : ℤ},
+  ATF.Round7D.PairRigidity.matchesResidue x m a →
+    ATF.Round7D.PairRigidity.matchesResidue x m b → ∃ d z, d % 2 = 1 ∧ d * (a - b) = m * z
+ATF.Round7D.PairRigidity.run_insert : ∀ (v : ATF.Round7D.PairRigidity.Vec)
+  (A : ATF.Round7D.PairRigidity.Tree → ATF.Round7D.PairRigidity.Mat) (y z : ATF.Round7D.PairRigidity.Tree) (n : ℕ)
+  (t : ATF.Round7D.PairRigidity.Tree),
+  ATF.Round7D.PairRigidity.run v A (ATF.Round7D.PairRigidity.insert y z n t) =
+    ((A y * A z) ^ n).mulVec (ATF.Round7D.PairRigidity.run v A t)
+ATF.Round7D.PairRigidity.observation : ∀ (v l : ATF.Round7D.PairRigidity.Vec)
+  (A : ATF.Round7D.PairRigidity.Tree → ATF.Round7D.PairRigidity.Mat) (y z : ATF.Round7D.PairRigidity.Tree) (n : ℕ)
+  (i j : Fin 2),
+  (ATF.Round7D.PairRigidity.outputs l A * (A y * A z) ^ n * ATF.Round7D.PairRigidity.inputs v A) i j =
+    ATF.Round7D.PairRigidity.score v l A
+      (ATF.Round7D.PairRigidity.rowTest i (ATF.Round7D.PairRigidity.insert y z n (ATF.Round7D.PairRigidity.seed j)))
+ATF.Round7D.PairRigidity.shape_target : ∀ (y z : ATF.Round7D.PairRigidity.Tree) (n : ℕ) (i j : Fin 2),
+  ATF.Round7D.PairRigidity.even
+      (ATF.Round7D.PairRigidity.depth
+        (ATF.Round7D.PairRigidity.rowTest i
+          (ATF.Round7D.PairRigidity.insert y z n (ATF.Round7D.PairRigidity.seed j)))) =
+    1 i j
+ATF.Round7D.PairRigidity.count_target : ∀ (n : ℕ) (i j : Fin 2),
+  ATF.Round7D.PairRigidity.even
+      (ATF.Round7D.PairRigidity.leaves
+        (ATF.Round7D.PairRigidity.rowTest i
+          (ATF.Round7D.PairRigidity.insert ATF.Round7D.PairRigidity.Tree.leaf ATF.Round7D.PairRigidity.Tree.leaf n
+            (ATF.Round7D.PairRigidity.seed j)))) =
+    1 i (1 - j)
+ATF.Round7D.PairRigidity.shape_obstruction : ∀ (v l : ATF.Round7D.PairRigidity.Vec)
+  (A : ATF.Round7D.PairRigidity.Tree → ATF.Round7D.PairRigidity.Mat),
+  (∀ (t : ATF.Round7D.PairRigidity.Tree),
+      |ATF.Round7D.PairRigidity.score v l A t - ATF.Round7D.PairRigidity.even (ATF.Round7D.PairRigidity.depth t)| ≤
+        1 / 16) →
+    (∀ (t : ATF.Round7D.PairRigidity.Tree),
+        ATF.Round7D.PairRigidity.matchesResidue (ATF.Round7D.PairRigidity.score v l A t) 4
+          (3 ^ ATF.Round7D.PairRigidity.leaves t)) →
+      False
+ATF.Round7D.PairRigidity.count_obstruction : ∀ (v l : ATF.Round7D.PairRigidity.Vec)
+  (A : ATF.Round7D.PairRigidity.Tree → ATF.Round7D.PairRigidity.Mat),
+  (∀ (t : ATF.Round7D.PairRigidity.Tree),
+      |ATF.Round7D.PairRigidity.score v l A t - ATF.Round7D.PairRigidity.even (ATF.Round7D.PairRigidity.leaves t)| ≤
+        1 / 16) →
+    (∀ (t : ATF.Round7D.PairRigidity.Tree),
+        ATF.Round7D.PairRigidity.matchesResidue (ATF.Round7D.PairRigidity.score v l A t) 16
+          (3 ^ ATF.Round7D.PairRigidity.leaves t)) →
+      False
+ATF.Round7D.Profiles.v2_double : ∀ (x : ℕ), 0 < x → ATF.Round7D.Profiles.v2 (x * 2) = ATF.Round7D.Profiles.v2 x + 1
+ATF.Round7D.Profiles.long_gap : ∀ (j : ℕ), ATF.Round7D.Profiles.v2 (3 * 2 ^ j) = j
+ATF.Round7D.Profiles.odd_or_level : ∀ (n : ℕ), 0 < n → n % 2 ≠ 1 → 1 ≤ ATF.Round7D.Profiles.v2 n
+ATF.Round7D.Profiles.decode_order : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p → (if ATF.Round7D.Profiles.depth p 2 = 0 then 3 else 1) = p.order
+ATF.Round7D.Profiles.seven : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p → ATF.Round7D.Profiles.depth p 7 = ATF.Round7D.Profiles.cap p.ceiling (p.offset + 1)
+ATF.Round7D.Profiles.large_depth : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p →
+    ∀ (j : ℕ), 0 < j → ATF.Round7D.Profiles.depth p (1 + 3 * 2 ^ j) = ATF.Round7D.Profiles.cap p.ceiling (p.offset + j)
+ATF.Round7D.Profiles.decode_ceiling : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p →
+    ∀ (L : ℕ),
+      ATF.Round7D.Profiles.Bounded p L →
+        (if ATF.Round7D.Profiles.depth p (ATF.Round7D.Profiles.long L) ≤ L then
+            some (ATF.Round7D.Profiles.depth p (ATF.Round7D.Profiles.long L))
+          else none) =
+          p.ceiling
+ATF.Round7D.Profiles.reconstruct : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p →
+    ∀ (L : ℕ),
+      ATF.Round7D.Profiles.Bounded p L →
+        ATF.Round7D.Profiles.decode L (ATF.Round7D.Profiles.queries p L) = ATF.Round7D.Profiles.canonical p
+ATF.Round7D.Profiles.canonical_prediction : ∀ (p : ATF.Round7D.Profiles.Profile) (m : ℕ),
+  1 < m → ATF.Round7D.Profiles.predict (ATF.Round7D.Profiles.canonical p) m = ATF.Round7D.Profiles.depth p m
+ATF.Round7D.Profiles.three_depths : ∀ (p : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p →
+    ∀ (L : ℕ),
+      ATF.Round7D.Profiles.Bounded p L →
+        ∀ (m : ℕ),
+          1 < m →
+            ATF.Round7D.Profiles.predict (ATF.Round7D.Profiles.decode L (ATF.Round7D.Profiles.queries p L)) m =
+              ATF.Round7D.Profiles.depth p m
+ATF.Round7D.Profiles.same_queries : ∀ (p q : ATF.Round7D.Profiles.Profile),
+  ATF.Round7D.Profiles.Valid p →
+    ATF.Round7D.Profiles.Valid q →
+      ∀ (L : ℕ),
+        ATF.Round7D.Profiles.Bounded p L →
+          ATF.Round7D.Profiles.Bounded q L →
+            ATF.Round7D.Profiles.queries p L = ATF.Round7D.Profiles.queries q L →
+              ∀ (m : ℕ), 1 < m → ATF.Round7D.Profiles.depth p m = ATF.Round7D.Profiles.depth q m
+ATF.Round7D.Profiles.bound_of_witness : ∀ (p : ATF.Round7D.Profiles.Profile) (D L : ℕ),
+  D < 2 ^ (L + 1) → (∀ (c : ℕ), p.ceiling = some c → ∃ d, 0 < d ∧ d ≤ D ∧ 2 ^ c ∣ d) → ATF.Round7D.Profiles.Bounded p L
+ATF.Round7D.Profiles.finite_vs_infinite : ATF.Round7D.Profiles.queries { order := 3, offset := 3, ceiling := some 4 }
+      4 =
+    (0, 4, 4) ∧
+  ATF.Round7D.Profiles.queries { order := 3, offset := 3, ceiling := none } 4 = (0, 4, 7)
+ATF.Round7D.Profiles.masked_offset : ∀ (m : ℕ),
+  1 < m →
+    ATF.Round7D.Profiles.depth { order := 1, offset := 1, ceiling := some 2 } m =
+      ATF.Round7D.Profiles.depth { order := 1, offset := 3, ceiling := some 2 } m
+ATF.Round7D.Profiles.v2_le : ∀ (n : ℕ), ATF.Round7D.Profiles.v2 n ≤ n
+ATF.Round7D.Profiles.finite_horizon : ∀ (N : ℕ),
+  ∃ p q,
+    ATF.Round7D.Profiles.Valid p ∧
+      ATF.Round7D.Profiles.Valid q ∧
+        (∀ (m : ℕ), 1 < m → m ≤ N → ATF.Round7D.Profiles.depth p m = ATF.Round7D.Profiles.depth q m) ∧
+          ∃ m, N < m ∧ ATF.Round7D.Profiles.depth p m ≠ ATF.Round7D.Profiles.depth q m

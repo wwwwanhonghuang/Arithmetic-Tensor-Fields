@@ -1,0 +1,26 @@
+id,keys,prior result or method,use in the manuscript,limit or outstanding test
+B01,FA01 FA02 FA03,Tree contexts and module realization,Compute the free storage cost from the full context image and Smith factors,Independent typed trees without imposed tensor product equations
+B02,FA03 FA04,Paired simulations over a common semiring,Compare a high realization with the chosen low model by reduction,Surjectivity to the chosen device requires reachability
+B03,FA04,Spans of simulations,Develop the two competing low and high optima in the cyclic example,Retain the binary operation in the obstruction
+B04,FA05 FA06 FA07,Interval and trace readings plus recurrence synthesis,Combine the recurrence with the determinant derivative for all positive lengths,A single common transition and no empty circle
+B05,FA06 FA08 FA09,Trace identities and spectral realization,Compare the signed and event observations under an internal linear readout,External affine postprocessing removes this gap
+B06,FA06 FA08,Trace congruences and derivative tests,Retain the exact unrestricted loop savings in the specified family,Stochastic conservation can restore the constant observation
+B07,RA01 RA02 RA03 RA04 RA05 RA06,Cut ranks and Fourier duality,Derive the ternary conserved flow tensor and its splitting-field cost,Distinguish a projected tensor from a Euclidean wire cost
+B08,RA04 RA05 RA07,Incidence states and finite projective geometry,Keep the original projected-span estimate for comparison,The new geometric argument strengthens the one-copy lower bound
+B09,RA07 RA08 RA09,Arcs and dimensions of product spaces,Use the six-dimensional bound to recover 39 and keep enumeration as a check,Lean assumes the projection and matrix ranks. The grouped-power refinement remains written
+B10,RA05 RA10,Trace tables classified at ranks 3 and 6,Count active triangles separately to assemble the upper bound 67,Attribute both local ranks to Bremner and Stavrou
+B11,RA10,Exact individual product costs,State optimality when each orbit must be paid for separately,Unrestricted exact rank remains open here
+B12,GR04 GR05 GR06 GR07,Finite gauge duality and projective incidence,Expose the first failed digit in the specified face classes,Keep the stated incidence and criticality assumptions
+B13,GR05 GR08 GR09,Consistency of measures and refinement maps,Exhibit loss of information under normalized closed observations,No consistent family on arbitrary complexes has been obtained
+B14,GR01 GR02 GR03,Colored graph generation and incidence methods,Compare interior and exterior tripling at the same perturbative order,Keep the group and the marked boundary fixed
+B15,GR03 GR04 GR07,Rank and finite gauge calculations,Use zero-boundary rows for the selected line,Count raw kernels separately from normalized sums
+B16,GR01 GR02 GR06,Diagram expansion and composition,Use the sixth-order constant line to test extrapolation from a full plane,This is a fixed diagram
+B17,QU01 QU02,Weyl Fourier analysis and unit filtrations,Include the three-depth reconstruction from a bounded profile,Lean assumes the profile formula and finite offset bound
+B18,QU03 QU04 QU05,Commuting settings and stabilizer measurements,Construct the omitted-setting ambiguity for a specified position law,Count the known position setting separately from additional calls
+B19,QU06 QU07 QU08,Phase-point operators and orthogonal-unitary discrimination,Compare a single measurement design with a Bell probe,Specify ancilla and outcome costs. Multiple runs estimate probabilities
+B20,QU08 QU09 QU10,Adaptive channel discrimination and weak approximation,Separate arithmetic density from finite-sample distinguishability,The numerical threshold test concerns independent uses of two specified laws
+B21,LA01 LA02 LA03 LA04 LA05,Tree minimization and matrix approximation,Present these results as inputs to the interpreter problem,Fix the ring and the norm for each comparison
+B22,LA06 LA07 LA09,Finite recurrences and averaging on bounded orbits,Give the periodic divisor test with strict uniform slack,Finite-prefix success cannot prove an all-length bound
+B23,LA01 LA08 AX01 AX02,Tree representations and generative interpretation,Transfer by leaf count and separately prove the shape obstruction,Shape is an extra query. Synthetic tests supply no human judgments
+B24,GR01 GR02 GR05 GR08 GR09 GR10 GR11 GR12,Graph sums and consistency conditions,Use the finite signed mixture formula and parity enumeration,One line per graph with allowed normalization. A stabilizing interaction requires fresh coefficients
+B25,LA10 AX03 AX04 AX05 AX06 AX07 AX08,Height theorem and independent methods for parsing and coding,Separate output growth from fixed-length storage and quantify late attachment queries,Parameter budgets and empirical language accuracy remain open
