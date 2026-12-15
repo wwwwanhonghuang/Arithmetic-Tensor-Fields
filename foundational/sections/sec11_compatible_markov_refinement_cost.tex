@@ -1,0 +1,219 @@
+\section{Compatible Markov Refinement and Coarse-Graining Storage Cost}\label{sec:markov_refinement}
+
+Section~\ref{sec:hidden_state} minimized hidden-state dimension at each isolated subdivision~$n$. Building a multi-scale dynamical hierarchy imposes two further constraints: encoders and decoders at distinct resolutions must commute across scale changes, and effective coarse-grained tables summarizing long blocks must fit within finite arithmetic precision \citep{Huang2026MarkovRef,Huang2026ATFBook}. The first constraint connects to cylindrical consistency in discrete renormalization and spin-foam models \citep{GR08,GR09} and to dynamics on inductive systems of Banach spaces \citep{Inductive}; the second links equal-input Markov families \citep{BaakeSumner} to optimal distribution synthesis under modular quantization \citep{Quant}.
+
+We develop the general refinement diagram framework over localized rings $\Zp$ before instantiating every construction and obstruction on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$. We construct compatible minimal-dimension hierarchies on arbitrary finite divisibility diagrams and along infinite fixed chains, prove that the inductive $\ell^1$-semigroup $U(t)$ is strongly continuous yet satisfies $\|U(t) - I\| = 2$ for every $t \notin \ZZ$, prove the global branch-compatibility obstruction excluding parent-independent $\Ztwo$-encoders across all odd scales, establish the exact minimum effective denominator law for blocked channels, and preview the dual-limit subdivision divergence of Part~IV (Section~\ref{sec:subdivision}) \citep{Huang2026Subdivision}.
+
+\subsection{Compatible Refinement Diagrams over Localized Rings}\label{subsec:mr_diagrams}
+
+Let $p$ be a prime and work over $\Zp$. Index each resolution by an integer $n \ge 1$ whose fine transition $T_n$ advances elapsed time by~$1/n$.
+
+\begin{definition}[Compatible Markov Refinement Diagram over $\Zp$]\label{def:mr_diagram}
+Let $\mathcal{P} \subseteq \ZZ_{\ge 1}$ be a divisibility poset. A \emph{compatible Markov refinement diagram} over $(\mathcal{P}, \Zp)$ assigns to each $n \in \mathcal{P}$ a finite state space $\Omega_n$ and column-stochastic matrix $T_n \in \Zp^{\Omega_n \times \Omega_n}$, and to each $n \mid N$ ($r = N/n$) column-stochastic maps $E_{n,N} \in \Zp^{\Omega_N \times \Omega_n}$ and $L_{N,n} \in \Zp^{\Omega_n \times \Omega_N}$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Functorial composition:} $E_{m,N} = E_{n,N} E_{m,n}$ and $L_{N,m} = L_{n,m} L_{N,n}$ for every chain $m \mid n \mid N$, with $E_{n,n} = L_{n,n} = I$.
+\item \emph{Exact split and bilateral intertwining:} For every $n \mid N$ ($r = N/n$), setting $E = E_{n,N}$, $L = L_{N,n}$, $T = T_n$, and $T' = T_N^r$,
+\begin{equation}\label{eq:mr_intertwining}
+L E = I, \qquad T' E = E T, \qquad L T' = T L.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+In~\eqref{eq:mr_intertwining}, $T' E = E T$ preserves prepared coarse states, whereas $L T' = T L$ enforces exact coarse-graining on arbitrary fine preparations outside $\im(E)$ \citep{GR08,GR09}. By Theorem~\ref{thm:hs_full_return}(i), any rational diagram anchored at $T_1 = K(1/7)$ requires $|\Omega_n| \ge \max(3, n + 1)$, and this floor rises linearly with the number of independent Eisenstein eigenvalues in the coarse spectrum.
+
+\begin{proposition}[Spectral Sensitivity of Rational Full-Return Dimension]\label{prop:mr_spectral_sensitivity}
+Put $u = (1, -1, 0)^\top$ and $K' = K(1/13) + (3/91) u u^\top$. Then $K'$ is strictly positive and column-stochastic over $\Ztwo$ with distinct contrast eigenvalues $1/7$ (on $u$) and $1/13$ (on $(1, 1, -2)^\top$), and every exact rational full-return realization $T^n E = E K'$ at subdivision $n \ge 1$ obeys $D \ge 2n + 1$.
+\end{proposition}
+
+\begin{proof}
+Since $K(1/13)$ has off-diagonal entries $4/13 > 3/91$ and $(3/91) u u^\top$ has zero column sums, $K'$ is positive and stochastic over $\Ztwo$. Direct multiplication gives $K' u = (1/7) u$ and $K'(1, 1, -2)^\top = (1/13)(1, 1, -2)^\top$. Under $T^n E = E K'$, the rational restriction $T|_V$ has eigenvalues $\lambda_1, \lambda_2$ with $\lambda_1^n = 1/7$ and $\lambda_2^n = 1/13$. Their reciprocals satisfy the distinct irreducible Eisenstein polynomials $X^n - 7$ and $X^n - 13$, whose reciprocal factors are coprime over $\QQ$, forcing $\dim V = D - 1 \ge 2n$.
+\end{proof}
+
+Anchored at $T_1 = K(1/7)$ over $R = \Ztwo$, every finite divisibility lattice of even resolutions admits a simultaneous minimal-dimension realization.
+
+\begin{proposition}[Simultaneous Refinement on Finite Divisibility Diagrams]\label{prop:mr_finite_diagram}
+Fix $N \ge 1$ and set $\mathcal{P}_N = \{1\} \cup \{2M : M \mid N\}$. Over $\Ztwo$, $\mathcal{P}_N$ admits a compatible Markov refinement diagram anchored at $T_1 = K(1/7)$ with minimal dimension $2M + 1$, strictly positive $T_{2M}$, and deterministic block decoders $L_{2D, 2M}$ across all $M \mid D \mid N$.
+\end{proposition}
+
+\begin{proof}
+At resolution~$2$, put $E_{1,2} = L_{2,1} = I_3$, $w_2 = \mathbf{1}_3/3$, and define $T_2$ via centered contrast matrix $A_2 = \begin{pmatrix} 0 & 1/(7x) \\ x & 0 \end{pmatrix}$ ($A_2^2 = I_2/7$). At resolution $2M$ ($M \mid N$), fix state~$0$ and split each nonzero label into $M$ copies indexed $0, \dots, M - 1$. For $M \mid D \mid N$ ($r = D/M$), let $E_{2M, 2D}$ fix~$0$ and split copy $j$ into $r j + h$ ($0 \le h < r$) with weights
+\begin{equation}\label{eq:mr_geom_split}
+\theta_h^{(M,D)} = \frac{u_D^h}{S_r(u_D)}, \qquad u_D = \delta^{N / D}, \qquad S_r(u) = \sum_{a=0}^{r-1} u^a,
+\end{equation}
+while $L_{2D, 2M}$ forgets $h$. Along $M \mid D \mid s D \mid N$, each final offset $s h + h'$ occurs uniquely with exponent $(s h + h') N/(s D)$ and $S_r(u_D) S_s(u_{sD}) = S_{rs}(u_{sD})$ since $u_{sD}^s = u_D$, ensuring functorial composition and consistent stationary vectors $w_{2M} = E_{2, 2M} w_2$.
+
+Set $c_M = \beta^{N/M}$ and define the centered contrast action of $T_{2M}$ to advance copy $j \mapsto j + 1$ by $c_M I_2$ ($j < M - 1$) and wrap $M - 1 \mapsto 0$ by $c_M^{1 - M} A_2$, fixing $w_{2M}$. In $r = D/M$ fine steps, every fixed offset $h$ advances to the next coarse copy with factor $c_D^r = c_M$ (or across the wrap via $c_D^{r - D} A_2 = c_M^{1 - M} A_2$). Because this action is independent of~$h$, both $E_{2M, 2D}$ and $L_{2D, 2M}$ intertwine $T_{2D}^r$ with $T_{2M}$, establishing~\eqref{eq:mr_intertwining}. Initializing at the real point $(x, \beta, \delta) = (7^{-1/2}, 7^{-1/(2N)}, 1)$ produces strictly positive convex combinations of permutations and resets; perturbing $x, \beta$ into nearby odd-over-odd rationals and $\delta$ into a nearby even-over-odd rational keeps every geometric denominator $S_r(u_D) \equiv 1 \pmod{2}$ invertible in $\Ztwo$ and preserves all finitely many strict positivity inequalities.
+\end{proof}
+
+At $N = 6$ (resolutions $2, 4, 6, 12$), setting $p_1 = 1/3, p_2 = 3/7$, $\beta = 15/17$, and $\delta = 8/9$ yields $B = \beta^6 = 11{,}390{,}625 / 24{,}137{,}569 \in (3/7, 1/2)$ and uniform reset margin $3 M c_M^{M-1}(z_0 - c_M) \ge 16/21 - B - B^2 > 1/84$ \citep{Huang2026MarkovRef}. Both routes $2 \to 4 \to 12$ (splits $(729, 512)/1241$ then $(81, 72, 64)/217$) and $2 \to 6 \to 12$ (splits $(6{,}561, 5{,}184, 4{,}096)/15{,}841$ then $(9, 8)/17$) yield the identical level-$12$ column $\frac{1}{269{,}297}(59{,}049, 52{,}488, 46{,}656, 41{,}472, 36{,}864, 32{,}768)^\top$.
+
+Whereas Proposition~\ref{prop:mr_finite_diagram} adjusts coarse splits when $N$ grows, a single infinite chain freezes every earlier transition permanently. Parameterize an even-resolution cyclic model on $\{0, 1, \dots, n\}$ by $w$ ($w_0 = 1/3$) and positive contrast units $p_i \in \Ztwo^\times$ ($T f_i = p_i f_{i+1}$), setting $\delta = \sum_{i=1}^n w_i(1 - p_i)$, $z = T e_0 = w - \sum_{i=1}^n w_i p_i f_{i+1}$, and $z_0 = 1 - \delta$. Strict positivity of $T e_0 = z$ and $T e_i = z + p_i f_{i+1}$ is equivalent to
+\begin{equation}\label{eq:mr_positivity_invariants}
+\prod_{i=1}^{n} p_i = \frac{1}{7}, \qquad w_{i+1} > w_i p_i \quad (1 \le i \le n), \qquad a \coloneqq \max_{1 \le i \le n} p_i < 1 - \delta.
+\end{equation}
+Because $1 - \delta \le w_0 + (1 - w_0) a$, the reset inequality forces $a < 1$. Level $n = 2$ with uniform $w$ and $(p_1, p_2) = (1/3, 3/7)$ initializes~\eqref{eq:mr_positivity_invariants} ($a = 3/7 < 37/63 = 1 - \delta$).
+
+\begin{lemma}[Unbounded Chain Extension with Fixed Earlier Levels]\label{lem:mr_chain_extension}
+Given a strictly positive cyclic model at even resolution $n$ over $\Ztwo$ obeying~\eqref{eq:mr_positivity_invariants} and any integer $r \ge 2$, there exist $E_{n,rn}, L_{rn,n}$, and a strictly positive cyclic $T_{rn}$ over $\Ztwo$ obeying~\eqref{eq:mr_intertwining} and~\eqref{eq:mr_positivity_invariants} while leaving $T_n$ and all earlier levels unchanged.
+\end{lemma}
+
+\begin{proof}
+Pick an odd-over-odd rational $c \in \Ztwo^\times$ with $a < c^r < 1 - \delta$. Split each cycling state $i$ into $r$ consecutive children $(i, 0), \dots, (i, r - 1)$ with probabilities $\theta_j = u^j / S_r(u)$ ($0 \le j < r$), fix~$0$, set $w' = E_{n,rn} w$, let $L_{rn,n}$ sum children, and put $p'_{i, j} = c$ ($j < r - 1$) and $p'_{i, r-1} = p_i / c^{r-1}$. Then $p'_{i, r-1} < c = \max p'$, $\prod p' = 1/7$, and every $r$-step run from $(i, j)$ crosses one wrap to $(i + 1, j)$ with multiplier $p_i$, verifying~\eqref{eq:mr_intertwining} on contrasts and~$w'$.
+
+At $u = c$, interior margins vanish, wrap margins equal $(w_{i+1} - w_i p_i)/S_r(c) > 0$, and telescoping gives $\delta' = \delta / S_r(c) < 1 - c$ (since $\delta < 1 - c^r = (1 - c) S_r(c)$). Choosing an even-over-odd $u > c$ sufficiently close to~$c$ yields interior margins $w_i \theta_j (u - c) > 0$, preserves all strict wrap and reset margins by continuity, and keeps $S_r(u) \equiv 1 \pmod{2}$ invertible in $\Ztwo$.
+\end{proof}
+
+For the first link $2 \to 4$, choosing $\theta = (5/9, 4/9)$ ($u = 4/5$) and $c = 5/7$ ($c^2 = 25/49 \in (3/7, 37/63)$) gives $w' = (9, 5, 4, 5, 4)^\top/27$, $p' = (5/7, 7/15, 5/7, 3/5)$, $z_0 = 2{,}143/2{,}835$, and minimum entry $118/2{,}835 > 0$. Setting $c = 7/9$ ($c^2 = 49/81 > 37/63$) preserves all matrix equations~\eqref{eq:mr_intertwining} while driving row~$0$ negative to $-134/11{,}907$, confirming that positivity checks are independent of algebraic commutativity.
+
+\begin{example}[Two-Route Ten-Offset Audit and Competing Positivity Thresholds]\label{ex:mr_positivity_audit}
+Two quantitative audits sharpen Proposition~\ref{prop:mr_finite_diagram} and Lemma~\ref{lem:mr_chain_extension} \citep{Huang2026MarkovRef}. First, for the finite diagram $N = 10$ (resolutions $2, 4, 10, 20$), indexing fine descendants of each level-$2$ cycling parent by $h \in \{0, \dots, 9\}$ gives identical geometric weights $(u^5)^i u^j / (S_2(u^5) S_5(u)) = u^h / S_{10}(u) = (u^2)^a u^b / (S_5(u^2) S_2(u))$ along routes $2 \to 4 \to 20$ ($(i,j) = (\lfloor h/5 \rfloor, h \bmod 5)$) and $2 \to 10 \to 20$ ($(a,b) = (\lfloor h/2 \rfloor, h \bmod 2)$). Setting $p_1 = x = 379/1{,}001$, $p_2 = 1/(7x) = 143/379$, $c = 909/1{,}001$, $u = 1{,}000/1{,}001$, and $B = c^{10}$ verifies $p_2 < p_1 < B < 2/5$ and $c < u < 1$, whence $3 M c_M^{M-1}(z_0 - c_M) \ge p_1 + p_2 - B - B^2 > 3/4 - 2/5 - 4/25 > 0$ (using $p_1 + p_2 \ge 2/\sqrt{7} > 3/4$), certifying strict positivity of all four full matrices simultaneously.
+
+Second, along a fixed chain $n \in \{2, 6, 12, 60\}$ built by Lemma~\ref{lem:mr_chain_extension}, the least entry of $T_n$ equals $\min(v_n, r_n)$, where $v_n = \min_i(w_{i+1} - w_i p_i)$ governs the cycling rows and $r_n = 1 - \delta_n - \max_i p_i$ governs the reset row. Perturbing $u > c$ lifts every interior margin to $w_i u^j (u - c)/S_r(u)$ while lowering each wrap margin to $(w_{i+1} - w_i p_i (u/c)^{r-1})/S_r(u)$, creating a tight two-sided window. Along the successive chain $(n, \max p_i, u) = (2, 3/7, \text{base})$, $(6, 7/9, 10/9)$, $(12, 73/81, 76/81)$, and $(60, 6{,}427/6{,}561, 6{,}454/6{,}561)$, the binding constraint alternates between the reset row ($r_2 \approx 0.1587 < v_2 \approx 0.1905$), the cycling row ($v_6 \approx 0.01249 < r_6 \approx 0.03766$), and again the reset row ($r_{12} \approx 0.001026 < v_{12} \approx 0.001904$; $r_{60} \approx 3.026 \times 10^{-6} < v_{60} \approx 3.904 \times 10^{-5}$).
+\end{example}
+
+\subsection{Inductive Semigroup Completion and Continuity Separation}\label{subsec:mr_semigroup}
+
+Fix an infinite chain $1, 2 = n_1, n_2, \dots$ ($n_k \mid n_{k+1}$) from Lemma~\ref{lem:mr_chain_extension}. Endowing each $\RR^{\Omega_{n_k}}$ with the $\ell^1$ norm makes every encoder an isometry because $E, L$ are $\ell^1$-contractions with $L E = I$. Let $X$ be the $\ell^1$-Banach completion of the inductive union $\bigcup_k \RR^{\Omega_{n_k}}$ \citep{Inductive}, equipped with closed positive cone $X_+$, continuous mass functional $m$, and stationary limit $w \in X_+$.
+
+\begin{theorem}[Strong Continuity and Uniform Discontinuity of the Inductive Semigroup]\label{thm:mr_semigroup}
+There exists a unique strongly continuous ($C_0$) semigroup $\{U(t)\}_{t \ge 0}$ of positive, mass-preserving $\ell^1$-contractions on $X$ extending all grid actions $T_{n_k}^j$ ($t = j/n_k$). Moreover,
+\begin{equation}\label{eq:mr_semigroup_norm}
+U(1) x = \frac{1}{7} x + \frac{6}{7} m(x) w, \qquad
+\|U(t) - I\|_{\mathcal{B}(X)} = \begin{cases}
+2(1 - 7^{-l}), & t = l \in \ZZ_{\ge 0}, \\
+2, & t \ge 0,\; t \notin \ZZ.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Grid action and strong continuity.} On the dense grid $\mathcal{T} = \{j/n_k\}$, defining $U(j/n_k) x = T_N^{j N / n_k} E_{b, N} x$ at a common level $N$ is independent of~$N$ by~\eqref{eq:mr_intertwining} and gives positive mass-preserving contractions obeying $U(1) x = \frac{1}{7} x + \frac{6}{7} m(x) w$. At level~$n$, $\max_i p_i \ge 7^{-1/n}$ gives
+\begin{equation}\label{eq:mr_level_estimates}
+\delta_n < 1 - 7^{-1/n} \le \frac{\ln 7}{n}, \qquad \max_{1 \le i \le n} w_{n, i} \le \frac{7}{n}.
+\end{equation}
+The second bound holds because every partial cycle product is at least $1/7$, so strict wrap margins bound every cycling weight from below by $\frac{1}{7}\max_{i>0} w_{n,i}$, and summing over $n$ cycling states gives $(n/7)\max w_{n,i} < 2/3 < 1$.
+
+For a level-$b$ cycling column $e_j$ ($j > 0$), $E_{b, n} e_j$ distributes mass $w_{n,i}/w_{b,j}$ over a contiguous block $J$ of $n/b$ descendants. One fine step $T_n$ sends each interior site $i \in J \setminus \{\text{last}\}$ to $i + 1 \in J$ with mass at least $(w_{n,i}/w_{b,j}) p_i < w_{n,i+1}/w_{b,j}$, giving overlap at least $w_{b,j}^{-1}\sum_{i \in J \setminus \{\text{last}\}} w_{n,i} p_i$ and missing overlap at most $(\delta_n + 7/n)/w_{b,j} \le (\ln 7 + 7)/(n w_{b,j})$. State~$0$ moves by $2\delta_n$. Telescoping by contractivity gives $\|(U(t) - I) y\|_1 \le C_b t \|y\|_1$ ($C_b = 2(\ln 7 + 7)/\min_j w_{b,j}$) for every level-$b$ vector $y$ and $t \in \mathcal{T}$. For any $x \in X$ and level-$b$ approximation $y$,
+\[
+\|U(h) x - U(g) x\|_1 \le 2 \|x - y\|_1 + C_b |h - g| \|y\|_1 \qquad (h, g \in \mathcal{T}),
+\]
+yielding uniform Cauchy convergence on $\mathcal{T}$ for every fixed $x \in X$ and unique extension to a strongly continuous Markov semigroup $\{U(t)\}_{t \ge 0}$ on~$X$.
+
+\emph{Operator norm and uniform discontinuity.} For integer $t = l$, $(U(l) - I) x = (1 - 7^{-l})(m(x) w - x)$ has norm at most $2(1 - 7^{-l})$, attained in the limit $b \to \infty$ on level-$b$ cycling columns since $w_{b,j} \le 7/b \to 0$. Fix non-integer $t > 0$ and pick $b$ with $1/b < \operatorname{dist}(t, \ZZ)$. For grid times $k/n \to t$ ($b \mid n$), eventually $\min_{l \in \ZZ} |k - l n| > n/b$, so the cyclic $k$-translate of a descendant block $J$ of length $n/b$ misses $J$ completely. Exact iteration of $T_n f_i = p_i f_{i+1}$ gives
+\begin{equation}\label{eq:mr_exact_kstep}
+T_n^k e_i = w_n + P_{i, k} f_{i + k} - \sum_{a=1}^{n} w_{n, a} P_{a, k} f_{a + k}, \qquad P_{i, k} = \prod_{s=0}^{k-1} p_{i + s}.
+\end{equation}
+For $i \in J$, $i + k \notin J$, so the positive moving term places zero mass in $J$ and the sum only subtracts nonnegative mass there. The output mass retained inside $J$ by $T_n^k E_{b,n} e_j$ is at most $\sum_{r \in J} w_{n, r} = w_{b,j}$ against input mass~$1$, giving $\|(U(k/n) - I) e_j\|_1 \ge 2(1 - w_{b,j})$. Sending $k/n \to t$ by strong continuity and then $b \to \infty$ ($w_{b,j} \to 0$) yields $\|U(t) - I\|_{\mathcal{B}(X)} \ge 2$, matching the contraction bound $\|U(t) - I\| \le 2$.
+\end{proof}
+
+\begin{remark}[Order of Limits and Discontinuity of $2$-Adic Reduction]\label{rem:mr_order_of_limits}
+Fixing level~$b$ first sends $\|(U(1/n) - I) x\|_1 \to 0$, whereas optimizing $x$ at level~$n$ already yields $\|(T_n - I) e_i\|_1 \ge 2(1 - 7/n) \to 2$ after a single step. Similarly, reduction modulo~$2^k$ fails to extend continuously to~$X$: $x_j = (1 + 2^k j)^{-1} \in \Ztwo$ satisfies $x_j \to 0$ in $\RR$ while $\rho_{2^k}(x_j) \equiv 1 \pmod{2^k}$ for all~$j$. Modular invariants therefore remain anchored to specified finite-resolution inputs in register~$\RegR$.
+\end{remark}
+
+\subsection{Branch-Compatibility Obstruction across Odd Scales}\label{subsec:mr_branch_obstruction}
+
+Unifying finite-diagram commutativity (Proposition~\ref{prop:mr_finite_diagram}) with fixed coarse splits (Lemma~\ref{lem:mr_chain_extension}) across all odd scales is impossible over $\Ztwo$.
+
+\begin{lemma}[Rational All-Odd-Roots Rigidity]\label{lem:mr_odd_roots}
+If $r \in \QQ_{>0}$ satisfies $r = q_s^s$ ($q_s \in \QQ$) for every odd integer $s \ge 3$, then $r = 1$.
+\end{lemma}
+
+\begin{proof}
+Write $r = u/v$ in lowest terms ($u, v \ge 1$). For any odd $s \ge 3$, $r = q_s^s$ forces $q_s = c/d > 0$ ($\gcd(c, d) = 1$) with $u = c^s$ and $v = d^s$. Choosing odd $s = 2(u + v + 2) + 1$ excludes $c \ge 2$ (else $u = c^s \ge 2^s > s > u$) and similarly excludes $d \ge 2$, leaving $u = v = 1$.
+\end{proof}
+
+Lemma~\ref{lem:mr_odd_roots} is formally verified in Lean~4 in module \texttt{Noetarium.\allowbreak Field.\allowbreak ATF.\allowbreak Refinement} as \texttt{rat\_\allowbreak eq\_\allowbreak one\_\allowbreak of\_\allowbreak all\_\allowbreak odd\_\allowbreak roots} (Appendix~\ref{app:lean_audit}).
+
+\begin{theorem}[Branch-Compatibility Obstruction over $\Ztwo$]\label{thm:mr_branch_obstruction}
+Consider encoders between even resolutions fixing state~$0$ and splitting each cycling parent into consecutive children using strictly positive rational probabilities independent of the parent copy on each link (preserving cyclic order). Let $(a, b)$ ($a, b > 0, a + b = 1$) be the fixed split from resolution~$2$ to resolution~$4$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Two-route power criterion:} For any odd $s \ge 3$, equality $E_{4, 4s} E_{2, 4} = E_{2s, 4s} E_{2, 2s}$ forces
+\begin{equation}\label{eq:mr_branch_power}
+\frac{b}{a} = q_s^s
+\end{equation}
+for a positive rational $q_s \in \QQ_{>0}$ (the ratio of the $2s \to 4s$ binary split). Conversely, if $a, b \in \Ztwo$ satisfy $b/a = q^s$ ($q \in \QQ_{>0}$), geometric weights proportional to $q^h$ ($0 \le h < 2s$) realize both encoder routes over $\Ztwo$.
+\item \emph{Global obstruction:} Simultaneous commutativity across every odd $s \ge 3$ forces $a = b = 1/2 \notin \Ztwo$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(i).} List the $2s$ final descendant weights of one level-$2$ cycling state at resolution $4s$ as $y_0, \dots, y_{2s-1} > 0$. Route $2 \to 4 \to 4s$ yields two proportional $s$-blocks: $y_{s+h}/y_h = b/a$ ($0 \le h < s$), hence $y_{h+1}/y_h = y_{s+h+1}/y_{s+h}$ for $0 \le h < s - 1$. Route $2 \to 2s \to 4s$ ends in a parent-independent binary split of ratio $q_s > 0$, giving $y_{2j+1}/y_{2j} = q_s$ ($0 \le j < s$). Because $s$ is odd, for every $0 \le h < s - 1$ exactly one of $h$ and $s + h$ is even, forcing $y_{h+1}/y_h = q_s$; the remaining index $s - 1$ is even, giving $y_s/y_{s-1} = q_s$. Multiplying across $0 \le h < s$ yields $b/a = y_s/y_0 = q_s^s$.
+
+Conversely, if $b/a = q^s$ with $a, b \in \Ztwo$ ($a + b = 1$), weights proportional to $q^h$ ($0 \le h < 2s$) group into two $s$-blocks of ratio $q^s = b/a$ and into $s$ pairs of binary ratio $q$. Since $a + b = 1$ in $\Ztwo$, one of $a, b$ is even, so $\nu_2(q) \neq 0$; dividing by the highest power of $q$ if $\nu_2(q) < 0$ makes every geometric denominator reduce to $1 \pmod{2}$, placing all normalized splits in $\Ztwo$.
+
+\emph{Part~(ii).} Applying part~(i) for every odd $s \ge 3$ and invoking Lemma~\ref{lem:mr_odd_roots} forces $b/a = 1$, hence $a = b = 1/2 \notin \Ztwo$.
+\end{proof}
+
+Theorem~\ref{thm:mr_branch_obstruction}(ii) is formally verified in Lean~4 in module \texttt{Noetarium.\allowbreak Field.\allowbreak ATF.\allowbreak Refinement} as \texttt{branch\_\allowbreak consistency\_\allowbreak obstruction} (Appendix~\ref{app:lean_audit}). Concretely, our chain link $(5/9, 4/9)$ has $b/a = 4/5$ ($\nu_5 = -1$, failing $s = 3$ at level~$12$), and the $N = 6$ diagram link $(729/1241, 512/1241)$ has $b/a = (8/9)^3$ ($\nu_3 = -6$, failing $s = 5$ at level~$20$). An identical prime-$p$ obstruction excludes uniform $p$-ary splits $1/p \notin \Zp$ across all coprime branching scales.
+
+\subsection{Effective Denominator Law and Coarse-Graining Storage}\label{subsec:mr_effective_denom}
+
+We now solve the single-table coarse-graining quantization problem: minimizing the odd common denominator $q$ of a $3 \times 3$ stochastic table over $\Ztwo$ matching $K(1/Q)$ ($Q = 7^L$) modulo $M = 2^k$ within column total-variation tolerance $\eta$ \citep{Huang2026MarkovRef,Quant}.
+
+\begin{theorem}[Minimum Effective Denominator of a Blocked Channel]\label{thm:mr_min_denom}
+Let $Q \ge 7$ be odd with $Q \equiv 1 \pmod{3}$ (in particular $Q = 7^L$, $L \ge 1$), and let $M = 2^k$ ($k \ge 1$) (or any even $M \ge 2$ with $\gcd(M, 3Q) = 1$). Over all $3 \times 3$ nonnegative column-stochastic tables $W$ over $\Ztwo$ with odd common denominator~$q$ obeying $W \equiv K(1/Q) \pmod{M}$ and maximum column distance $\TV \le \eta$, whenever
+\begin{equation}\label{eq:mr_eta_cap}
+0 \le \eta \le \frac{2}{3 Q},
+\end{equation}
+the unique minimizing table is $K(1/q^*)$ with reduced odd denominator
+\begin{equation}\label{eq:mr_qstar_law}
+q^* = \min\bigl\{q \in \ZZ_{\ge 1} : q \equiv Q \pmod{3 M},\; q \ge a\bigr\}
+= Q - 3 M \left\lfloor \frac{Q - a}{3 M} \right\rfloor, \qquad
+a = \left(\frac{1}{Q} + \frac{3 \eta}{2}\right)^{-1}.
+\end{equation}
+In particular, $q^* = Q$ whenever $3 \cdot 2^k > Q - a$.
+\end{theorem}
+
+\begin{proof}
+Since $K(1/Q)$ is feasible at $q = Q$, restrict to odd $1 \le q \le Q$. Any two off-diagonal entries $b_1/q, b_2/q$ of $W$ match $K(1/Q)$ modulo~$M$, so $b_1 \equiv b_2 \pmod{M}$ and $|b_1/q - b_2/q|$ is a multiple of $M/q$. Both lie within $\eta$ of $(Q - 1)/(3Q)$, so~\eqref{eq:mr_eta_cap} yields $|b_1/q - b_2/q| \le 2\eta \le 4/(3Q) < M/q$, forcing all six off-diagonal entries to coincide at $b/q$.
+
+Unit column sums force $W = K(e/q)$ with $e = q - 3b$. Congruence $e/q \equiv 1/Q \pmod{M}$ makes $e$ odd, while the column distance $\frac{2}{3}|e/q - 1/Q| \le \eta \le \frac{2}{3Q}$ gives $0 \le e \le 2q/Q \le 2$, forcing $e = 1$ uniquely. Thus $q - 3b = 1$, giving $\gcd(b, q) = 1$ and $q \equiv 1 \equiv Q \pmod{3}$. Combined with $q \equiv Q \pmod{M}$ and $\gcd(3, M) = 1$, this yields $q \equiv Q \pmod{3M}$. The real bound $\frac{2}{3}(1/q - 1/Q) \le \eta$ is equivalent to $q \ge a$ (equivalently $2(Q - q)/3 \le \lfloor \eta q Q \rfloor$ in cleared integers). Conversely every $q \in [a, Q]$ with $q \equiv Q \pmod{3M}$ makes $K(1/q)$ admissible, and minimizing $q = Q - 3 M j \ge a$ gives $j^* = \lfloor (Q - a)/(3M) \rfloor$ and~\eqref{eq:mr_qstar_law}.
+\end{proof}
+
+Outside the cap~\eqref{eq:mr_eta_cap}, negative contrast parameters can beat~\eqref{eq:mr_qstar_law}: at $Q = 7, M = 2, \eta = 8/35 > 2/21$, $K(-1/5)$ (diagonal $1/5$, off-diagonal $2/5$) satisfies parity and tolerance with $q^* = 5$ where extrapolating~\eqref{eq:mr_qstar_law} gives~$7$.
+
+\begin{table}[!t]
+\centering
+\caption{Blocked-channel precision jump at $Q = 49, \eta = 2/147$ ($a = 49/2$) and exponential table denominator bit-length versus logarithmic repetition depth across returning block lengths $Q = 49^L = 7^{2L}$ (Appendix~\ref{app:reproducibility}).}
+\label{tab:mr_storage_scaling}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{(a) Minimum effective denominator $q^*(k)$ at $Q = 49$, $\eta = 2/147$}} \\
+\midrule
+Binary precision $k$ ($\bmod 2^k$) & $k = 1$ & $k = 2$ & $k = 3$ & $k = 4$ & $k = 5$ & $k = 6$ \\
+\midrule
+Progression step $3 \cdot 2^k$ & 6 & 12 & 24 & 48 & 96 & 192 \\
+Downward steps $j^* = \lfloor 24.5 / (3 \cdot 2^k) \rfloor$ & 4 & 2 & 1 & 0 & 0 & 0 \\
+Minimum denominator $q^*(k)$ & 25 & 25 & 25 & 49 & 49 & 49 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{(b) Table denominator bit-length versus algorithmic repetition depth ($Q_0 = 49$)}} \\
+\midrule
+Block count $L$ ($Q = 49^L = 7^{2L}$) & $L = 1$ & $L = 2$ & $L = 4$ & $L = 8$ & $L = 16$ & $L = 32$ \\
+\midrule
+Exact denominator bits $2 L \log_2 7$ & 5.61 & 11.23 & 22.46 & 44.92 & 89.84 & 179.67 \\
+Algorithmic repetition depth $\lfloor \log_2 L \rfloor + 1$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $Q = 49, \eta = 2/147$ ($a = 49/2$), unconstrained approximation accepts the uniform table $K(0)$ at denominator~$3$, whereas Theorem~\ref{thm:mr_min_denom} locks $q^* = 25$ across $k = 1, 2, 3$ (sitting on the exact cleared-integer feasibility threshold $2(Q - q)/3 = 16 = \lfloor \eta q Q \rfloor$ with $3 \cdot 2^k \mid (49 - 25)$) and jumps abruptly to $q^* = 49$ at $k = 4$ (Table~\ref{tab:mr_storage_scaling}(a), Figure~\ref{fig:refinement_and_divergence}(a)). Across block lengths $L$ with base denominator $Q_0$ ($Q = Q_0^L$, e.g.\ $Q_0 = 7$ or returning block $Q_0 = 49$),~\eqref{eq:mr_eta_cap} forces $Q/2 \le q^* \le Q$: storing the explicit blocked table requires $\lfloor \log_2 q^* \rfloor + 1$ bits (within $1$ bit of $L \log_2 Q_0$, exponential denominator growth $q^* \ge Q_0^L/2$), whereas storing the base rule and repetition count $L$ requires only $\lfloor \log_2 L \rfloor + 1$ bits (Table~\ref{tab:mr_storage_scaling}(b)).
+
+\begin{remark}[General Prime-$p$ Extension of Refinement and Blocked-Channel Laws]\label{rem:mr_general_prime}
+Every mechanism in Sections~\ref{subsec:mr_diagrams}--\ref{subsec:mr_effective_denom} extends directly from $(\Ztwo, d_0 = 3, c = 1/7)$ to an arbitrary prime $p$, observable dimension $d_0 \ge 2$ with $p \nmid d_0$, and equal-input multiplier $c = 1/q$ ($q \neq p$ prime, $q \equiv 1 \pmod{d_0}$). Specifically: finite divisibility diagrams and infinite chain extensions perturb geometric parameters into $p \Zp$ so that every geometric denominator $S_r(u) \equiv 1 \pmod{p}$ stays invertible in $\Zp$; the inductive $\ell^1$-semigroup obeys $U(1) x = q^{-1} x + (1 - q^{-1}) m(x) w$ with $\|U(t) - I\| = 2$ for every $t \notin \ZZ$; parent-independent consecutive $p$-ary splits $(a_0, \dots, a_{p-1})$ commuting across all $p$-coprime branches force $a_j = 1/p \notin \Zp$; and for blocked $d_0$-state equal-input channels $K(1/Q)$ ($Q \equiv 1 \pmod{d_0}$, $p \nmid Q$) under modulus $M = p^k$ and tolerance $\eta \le (d_0 - 1)/(d_0 Q)$ with $2 \eta < M/Q$, off-diagonal congruence locks all off-diagonal entries equal and restricts minimizing denominators to the progression $q \equiv Q \pmod{d_0 M}$ with $q \ge Q/2$.
+\end{remark}
+
+\subsection{Structural Bridge to Dual-Limit Subdivision Divergence}\label{subsec:mr_bridge_divergence}
+
+The denominator precision jump of Theorem~\ref{thm:mr_min_denom} and the discontinuity of $2$-adic reduction on $X$ (Remark~\ref{rem:mr_order_of_limits}) directly foreshadow the dual-limit subdivision divergence developed in Part~IV (Sections~\ref{sec:gft_model} and~\ref{sec:subdivision}) \citep{Huang2026Subdivision,Huang2026ATFBook}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_04_refinement_and_divergence.pdf}
+\caption{Blocked-channel precision jump and dual-limit subdivision divergence \citep{Huang2026MarkovRef,Huang2026Subdivision}. \textbf{(a)} Minimum effective odd denominator $q^*(k)$ at $Q = 49, \eta = 2/147$ across $k \in \{1, \dots, 6\}$, holding at $25$ through $k = 3$ and jumping to $49$ at $k = 4$. \textbf{(b)} Simultaneous real decay toward uniform reset $P_0$ (right axis, $-\log_{10}(7^{-3 m_j})$) and unbounded $2$-adic agreement with the bare kernel $C$ (left axis, $h(m_j) = j + 3$ bits) along $m_j = 1 + 2^j$ ($1 \le j \le 8$), certified in Lean~4 by \texttt{archimedean\_vs\_twoadic\_divergence}.}
+\label{fig:refinement_and_divergence}
+\end{figure}
+
+Figure~\ref{fig:refinement_and_divergence} pairs both faces of dual-place refinement on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$. Panel~(a) isolates the precision threshold $q^* : 25 \to 49$ at $k = 4$, where a single additional binary congruence bit prevents any coarse-graining compression below the microscopic denominator~$Q$. Panel~(b) previews the lifting-the-exponent sequence $m_j = 1 + 2^j$ ($j \ge 1$) proved in Section~\ref{sec:subdivision}: by the Lean~4 theorems \texttt{canonical\_\allowbreak seven\_\allowbreak lte} and \texttt{archimedean\_\allowbreak vs\_\allowbreak twoadic\_\allowbreak divergence} in module \texttt{Noetarium.\allowbreak Field.\allowbreak ATF.\allowbreak Refinement} (Appendix~\ref{app:lean_audit}), $\nu_2(7^{2^j} - 1) = j + 3$ drives the $m_j$-fold bare transfer simultaneously toward the uniform reset $P_0$ in real norm (suppressing the $111$ contrast by $7^{-3 m_8} \approx 10^{-651.6}$ at $j = 8$) and toward the unattenuated bare kernel $C$ in $2$-adic valuation ($h(m_j) = j + 3$ agreeing bits).
+
+Part~III has unified stochastic refinement across spatial shared randomness (Section~\ref{sec:shared_randomness}), finite-horizon hidden-state memory (Section~\ref{sec:hidden_state}), and compatible multi-scale Markov hierarchies (Section~\ref{sec:markov_refinement}). Across all three arenas, real proximity alone permits collapse to trivial rank, $3$-state roots, and denominator-$3$ tables, whereas concurrent $\Zp$-modular faithfulness preserves high-dimensional state requirements, universal finite-horizon obstructions, branching incompatibilities, and exponential table denominators. Part~IV builds upon these dynamics to construct the colored tetrahedral group field model over $\ZZ/3\ZZ$ and its inverse boundary reconstruction laws.

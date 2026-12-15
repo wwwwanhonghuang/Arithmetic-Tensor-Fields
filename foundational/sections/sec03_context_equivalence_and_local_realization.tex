@@ -1,0 +1,240 @@
+\section{Context Equivalence and Minimal Free Realizations over Local Rings}
+\label{sec:realization}
+
+Having defined Arithmetic Tensor Fields over a localized ring $R = \Zp$, we now solve the single-precision compositional minimization problem. Two distinct algebraic layers govern minimal state dimension: (i) an abstract set-theoretic continuation layer extending the classical Myhill--Nerode congruence theorem to typed open-diagram signatures with unary and binary constructors; and (ii) a linear-algebraic module layer over the discrete valuation ring $R = \Zp$ governed by the Smith invariant factors of the observable Hankel pairing matrix. Every foundational theorem in this section is verified in Lean~4 inside \texttt{Noetarium.Field.ATF.Realization} (Appendix~\ref{app:lean_audit}).
+
+\subsection{Abstract Context Equivalence and the Continuation Criterion}
+\label{subsec:context_equivalence}
+
+Before specializing to $R$-linear modules, we formulate observational equivalence at the level of general deterministic multi-sorted machines with preparations, unary updates, binary compositions, and terminal readouts, following \citet{Huang2026ATFComp} and extending classical automata minimization \citep{FA01,FA02,FA03}.
+
+\begin{definition}[Observable Open-Diagram Machine and Context Equivalence]
+\label{def:context_equiv}
+Fix a signature consisting of a preparation set $\mathsf{Prep}$, a unary constructor set $\mathsf{Unary}$, a binary constructor set $\mathsf{Bin}$, a readout set $\mathsf{Read}$, and an answer space $\mathsf{Ans}$ (including a distinguished failure symbol $\bot$ whenever undefined observations are observable). A \emph{deterministic machine} $\mathcal{M} = (X, \mathrm{prep}, \mathrm{unary}, \mathrm{bin}, \mathrm{read})$ assigns a state set $X$ together with maps
+\begin{align*}
+  \mathrm{prep} &: \mathsf{Prep} \to X, &
+  \mathrm{unary} &: \mathsf{Unary} \to X \to X, \\
+  \mathrm{bin} &: \mathsf{Bin} \to X \to X \to X, &
+  \mathrm{read} &: \mathsf{Read} \to X \to \mathsf{Ans}.
+\end{align*}
+The set $\mathcal{K}$ of \emph{one-hole observation contexts} is generated inductively by terminal readouts $\mathrm{hole}(r)$ ($r \in \mathsf{Read}$), unary prefixes $c(u(\square))$, left-hole binary contexts $c(b(\square, y))$ for reachable states $y$, and right-hole binary contexts $c(b(x, \square))$ for reachable states $x$, with evaluation $\mathrm{eval}_{\mathcal{M}}(c, x) \in \mathsf{Ans}$. Two states $x, y \in X$ are \emph{context equivalent}, written $x \sim_{\mathcal{M}} y$, whenever
+\begin{equation}
+  \label{eq:context_equiv}
+  \forall c \in \mathcal{K}, \qquad \mathrm{eval}_{\mathcal{M}}(c, x) \;=\; \mathrm{eval}_{\mathcal{M}}(c, y).
+\end{equation}
+An equivalence relation $\approx$ on $X$ is an \emph{observable congruence} if it respects every unary and binary constructor ($x \approx x'$ and $y \approx y'$ imply $\mathrm{unary}(u, x) \approx \mathrm{unary}(u, x')$ and $\mathrm{bin}(b, x, y) \approx \mathrm{bin}(b, x', y')$) and identifies only states with identical readouts ($\mathrm{read}(r, x) = \mathrm{read}(r, y)$ for all $r$).
+\end{definition}
+
+\begin{theorem}[Continuation Criterion and Maximal Congruence]
+\label{thm:continuation_criterion}
+Let $\mathcal{M}$ be an observable open-diagram machine on state space $X$.
+\begin{enumerate}
+  \item The relation $\sim_{\mathcal{M}}$ is an observable congruence on $X$.
+  \item Every observable congruence $\approx$ on $X$ is contained in $\sim_{\mathcal{M}}$; thus $\sim_{\mathcal{M}}$ is the unique largest observable congruence.
+  \item The quotient state space $\overline{X} = X / {\sim_{\mathcal{M}}}$ inherits canonical well-defined operations $\overline{\mathrm{prep}}$, $\overline{\mathrm{unary}}$, $\overline{\mathrm{bin}}$, and $\overline{\mathrm{read}}$ yielding an exact quotient machine $\overline{\mathcal{M}}$ whose response to every one-hole context agrees identically with $\mathcal{M}$:
+  \begin{equation}
+    \label{eq:quotient_obs_sound}
+    \forall c \in \mathcal{K},\; \forall x \in X, \qquad
+    \mathrm{eval}_{\overline{\mathcal{M}}}(c, [x]) \;=\; \mathrm{eval}_{\mathcal{M}}(c, x).
+  \end{equation}
+  \item Any deterministic state encoder $E : X \to Y$ preserving every future context answer factors uniquely through the quotient projection $X \twoheadrightarrow \overline{X}$ on reachable states.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Reflexivity, symmetry, and transitivity of $\sim_{\mathcal{M}}$ are immediate from equality in $\mathsf{Ans}$. If $x \sim_{\mathcal{M}} y$, testing on the atomic context $c = \mathrm{hole}(r)$ yields $\mathrm{read}(r, x) = \mathrm{read}(r, y)$. For any unary constructor $u$ and any context $c$, the extended context $c'(z) = c(\mathrm{unary}(u, z))$ lies in $\mathcal{K}$, so $\mathrm{eval}_{\mathcal{M}}(c, \mathrm{unary}(u, x)) = \mathrm{eval}_{\mathcal{M}}(c', x) = \mathrm{eval}_{\mathcal{M}}(c', y) = \mathrm{eval}_{\mathcal{M}}(c, \mathrm{unary}(u, y))$, proving $\mathrm{unary}(u, x) \sim_{\mathcal{M}} \mathrm{unary}(u, y)$. For a binary constructor $b$ and pairs $x \sim_{\mathcal{M}} x'$, $y \sim_{\mathcal{M}} y'$, a two-step bridge using left-hole and right-hole contexts gives
+\[
+  \mathrm{eval}_{\mathcal{M}}(c, \mathrm{bin}(b, x, y))
+  \;=\; \mathrm{eval}_{\mathcal{M}}(c, \mathrm{bin}(b, x', y))
+  \;=\; \mathrm{eval}_{\mathcal{M}}(c, \mathrm{bin}(b, x', y')),
+\]
+establishing~(1). For~(2), let $\approx$ be any observable congruence. We prove by structural induction on $c \in \mathcal{K}$ that $x \approx y$ implies $\mathrm{eval}_{\mathcal{M}}(c, x) = \mathrm{eval}_{\mathcal{M}}(c, y)$. The base case $c = \mathrm{hole}(r)$ holds because $\approx$ respects $\mathrm{read}$. If $c = c_0 \circ u$, then $x \approx y$ implies $\mathrm{unary}(u, x) \approx \mathrm{unary}(u, y)$, whence the induction hypothesis on $c_0$ closes the step; the binary left-hole and right-hole steps follow identically from congruence under $\mathrm{bin}$ and reflexivity of $\approx$. Part~(3) follows by lifting every constructor and readout through the quotient $X / {\sim_{\mathcal{M}}}$, using~(1) to guarantee independence of representatives and structural induction on $c$ to verify~\eqref{eq:quotient_obs_sound}. Part~(4) follows immediately from~(2) applied to the kernel equivalence $x \approx_E y \iff E(x) = E(y)$. (Machine-checked in Lean~4 as \texttt{contextEquiv\_maximal}, \texttt{quotientMachine\_eval}, and \texttt{quotientMachine\_obs\_sound}.)
+\end{proof}
+
+\subsection{Linear Realizations over Local Rings and Simultaneous Smith Minima}
+\label{subsec:smith_minima}
+
+We now pass from set-theoretic quotients to $R$-linear realizations over the discrete valuation ring $R = \Zp$. Let $\mathcal{F}$ be an Arithmetic Tensor Field with finite sort set $\mathcal{S}$ and finite-rank observable behavior. For each sort $s \in \mathcal{S}$, let $\mathcal{P}_s$ denote the $R$-linear span of all reachable preparations of sort $s$, and let $\mathcal{E}_s$ denote the $R$-linear span of all admissible one-hole scalar observation contexts accepting sort $s$. Evaluation defines a bilinear Hankel pairing
+\begin{equation}
+  \label{eq:hankel_pairing}
+  \langle \cdot, \cdot \rangle_s \;:\; \mathcal{E}_s \times \mathcal{P}_s \;\longrightarrow\; R.
+\end{equation}
+Suppose that over the fraction field $\QQ$, the rational Hankel pairing has finite rank $r_s = \rank_\QQ(\langle \cdot, \cdot \rangle_s) < \infty$, and that the pairing is generated by finitely many integral preparations and contexts over the principal ideal domain $R = \Zp$. By the Structure Theorem for finitely generated modules over a PID (specifically the Smith Normal Form over the DVR $\Zp$), there exist $R$-bases of the finitely generated lattices such that the matrix $H_s$ of $\langle \cdot, \cdot \rangle_s$ is diagonal with entries
+\begin{equation}
+  \label{eq:smith_diagonal}
+  H_s \;\sim\; \operatorname{diag}\bigl(p^{a_{s,1}},\, p^{a_{s,2}},\, \dots,\, p^{a_{s,r_s}},\, 0,\, \dots,\, 0\bigr),
+\end{equation}
+where $0 \le a_{s,1} \le a_{s,2} \le \dots \le a_{s,r_s}$ are the uniquely determined \emph{Smith valuation exponents} of sort $s$.
+
+At finite arithmetic precision $k \ge 1$, two preparations $u, v \in \mathcal{P}_s$ are observationally indistinguishable modulo $p^k$ if and only if $\langle e, u - v \rangle_s \equiv 0 \pmod{p^k}$ for every context $e \in \mathcal{E}_s$. Define the precision-$k$ \emph{minimal realization module}
+\begin{equation}
+  \label{eq:ms_k_def}
+  M_s(k) \;=\; \mathcal{P}_s \Big/ \bigl\{ u \in \mathcal{P}_s : \langle e, u \rangle_s \in p^k R \text{ for all } e \in \mathcal{E}_s \bigr\}.
+\end{equation}
+
+\begin{theorem}[Simultaneous Smith Minima over $\Zp$]
+\label{thm:simultaneous_smith_minima}
+Let $p$ be a prime, $R = \Zp$, and let $\mathcal{F}$ be an ATF whose Hankel pairings~\eqref{eq:hankel_pairing} have finite rational ranks $r_s$ and Smith valuation exponents $0 \le a_{s,1} \le \dots \le a_{s,r_s}$. Then:
+\begin{enumerate}
+  \item For every sort $s \in \mathcal{S}$ and every precision $k \ge 1$, the minimal observable module $M_s(k)$ carries induced $R/p^k R$-multilinear operations realizing all scalar observations of $\mathcal{F}$ modulo $p^k$, and the natural reduction maps $M_s(K) \twoheadrightarrow M_s(k)$ ($K \ge k$) form a surjective projective tower.
+  \item As an $R/p^k R$-module, $M_s(k)$ decomposes canonically into cyclic torsion summands determined by the Smith exponents strictly below $k$:
+  \begin{equation}
+    \label{eq:ms_k_decomp}
+    M_s(k) \;\cong\; \bigoplus_{\substack{1 \le i \le r_s \\ a_{s,i} < k}} R / p^{k - a_{s,i}} R.
+  \end{equation}
+  \item The minimal rank $d_s(k)$ of any free $(R/p^k R)$-module admitting an $R/p^k R$-linear realization of $\mathcal{F}$ modulo $p^k$ is attained simultaneously across all sorts $s \in \mathcal{S}$ and equals the exact number of Smith exponents strictly below $k$:
+  \begin{equation}
+    \label{eq:smith_width_formula}
+    d_s(k) \;=\; \dim_{\FF_p}\bigl(M_s(k) / p M_s(k)\bigr) \;=\; \#\{i \in \{1, \dots, r_s\} : a_{s,i} < k\}.
+  \end{equation}
+  \item The function $k \mapsto d_s(k)$ is monotonically nondecreasing in $k$, satisfies $d_s(k) = r_s$ for all $k > a_{s,r_s}$, and lifts to a free $R$-module realization of rank $r_s$ over $\Zp$ achieving exact equality on all rational scalar tests.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $K_s(k) = \{u \in \mathcal{P}_s : \langle e, u \rangle_s \in p^k R\ \forall e \in \mathcal{E}_s\}$. Because every diagram constructor $F_D$ preserves the class of admissible contexts by precomposition (if $e \in \mathcal{E}_t$ and $D: s \to t$, then $e \circ F_D \in \mathcal{E}_s$), $u \in K_s(k)$ implies $F_D(u) \in K_t(k)$ for unary constructors, and by multilinearity $u_i \in K_{s_i}(k)$ implies $F_D(u_1, \dots, u_m) \in K_t(k)$ for arbitrary $m$-ary constructors. Hence the operations of $\mathcal{F}$ descend to $M_s(k) = \mathcal{P}_s / K_s(k)$. Since $K_s(K) \subseteq K_s(k)$ whenever $K \ge k$, the identity on $\mathcal{P}_s$ induces a canonical surjection $M_s(K) \twoheadrightarrow M_s(k)$.
+
+In the Smith bases yielding~\eqref{eq:smith_diagonal}, write $u = \sum_{i=1}^{r_s} c_i v_i + u_0$ where $u_0 \in \ker(H_s)$. Then $\langle e_j, u \rangle_s = p^{a_{s,j}} c_j$ for $1 \le j \le r_s$ and $0$ for $j > r_s$. Thus $u \in K_s(k)$ if and only if $p^{a_{s,j}} c_j \in p^k R$ for all $1 \le j \le r_s$, which is equivalent to $c_j \in p^{\max(0,\, k - a_{s,j})} R$. Every index with $a_{s,j} \ge k$ imposes zero restriction on $c_j$ and collapses to zero in the quotient, while every index with $a_{s,j} < k$ contributes the cyclic summand $R / p^{k - a_{s,j}} R$, proving~\eqref{eq:ms_k_decomp}.
+
+By Nakayama's Lemma over the local ring $A_k = R / p^k R$ with unique maximal ideal $(p)$, the minimum number of generators of the finitely generated $A_k$-module $M_s(k)$ equals $\dim_{\FF_p}(M_s(k)/p M_s(k)) = \#\{i : a_{s,i} < k\}$. Any $A_k$-linear realization on a free module $A_k^{d_s}$ surjects from the reachable submodule onto the maximal observational quotient $M_s(k)$ by Theorem~\ref{thm:continuation_criterion}; since $A_k$ is a local ring and $A_k^{d_s}$ maps onto $M_s(k)$, tensoring with $\FF_p = A_k / (p)$ yields a surjection $\FF_p^{d_s} \twoheadrightarrow M_s(k)/p M_s(k)$, forcing $d_s \ge d_s(k)$. Conversely, choosing a free cover $F_s = A_k^{d_s(k)} \twoheadrightarrow M_s(k)$ of minimal rank, projectivity of free $A_k$-modules permits lifting every multilinear operation $M_{s_1}(k) \otimes \dots \otimes M_{s_m}(k) \to M_t(k)$ to a multilinear map $F_{s_1} \otimes \dots \otimes F_{s_m} \to F_t$ commuting with the quotient projections, realizing all sorts simultaneously at rank $d_s(k)$. Monotonicity in $k$ is immediate from $\{i : a_{s,i} < k_1\} \subseteq \{i : a_{s,i} < k_2\}$ for $k_1 \le k_2$ (machine-checked in Lean~4 as \texttt{smithWidth\_mono}).
+\end{proof}
+
+\begin{example}[Two-Copy Strict Compression via Smith Exponents]
+\label{ex:two_copy_compression}
+Consider a two-dimensional diagonal pairing $H = \operatorname{diag}(1, p)$ over $\Zp$ with Smith exponents $(a_1, a_2) = (0, 1)$, corresponding physically to a tunable detector whose second observable mode is attenuated by a single factor of $p$ \citep{Huang2026ATFComp}. Applying Theorem~\ref{thm:simultaneous_smith_minima} gives $d(1) = 1$ (mod $p$) and $d(k) = 2$ for every $k \ge 2$. Taking two parallel copies yields the Kronecker tensor product $H^{\otimes 2} = \operatorname{diag}(1, p, p, p^2)$ with Smith exponents $(0, 1, 1, 2)$. At precision $k = 2$ (modulo $p^2$), naive product realization uses $d(2)^2 = 2^2 = 4$ free coordinates, whereas the exact joint Smith width drops strictly to
+\begin{equation}
+  \label{eq:two_copy_compression}
+  d^{(2)}(2) \;=\; \#\{e \in (0, 1, 1, 2) : e < 2\} \;=\; 3 \;<\; 4 \;=\; d(2)^2.
+\end{equation}
+The single doubly attenuated mode $p^2$ vanishes identically modulo $p^2$, saving one full free coordinate across the joint interface. (Machine-checked in Lean~4 as \texttt{two\_copy\_strict\_compression}.)
+\end{example}
+
+\subsection{Integral Realization Equivalence and Decidability}
+\label{subsec:integral_decidability}
+
+A foundational bridge between rational tensor specifications and integral Arithmetic Tensor Fields asks when a system specified by exact rational scalar tables admits a finite-rank realization over $R = \Zp$ (or over $\ZZ$) without enlarging the rational state dimension. Generalizing \citet{FA02} and \citet{FA03}, Theorem~A.4 and Corollary~A.5 of \citet{Huang2026ATFComp} settle both existence and algorithmic decidability.
+
+\begin{theorem}[Integral Realization of a Rational Signature]
+\label{thm:integral_realization}
+Let $\mathcal{F}_{\QQ}$ be a finite-rank rational tensor realization on a finite open-diagram signature $\Sigma$ with minimal rational sort dimensions $r_s = \rank_\QQ(H_s)$, and let $R = \Zp$ (or $R = \ZZ$). The following two statements are equivalent:
+\begin{enumerate}
+  \item Every complete scalar diagram evaluation of $\mathcal{F}_{\QQ}$ lies in $R$.
+  \item There exists an $R$-linear realization of $\mathcal{F}_{\QQ}$ on finite free $R$-modules $\Lambda_s \cong R^{r_s}$ of exact rank $r_s$ at every sort $s \in \mathcal{S}$, reproducing every rational scalar test identically.
+\end{enumerate}
+Moreover, no rational realization reproduces these scalar tests with fewer than $r_s$ coordinates at any sort $s$.
+\end{theorem}
+
+\begin{proof}
+Implication $(2) \implies (1)$ is immediate because finite contractions of matrices with entries in $R$ produce scalars in $R$. Conversely, assume~(1). Fix a minimal rational realization on $\QQ$-vector spaces $V_s \cong \QQ^{r_s}$ whose preparations span $V_s$ over $\QQ$ and whose one-hole contexts separate points of $V_s$. Select a finite spanning family of preparations $u_{s,1}, \dots, u_{s,r_s} \in \mathcal{P}_s$ forming a $\QQ$-basis of $V_s$ and a finite separating family of contexts $e_{s,1}, \dots, e_{s,r_s} \in \mathcal{E}_s$ forming a $\QQ$-basis of $V_s^*$. Define the canonical \emph{observational lattice} inside $V_s$:
+\begin{equation}
+  \label{eq:obs_lattice}
+  \Lambda_s \;=\; \bigl\{ v \in V_s \;:\; \langle e, v \rangle_s \in R \text{ for every admissible context } e \in \mathcal{E}_s \bigr\}.
+\end{equation}
+By hypothesis~(1), every reachable preparation $u \in \mathcal{P}_s$ satisfies $\langle e, u \rangle_s \in R$ for all $e \in \mathcal{E}_s$, hence $\mathcal{P}_s \subseteq \Lambda_s$, so $\Lambda_s$ contains the full-rank free $R$-module $L_s^- = \sum_{j=1}^{r_s} R\,u_{s,j}$. On the dual side, $\Lambda_s$ is contained in the free $R$-module $L_s^+ = \{v \in V_s : \langle e_{s,j}, v \rangle_s \in R \text{ for } 1 \le j \le r_s\} \cong R^{r_s}$ because $\{e_{s,j}\}$ is a $\QQ$-basis of $V_s^*$. Since $R = \Zp$ (or $\ZZ$) is a principal ideal domain, every $R$-submodule sandwiched between two full-rank free $R$-modules $L_s^- \subseteq \Lambda_s \subseteq L_s^+$ is itself a free $R$-module of exact rank $r_s$.
+
+Finally, verify stability under every diagram constructor and readout. If $D : s_1 \otimes \dots \otimes s_m \to t$ is an admissible operator and $v_i \in \Lambda_{s_i}$, then for any context $e \in \mathcal{E}_t$, fixing $m-1$ arguments to reachable preparations $u_j \in \mathcal{P}_{s_j}$ yields an admissible context $e' \in \mathcal{E}_{s_i}$, and multilinearity together with $\mathcal{P}_s \subseteq \Lambda_s$ shows inductively (replacing one reachable preparation at a time by an arbitrary element of $\Lambda_{s_j}$) that $\langle e, F_D(v_1, \dots, v_m) \rangle_t \in R$. Hence $F_D(\Lambda_{s_1} \otimes \dots \otimes \Lambda_{s_m}) \subseteq \Lambda_t$. Choosing an $R$-basis for each free lattice $\Lambda_s \cong R^{r_s}$ yields the desired exact integral realization over $R$.
+\end{proof}
+
+\begin{corollary}[Finite Decision Procedure for $\Zp$-Integrality]
+\label{cor:integrality_decidable}
+Given an exact rational realization $\mathcal{F}_\QQ$ on a finite signature $\Sigma$ and a fixed prime $p$, there exists a terminating algorithm that outputs either an explicit free $\Zp$-module realization of minimal rank $(r_s)_{s \in \mathcal{S}}$ or a finite scalar test diagram whose reduced rational denominator is divisible by $p$.
+\end{corollary}
+
+\begin{proof}
+Construct the minimal rational realization via standard reachability and observability reduction over $\QQ$, obtaining $V_s \cong \QQ^{r_s}$ together with a finite generating set of initial preparations $G_s^{(0)} \subset V_s$ and dual basis $\{e_{s,j}\}$. Define an ascending chain of finitely generated $\Zp$-lattices $L_s^{(0)} = \sum_{u \in G_s^{(0)}} \Zp u$ and $L_s^{(t+1)} = L_s^{(t)} + \sum_D F_D(L^{(t)})$ closed under one step of every constructor. At step $t$, compute the Smith normal form of the generator matrix of $L_s^{(t)}$ over $\Zp$ and check whether $\langle e, L_s^{(t)} \rangle_s \subseteq \Zp$ for every atomic readout $e$. If any readout produces a denominator divisible by $p$, backtrack the finite derivation tree producing that generator to emit a finite scalar test diagram violating $\Zp$-integrality. Otherwise, check whether $L_s^{(t+1)} = L_s^{(t)}$ for all $s$. If the chain stabilizes, then $L_s^{(t)}$ is closed under all constructors and readouts, providing an exact $\Zp$-realization. If $\mathcal{F}_\QQ$ is $\Zp$-integral, then every $L_s^{(t)}$ lies inside the finitely generated $\Zp$-module $L_s^+$ constructed in Theorem~\ref{thm:integral_realization}; because $\Zp$ is Noetherian, the ascending chain must stabilize in finitely many steps. Conversely, if $\mathcal{F}_\QQ$ fails $\Zp$-integrality, Theorem~\ref{thm:integral_realization} guarantees a finite counterexample diagram, which is discovered at the step $t$ equal to its constructor depth. Thus the algorithm halts on every input.
+\end{proof}
+
+\subsection{Multi-Prime Factorization via the Chinese Remainder Theorem}
+\label{subsec:crt_factorization}
+
+When an Arithmetic Tensor Field operates over a multi-prime localization $R_S = \bigcap_{p \in S} \Zp$ and an observer demands exact simultaneous preservation modulo a composite modulus $M = \prod_{j=1}^m p_j^{k_j}$, the Chinese Remainder Theorem yields an exact factorization of minimal free realization width.
+
+\begin{theorem}[Composite-Modulus CRT Width Factorization]
+\label{thm:crt_width}
+Let $M = M_1 M_2$ with $\gcd(M_1, M_2) = 1$, and let $\mathcal{F}$ be an ATF over $R_S$ where $S$ contains all prime divisors of $M$. Let $d_s(M)$, $d_s(M_1)$, and $d_s(M_2)$ denote the minimal ranks of free $(\ZZ/M\ZZ)$-, $(\ZZ/M_1\ZZ)$-, and $(\ZZ/M_2\ZZ)$-module realizations of $\mathcal{F}$ at sort $s$, respectively. Then:
+\begin{equation}
+  \label{eq:crt_max_formula}
+  d_s(M_1 M_2) \;=\; \max\bigl\{d_s(M_1),\, d_s(M_2)\bigr\}.
+\end{equation}
+Inductively, for $M = \prod_{j=1}^m p_j^{k_j}$ with distinct primes $p_1, \dots, p_m$, the minimal composite free realization width is the maximum of the individual prime-power Smith widths:
+\begin{equation}
+  \label{eq:crt_prime_power_max}
+  d_s\!\left(\prod_{j=1}^m p_j^{k_j}\right) \;=\; \max_{1 \le j \le m} d_s(p_j^{k_j}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the Chinese Remainder Theorem, the ring homomorphism $\ZZ/(M_1 M_2)\ZZ \xrightarrow{\sim} (\ZZ/M_1\ZZ) \times (\ZZ/M_2\ZZ)$ is an isomorphism. For any $d \ge 0$, there is an induced isomorphism of free modules
+\[
+  (\ZZ / M_1 M_2 \ZZ)^d \;\xrightarrow{\;\sim\;}\; (\ZZ / M_1 \ZZ)^d \times (\ZZ / M_2 \ZZ)^d
+\]
+under which every multilinear operator over $\ZZ/(M_1 M_2)\ZZ$ decomposes uniquely into a pair of independent multilinear operators over $\ZZ/M_1\ZZ$ and $\ZZ/M_2\ZZ$. Consequently, a free realization of width $d$ exists modulo $M_1 M_2$ if and only if free realizations of width $d$ exist simultaneously modulo $M_1$ and modulo $M_2$. Because padding a free realization of width $d_1$ with $d - d_1$ inert zero coordinates yields a valid free realization of any width $d \ge d_1$, a width-$d$ realization modulo $M_1 M_2$ exists if and only if $d \ge d_s(M_1)$ and $d \ge d_s(M_2)$, i.e., $d \ge \max\{d_s(M_1), d_s(M_2)\}$. Taking the minimum over $d$ gives~\eqref{eq:crt_max_formula}, and induction over the prime-power factorization of $M$ yields~\eqref{eq:crt_prime_power_max}. (Machine-checked in Lean~4 as \texttt{crt\_composite\_width\_eq\_max}.)
+\end{proof}
+
+\begin{table}[!t]
+  \centering
+  \caption{Summary of single-precision and multi-prime minimal realization laws over localized rings.}
+  \label{tab:single_precision_laws}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{P{3.0cm} P{3.3cm} Y P{3.6cm}}
+    \toprule
+    \textbf{Structural Regime} & \textbf{Exact Minimum Width} & \textbf{Governing Algebraic Mechanism} & \textbf{Lean~4 Witness} \\
+    \midrule
+    Abstract deterministic machine & $|X / {\sim_{\mathcal{M}}}|$ & Maximal observable congruence across all one-hole contexts & \nolinkurl{contextEquiv_maximal} \\
+    Single prime power $p^k$ ($\Zp$) & $d_s(k) = \#\{i : a_{s,i} < k\}$ & Smith normal form torsion decomposition & \nolinkurl{smithWidth_mono} \\
+    Two-copy $\operatorname{diag}(1, p)$ at $p^2$ & $d^{(2)}(2) = 3 < 4 = d(2)^2$ & Vanishing of $p^2$-attenuated tensor mode & \nolinkurl{two_copy_strict_compression} \\
+    Composite modulus $M = \prod p_j^{k_j}$ & $\max_j d_s(p_j^{k_j})$ & Ring splitting $(\ZZ/M\ZZ)^d \cong \prod_j (\ZZ/p_j^{k_j}\ZZ)^d$ & \nolinkurl{crt_composite_width_eq_max} \\
+    Exact rational over $\Zp$ or $\ZZ$ & $r_s = \rank_\QQ(H_s)$ & Observational lattice sandwich $L_s^- \subseteq \Lambda_s \subseteq L_s^+$ & Theorem~\ref{thm:integral_realization} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:single_precision_laws} collects the exact single-precision and multi-prime realization laws established in this section.
+
+\subsection{Correlated Copying and Worked Tunable-Detector Smith Computation}
+\label{subsec:copying_and_tunable_detector}
+
+Two practical refinements of Theorem~\ref{thm:simultaneous_smith_minima} govern laboratory and computational applications \citep[Sections~5.4 and~6.5]{Huang2026ATFComp}: the impact of allowing correlated state copying inside admissible contexts, and the explicit Smith diagonalization of a parameterized physical detector.
+
+\paragraph{Linear Single-Use Contexts Versus Nonlinear Copying.}
+In a strictly linear tensor diagram where every prepared state wire is consumed exactly once, the equivalence kernel $K_s(k)$ of~\eqref{eq:ms_k_def} is a submodule of $\mathcal{P}_s$, and minimal width equals the linear Smith count $d_s(k) = \#\{i : a_{s,i} < k\}$. When an admissible observation protocol allows \emph{copying} a prepared state $u$ into $m$ parallel branches (creating multilinear degree-$m$ polynomial observables $e(u, u, \dots, u)$), two states that agree on all linear readouts can separate under quadratic or higher-degree pairings. Specifically, if a preparation $u \in \mathcal{P}_s$ has Smith coordinates $(c_1, \dots, c_r)$ with valuation profile $(a_1, \dots, a_r)$, a bilinear pairing $B(u, u)$ generates cross-terms of valuation $a_i + a_j$, whereas $m$-fold independent copies without interaction produce the $m$-th tensor power Hankel matrix $H_s^{\otimes m}$ whose Smith exponents are all $m$-fold sums $a_{i_1} + \dots + a_{i_m}$. For the two-level detector $H = \operatorname{diag}(1, p)$ of Example~\ref{ex:two_copy_compression}, $m$ parallel copies yield exponents $w \in \{0, 1, \dots, m\}$ with multiplicity $\binom{m}{w}$, producing exact precision-$k$ joint width
+\begin{equation}
+  \label{eq:m_copy_binomial_width}
+  d^{(m)}(k) \;=\; \sum_{w = 0}^{\min(m, k - 1)} \binom{m}{w},
+\end{equation}
+which grows polynomially as $O(m^{k-1})$ at fixed precision $k$, in sharp contrast to the exponential $2^m$ width required by naive independent replication of single-copy realizations. Section~\ref{sec:repeated_interfaces} extends this exact binomial counting law to bounded-access partial equality tests and interior local limit regimes.
+
+\begin{example}[Worked Tunable Transmission Detector over $\Ztwo$]
+\label{ex:tunable_detector}
+Consider a three-state ternary detector on $G = \ZZ/3\ZZ$ operating over $R = \Ztwo$ with tunable transmission parameter $\tau \in \Ztwo$ and transition matrix $T(\tau) = K(\tau) = \frac{1 - \tau}{3}\mathbf{1}_3\mathbf{1}_3^\top + \tau I_3$. Choose the integral basis $\{v_0, v_1, v_2\}$ of $\Lambda = \Ztwo^3$ given by
+\[
+  v_0 \;=\; \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}, \qquad
+  v_1 \;=\; \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \qquad
+  v_2 \;=\; \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}.
+\]
+The change-of-basis matrix $S = [v_0 \mid v_1 \mid v_2]$ has $\det(S) = 3 \in \Ztwo^\times$, so $S \in \GL_3(\Ztwo)$ stabilizes the $\Ztwo$-lattice by Proposition~\ref{prop:lattice_basis_change}. Conjugating $T(\tau)$ by $S$ diagonalizes the transition matrix directly over $\Ztwo$:
+\begin{equation}
+  \label{eq:tunable_smith}
+  S^{-1} T(\tau) S \;=\; \operatorname{diag}(1,\, \tau,\, \tau).
+\end{equation}
+Write $\alpha = \nu_2(\tau) \in \NN \cup \{+\infty\}$. Then the Smith valuation exponents of $T(\tau)$ over $\Ztwo$ are $(0, \alpha, \alpha)$, and Theorem~\ref{thm:simultaneous_smith_minima} yields the exact precision-$k$ minimal free width
+\[
+  d(k; \tau) \;=\;
+  \begin{cases}
+    1 & \text{if } 1 \le k \le \alpha, \\
+    3 & \text{if } k > \alpha.
+  \end{cases}
+\]
+At the canonical odd-unit transmission $\tau = 1/7$, $\alpha = \nu_2(1/7) = 0$, so $d(k; 1/7) = 3$ for every $k \ge 1$ (no compression is possible even modulo $2$). At an even-numerator transmission $\tau = 4/7$ ($\alpha = 2$), the detector collapses to width $1$ through $2$-bit precision ($k = 1, 2$) and jumps discontinuously to width $3$ at $k = 3$ (modulo $8$). Crucially, replacing $T(4/7)$ by the uniform channel $T(0) = \frac{1}{3}\mathbf{1}_3\mathbf{1}_3^\top$ preserves all observations through $k = 2$ modulo $4$ yet incurs a large real total variation error $\TV = 8/21 \approx 0.381$, illustrating the complete independence between small-precision modular compression and real-metric fidelity.
+\end{example}
+
+\subsection{Approximate Real Substitution and Compositional Instability}
+\label{subsec:approximate_substitution}
+
+In empirical settings where an observer tolerates real error $\varepsilon > 0$ on single-step scalar readouts, one might hope that replacing a microscopic component $A$ by an $\varepsilon$-close real surrogate $\widetilde{A}$ inside an open diagram signature preserves the context quotient structure of Theorem~\ref{thm:continuation_criterion}. Two sharp quantitative guardrails delimit approximate substitution \citep[Section~5.5]{Huang2026ATFComp}:
+\begin{enumerate}
+  \item \textbf{Finite-depth Lipschitz propagation:} Inside any open diagram $D$ containing $L$ occurrences of a contracted operator bounded in operator norm by $M \ge 1$, replacing $A$ by $\widetilde{A}$ with $\|A - \widetilde{A}\| \le \delta$ perturbs the real output by at most $L M^{L-1} \delta$ via the telescoping identity $A^L - \widetilde{A}^L = \sum_{j=0}^{L-1} A^j (A - \widetilde{A}) \widetilde{A}^{L-1-j}$. For stochastic contractions ($M = 1$ in $\ell^1$), the real error grows at most linearly as $L \delta$, permitting finite-depth real approximation whenever $\delta \le \varepsilon / L$.
+  \item \textbf{Unbounded non-archimedean instability:} By Proposition~\ref{prop:dual_place_sep}, arbitrarily small real perturbations $\delta > 0$ inside $\Zp$ can alter $\rho_{p,k}(\widetilde{A})$ arbitrarily at precision $k = 1$, destroying compositional equivalence modulo $p^k$ even at depth $L = 1$. Conversely, requiring simultaneous real accuracy $\varepsilon$ and exact congruence modulo $p^k$ binds both places together and induces sharp algebraic phase transitions in minimal realization width, denominator height, and sample complexity.
+\end{enumerate}
+
+Crucially, Theorem~\ref{thm:simultaneous_smith_minima} guarantees that at any fixed precision $k$, minimal free realizations exist simultaneously across all sorts, and the natural quotient modules $M_s(K) \twoheadrightarrow M_s(k)$ form a surjective tower. As we prove next in Section~\ref{sec:pareto}, this harmonious simultaneous minimality shatters abruptly the moment an engineer demands a \emph{strict linear state conversion} directly between two free realization devices operating at distinct arithmetic precisions $K > k$.

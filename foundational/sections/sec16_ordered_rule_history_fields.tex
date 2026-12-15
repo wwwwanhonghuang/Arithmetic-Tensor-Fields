@@ -1,0 +1,353 @@
+\section{Ordered Rule-History Fields and Periodic-Divisor State Minimization}
+\label{sec:ordered_language}
+
+Parts~I through~IV developed Arithmetic Tensor Fields on symmetric or gauge-constrained networks, Markov chains, colored tetrahedral group field complexes, and finite-field boundary codes. In each of those settings, the compositional topology is either linear, cyclic, or governed by an unordered color-matched gluing rule. Formal and computational languages introduce a distinct structural constraint: every local derivation step acts on an ordered tuple of child constituents, and two trees with identical leaf yields and identical multiplicity counts can still encode distinct syntactic structures that a downstream interpreter separates. Following the program initiated in \citet{AX01} and formalized in \citet{Huang2026Language}, this section develops ordered rule-history Arithmetic Tensor Fields, establishes the common arithmetic width theorem over localized rings, proves the periodic-divisor minimal state formula uniting uniform real approximation with exact residue transfer, and derives the exact finite and asymptotic phase law for synchronous three-register equal-triple grammars.
+
+Throughout Part~V, we maintain strict three-register discipline. Every grammar, rule-history polynomial, context module, rational weighted automaton, and network charge bound belongs strictly to the algebraic-relational register $\RegR$. Finite exhaustive counts and exact-rational scripts inhabit the empirical-record register $\RegM$, while assertions concerning human syntactic comprehension, cognitive memory, or deployed neural language models belong to $\RegO$ and remain outside the deductive closure of the theorems proved here.
+
+\subsection{From Symmetric State Spaces to Ordered Rule-History Fields}
+\label{subsec:ordered_rule_history}
+
+A central requirement in passing from bosonic field theories to formal grammars is the preservation of constituent order. In a symmetric Fock space built over two orthonormal token modes $e_0, e_1$, creation operators satisfy $a^\dagger(e_0)a^\dagger(e_1)\lvert 0\rangle = a^\dagger(e_1)a^\dagger(e_0)\lvert 0\rangle$. Every functional evaluated on that final state assigns identical readings to the two token orders, and enriching the read-out algebra leaves the collapsed pair inseparable. Recovering order requires structural data external to unordered mode occupancy: either position-tagged orthonormal excitations $e_{i,b}$ subject to single occupancy per slot $1 \le i \le n$ (for bounded string length), or a free space on ordered words equipped with noncommuting left-prepend operators $L_b e_u = e_{bu}$ obeying $L_0 L_1 e_\lambda = e_{01} \neq e_{10} = L_1 L_0 e_\lambda$ (for unbounded length). To represent hierarchical parse trees, every node carries a finite prefix-closed address in the child-index alphabet $\NN_{>0}^*$ such that the root has empty address and each node of arity $d$ admits precisely the child extensions $1, \dots, d$.
+
+\begin{definition}[Local Rule System and Ordered Rule-History ATF]
+\label{def:local_rule_system}
+Let $\mathcal{A}$ be a finite ranked alphabet in which each symbol $a \in \mathcal{A}$ carries a nonnegative integer arity $d(a)$, and let $Q$ be a finite set of interface labels. A \emph{local rule system} specifies, for every $a \in \mathcal{A}$ of arity $d = d(a)$ and every tuple $(q; q_1, \dots, q_d) \in Q^{d+1}$, a finite set $R_a(q; q_1, \dots, q_d)$ of rule identities, together with a finite set $R_{\mathrm{fin}}(q)$ of root acceptance rules for each $q \in Q$. Each rule identity $r$ carries a coefficient weight $w(r)$ in a commutative semiring $K$ and a formal monomial mark $\mu(r)$ in commuting or noncommuting mark variables.
+
+For a finite ordered tree $t$ over $\mathcal{A}$, a \emph{successful history} $\rho$ on $t$ assigns a label $q(v) \in Q$ and a compatible rule identity $r(v) \in R_{a(v)}(q(v); q(v_1), \dots, q(v_{d(a(v))}))$ to every node $v$ of $t$, together with an allowed root rule $r_{\mathrm{root}} \in R_{\mathrm{fin}}(q(\mathrm{root}))$. Writing $w(\rho)$ for the product of all local weights in $\rho$ and $\mu(\rho)$ for the product of all marks in $\rho$, the \emph{marked history evaluation} is
+\begin{equation}
+\label{eq:marked_history_eval}
+F(t) \;=\; \sum_{\rho \text{ successful on } t} w(\rho)\,\mu(\rho).
+\end{equation}
+When $K = \Zp$ is endowed with its archimedean embedding $\sigma \colon \Zp \hookrightarrow \RR$ and its non-archimedean reduction tower $\rho_{p,k} \colon \Zp \to \ZZ/p^k\ZZ$, the induced family of local contraction tensors defines an \emph{ordered rule-history Arithmetic Tensor Field}.
+\end{definition}
+
+When a terminal alphabet $\Sigma$ and concatenation yield map $y \colon \mathcal{T}(\mathcal{A}) \to \Sigma^*$ are adjoined, the tree language $\mathcal{L}_{\mathrm{tree}} = \{t : F(t) \neq 0\}$ projects to the string language $\mathcal{L}_{\mathrm{word}} = \{y(t) : t \in \mathcal{L}_{\mathrm{tree}}\}$. Summing $F(t)$ over all trees sharing a yield $w \in \Sigma^*$ produces a well-defined modular residue only when the fiber $y^{-1}(w)$ carries finitely many successful histories; otherwise, a positive node size grading $s(t) = \sum_{v \in t} s(a(v))$ is required so that each degree coefficient of the formal generating series $G_q(z, u) = \sum_t z^{s(t)} v(t)_q(u)$ is a finite sum determined uniquely by the algebraic fixed-point system
+\begin{equation}
+\label{eq:marked_gf_system}
+G_q(z, u) \;=\; \sum_{a \in \mathcal{A}} z^{s(a)} \sum_{q_1,\dots,q_{d(a)} \in Q} T_a(q; q_1, \dots, q_{d(a)})(u) \prod_{i=1}^{d(a)} G_{q_i}(z, u),
+\end{equation}
+where $T_a(q; q_1, \dots, q_d) = \sum_{r \in R_a(q; q_1, \dots, q_d)} w(r)\mu(r)$ aggregates local rule alternatives \citep{Huang2026Language}. Starting from $G_q^{(0)} = 0$, iterating \eqref{eq:marked_gf_system} $n$ times fixes every coefficient through size degree $n$ without assuming analytic convergence.
+
+Before analyzing compositional contraction, we verify that ordered trees admit a canonical linear serialization that preserves hierarchy without storing intermediate memory addresses.
+
+\begin{proposition}[Unique Prefix-Order Serialization of Ordered Trees]
+\label{prop:prefix_serialization}
+Record an ordered tree $t$ in preorder by visiting its root followed by its children from left to right, emitting at each node $i \in \{1, \dots, N\}$ its letter and arity $d_i$. A nonempty sequence of node records of arities $(d_1, \dots, d_N)$ arises from an ordered tree if and only if
+\begin{equation}
+\label{eq:lukasiewicz_criterion}
+1 + \sum_{i=1}^{j} (d_i - 1) \;>\; 0 \quad (0 \le j < N),
+\qquad
+1 + \sum_{i=1}^{N} (d_i - 1) \;=\; 0,
+\end{equation}
+in which case the decoded ordered tree is unique.
+\end{proposition}
+
+\begin{proof}
+Maintain the ordered stack of unfilled child addresses, initialized to the single root slot. Placing record $i$ into the first unfilled slot consumes one slot and appends $d_i$ ordered child addresses, changing the count of open slots by $d_i - 1$. After $j$ records, exactly $1 + \sum_{i=1}^j (d_i - 1)$ slots remain open. The strict positivity condition for $0 \le j < N$ guarantees that an unfilled slot exists at every step and prevents premature termination before record $N$, while the terminal equality at $j = N$ ensures that zero unfilled slots remain. Because every node address is uniquely determined by the prefix preceding it, the decoded tree is unique. Conversely, any preorder traversal of an ordered tree satisfies \eqref{eq:lukasiewicz_criterion} by structural induction on subtrees.
+\end{proof}
+
+For a binary fork $b$ ($d(b) = 2$) and leaf $a$ ($d(a) = 0$), the two records $bbaaa$ and $babaa$ both satisfy \eqref{eq:lukasiewicz_criterion} and decode unambiguously to $b(b(a,a),a)$ and $b(a,b(a,a))$, whereas erasing the internal forks collapses both to the same leaf yield $aaa$.
+
+On any fixed tree $t$, independent substitution of child histories turns \eqref{eq:marked_history_eval} into bottom-up tensor contraction over $K$:
+\begin{equation}
+\label{eq:tree_contraction}
+v\bigl(a(t_1, \dots, t_d)\bigr)_q \;=\; \sum_{q_1,\dots,q_d \in Q} T_a(q; q_1, \dots, q_d) \prod_{i=1}^{d} v(t_i)_{q_i},
+\qquad
+F(t) \;=\; \sum_{q \in Q} \ell_q\, v(t)_q,
+\end{equation}
+with $\ell_q = \sum_{r \in R_{\mathrm{fin}}(q)} w(r)\mu(r)$ and empty products equal to $1$ at leaves. This formulation recovers semiring parsing \citep{AX03}, factor-graph grammars \citep{AX04}, multiple context-free extensions \citep{SekiMCFG}, and weighted automata over fields and $\FF_2$ \citep{BakinovaGF,KieferNotes,LiAutomata} as single-place specializations of an ATF. Every unital semiring homomorphism $\phi \colon K \to K'$ commutes with \eqref{eq:tree_contraction} by finite distributivity and structural induction.
+
+Two operational subtleties separate ordered rule-history ATFs from ordinary single-place semiring parsing. First, \emph{correlated reuse} of a packed subtree differs arithmetically from independent substitution. When a clause admits two attachment rules with variables $x, y$, reusing the clause $m$ times independently produces $(x+y)^m$, whereas binding all $m$ occurrences to a single shared decision via the copy tensor $\Delta(r, i_1, \dots, i_m) = \ind_{r=i_1=\dots=i_m}$ yields $x^m + y^m$. At $m = p^a$, the binomial congruence $(x+y)^{p^a} \equiv x^{p^a} + y^{p^a} \pmod{p}$ renders the two mechanisms indistinguishable at prime precision $k = 1$, yet at $m = p$ the coefficient of $x^{p-1}y$ equals $p$, separating them strictly modulo $p^2$ \citep{Huang2026Language}. Second, \emph{quadratic semantic observables} of the form $J_B(x) = (x^* B x)/(x^* x)$ \citep{AX01} are linear in the doubled amplitudes $\bar{x}_i x_j$ before normalization, and dividing by an integer mass $d$ incurs the exact precision loss $\nu_p(r/d - r'/d) = \nu_p(r - r') - \nu_p(d)$ established in Part~I (verified in Lean as \texttt{normalization\_precision\_sufficient} and \texttt{normalization\_precision\_sharp}). In particular, for attachment amplitudes $(a, \sigma b)$ with $(a,b) \in \{(2,1), (1,2)\}$ and phase $\sigma \in \{+1, -1\}$, the off-diagonal exchange expectation $2\sigma ab / (a^2 + b^2) = \pm 4/5$ exhibits a difference of $8/5$ that is invisible modulo $8$ while becoming visible modulo $16$ even though all diagonal populations and total counts remain unchanged.
+
+\subsection{Common Arithmetic Width and Finite Certification over Local Rings}
+\label{subsec:common_arith_width}
+
+Given an integer-valued tree series $g \colon \mathcal{T}(\mathcal{A}) \to \ZZ$ and a prime-power modulus $m = p^k$ with residue ring $R_k = \ZZ/p^k\ZZ$ and discrete valuation ring $D = \Zp$, every one-hole context $c$ over $\mathcal{A}$ pairs with every tree $t$ to yield the completed reading $g(c[t])$. Denote by $h_t = (g(c[t]) \bmod m)_c \in R_k^{\mathcal{C}}$ the column of context residues generated by $t$, and let $M_g \subseteq R_k^{\mathcal{C}}$ be the $R_k$-submodule spanned by all columns $h_t$. Define the minimal generator count
+\begin{equation}
+\label{eq:context_module_width}
+b_{p,k}(g) \;=\; \mu(M_g) \;=\; \dim_{\FF_p}\bigl(M_g / p M_g\bigr),
+\end{equation}
+with $b_{p,k}(g) = +\infty$ whenever $M_g$ is finitely generated by no finite subset. By Nakayama's lemma for the nilpotent ideal $p R_k$ (equivalently iterating $M_g = L + p M_g \implies M_g = L + p^k M_g = L$), any lifts of an $\FF_p$-basis of $M_g/pM_g$ generate $M_g$ over $R_k$.
+
+A striking feature of ordered rule-history ATFs is that allowing arbitrary rational intermediate operations, including internal divisions by powers of the prime $p$, provides zero reduction in minimal coordinate width once every completed tree evaluation is required to lie in $g(t) + p^k \Zp$. This extends the classical minimization theory of multiplicity tree automata over fields \citep{LA01} and number rings \citep{FA03} to mixed rational-integral realizations.
+
+\begin{theorem}[Common Arithmetic Width Theorem]
+\label{thm:common_arithmetic_width}
+Fix a finite ranked alphabet $\mathcal{A}$, a prime power $m = p^k$, and an integer-valued tree function $g \colon \mathcal{T}(\mathcal{A}) \to \ZZ$. The following two minimal widths coincide and equal $b_{p,k}(g) \in \NN \cup \{+\infty\}$:
+\begin{enumerate}
+\item the least coordinate dimension $r$ of an $R_k$-multilinear tree device computing $g(t) \bmod p^k$ on every tree $t \in \mathcal{T}(\mathcal{A})$;
+\item the least coordinate dimension $r$ of an unrestricted $\QQ$-multilinear tree device whose completed outputs $u(t)$ satisfy $u(t) - g(t) \in p^k \Zp$ on every tree $t \in \mathcal{T}(\mathcal{A})$, allowing internal rational tables to carry denominators divisible by $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $b = b_{p,k}(g) < \infty$, and choose a surjection $\pi \colon R_k^b \to M_g$ mapping the standard basis to a minimal generating set of $M_g$. Context equivalence respects every constructor $a \in \mathcal{A}$ (Part~I, Section~3), so $M_g$ carries induced multilinear constructor operations and an empty-context linear readout $M_g \to R_k$. On each tuple of standard basis vectors in $(R_k^b)^{d(a)}$, choose an arbitrary preimage under $\pi$ of the corresponding constructor image in $M_g$, and extend multilinearly to a free $R_k$-table on $R_k^b$. Similarly choose preimages for all leaf columns and compose the empty-context readout with $\pi$. Because every lifted operation commutes with $\pi$ on basis tuples, multilinearity gives $\pi(v(t)) = h_t$ for every tree $t$ by structural induction, yielding an $R_k$-device of width $b$. Lifting every $R_k$-table entry to an integer representative yields a $\QQ$-device of width $b$ whose completed outputs match $g(t) \bmod p^k$.
+
+For the converse, every $R_k$-device of width $r$ has reachable span $U \subseteq R_k^r$ mapping surjectively onto $M_g$ via the context evaluation map. The preimage of $U$ in the free module $\Zp^r$ over the principal ideal domain $\Zp$ is free of rank at most $r$, so its reduction $U$ and hence its quotient $M_g$ require at most $r$ generators, giving $b_{p,k}(g) \le r$. Now consider an unrestricted $\QQ$-device of width $r$ whose completed scores obey $u(t) - g(t) \in p^k \Zp$ for all $t$. Let $W \subseteq \QQ^{\mathcal{C}}$ be the $\QQ$-linear span of the completed rational context columns $c \mapsto u(c[t])$. Since every context induces a $\QQ$-linear functional on the $r$-dimensional state space $\QQ^r$, we have $\dim_{\QQ} W \le r$. Iteratively select at most $r$ context rows $c_1, \dots, c_s$ ($s \le r$) so that the coordinate projection $\Pi \colon W \to \QQ^s$ is injective: while $\ker \Pi \neq \{0\}$, pick a context row on which a nonzero element of $\ker \Pi$ fails to vanish, strictly decreasing the kernel dimension at each step. Let $U_{\Zp} \subseteq \Zp^{\mathcal{C}}$ denote the $\Zp$-span of the completed columns $u(c[t])$, which lies inside $\Zp^{\mathcal{C}}$ by hypothesis on every completed tree $c[t]$. Because $\Pi$ is injective on $W \supseteq U_{\Zp}$, it embeds $U_{\Zp}$ into the free module $\Zp^s$ over the principal ideal domain $\Zp$. Therefore $U_{\Zp}$ is a free $\Zp$-module of rank at most $s \le r$. Entrywise reduction modulo $p^k$ maps $U_{\Zp}$ surjectively onto $M_g$, proving $b_{p,k}(g) = \mu(M_g) \le r$.
+\end{proof}
+
+Once a finite $R_k$-realization of width $D$ is supplied, the exact minimal width $b_{p,k}(g)$ is finitely certifiable without scanning infinitely many trees \citep{Huang2026Language}. Starting from the leaf span $U_0 \subseteq R_k^D$, iteratively evaluate every constructor on tuples of current generators and adjoin outputs outside the current span; each strict enlargement multiplies the finite cardinality of the submodule by at least $p$ inside the ambient group of order $p^{kD}$, terminating in at most $kD$ enlargements with witness trees of height at most $kD$. Applying the dual pullback closure from the root readout produces at most $kD$ witness contexts of hole-path depth at most $kD$. Restricting the infinite Hankel block to these finite witness trees and witness contexts produces a finite block isomorphic to $M_g$ (including its full torsion structure), whose Smith invariant factors $s_1, \dots, s_j$ with $e_i = \nu_p(s_i)$ yield
+\begin{equation}
+\label{eq:smith_width_and_card}
+b_{p,k}(g) \;=\; \sum_{i} \ind_{e_i < k},
+\qquad
+\log_p \lvert \im H \bmod p^k \rvert \;=\; \sum_{i} \max(k - e_i, 0),
+\end{equation}
+consistent with the residue-ring rank characterization of \citet{LA04}. Over a composite modulus $m = \prod_{j} p_j^{k_j}$, the Chinese Remainder Theorem (verified in Lean as \texttt{crt\_composite\_width\_eq\_max}) yields the common minimum width $\max_j b_{p_j, k_j}(g)$, attainable with integer tables whenever every prime component is finite.
+
+Pairing this modular threshold with a real Frobenius objective on a single finite integer observation block $H$ reveals an immediate structural distinction between infimal approximation and rational attainment. For any rational matrix factorization $Z = AB$ of inner dimension at most $r$ obeying $Z - H \in p^k \Zp$ entrywise, Theorem~\ref{thm:common_arithmetic_width} forces infeasibility for $r < b_{p,k}(H)$, while for $r \ge b_{p,k}(H)$ the Eckart--Young theorem \citep{LA05} combined with density of residue-class fractions $(q a \text{ rounded to } q u \bmod p^k)/q$ yields
+\begin{equation}
+\label{eq:fixed_block_infimum}
+\inf_{Z \text{ admissible}} \|H - Z\|_F^2 \;=\;
+\begin{cases}
++\infty, & r < b_{p,k}(H), \\
+\sum_{i > r} \sigma_i(H)^2, & r \ge b_{p,k}(H),
+\end{cases}
+\end{equation}
+where $\sigma_1 \ge \sigma_2 \ge \dots$ are the real singular values of $H$. Yet the infimum can fail to be attained at finite denominator height. For $p = 2$, $k = r = 1$, and $H = \bigl(\begin{smallmatrix} 3 & 1 \\ 1 & 3 \end{smallmatrix}\bigr)$, the unique real rank-$1$ best approximation is $2J$ (squared error $4$), whose even entries violate the odd-entry parity congruence; under an odd denominator cap $Q$, the optimal rank-$1$ rational approximation $(2 + 1/q)J$ (with $q$ the largest odd integer at most $Q$) incurs exact squared error $4 + 4/q^2 > 4$. By contrast, $H' = \bigl(\begin{smallmatrix} 11 & 2 \\ 2 & 14 \end{smallmatrix}\bigr) = 3 u u^\top + 2 v v^\top$ with $u = (1,2)^\top, v = (-2,1)^\top$ has best rank-$1$ term $3 u u^\top$ matching $H' \bmod 2$ identically and attaining squared error $100$. On any finite forest $F$ of complete trees, the same density argument matches the unconstrained real infimum at every width $r \ge b_{p,k}(g)$, whereas imposing uniform real accuracy across \emph{all} depths $n \ge 0$ couples the archimedean spectrum directly to the modular module structure.
+
+\subsection{Periodic-Divisor State Minimization and Sublinear Output Height}
+\label{subsec:periodic_divisor_min}
+
+A finite-horizon approximation can pass every tree through a large depth cutoff and still diverge on deeper inputs: on a unary chain with constant target $1$ and residue $1 \bmod 2^k$, the scalar device $u_n = (1 + 2^k/Q)^n$ ($Q$ odd) converges to $1$ on every fixed prefix as $Q \to \infty$, while escaping past $2$ at depth $n \approx Q/2^k$. While contractive transitions $\|A\|_\infty \le a < 1$ admit uniform perturbation bounds via telescoping \citep{LA07,LA08}, periodic semantic indicators such as block completion $h_n = \ind_{L \mid n}$ possess eigenvalues on the unit circle and resist contractive truncation. The next theorem solves the exact joint real-modular minimization problem on infinite unary rays and extends directly to shape-invariant binary trees.
+
+Fix a prime power $m = p^k$, localization $D = \Zp$, an integer count sequence $f = (f_n)_{n \ge 0}$, a real $L$-periodic target sequence $h = (h_n)_{n \ge 0}$ ($h_{n+L} = h_n$), and a strict tolerance $\varepsilon > 0$. Let $S$ denote the forward shift $(S g)_n = g_{n+1}$. A rational unary device of dimension $d \ge 0$ generates $u_n = \ell A^n v$ ($n \ge 0$) with $A \in \QQ^{d \times d}$, $v \in \QQ^d$, $\ell \in (\QQ^d)^*$ (taking $u_n \equiv 0$ when $d = 0$), and is \emph{dual-place feasible} if
+\begin{equation}
+\label{eq:periodic_dual_feasibility}
+\sup_{n \ge 0} \lvert u_n - h_n \rvert \;<\; \varepsilon,
+\qquad
+u_n - f_n \;\in\; p^k \Zp \quad \text{for all } n \ge 0.
+\end{equation}
+
+\begin{theorem}[Periodic-Divisor Minimal State Formula]
+\label{thm:periodic_divisor}
+Under the dual-place feasibility condition \eqref{eq:periodic_dual_feasibility}, the least rational state dimension $d$ of a feasible unary device equals
+\begin{equation}
+\label{eq:periodic_divisor_formula}
+d_{\min}(f, h, \varepsilon; p^k) \;=\; \min_{q \in \mathcal{Q}(h,\varepsilon)} \Bigl(\deg q \;+\; b_{p,k}\bigl(q(S) f\bigr)\Bigr),
+\end{equation}
+where $\mathcal{Q}(h, \varepsilon)$ consists of all monic rational divisors $q \in \QQ[X]$ of $X^L - 1$ whose real $L$-periodic kernel $\{y \in \RR^{\NN} : S^L y = y,\; q(S) y = 0\}$ contains a sequence $y$ satisfying $\|y - h\|_\infty < \varepsilon$. Every $q \in \mathcal{Q}(h,\varepsilon)$ lies in $\ZZ[X]$ by Gauss's lemma, and the minimum in \eqref{eq:periodic_divisor_formula} is attained over inclusion-minimal eligible divisors.
+\end{theorem}
+
+\begin{proof}
+We establish the lower bound, the constructive upper bound, and the divisor monotonicity separately \citep{Huang2026Language}.
+
+\emph{Step 1 (Lower bound via Cesàro averaging and Bézout factorization).}
+Suppose $u_n = \ell A^n v$ satisfies \eqref{eq:periodic_dual_feasibility} with dimension $d$, and let $P(X) = \det(X I_d - A) \in \QQ[X]$ be the characteristic polynomial of $A$ (with $P = 1$ if $d = 0$). By Cayley--Hamilton, $P(S) u = 0$. Because $h$ is $L$-periodic and $\|u - h\|_\infty < \varepsilon$, the sequence $u$ is uniformly bounded. Consider the $L$-strided Cesàro averages
+\begin{equation}
+\label{eq:cesaro_avg}
+y_i^{(N)} \;=\; \frac{1}{N} \sum_{j=0}^{N-1} u_{i + j L}, \qquad i \ge 0,\; N \ge 1.
+\end{equation}
+Each vector $(y_0^{(N)}, \dots, y_{L-1}^{(N)})$ lies in a fixed compact hypercube of $\RR^L$, so a subsequence converges on $\{0, \dots, L-1\}$. Moreover, for every fixed $i \ge 0$,
+\[
+\bigl\lvert y_{i+L}^{(N)} - y_i^{(N)} \bigr\rvert \;=\; \frac{\lvert u_{i+NL} - u_i \rvert}{N} \;\longrightarrow\; 0 \qquad (N \to \infty).
+\]
+Hence the same subsequence converges pointwise on all of $\NN$ to an $L$-periodic real sequence $y$ satisfying $\|y - h\|_\infty \le \|u - h\|_\infty < \varepsilon$. Since $P(S)$ is a finite linear combination of shifts and annihilates every translate of $u$, it annihilates every $y^{(N)}$ and therefore satisfies $P(S) y = 0$ alongside $(S^L - I) y = 0$. Put $q = \gcd(P, X^L - 1)$ in $\QQ[X]$ (monic). By Bézout's identity $q = a P + b (X^L - 1)$ over $\QQ[X]$, we obtain $q(S) y = 0$, proving $q \in \mathcal{Q}(h, \varepsilon)$. Since $q$ is a monic rational divisor of the monic integer polynomial $X^L - 1$, Gauss's lemma guarantees $q \in \ZZ[X]$.
+
+Now define the filtered rational sequence $w = q(S) u$. Because $P / q \in \QQ[X]$ is monic of degree $d - \deg q$ and satisfies $(P/q)(S) w = P(S) u = 0$, the sequence $w$ admits a rational shift-register realization of dimension $d - \deg q$. Because $q \in \ZZ[X]$ and $u_n - f_n \in p^k \Zp$ for all $n$, we have $w_n - (q(S)f)_n \in p^k \Zp$ for all $n$. Applying Theorem~\ref{thm:common_arithmetic_width} to $w$ yields $b_{p,k}(q(S)f) \le d - \deg q$, which rearranges to $d \ge \deg q + b_{p,k}(q(S)f)$.
+
+\emph{Step 2 (Constructive upper bound via summably small residue innovation).}
+Fix $q(X) = \sum_{i=0}^{s} q_i X^i \in \mathcal{Q}(h, \varepsilon)$ with $q_s = 1$, a real $L$-periodic witness $y$ with $q(S)y = 0$ and $\|y - h\|_\infty < \varepsilon$, and finite $b = b_{p,k}(q(S)f)$. Set the available real slack $\delta = \varepsilon - \|y - h\|_\infty > 0$, and write $a(X) = (X^L - 1)/q(X) = \sum_j a_j X^j \in \ZZ[X]$.
+
+When $b > 0$, Theorem~\ref{thm:common_arithmetic_width} supplies an integer-lifted $b$-coordinate device $(\tilde{\ell}, \tilde{A}, \tilde{v})$ computing $q(S)f \bmod p^k$. Pick a positive integer $Q_1 \equiv 1 \pmod{p^k}$ large enough that the scaled transition $\hat{A} = \tilde{A}/Q_1$ obeys $\|\hat{A}\|_\infty \le 1/2$, and pick a second positive integer $Q_2 \equiv 1 \pmod{p^k}$ large enough that $\hat{\ell} = \tilde{\ell}/Q_2$ yields innovation scalars $w_n = \hat{\ell}\hat{A}^n \tilde{v}$ satisfying
+\[
+\lvert w_n \rvert \;\le\; \eta\, 2^{-n} \qquad (n \ge 0)
+\]
+for any prescribed $\eta > 0$, while preserving $w_n \equiv (q(S)f)_n \pmod{p^k}$ in $\Zp$. (If $b = 0$, set $w_n \equiv 0$.) Next select $s$ initial rational numbers $u_0, \dots, u_{s-1} \in \Zp$ in their prescribed residue classes $f_i \bmod p^k$ with $\lvert u_i - y_i \rvert \le \eta_0$, and define $u_n$ recursively for $n \ge 0$ by
+\begin{equation}
+\label{eq:periodic_recurrence_lift}
+u_{n+s} \;=\; w_n \;-\; \sum_{i=0}^{s-1} q_i\, u_{n+i}.
+\end{equation}
+This companion recursion uses $s = \deg q$ delay coordinates coupled to the $b$ coordinates generating $w$, for total dimension $s + b$. By induction on $n$, $(q(S)u)_n = w_n \equiv (q(S)f)_n \pmod{p^k}$, so $u_n \equiv f_n \pmod{p^k}$ for every $n \ge 0$. Set $e = u - y$. Because $q(S) y = 0$ and $(S^L - I) = a(S) q(S)$, we obtain the telescoping identity
+\[
+e_{n+L} - e_n \;=\; \bigl(a(S) q(S) e\bigr)_n \;=\; \bigl(a(S) w\bigr)_n,
+\]
+whence summing geometric tails over residue classes modulo $L$ yields
+\begin{equation}
+\label{eq:periodic_error_bound}
+\|e\|_\infty \;\le\; \max_{0 \le i < L} \lvert e_i \rvert \;+\; 2\eta \sum_{j} \lvert a_j \rvert.
+\end{equation}
+Setting $C = 1 + \sum_{i=0}^{s-1} \lvert q_i \rvert$, induction on \eqref{eq:periodic_recurrence_lift} bounds $\max_{0 \le i < L} \lvert e_i \rvert \le C^L \max(\eta_0, \eta)$. Choosing $\eta_0$ and $\eta$ small enough that the right-hand side of \eqref{eq:periodic_error_bound} is strictly below $\delta$ guarantees $\|u - h\|_\infty \le \|e\|_\infty + \|y - h\|_\infty < \varepsilon$.
+
+\emph{Step 3 (Divisor monotonicity).}
+If $q' = q r$ divides $X^L - 1$ with $\deg r = t$, then $r(S)$ maps $M_{q(S)f}$ surjectively onto $M_{q'(S)f}$, and its kernel embeds into $R_k^t$ via its leading $t$ coordinates because $r$ is monic. Consequently $b_{p,k}(q(S)f) - t \le b_{p,k}(q'(S)f) \le b_{p,k}(q(S)f)$, so $\deg q' + b_{p,k}(q'(S)f) \ge \deg q + b_{p,k}(q(S)f)$. Restricting \eqref{eq:periodic_divisor_formula} to inclusion-minimal divisors in $\mathcal{Q}(h,\varepsilon)$ therefore preserves the exact minimum.
+\end{proof}
+
+Theorem~\ref{thm:periodic_divisor} exposes four sharp structural regimes that separate dual-place realization from single-place weighted automata \citep{LA06,LA09,Conrad}.
+
+\begin{corollary}[Pulse Realization, Signed Cyclotomic Obstruction, and Tree Extension]
+\label{cor:periodic_corollaries}
+\leavevmode
+\begin{enumerate}
+\item \emph{Block-completion pulse:} For $h_n = \ind_{L \mid n}$ and strict tolerance $0 < \varepsilon \le 1/L$, the $L \times L$ circulant block $(y_{i+j})_{0 \le i,j < L}$ of every feasible periodic $y$ is strictly diagonally dominant after column permutation, hence invertible. Thus $\mathcal{Q}(h,\varepsilon) = \{X^L - 1\}$ and
+\begin{equation}
+\label{eq:pulse_cost}
+d_{\min}(f, \ind_{L \mid \cdot}, \varepsilon; p^k) \;=\; L \;+\; b_{p,k}\bigl((S^L - I)f\bigr).
+\end{equation}
+In particular, for $f_n = 2^n$ at $p = 2$, $2^L - 1$ is a $2$-adic unit and $d_{\min} = L + 1$ for every $k \ge 1$ ($d_{\min} = 4$ at $L = 3, k = 4$). For $f_n = 3^n$ at $p = 2, L = 2$, $(3^2 - 1)3^n = 8 \cdot 3^n$ vanishes modulo $2^k$ precisely for $k \le 3$, yielding $d_{\min} = 2$ for $k \in \{1, 2, 3\}$ and $d_{\min} = 3$ for every $k \ge 4$.
+\item \emph{Characteristic-zero divisor necessity:} For $L = 4$, signed target $h = (1, 0, -1, 0)$ extended periodically, and $0 < \varepsilon \le 1/2$, any feasible $y$ obeys $y_0 - y_2 > 1$, forcing $X^2 + 1 \mid q$. For $f_n = 3^n$, the filtered count $(S^2 + I)f_n = 10 \cdot 3^n$ gives $d_{\min} = 2$ at $(p,k) \in \{(2,1), (5,1)\}$ and $d_{\min} = 3$ at every other prime power, even though $X^2 + 1 \equiv (X+1)^2 \pmod{2}$ collapses modulo $2$.
+\item \emph{Full binary-tree extension:} If every full ordered binary tree $t$ with $n \ge 1$ leaves carries a shape-invariant count $f_n$ and periodic real target $h_n$, then the exact tree minimal width equals the unary minimum of Theorem~\ref{thm:periodic_divisor} applied to the shifted sequences $(f_{j+1}, h_{j+1})_{j \ge 0}$, realized bilinearly on the quotient algebra $\QQ[X]/(P)$ by leaf state $1$, fork $(x, y) \mapsto X x y \bmod P$, and readout $X^i \mapsto \ell A^i v$.
+\end{enumerate}
+\end{corollary}
+
+The minimal width in Theorem~\ref{thm:periodic_divisor} exploits unbounded rational denominator growth along the ray. Writing $\operatorname{den}(r) = b$ and logarithmic height $H(r) = \log_2 \max(\lvert a \rvert, b)$ for reduced $r = a/b$ ($b > 0$), consider the pulse benchmark $f_n = 2^n$, $h_n = \ind_{L \mid n}$, $m = 2^k$, and $0 < \varepsilon \le 1/L$. At the minimal width $d = L + 1$, the characteristic polynomial must factor as $(X^L - 1)(X - \alpha)$ with $\alpha \in \QQ$, forcing $w_n = u_{n+L} - u_n = w_0 \alpha^n$ with $w_0 \equiv 2^L - 1 \pmod{2^k}$ (an odd unit) and hence $\alpha \equiv 2 \pmod{2^k}$. Boundedness of $u_n$ enforces $\lvert \alpha \rvert < 1$ (since $\pm 1$ are odd), so reduced $\alpha = a/b$ obeys $2^k \le \lvert a - 2b \rvert < 3b$. Consequently every width-$(L+1)$ device incurs linear denominator growth $\log_2 \operatorname{den}(u_n) = n \log_2 b + O(1)$ with $b \ge b^*$ for the smallest odd integer $b^* > 2^k / 3$. Imposing sublinear output height $H(u_n) = o(n)$ triggers a rigid pole-finiteness obstruction \citep{LA10}.
+
+\begin{proposition}[Sublinear Output Height Eventual Periodicity and Width Jump]
+\label{prop:sublinear_height_jump}
+Let $(u_n)_{n \ge 0}$ be a bounded rational sequence generated by a finite rational linear recurrence ($U(X) = \sum_{n \ge 0} u_n X^n = A(X)/B(X)$ with $B(0) = 1$, $\gcd(A,B) = 1$). If $H(u_n) = o(n)$, then $(u_n)$ is eventually periodic. Consequently, for $f_n = 2^n$, $h_n = \ind_{L \mid n}$, $m = 2^k$, and $0 < \varepsilon \le 1/L$, constraining output height to $H(u_n) = o(n)$ raises the exact minimal rational dimension from $L + 1$ to $L + k$ (for example, from $4$ to $7$ at $L = 3, k = 4$).
+\end{proposition}
+
+\begin{proof}
+We give a direct prime-by-prime proof of eventual periodicity \citep{Huang2026Language,LA10}. Write $1/B = D U + F$ over $\QQ[X]$ by Bézout's identity. Fix any prime $\ell$. Because $H(u_n) = o(n)$, we have $\nu_\ell(u_n) \ge -o(n)$, so for every $t > 0$ both $U$ and $C = 1/B$ admit finite weighted minimum valuations $w_t(G) = \min_{n \ge 0} (\nu_\ell([X^n]G) + t n)$. By locating the smallest minimizing index in each factor, the product obeys the exact valuation identity $w_t(BC) = w_t(B) + w_t(C)$. If any coefficient of $B$ had negative $\ell$-adic valuation, choosing $t > 0$ sufficiently small would yield $w_t(B) < 0$, while $B(0) = 1$ gives $w_t(C) \le 0$, contradicting $w_t(BC) = w_t(1) = 0$. Hence $B \in \ZZ[X]$. Boundedness of $(u_n)$ implies convergence of $U$ on the open unit disk, so every nonzero root $\lambda_i$ of the monic integer reciprocal polynomial $X^{\deg B} B(1/X)$ satisfies $\lvert \lambda_i \rvert \le 1$. For every $j \ge 1$, the monic integer polynomial with roots $\lambda_i^j$ has coefficients bounded by binomial coefficients of $\deg B$, leaving finitely many distinct polynomials and forcing every $\lambda_i$ to be a root of unity. Partial-fraction expansion together with boundedness implies that $u_n$ is eventually periodic.
+
+Applying this to the pulse benchmark $(f_n = 2^n, h_n = \ind_{L \mid n}, m = 2^k)$, let $c$ be the periodic sequence extending the eventual tail of $u$ back to $n = 0$. Since $2^n \equiv 0 \pmod{2^k}$ for all $n \ge k$, comparing each phase with sufficiently late indices gives $c_n \equiv 0 \pmod{2^k}$ for all $n \ge 0$. Thus the transient $t = u - c$ has finite support with $t_{k-1} \equiv 2^{k-1} \not\equiv 0 \pmod{2^k}$, so its last nonzero index obeys $J \ge k - 1$. The characteristic polynomial $P$ annihilates $c$ everywhere and therefore obeys $P(S)t = 0$. If the lowest nonzero term of $P$ had degree $i \le J$, evaluating $P(S)t$ at index $J - i$ would isolate that nonzero coefficient times $t_J \neq 0$, a contradiction. Thus $X^k \mid P$. Because $X^L - 1$ also divides $P$ and $\gcd(X^k, X^L - 1) = 1$, we obtain $\deg P \ge L + k$. Conversely, combining the $L$-cycle $(1 - 1/Q)h_n$ ($Q \equiv 1 \pmod{2^k}$, $Q > 2/\varepsilon$) with a $k$-dimensional nilpotent shift supplying the exact leading $k$ values of $\alpha^n / Q$ (and zero for $n \ge k$) realizes all constraints with finitely many exact output values, attaining width $L + k$.
+\end{proof}
+
+\subsection{Synchronous Equal-Triple Grammars and Polygon Charge Phase Transitions}
+\label{subsec:equal_triple_polygon}
+
+We now pass from unary chains to a three-register synchronous grammar that couples formal-language multiplicity counts directly to multi-party tensor-network geometry \citep{Huang2026Language,Tao,Behrend,Triangles}. Fix $n \ge 1$ and let each position $i \in \{1, \dots, n\}$ emit either symbol $0$ (with one unweighted derivation rule) or symbol $1$ (with two distinct derivation rules carrying mark $1$ and mark $z$), synchronously across three ordered output registers. Writing $s(u) = \sum_{i=1}^n u_i$ for the Hamming weight of $u \in \{0,1\}^n$, the marked three-register generating tensor is
+\begin{equation}
+\label{eq:equal_triple_tensor}
+F_n(z) \;=\; \sum_{u \in \{0,1\}^n} (1 + z)^{s(u)}\, e_u^{\otimes 3}.
+\end{equation}
+At $z = 1$, the multiplicity tensor $T = F_n(1) = \sum_{u \in \{0,1\}^n} d_u\, e_u^{\otimes 3}$ has diagonal weights $d_u = 2^{s(u)}$, support cardinality $N = 2^n$, total history count $\sum_u d_u = 3^n$, and squared Frobenius norm
+\[
+\|T\|_F^2 \;=\; \sum_{u \in \{0,1\}^n} 4^{s(u)} \;=\; 5^n.
+\]
+
+When $T$ is presented serially as a fixed-length string language $g(u\#u\#u) = d_u$ over $\Gamma = \{0,1,\#\}$ with rejection ($g(w) = 0$) outside matched triples, cutting the Hankel matrix across every prefix length $0 \le i \le 3n+2$ yields disjoint diagonal blocks whose $2$-adic valuation counts determine the exact minimal rational automaton dimension over $\ZZ/2^k\ZZ$ \citep{Huang2026Language}:
+\begin{equation}
+\label{eq:serial_triple_width}
+D_{n,k} \;=\; 2 \sum_{i=0}^{n} B(i, k) \;+\; (n+1)\, B(n, k),
+\qquad
+B(i, k) \;=\; \sum_{0 \le t \le i,\; t < k} \binom{i}{t}.
+\end{equation}
+At parity ($k = 1$), only $0^n$ remains odd, yielding $D_{n,1} = 3n + 3$, while at $k \ge n + 1$ all $2^n$ words become visible and $D_{n,k} = (n + 5)2^n - 2$.
+
+In a distributed three-register architecture, the three word ports sit at the vertices of a unit equilateral triangle and communicate through a sum of $m \ge 1$ triangular tensor networks $Z = \sum_{j=1}^m Z_j$ with pairwise bond dimensions $(a_j, b_j, c_j)$:
+\begin{equation}
+\label{eq:triangle_network}
+Z_j(u, v, w) \;=\; \sum_{i=1}^{a_j} \sum_{t=1}^{b_j} \sum_{\ell=1}^{c_j} A_j(u, i, t)\, B_j(v, t, \ell)\, D_j(w, \ell, i),
+\end{equation}
+charged by the perimeter-weighted index cost
+\begin{equation}
+\label{eq:triangle_charge}
+C \;=\; \max_{1 \le j \le m} \log_2(a_j b_j c_j) \;+\; \frac{3}{2}\log_2 m.
+\end{equation}
+At real relative tolerance $\varepsilon \ge 0$ and binary residue precision $k \ge 1$, a rational network table $Z$ is \emph{jointly feasible} if
+\begin{equation}
+\label{eq:polygon_joint_feasibility}
+\|T - Z\|_F^2 \;\le\; \varepsilon^2 5^n,
+\qquad
+T - Z \;\in\; 2^k \Ztwo^{N \times N \times N}.
+\end{equation}
+Crucially, internal factor tables $A_j, B_j, D_j$ may carry arbitrary rational entries (including even denominators), while the completed three-register table $Z$ must simultaneously meet both the real Frobenius budget and the entrywise $2$-adic congruence.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_09_language_dual_test.pdf}
+\caption{Dual-place phase transitions in ordered rule-history Arithmetic Tensor Fields. \textbf{(a)}~Asymptotic equilateral-triangle network charge rate $\rho(\alpha) = \frac{3}{2}\max\{h(4/5), h(\min(\alpha, 1/2))\}$ for the synchronous equal-triple grammar under linear precision schedule $k_n/n \to \alpha$ (Theorem~\ref{thm:polygon_charge_phase}), exhibiting the real-energy plateau $\frac{3}{2}h(4/5) \approx 1.0829$ for $\alpha \le 1/5$, the rising modular-visibility regime for $1/5 < \alpha < 1/2$, and full saturation at $3/2$ for $\alpha \ge 1/2$. \textbf{(b)}~Exact fixed-width ($r = 3$) output-denominator growth slopes $\log_2 B_{k-3}$ for leaf-count parity $C$ versus $\log_2 B_{k-1}$ for leftmost-depth parity $S$ across binary precisions $k = 1, \dots, 12$ (proved in Section~\ref{sec:tree_interpreters}, Proposition~\ref{prop:denom_growth_slopes}), displaying the persistent two-bit asymptotic denominator separation.}
+\label{fig:language_dual_test}
+\end{figure}
+
+Summing over the index opposite the cheapest vertex in each alternative $Z_j$ decomposes $Z$ into at most $r = \lfloor 2^{2C/3} \rfloor$ rational slices (each slice being a product of a vector on one register and a matrix on the remaining two registers), since $\sum_j \min(a_j b_j, b_j c_j, c_j a_j) \le \sum_j (a_j b_j c_j)^{2/3} \le m \cdot 2^{2(C - \frac{3}{2}\log_2 m)/3} = 2^{2C/3}$. Two complementary lower bounds constrain the slice count $r$.
+
+\begin{lemma}[Arithmetic Visibility and Real Weighted-Slice Lower Bounds]
+\label{lem:slice_dual_bounds}
+Let $Z = \sum_{s=1}^{r} Z^{(s)}$ be a sum of $r$ rational slices on $\QQ^N \otimes \QQ^N \otimes \QQ^N$, and let $E_j$ denote the sum of the $\max(N - j, 0)$ smallest squared weights among $(d_u^2)_{u \in \{0,1\}^n}$.
+\begin{enumerate}
+\item \emph{Arithmetic slice visibility:} If $T - Z \in 2^k \Ztwo^{N \times N \times N}$, then $r \ge B(n, k) = \sum_{0 \le t \le n,\, t < k} \binom{n}{t}$.
+\item \emph{Weighted real slice floor:} For any real weights $(d_u)$ and any real sum $Z$ of $r$ slices, $\|T - Z\|_F^2 \ge E_r$, with equality attainable over $\RR$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), restrict all three registers to the $B = B(n, k)$ visible words $V_k = \{u : s(u) < k\}$ and partition the slices by orientation into counts $r_x + r_y + r_z = r$. If $r_x \ge B$, the bound is immediate. Otherwise place the $r_x$ first-register slice vectors as rows of an $r_x \times B$ rational matrix and perform Gaussian elimination choosing, at each step, a pivot entry of minimum $2$-adic valuation in the active row. Scaling each pivot row by its minimal-valuation entry renders that row integral in $\Ztwo$ and ensures every elimination multiplier applied to earlier normalized rows remains in $\Ztwo$. Assigning $1$ to each free coordinate (yielding a set $J \subseteq V_k$ of cardinality $\lvert J \rvert \ge B - r_x$) solves the upper triangular pivot system inside $\Ztwo^B$ for a vector $h$ annihilating all $r_x$ first-register slice factors. Contracting the first register of $Z$ against $h$ produces a matrix of rational rank at most $r_y + r_z$ whose $J \times J$ submatrix agrees with $\operatorname{diag}(d_u : u \in J)$ modulo $2^k$. Dividing row $u \in J$ by $d_u = 2^{s(u)}$ (where $s(u) < k$) leaves every discrepancy in $2\Ztwo$, so the normalized minor reduces to the identity matrix $I_{\lvert J \rvert}$ modulo $2$ and is therefore nonsingular over $\QQ$. Hence $r_y + r_z \ge \lvert J \rvert \ge B - r_x$, refining the field-level slice-rank method of \citet{Tao} via $2$-adic valuation preservation.
+
+For (2), let $R_x, R_y, R_z$ be the orthogonal projections onto the complements of the single-register spans of the slices in orientations $x, y, z$, so $(R_x \otimes R_y \otimes R_z) Z = 0$. Putting $D = \operatorname{diag}(d_u)$ and defining the contraction $A \colon \RR^N \to \RR^N \otimes \RR^N$ by $A e_u = R_x e_u \otimes R_y e_u$, the flattening along the third register satisfies $\|T - Z\|_F^2 \ge \|A D R_z\|_F^2$. Using $ab \ge a + b - 1$ on $[0,1]$,
+\[
+\Tr(A^\top A) \;=\; \sum_{u} (R_x)_{uu} (R_y)_{uu} \;\ge\; \Tr R_x + \Tr R_y - N \;\ge\; N - r_x - r_y.
+\]
+Let $M$ project orthogonally onto the complement of $\im(A D (I - R_z))$, so $M A D R_z = M A D$ and $\rank(I - M) \le r_z$. Because $A A^\top \le I$, $\Tr(A^\top (I - M) A) = \Tr((I - M) A A^\top) \le r_z$. Consequently the diagonal entries $p_u = (A^\top M A)_{uu} \in [0, 1]$ sum to at least $N - r_x - r_y - r_z = N - r$, yielding
+\[
+\|T - Z\|_F^2 \;\ge\; \|M A D\|_F^2 \;=\; \sum_{u} p_u\, d_u^2 \;\ge\; E_r.
+\]
+Retaining the $r$ largest diagonal entries attains $E_r$ over $\RR$.
+\end{proof}
+
+Crucially, at the boundary of the real tolerance, the single odd-weight word $o = 0^n$ ($d_o = 1$) forbids exact attainment of $E_r$ whenever $r < N$, turning the weak real inequality of Lemma~\ref{lem:slice_dual_bounds} into a strict inequality in the exact finite charge theorem.
+
+\begin{theorem}[Exact Finite Network Charge and Endpoint Gap]
+\label{thm:finite_network_charge}
+For fixed length $n \ge 1$, binary precision $k \ge 1$, and tolerance $\varepsilon \ge 0$, the exact minimum charge \eqref{eq:triangle_charge} under joint feasibility \eqref{eq:polygon_joint_feasibility} with variable alternative count $m \ge 1$ equals $\frac{3}{2}\log_2 R$, where
+\begin{equation}
+\label{eq:exact_R_formula}
+R \;=\;
+\begin{cases}
+N, & \varepsilon = 0, \\
+\max\Bigl\{ B(n, k),\; \min\bigl\{0 \le j \le N : E_j < \varepsilon^2 5^n\bigr\} \Bigr\}, & \varepsilon > 0.
+\end{cases}
+\end{equation}
+Moreover, whenever $r < N$ and the reduced denominator of $c = Z(o, o, o)$ is bounded by $H$, every feasible $r$-slice rational table obeys the strict quantitative gap $\|T - Z\|_F^2 \ge E_r + 2\lvert c \rvert \ge E_r + 2/H$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:slice_dual_bounds} and the slice bound $r = \lfloor 2^{2C/3} \rfloor$ give $r \ge B(n,k)$ and $E_r \le \varepsilon^2 5^n$ (with $r = N$ when $\varepsilon = 0$). To prove strictness when $r < N$, set $c = Z(o, o, o)$ and perturb the single target weight $d_o = 1$ to $1 + \delta$ with $\delta \in \{+1, -1\}$. Both replacements $0$ and $2$ remain among the $N - r$ smallest squared weights (allowing ties at weight $2$), changing $E_r$ by $2\delta + \delta^2$, while $\|T - Z\|_F^2$ changes by $2\delta(1 - c) + \delta^2$. Applying Lemma~\ref{lem:slice_dual_bounds}(2) to the perturbed tensor gives $\|T - Z\|_F^2 - E_r \ge 2\delta c$ for both signs $\delta = \pm 1$, hence $\|T - Z\|_F^2 \ge E_r + 2\lvert c \rvert$. Since $c \equiv d_o = 1 \pmod{2^k}$ in $\Ztwo$, we have $c \neq 0$ and $\lvert c \rvert \ge 1/H$, ruling out equality $E_r = \varepsilon^2 5^n$ for every finite rational table. Thus $r \ge R$ and $C \ge \frac{3}{2}\log_2 R$.
+
+For attainment, if $R = N$ take the exact diagonal decomposition. When $R < N$, form two aligned lists of $R$ rank-$1$ integer products: the first list keeps the $R$ largest weights of $T$ (with residual squared norm $E_R < \varepsilon^2 5^n$), and the second keeps the $B(n,k) \le R$ visible words padded with zero products (matching $T \bmod 2^k$). Pair corresponding factor entries $(a, b)$ across the two lists and replace each entry by the nonnegative congruence-preserving lift
+\begin{equation}
+\label{eq:congruence_lift_entry}
+a \;+\; \frac{(b - a) \bmod 2^k}{q}, \qquad q \in \ZZ_{>0},\quad q \equiv 1 \pmod{2^k},
+\end{equation}
+taking the least nonnegative residue in $[0, 2^k - 1]$. Every lifted product agrees with the arithmetic list modulo $2^k$ and converges to the real truncation as $q \to \infty$ (with Frobenius discrepancy bounded by $3 R N^{3/2} (2^n + 1)^2 2^k / q$). Choosing $q$ sufficiently large makes $\|T - Z\|_F < \varepsilon 5^{n/2}$ with $m = R$ unit-bond alternatives ($a_j = b_j = c_j = 1$), attaining charge $\frac{3}{2}\log_2 R$.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Exact finite ($n = 4$, squared budget $113$) and asymptotic ($k_n/n \to \alpha$) regimes for the synchronous equal-triple grammar. Top panel reports visible slice counts $B(4,k)$ and exact joint minima $R$ from Theorem~\ref{thm:finite_network_charge} (at squared budget $E_5 = 113$, forcing $R \ge 6$ by the endpoint gap). Bottom panel contrasts the equilateral-triangle charge rate $\rho(\alpha)$ (Theorem~\ref{thm:polygon_charge_phase}) with the sampled-history total-variation retention rate $\max\{h(2/3), h(\min(\alpha, 1/2))\}$.}
+\label{tab:equal_triple_regimes}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\linewidth}{@{}P{2.25cm}ccccY@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: Exact finite instance at length $n = 4$ ($N = 16$, $\|T\|_F^2 = 625$, real budget $\varepsilon^2 5^4 = 113$)}} \\
+\midrule
+Binary precision $k$ & $k = 1$ & $k = 2$ & $k = 3$ & $k = 4$ & $k = 5$ \\
+Visible slice $B(4,k)$ & $1$ & $5$ & $11$ & $15$ & $16$ \\
+Joint minimum $R$ & $6$ & $6$ & $11$ & $15$ & $16$ \\
+Charge $\frac{3}{2}\log_2 R$ & $3.877$ & $3.877$ & $5.189$ & $5.860$ & $6.000$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Asymptotic phase structure under linear schedule $k_n / n \to \alpha \ge 0$}} \\
+\midrule
+Regime & Break & Triangle $\rho(\alpha)$ & Active bound & TV rate & Typical layer \\
+\midrule
+$0 \le \alpha \le 1/5$ & $1/5$ & $\frac{3}{2} h(4/5) \approx 1.083$ & Real mass & $h(2/3) \approx 0.918$ & Weight $s(u) \approx 4n/5$ (real) \\
+$1/5 < \alpha < 1/2$ & $1/3$ & $\frac{3}{2} h(\alpha)$ & Mod.\ vis. & $\max\{h(2/3), h(\alpha)\}$ & Layer $s(u) \approx \alpha n$ ($\bmod\, 2^{k_n}$) \\
+$\alpha \ge 1/2$ & $1/2$ & $3/2 = 1.500$ & Saturated & $1.000$ & Central layer $s(u) \approx n/2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As the block length $n$ grows under a linear modular precision schedule $k_n / n \to \alpha \ge 0$, the competition between the real energy peak at Hamming weight $4n/5$ and the modular visibility shell $s(u) < k_n$ produces a piecewise-analytic phase curve with two exact slope breaks, plotted in Figure~\ref{fig:language_dual_test}(a) and summarized in Table~\ref{tab:equal_triple_regimes}. Remarkably, the optimal asymptotic rate is attained even by a \emph{single} triangle network ($m = 1$) without any mixture alternatives, via a Behrend-type progression-free packing of edge-disjoint triangles \citep{Behrend,Triangles}.
+
+\begin{theorem}[Equal-Triple Polygon Charge Phase Law]
+\label{thm:polygon_charge_phase}
+Let $h(x) = -x\log_2 x - (1-x)\log_2(1-x)$ denote binary entropy, and let $k_n \ge 1$ satisfy $k_n/n \to \alpha \ge 0$. Call a sequence of rational networks $(Z_n)$ admissible if $T_n - Z_n \in 2^{k_n}\Ztwo^{N \times N \times N}$ for every $n$ and $\|T_n - Z_n\|_F / 5^{n/2} \to 0$. Then the infimum of $\limsup_{n \to \infty} C_n / n$ over admissible sequences equals
+\begin{equation}
+\label{eq:polygon_phase_rate}
+\rho(\alpha) \;=\; \frac{3}{2}\max\bigl\{h(4/5),\; h(\min(\alpha, 1/2))\bigr\}.
+\end{equation}
+This exact rate is attained even under the single-network restriction $m = 1$ at every depth $n$, exhibiting exact slope breaks at $\alpha = 1/5$ (where $\rho = \frac{3}{2}h(4/5) \approx 1.082892$) and at $\alpha = 1/2$ (where $\rho = 3/2$).
+\end{theorem}
+
+\begin{proof}
+For the lower bound, the largest binomial term in $B(n, k_n) = \sum_{t < k_n} \binom{n}{t}$ occurs at $t = \min(k_n - 1, \lfloor n/2 \rfloor)$, so Stirling's approximation gives $n^{-1}\log_2 B(n, k_n) \to h(\min(\alpha, 1/2))$. On the real side, define the probability law $P_n(u) = 4^{s(u)}/5^n$ of $n$ independent $\operatorname{Bernoulli}(4/5)$ bits. By Chebyshev's inequality, the typical shell $H_n = \{u : \lvert s(u) - 4n/5 \rvert \le n^{3/4}\}$ obeys $P_n(H_n^{\mathrm{c}}) \le 4/(25\sqrt{n}) \to 0$, and every $u \in H_n$ carries probability $2^{-n h(4/5) + O(n^{3/4})}$. Any sequence of $r_n$-slice approximations with relative squared error tending to zero must capture $P_n$-mass approaching $1$ by Lemma~\ref{lem:slice_dual_bounds}(2), forcing $r_n \ge 2^{n h(4/5) - o(n)}$. Combining both slice lower bounds with $C_n \ge \frac{3}{2}\log_2 r_n$ yields $\liminf C_n/n \ge \rho(\alpha)$.
+
+For the single-network ($m = 1$) upper bound, retain the union $U_n = H_n \cup V_{k_n}$ with exact diagonal weights $d_u$, whose cardinality $M_n = \lvert U_n \rvert$ obeys $n^{-1}\log_2 M_n \to \max\{h(4/5), h(\min(\alpha, 1/2))\}$, zero modular discrepancy on every omitted word ($s(u) \ge k_n$), and vanishing relative Frobenius error. Following \citet{Behrend} and \citet{Triangles}, choose an integer $d \ge 1$, set $q = 2^d$ and $L = (2q)^d$, and map $\{0, \dots, q-1\}^d$ injectively into $[1, L]$ by base-$2q$ expansion plus one. By the pigeonhole principle over the $d(q-1)^2 + 1$ possible squared Euclidean digit norms, there exists a sphere shell $S \subseteq [1, L]$ of cardinality $\lvert S \rvert \ge q^d / (d(q-1)^2 + 1)$ containing no nontrivial three-term arithmetic progression $t_1 + t_2 = 2 t_3$ (because base-$2q$ addition produces no carries and strict convexity of squared Euclidean norm forces $t_1 = t_2 = t_3$).
+
+Index the three pairwise bonds of a single equilateral triangle by $[1, 3L]$, and form the $L \lvert S \rvert$ triples $(x, x + t, x + 2t)$ for $1 \le x \le L$ and $t \in S$. Any two coordinates uniquely recover $(x, t)$, and any closed triangle $(x, y, z)$ with edge differences $t_1 = y - x \in S$, $t_2 = z - y \in S$, and $2 t_3 = z - x \in 2S$ obeys $t_1 + t_2 = 2t_3$, forcing $t_1 = t_2 = t_3$ and hence a selected triple. Choosing the minimal integer $d$ satisfying $2d^2 - d - \log_2(d+1) \ge \log_2 M_n$ gives $L \lvert S \rvert \ge M_n$ and $d = \sqrt{(\log_2 M_n)/2} + O(1)$. Assigning $M_n$ distinct triples to the retained words $u \in U_n$ and placing the local basis vector $e_u$ (weighted by $d_u$ at one vertex) on each incident pair reproduces $\sum_{u \in U_n} d_u e_u^{\otimes 3}$ identically with $m = 1$ and bond sizes $a = b = c = 3L$. Since $\log_2 L = d^2 + d = \frac{1}{2}\log_2 M_n + O(\sqrt{\log_2 M_n})$, the single-network charge $C_n = 3 \log_2(3L) = \frac{3}{2}\log_2 M_n + O(\sqrt{\log_2 M_n})$ achieves $\lim_{n\to\infty} C_n/n = \rho(\alpha)$.
+\end{proof}
+
+Notice how sensitive the transition threshold is to the real error metric. When an observer samples uniformly from successful derivation histories under total variation loss, word $u$ carries probability $P(u) = 2^{s(u)}/3^n$ (independent $\operatorname{Bernoulli}(2/3)$ bits). Retaining a subset $A \subseteq \{0,1\}^n$ and renormalizing to $P_A(u) = \ind_{u \in A} d_u / \sum_{v \in A} d_v$ preserves $P_A(u) - P(u) \in 2^k \Ztwo$ for every $u$ if and only if $V_k \subseteq A$ (because omitting only weights divisible by $2^k$ leaves $\sum_{v \in A} d_v \equiv 3^n \pmod{2^k}$ an odd unit), with exact total variation $\TV(P, P_A) = P(A^{\mathrm{c}})$. Under $k_n/n \to \alpha$, the minimal exponential retention rate $\limsup n^{-1}\log_2 \lvert A_n \rvert$ for vanishing total variation shifts to $\max\{h(2/3), h(\min(\alpha, 1/2))\}$, moving the first phase break from $\alpha = 1/5$ to $\alpha = 1/3$ (Table~\ref{tab:equal_triple_regimes}). In every case, the archimedean mass concentrates on heavy words ($s(u) \approx 4n/5$ or $2n/3$), whereas the non-archimedean visibility constraint forces retention of light words ($s(u) < k_n$), placing the two observational regimes on nearly disjoint subsets of the language whenever $\alpha < 1/2$.

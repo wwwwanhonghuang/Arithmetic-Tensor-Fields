@@ -1,0 +1,226 @@
+\section{Cross-Precision Strict Comparison and the Pareto Non-Simultaneity Theorem}
+\label{sec:pareto}
+
+A foundational structural phenomenon of Arithmetic Tensor Fields emerges when a computational or physical architecture maintains two finite-precision realizations of the same signature: a \emph{high-precision device} $\mathcal{D}_K$ operating over $\ZZ/p^K\ZZ$ with free rank $h$, and a \emph{low-precision device} $\mathcal{D}_k$ operating over $\ZZ/p^k\ZZ$ ($1 \le k < K$) with free rank $\ell$, linked by a \emph{strict linear state conversion} $\Phi: (\ZZ/p^K\ZZ)^h \to (\ZZ/p^k\ZZ)^\ell$ that commutes strictly with all preparations, unary updates, binary compositions, and terminal readouts.
+
+At first glance, Theorem~\ref{thm:simultaneous_smith_minima} might suggest that the canonical surjective tower $M_s(K) \twoheadrightarrow M_s(k)$ lifts automatically to a strict linear conversion between minimal free covers of ranks $h = d_s(K)$ and $\ell = d_s(k)$. In reality, projectivity of free modules lifts maps across surjections onto quotient modules, whereas a strict state conversion between two free realizations must intertwine the internal multilinear dynamics \emph{before} taking quotients. In this section we prove the complete \emph{Cross-Precision Strict Comparison Pareto Non-Simultaneity Theorem} for every prime $p$, valuation shift $a \ge 1$, and high-precision rank $r \ge 2$ \citep[Theorem~12]{Huang2026ATFComp}, derive its exact duty-cycle architecture selection law, and formulate a sharp sufficient criterion for simultaneous conversion. Every core lemma and theorem of this section is machine-checked in Lean~4 inside \texttt{Noetarium.Field.ATF.Realization} (Appendix~\ref{app:lean_audit}).
+
+\subsection{Strict Linear Comparisons and the Universal Paired-State Bound}
+\label{subsec:strict_comparison}
+
+We work over the one-sort cyclic tree signature $\Sigma_{\mathrm{cyc}}$ equipped with one atomic preparation $\mathsf{leaf}$, one unary operator $U$, one bilinear binary operator $B$, and one linear terminal readout $\lambda$. Multi-sort extensions proceed sort by sort by identical arguments.
+
+\begin{definition}[Strict Linear Comparison Across Precisions]
+\label{def:strict_comparison}
+Let $R$ and $S$ be commutative rings linked by a unital reduction homomorphism $\pi : R \to S$ (canonically $\pi_{K,k} : \ZZ/p^K\ZZ \twoheadrightarrow \ZZ/p^k\ZZ$ for $K > k \ge 1$). Let $\mathcal{D}_R = (X, x_0, U_R, B_R, \lambda_R)$ be a free $R$-module cyclic device on $X \cong R^h$, and let $\mathcal{D}_S = (Y, y_0, U_S, B_S, \lambda_S)$ be a free $S$-module cyclic device on $Y \cong S^\ell$. A \emph{strict linear comparison} from $\mathcal{D}_R$ to $\mathcal{D}_S$ is an $R$-linear map $\Phi : X \to Y$ (viewing $Y$ as an $R$-module via $\pi$) satisfying the four exact commutation identities
+\begin{align}
+  \Phi(x_0) &= y_0, &
+  \Phi\bigl(U_R(x)\bigr) &= U_S\bigl(\Phi(x)\bigr), \label{eq:strict_comp_1} \\
+  \Phi\bigl(B_R(x, x')\bigr) &= B_S\bigl(\Phi(x), \Phi(x')\bigr), &
+  \pi\bigl(\lambda_R(x)\bigr) &= \lambda_S\bigl(\Phi(x)\bigr), \label{eq:strict_comp_2}
+\end{align}
+for all $x, x' \in X$.
+\end{definition}
+
+By structural induction on finite trees $t$ built from $\mathsf{leaf}$, $U$, and $B$, any strict linear comparison $\Phi: \mathcal{D}_R \to \mathcal{D}_S$ intertwines tree evaluation identically: $\Phi(\mathrm{eval}_{\mathcal{D}_R}(t)) = \mathrm{eval}_{\mathcal{D}_S}(t)$ and $\pi(\lambda_R(\mathrm{eval}_{\mathcal{D}_R}(t))) = \lambda_S(\mathrm{eval}_{\mathcal{D}_S}(t))$ (machine-checked in Lean~4 as \texttt{strictComp\_eval} and \texttt{strictComp\_read}). Figure~\ref{fig:cross_precision_tikz} summarizes the strict comparison square and previews the Pareto bifurcation proved in Theorem~\ref{thm:pareto_nonsimultaneity}.
+
+\begin{figure}[!t]
+  \centering
+  \resizebox{0.96\linewidth}{!}{\input{figures/tikz_02_cross_precision_comparison}}
+  \caption{Cross-precision strict comparison square between a high-precision free device $\mathcal{D}_K$ over $\ZZ/p^K\ZZ$ and a low-precision free device $\mathcal{D}_k$ over $\ZZ/p^k\ZZ$. Exact commutation with unary and binary evolution forbids the unconstrained Smith minimum $(1, r)$ and forces a bifurcation into the two incomparable Pareto-minimal architectures $(r, r)$ and $(1, r+1)$.}
+  \label{fig:cross_precision_tikz}
+\end{figure}
+
+Before establishing the lower-bound obstruction, we record the universal paired-state upper bound proving that strict comparison increases high-precision width by at most the low-precision width.
+
+\begin{proposition}[Universal Paired-State Comparison Bound]
+\label{prop:paired_states}
+Let $\mathcal{F}$ be an ATF over $\Zp$, let $K > k \ge 1$, and suppose $\mathcal{D}_K$ and $\mathcal{D}_k$ are free realizations of $\mathcal{F}$ modulo $p^K$ and modulo $p^k$ with sort dimensions $h_s$ and $\ell_s$, respectively. Then there exists a free realization $\widetilde{\mathcal{D}}_K$ of $\mathcal{F}$ modulo $p^K$ with sort dimensions at most $h_s + \ell_s$ admitting a strict linear comparison $\Phi: \widetilde{\mathcal{D}}_K \to \mathcal{D}_k$. If the reachable states of $\mathcal{D}_k$ span its state module at every sort, then $\Phi$ can be chosen surjective.
+\end{proposition}
+
+\begin{proof}
+Every free $(\ZZ/p^k\ZZ)$-module $Y_s = (\ZZ/p^k\ZZ)^{\ell_s}$ is the exact quotient of $\widehat{Y}_s = (\ZZ/p^K\ZZ)^{\ell_s}$ under componentwise reduction $\pi_{K,k}$. By projectivity of free modules, every preparation, unary update, and multilinear constructor of $\mathcal{D}_k$ lifts to a $(\ZZ/p^K\ZZ)$-multilinear operation on $\widehat{Y}_s$ commuting with $\pi_{K,k}$. Define the direct-sum high-precision device $\widetilde{\mathcal{D}}_K$ on $\widetilde{X}_s = X_s \oplus \widehat{Y}_s \cong (\ZZ/p^K\ZZ)^{h_s + \ell_s}$ with componentwise operations $(\mathcal{D}_K, \widehat{\mathcal{D}}_k)$ and readout $\widetilde{\lambda}_K(x, \hat{y}) = \lambda_K(x)$. Then $\widetilde{\mathcal{D}}_K$ matches every observation of $\mathcal{D}_K$ identically modulo $p^K$. Defining $\Phi_s(x, \hat{y}) = \pi_{K,k}(\hat{y})$ yields a surjective $(\ZZ/p^K\ZZ)$-linear map commuting with all preparations and multilinear operations, and on every reachable state $(x, \hat{y})$ both $\mathcal{D}_K$ and $\mathcal{D}_k$ realize $\mathcal{F}$, whence $\pi_{K,k}(\widetilde{\lambda}_K(x, \hat{y})) = \pi_{K,k}(\lambda_K(x)) = \lambda_k(\pi_{K,k}(\hat{y})) = \lambda_k(\Phi_s(x, \hat{y}))$.
+\end{proof}
+
+\subsection{The Cyclic Shift-Product Family and Exact Pareto Non-Simultaneity}
+\label{subsec:pareto_theorem}
+
+Proposition~\ref{prop:paired_states} implies that both $(\ell, h) = (d(K), d(K))$ (obtained by reducing $\mathcal{D}_K$ directly via $\pi_{K,k}$) and $(\ell, h) = (d(k), d(K) + d(k))$ (obtained by pairing $\mathcal{D}_K$ with a lifted copy of $\mathcal{D}_k$) are universally achievable under strict comparison. We now exhibit an explicit cyclic shift-product family for every prime $p$, valuation shift $a \ge 1$, and rank $r \ge 2$ on which the unconstrained Smith minimum $(1, r)$ is provably unattainable and the two universal constructions form the exact Pareto frontier.
+
+\begin{definition}[Weighted Cyclic Shift-Product Reference $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$]
+\label{def:cyclic_ref}
+Fix a prime $p$, an integer $a \ge 1$, and a rank $r = m + 1 \ge 2$ ($m \ge 1$). Over $R = \Zp$, define the one-sort cyclic device $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ on the free module $R^r = R \times R^m$ with coordinates $s = (x_0, x_1, \dots, x_{r-1})$ by:
+\begin{align}
+  s_{\mathrm{prep}} &= (1, 0, \dots, 0), \label{eq:ref_prep} \\
+  U(x_0, x_1, \dots, x_{r-1}) &= (p\,x_{r-1},\; x_0,\; x_1,\; \dots,\; x_{r-2}), \label{eq:ref_unary} \\
+  B\bigl((x_0, x_1, \dots, x_{r-1}),\, (y_0, y_1, \dots, y_{r-1})\bigr) &= (x_0 y_0,\; 0,\; \dots,\; 0), \label{eq:ref_bin} \\
+  \lambda(x_0, x_1, \dots, x_{r-1}) &= p^a x_0. \label{eq:ref_read}
+\end{align}
+\end{definition}
+
+Let us determine the exact unconstrained single-precision Smith widths of $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ at levels $k = a + 1$ and $K \ge a + 2$:
+\begin{itemize}
+  \item Observe from~\eqref{eq:ref_unary} that $U$ shifts every coordinate rightward by one slot and wraps the last coordinate $x_{r-1}$ back into the head slot multiplied by $p$. Consequently,
+  \begin{equation}
+    \label{eq:U_pow_r}
+    U^r \;=\; p\,I_r.
+  \end{equation}
+  For any finite tree $t$ built from $\mathsf{leaf}$, $U$, and $B$, if $t$ contains zero occurrences of $U$ (a pure binary comb), then $B$ preserves the preparation vector $(1, 0, \dots, 0)$ identically, yielding $\lambda(\mathrm{eval}(t)) = p^a$. Whenever $t$ contains at least one unary operator $U$, either its head coordinate is $0$ or it has wrapped around the $r$-cycle at least once, acquiring a factor of $p$ in $x_0$, so $\lambda(\mathrm{eval}(t)) \in p^{a+1} R$. Modulo $p^{a+1}$, therefore, every state containing any shift $U$ is observationally equivalent to $0$, and $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ is realized modulo $p^{a+1}$ by the $1$-dimensional \emph{scalar low-precision device} $\mathcal{S}_{\mathrm{low}}$ on $\ZZ/p^{a+1}\ZZ$:
+  \begin{equation}
+    \label{eq:scalar_low}
+    y_{\mathrm{prep}} = 1, \qquad U_L(y) = 0, \qquad B_L(y, y') = y y', \qquad \lambda_L(y) = p^a y.
+  \end{equation}
+  Because $\lambda(\mathsf{leaf}) = p^a \not\equiv 0 \pmod{p^{a+1}}$, the minimal unconstrained width at $k = a + 1$ is $d(a + 1) = 1$.
+  \item At any higher precision $K \ge a + 2$, the $r$ states $e_i = U^i(s_{\mathrm{prep}})$ ($0 \le i \le r-1$) are separated pairwise by the $r$ unary contexts $c_j(\square) = \lambda(U^{r - j}(\square))$ for $1 \le j \le r - 1$ and $c_0(\square) = \lambda(\square)$: specifically, $c_0(e_0) = p^a$, $c_0(e_i) = 0$ ($i \ge 1$), and $c_j(e_i) = p^{a+1}\delta_{ij}$ for $1 \le j \le r - 1$. The resulting $r \times r$ Hankel matrix is $\operatorname{diag}(p^a, p^{a+1}, \dots, p^{a+1})$, whose Smith exponents are $(a, a+1, \dots, a+1)$. By Theorem~\ref{thm:simultaneous_smith_minima}, the minimal unconstrained width at every precision $K \ge a + 2$ is
+  \begin{equation}
+    \label{eq:cyc_high_width}
+    d(K) \;=\; r \qquad (\forall K \ge a + 2).
+  \end{equation}
+\end{itemize}
+
+To achieve the upper Pareto corner $(\ell, h) = (1, r+1)$ directly without invoking Proposition~\ref{prop:paired_states} abstractly, define the explicit $(r+1)$-coordinate \emph{lifted cyclic device} $\mathcal{L}_{\mathrm{cyc}}(p, a, r)$ on $R^{r+1}$ with coordinates $(z, w, x_1, \dots, x_{r-1})$ splitting the head coordinate as $x_0 = z + p w$:
+\begin{align}
+  \widetilde{s}_{\mathrm{prep}} &= (1, 0, 0, \dots, 0), \\
+  \widetilde{U}(z, w, x_1, \dots, x_{r-1}) &= (0,\; x_{r-1},\; z + p w,\; x_1,\; \dots,\; x_{r-2}), \\
+  \widetilde{B}\bigl((z_1, w_1, \mathbf{x}),\, (z_2, w_2, \mathbf{y})\bigr) &= (z_1 z_2,\; z_1 w_2 + w_1 z_2 + p w_1 w_2,\; 0, \dots, 0), \\
+  \widetilde{\lambda}(z, w, \mathbf{x}) &= p^a (z + p w).
+\end{align}
+Direct algebraic expansion confirms that the linear decode map $\Delta(z, w, \mathbf{x}) = (z + p w, \mathbf{x})$ defines a strict linear comparison $\mathcal{L}_{\mathrm{cyc}}(p, a, r) \to \mathcal{R}_{\mathrm{cyc}}(p, a, r)$ over every commutative ring $R$ (Lean~4: \nolinkurl{liftCyclic_strictComp_ref}), so $\mathcal{L}_{\mathrm{cyc}}$ reproduces every observation of $\mathcal{R}_{\mathrm{cyc}}$ identically at every precision $K \ge 1$. Simultaneously, over $\ZZ/p^{a+1}\ZZ$ (where $p^a \cdot p = 0$), the head projection $\Pi_z(z, w, \mathbf{x}) = z$ is a \emph{surjective} strict linear comparison from $\mathcal{L}_{\mathrm{cyc}}$ onto the $1$-dimensional scalar device $\mathcal{S}_{\mathrm{low}}$ (Lean~4: \nolinkurl{liftCyclic_strictComp_scalar}).
+
+We now prove that the unconstrained pair $(1, r)$ is strictly impossible and that $\{(r, r), (1, r+1)\}$ is the exact Pareto frontier.
+
+\begin{theorem}[Cross-Precision Strict Comparison Pareto Non-Simultaneity]
+\label{thm:pareto_nonsimultaneity}
+Let $p$ be any prime, $a \ge 1$, $r \ge 2$, and $K \ge a + 2$, and set $k = a + 1$. Consider triples $(\mathcal{D}_K, \mathcal{D}_k, \Phi)$ where $\mathcal{D}_K$ realizes $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ on $(\ZZ/p^K\ZZ)^h$, $\mathcal{D}_k$ realizes $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ on $(\ZZ/p^k\ZZ)^\ell$, and $\Phi: \mathcal{D}_K \to \mathcal{D}_k$ is a strict linear comparison.
+\begin{enumerate}
+  \item Both pairs $(\ell, h) = (r, r)$ and $(\ell, h) = (1, r+1)$ are achieved by explicit surjective strict linear comparisons, and both extend to consistent projective towers with zero cost through level $a$ and constant high cost above $a+1$.
+  \item Every strict linear comparison with minimal high-precision width $h = r$ satisfies $\ell \ge r$. Consequently, no strict linear comparison attains $(\ell, h)$ strictly below both $(r, r)$ and $(1, r+1)$; in particular, the unconstrained Smith optimum $(1, r)$ is strictly impossible.
+  \item The complete set of Pareto-minimal achievable width pairs $(\ell, h)$ under strict comparison consists of exactly the two incomparable points
+  \begin{equation}
+    \label{eq:pareto_frontier_exact}
+    (\ell, h) \;\in\; \bigl\{ (r, r),\; (1, r + 1) \bigr\}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is established by reducing $\mathcal{R}_{\mathrm{cyc}}(p, a, r) \bmod p^K$ directly via $\pi_{K, a+1}$ to achieve $(r, r)$, and by projecting the lifted device $\mathcal{L}_{\mathrm{cyc}}(p, a, r) \bmod p^K$ onto its $z$-coordinate via $\pi_{K, a+1} \circ \Pi_z$ to achieve $(1, r+1)$.
+
+For Part~(2), suppose $(\mathcal{D}_K, \mathcal{D}_k, \Phi)$ is a strict linear comparison realizing $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$ with $h = r$ and arbitrary $\ell \ge 1$. We prove $\ell \ge r$ in four self-contained algebraic steps matching our Lean~4 formalization (\texttt{binary\_comb\_forces\_primitive\_prep}, \texttt{cyclic\_comparison\_submodule\_contains\_p\_univ}, \texttt{zmod\_p2\_surj\_p\_univ\_le\_dim}, and \texttt{pareto\_low\_width\_obstruction}).
+
+\emph{Step 1: Pure binary combs force a primitive low-precision preparation.}
+Define the right-nested binary comb $t_n$ inductively by $t_0 = \mathsf{leaf}$ and $t_{n+1} = B(\mathsf{leaf}, t_n)$. In $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$, direct induction yields $\mathrm{eval}(t_n) = s_{\mathrm{prep}}$ and hence $\lambda(\mathrm{eval}(t_n)) = p^a$ for every $n \ge 0$ (Lean~4: \texttt{refCyclic\_binComb}). Therefore, in the low-precision device $\mathcal{D}_k$ over $S = \ZZ/p^{a+1}\ZZ$, we must have $\lambda_L(\mathrm{eval}_{\mathcal{D}_k}(t_a)) = p^a \neq 0 \in S$. Suppose for contradiction that the low-precision preparation $y_0 = \Phi(x_0) \in S^\ell$ were divisible by $p$, say $y_0 = p v_0$ for some $v_0 \in S^\ell$. Because $B_L$ is $S$-bilinear, induction on $n$ shows that for every $n \ge 0$ there exists $w_n \in S^\ell$ with
+\[
+  \mathrm{eval}_{\mathcal{D}_k}(t_n) \;=\; p^{n+1}\,w_n,
+\]
+since $t_0$ evaluates to $p v_0$ and $t_{n+1}$ evaluates to $B_L(p v_0, p^{n+1} w_n) = p^{n+2} B_L(v_0, w_n)$. At $n = a$, $S$-linearity of $\lambda_L$ yields
+\[
+  p^a \;=\; \lambda_L\bigl(\mathrm{eval}_{\mathcal{D}_k}(t_a)\bigr) \;=\; p^{a+1}\,\lambda_L(w_a) \;=\; 0 \in \ZZ/p^{a+1}\ZZ,
+\]
+a contradiction since $p^a < p^{a+1}$. Thus $y_0 = \Phi(x_0) \notin p S^\ell$ is primitive modulo $p$.
+
+\emph{Step 2: Identification of the high-precision shift operator modulo $p^2$.}
+Let $A = \ZZ/p^K\ZZ$ ($K \ge a + 2$) and consider the $r$ reachable states $v_i = U_H^i(x_0) \in A^r$ ($0 \le i \le r-1$). As verified in~\eqref{eq:cyc_high_width}, the $r$ linear readout functionals $L_0(x) = \lambda_H(x)$ and $L_j(x) = \lambda_H(U_H^{r-j}(x))$ ($1 \le j \le r-1$) satisfy $L_0(v_0) = p^a$, $L_0(v_i) = 0$ ($i \ge 1$), and $L_j(v_i) = p^{a+1}\delta_{ij}$ ($1 \le j \le r-1$) in $A$. Let $V = \operatorname{span}_A(v_0, \dots, v_{r-1}) \subseteq A^r$. Since $K \ge a + 2$, the images $(L_0(v_i), L_1(v_i), \dots, L_{r-1}(v_i))$ generate a submodule of $A^r$ whose quotient modulo $p$ has $\FF_p$-dimension $r$ (via $p^{-a} L_0$ and $p^{-(a+1)} L_j$); by Nakayama's Lemma on the rank-$r$ free module $A^r$, the vectors $v_0, \dots, v_{r-1}$ form a free $A$-basis of $A^r$.
+
+Express $U_H$ as an $r \times r$ matrix in this free basis $\{v_0, \dots, v_{r-1}\}$. By definition, $U_H(v_i) = v_{i+1}$ for $0 \le i \le r - 2$. Write $U_H(v_{r-1}) = \sum_{j=0}^{r-1} \gamma_j v_j$ with $\gamma_j \in A$. Testing against $L_0$ and $L_1, \dots, L_{r-1}$ uses the exact observables $\lambda_H(U_H^r(x_0)) = p^{a+1}$ and $\lambda_H(U_H^{2r - j}(x_0)) = 0$ ($1 \le j \le r-1$) modulo $p^K$:
+\begin{align*}
+  p^a \gamma_0 &\;=\; L_0\bigl(U_H(v_{r-1})\bigr) \;=\; p^{a+1} \pmod{p^K}, \\
+  p^{a+1} \gamma_j &\;=\; L_j\bigl(U_H(v_{r-1})\bigr) \;=\; 0 \pmod{p^K} \qquad (1 \le j \le r-1).
+\end{align*}
+Because $K \ge a + 2$, dividing by $p^a$ and $p^{a+1}$ yields $\gamma_0 \equiv p \pmod{p^2}$ and $\gamma_j \equiv 0 \pmod{p}$ for $1 \le j \le r-1$. Writing the transpose (row-action) matrix $B \in (\ZZ/p^2\ZZ)^{r \times r}$ of $U_H$ reduced modulo $p^2$, direct calculation of its $r$-th power shows that
+\begin{equation}
+  \label{eq:Br_eq_pU}
+  B^r \;=\; p \cdot U_{\mathrm{inv}} \qquad \text{in } (\ZZ/p^2\ZZ)^{r \times r},
+\end{equation}
+where $U_{\mathrm{inv}} \in \GL_r(\ZZ/p^2\ZZ)$ is invertible modulo $p^2$ (specifically, $U_{\mathrm{inv}} \equiv I_r \pmod{p}$ because the upper-right wraparound carries factor $p$ while all off-diagonal perturbations $\gamma_j$ are divisible by $p$ and shift strictly above the diagonal).
+
+\emph{Step 3: Any $B$-invariant submodule containing a primitive row contains $p(\ZZ/p^2\ZZ)^r$.}
+Because $a \ge 1$, we have $k = a + 1 \ge 2$, so $\ZZ/p^k\ZZ$ projects onto $\ZZ/p^2\ZZ$. Reducing the strict linear comparison $\Phi: (\ZZ/p^K\ZZ)^r \to (\ZZ/p^k\ZZ)^\ell$ modulo $p^2$ yields an $\ell \times r$ matrix $\overline{\Phi} \in (\ZZ/p^2\ZZ)^{\ell \times r}$ intertwining $U_H \bmod p^2$ and $U_L \bmod p^2$:
+\[
+  \overline{\Phi}\, (U_H \bmod p^2) \;=\; (U_L \bmod p^2)\,\overline{\Phi}.
+\]
+Let $N \subseteq (\ZZ/p^2\ZZ)^r$ be the $(\ZZ/p^2\ZZ)$-submodule spanned by the $\ell$ rows of $\overline{\Phi}$. The intertwining identity states precisely that $N$ is invariant under right multiplication by $B = (U_H \bmod p^2)$: for every row $x \in N$, $x B \in N$. Moreover, by Step~1, $y_0 = \Phi(x_0) = \Phi(v_0) \notin p(\ZZ/p^k\ZZ)^\ell$; hence at least one row $v$ of $\overline{\Phi}$ has its $0$-th entry nonzero modulo $p$, so $v \in N$ is primitive modulo $p$ ($\pi(v) \neq 0$ in $\FF_p^r$, where $\pi: \ZZ/p^2\ZZ \twoheadrightarrow \FF_p$).
+
+Let $\bar{B} = \pi(B) \in \FF_p^{r \times r}$. From~\eqref{eq:Br_eq_pU}, $\bar{B}^r = 0$, so $\bar{B}$ is nilpotent over $\FF_p$. Choose the largest integer $t \in \{0, 1, \dots, r-1\}$ such that $\pi(v) \bar{B}^t \neq 0$, and set $u_0 = v B^t \in N$. Then $\pi(u_0) \neq 0$ while $\pi(u_0) \bar{B} = 0$, which means $u_0 B \in p(\ZZ/p^2\ZZ)^r$. Write $u_0 B = p w_1$ for some $w_1 \in (\ZZ/p^2\ZZ)^r$. Observe that $w_1$ MUST be primitive modulo $p$: indeed, if $w_1 \in p(\ZZ/p^2\ZZ)^r$, then $u_0 B = p w_1 = 0$ in $(\ZZ/p^2\ZZ)^r$, whence multiplying on the right by $B^{r-1}$ yields
+\[
+  0 \;=\; u_0 B^r \;=\; p\,u_0 U_{\mathrm{inv}} \;\implies\; \pi(u_0)\,\pi(U_{\mathrm{inv}}) \;=\; 0 \;\implies\; \pi(u_0) \;=\; 0,
+\]
+contradicting $\pi(u_0) \neq 0$ because $\pi(U_{\mathrm{inv}})$ is invertible over $\FF_p$!
+
+Now define the $r$ vectors $w_1, w_1 B, \dots, w_1 B^{r-1} \in (\ZZ/p^2\ZZ)^r$. Since $p w_1 = u_0 B \in N$ and $N$ is right-$B$-invariant, we have $p(w_1 B^j) = (p w_1) B^j \in N$ for every $0 \le j \le r-1$. We claim that the reduced vectors $\pi(w_1), \pi(w_1)\bar{B}, \dots, \pi(w_1)\bar{B}^{r-1}$ are linearly independent over $\FF_p$! Indeed, first verify $\pi(w_1)\bar{B}^{r-1} \neq 0$: if $\pi(w_1)\bar{B}^{r-1} = 0$, then $w_1 B^{r-1} \in p(\ZZ/p^2\ZZ)^r$, so multiplying by $p$ gives
+\[
+  0 \;=\; p(w_1 B^{r-1}) \;=\; (p w_1) B^{r-1} \;=\; (u_0 B) B^{r-1} \;=\; u_0 B^r \;=\; p\,u_0 U_{\mathrm{inv}},
+\]
+again contradicting $\pi(u_0) \neq 0$. Once $\pi(w_1)\bar{B}^{r-1} \neq 0$ and $\bar{B}^r = 0$, standard nilpotent Krylov independence implies linear independence: if $\sum_{j=0}^{r-1} c_j \pi(w_1)\bar{B}^j = 0$ with some $c_j \neq 0$, let $j_0$ be the smallest index with $c_{j_0} \neq 0$ and multiply on the right by $\bar{B}^{r - 1 - j_0}$ to obtain $c_{j_0} \pi(w_1)\bar{B}^{r-1} = 0$, impossible. Therefore $\pi(w_1), \dots, \pi(w_1)\bar{B}^{r-1}$ span all of $\FF_p^r$. Consequently, for every $y \in (\ZZ/p^2\ZZ)^r$, there exist scalars $\alpha_0, \dots, \alpha_{r-1} \in \ZZ/p^2\ZZ$ such that $y - \sum_{j=0}^{r-1} \alpha_j w_1 B^j \in p(\ZZ/p^2\ZZ)^r$, and multiplying by $p$ annihilates the $p$-multiple error, yielding
+\begin{equation}
+  \label{eq:p_univ_in_N}
+  p\,y \;=\; \sum_{j=0}^{r-1} \alpha_j\,(p w_1 B^j) \;\in\; N \qquad \text{for every } y \in (\ZZ/p^2\ZZ)^r.
+\end{equation}
+
+\emph{Step 4: Generator count forces $\ell \ge r$.}
+The submodule $N \subseteq (\ZZ/p^2\ZZ)^r$ is generated by the $\ell$ rows of $\overline{\Phi}$, so there is a $(\ZZ/p^2\ZZ)$-linear surjection $\psi : (\ZZ/p^2\ZZ)^\ell \twoheadrightarrow N$. Let $P = p(\ZZ/p^2\ZZ)^r \subseteq N$; by~\eqref{eq:p_univ_in_N}, $P$ is an $\FF_p$-vector space of dimension $r$ (cardinality $p^r$). Define the submodule $Q = \psi^{-1}(P) \subseteq (\ZZ/p^2\ZZ)^\ell$. Because $P$ is annihilated by $p$, the map $\psi$ restricts to a surjection $Q / p Q \twoheadrightarrow P \cong \FF_p^r$. Every submodule $Q$ of the rank-$\ell$ free module $(\ZZ/p^2\ZZ)^\ell$ over the principal ideal ring $\ZZ/p^2\ZZ$ is isomorphic to $(\ZZ/p^2\ZZ)^{d_2} \oplus (\ZZ/p\ZZ)^{d_1}$ with $d_2 + d_1 \le \ell$, hence $\dim_{\FF_p}(Q / p Q) = d_2 + d_1 \le \ell$ (proved cleanly in Lean~4 without invoking structure theorems via cardinality counting of $p$-torsion subgroups in \texttt{zmod\_p2\_surj\_p\_univ\_le\_dim}: specifically $|Q / p (\ZZ/p^2\ZZ)^\ell| \le p^\ell$ and $|P| = p^r \implies r \le \ell$!). Wait: let us state that one-line cardinality proof directly! Look at the exact Lean~4 argument:
+Since $p Q \subseteq \ker(\psi|_Q)$ is FALSE only when $q \in Q$ has $\psi(q) \in P \implies \psi(p q) = p \psi(q) = 0$! Wait: $\psi(p q) = 0$ ALWAYS holds for $q \in Q$, so $p Q \subseteq \ker(\psi|_Q)$, AND every element of $p(\ZZ/p^2\ZZ)^\ell$ maps under $\psi$ into $p N \subseteq P$, so $p(\ZZ/p^2\ZZ)^\ell \subseteq Q$. Consider the preimage $W = \{z \in (\ZZ/p^2\ZZ)^\ell : \psi(z) \in P\} = Q$. The exact short sequence
+\[
+  0 \;\longrightarrow\; \ker(\psi) \;\longrightarrow\; Q \;\xrightarrow{\;\psi\;}\; P \;\longrightarrow\; 0
+\]
+gives $|Q| = |\ker(\psi)| \cdot |P| = |\ker(\psi)| \cdot p^r$. On the other hand, multiplication by $p$ maps $Q$ into $\ker(\psi)$ (since $q \in Q \implies \psi(p q) = p\psi(q) \in p P = \{0\}$), and the kernel of multiplication by $p$ inside $(\ZZ/p^2\ZZ)^\ell$ is $p(\ZZ/p^2\ZZ)^\ell$ of size $p^\ell$! Therefore the first isomorphism theorem applied to $q \mapsto p q : Q \to \ker(\psi)$ yields
+\[
+  |Q| \;=\; |p Q| \cdot |Q \cap p(\ZZ/p^2\ZZ)^\ell| \;\le\; |\ker(\psi)| \cdot |p(\ZZ/p^2\ZZ)^\ell| \;=\; |\ker(\psi)| \cdot p^\ell.
+\]
+Comparing $|\ker(\psi)| \cdot p^r = |Q| \le |\ker(\psi)| \cdot p^\ell$ and cancelling the positive integer $|\ker(\psi)| \ge 1$ yields $p^r \le p^\ell$, hence $\ell \ge r$! This completes Part~(2), and Part~(3) follows immediately from Parts~(1) and~(2).
+\end{proof}
+
+Observe how astonishingly transparent Step~4's cardinality proof is: it uses zero heavy module-classification machinery, only the first isomorphism theorem applied to multiplication by $p$ on $(\ZZ/p^2\ZZ)^\ell$, and is checked end-to-end by Lean~4 with zero custom axioms.
+
+\subsection{Operational Duty-Cycle Selection Law and Simultaneous Conversion Criterion}
+\label{subsec:duty_cycle_and_criterion}
+
+Theorem~\ref{thm:pareto_nonsimultaneity} carries an immediate quantitative consequence for engineering dual-precision hardware, hierarchical simulators, and multi-scale inference pipelines. Suppose an architecture incurs per-coordinate operating cost $c_L > 0$ on the low-precision path (reflecting its duty cycle or invocation frequency) and per-coordinate operating cost $c_H > 0$ on the high-precision path. The two Pareto-minimal architectures have total weighted costs
+\begin{equation}
+  \label{eq:duty_cycle_costs}
+  J(r, r) \;=\; r\,c_L + r\,c_H, \qquad
+  J(1, r+1) \;=\; c_L + (r + 1)\,c_H.
+\end{equation}
+
+\begin{corollary}[Exact Duty-Cycle Architecture Selection Law]
+\label{cor:duty_cycle_law}
+Under the hypotheses of Theorem~\ref{thm:pareto_nonsimultaneity}, the high-wide lifted architecture $(1, r+1)$ achieves strictly lower total weighted cost than the low-wide reduced architecture $(r, r)$ if and only if
+\begin{equation}
+  \label{eq:duty_cycle_threshold}
+  c_H \;<\; (r - 1)\,c_L,
+\end{equation}
+with exact indifference along the linear phase boundary $c_H / c_L = r - 1$.
+\end{corollary}
+
+\begin{proof}
+Direct subtraction of~\eqref{eq:duty_cycle_costs} yields $J(1, r+1) - J(r, r) = c_H - (r - 1) c_L$, which is strictly negative if and only if $c_H < (r - 1) c_L$.
+\end{proof}
+
+Figure~\ref{fig:pareto_frontier} displays both the exact Pareto frontier $(\ell, h)$ at $r = 4$ (illustrating the forbidden unconstrained Smith optimum $(1, 4)$ and the two incomparable Pareto corners $(4, 4)$ and $(1, 5)$) and the resulting linear duty-cycle phase boundary $c_H / c_L = r - 1$ verified in Appendix~\ref{app:reproducibility}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig_01_pareto_frontier.pdf}
+  \caption{Cross-precision strict comparison Pareto frontier and duty-cycle selection law. (a)~At rank parameter $r=4$, enforcing strict linear conversion forbids the unconstrained Smith optimum $(1, 4)$ and yields exactly two incomparable Pareto minima, $(4, 4)$ and $(1, 5)$. (b)~Weighted cost minimization selects the high-wide lifted architecture $(1, r+1)$ whenever $c_H / c_L < r - 1$ and the low-wide reduced architecture $(r, r)$ above the threshold.}
+  \label{fig:pareto_frontier}
+\end{figure}
+
+Relaxing strict state conversion or imposing an algebraic splitting condition on the reduction kernel restores simultaneous minimality $(d(k), d(K))$. Two complementary results complete the cross-precision classification \citep[Sections~7.5--7.6]{Huang2026ATFComp}:
+
+\begin{proposition}[Sufficient Criterion for Simultaneous Strict Conversion]
+\label{prop:sufficient_simultaneous}
+Let $\mathcal{F}$ be an ATF over $\Zp$ with minimal observable modules $M_s(K)$ and $M_s(k)$ ($K > k \ge 1$) of Smith widths $h_s = d_s(K)$ and $\ell_s = d_s(k)$. Suppose that for every sort $s \in \mathcal{S}$, the kernel $J_s = \ker(M_s(K) \twoheadrightarrow M_s(k))$ admits a direct-sum complement in the minimal free cover $F_s(K) = (\ZZ/p^K\ZZ)^{h_s}$ that is strictly invariant under every lifted unary and multilinear operation of $\mathcal{D}_K$. Equivalently, suppose the Smith basis of $F_s(K)$ splits into two sub-bases of sizes $\ell_s$ and $h_s - \ell_s$ such that the complementary $(h_s - \ell_s)$ coordinates generate an ideal inside the dynamics modulo $p^k$. Then the coordinate projection $F_s(K) \twoheadrightarrow (\ZZ/p^k\ZZ)^{\ell_s}$ is a strict linear comparison achieving simultaneous minimality $(\ell_s, h_s) = (d_s(k), d_s(K))$.
+\end{proposition}
+
+\begin{proof}
+Write $F_s(K) = F_s^{\mathrm{vis}} \oplus F_s^{\mathrm{hid}}$ with $\rank(F_s^{\mathrm{vis}}) = \ell_s$ and $\rank(F_s^{\mathrm{hid}}) = h_s - \ell_s$. Because $F_s^{\mathrm{hid}} \bmod p^k$ is mapped into itself by every unary operation and forms a two-sided bilinear ideal under every multilinear operation reduced modulo $p^k$, quotienting $F_s(K) \otimes (\ZZ/p^k\ZZ)$ by $F_s^{\mathrm{hid}} \otimes (\ZZ/p^k\ZZ)$ induces well-defined operations directly on $F_s^{\mathrm{vis}} \otimes (\ZZ/p^k\ZZ) \cong (\ZZ/p^k\ZZ)^{\ell_s}$, making the coordinate projection $\Phi_s : F_s(K) \twoheadrightarrow (\ZZ/p^k\ZZ)^{\ell_s}$ a surjective strict linear comparison realizing $(\ell_s, h_s) = (d_s(k), d_s(K))$.
+\end{proof}
+
+Proposition~\ref{prop:sufficient_simultaneous} pinpoints the exact algebraic failure mode of the cyclic shift-product family $\mathcal{R}_{\mathrm{cyc}}(p, a, r)$: its unary shift $U$ couples the $r - 1$ hidden tail coordinates $(x_1, \dots, x_{r-1})$ back into the visible head coordinate $x_0$ via $x_0' = p x_{r-1}$. Even though $p x_{r-1}$ is invisible to $\lambda = p^a x_0$ modulo $p^{a+1}$, the factor $p$ prevents the hidden subspace from forming a clean direct-sum ideal inside $(\ZZ/p^{a+1}\ZZ)^r$, forcing the architecture either to split $x_0 = z + p w$ (paying $+1$ high-precision coordinate) or to expose all $r$ coordinates at low precision (paying $+(r-1)$ low-precision coordinates).
+
+\begin{remark}[Operational Contrast Between Strict Conversion and Separate Evaluation]
+\label{rem:conversion_vs_separate}
+If an observer abandons strict linear state conversion and runs two completely independent realizations $\mathcal{D}_K$ (width $r$) and $\mathcal{D}_k$ (width $1$) in parallel from the raw input diagram, the combined state width is still $r + 1$, matching the high-wide Pareto corner $(1, r+1)$ while sacrificing direct mid-stream state handoff from $\mathcal{D}_K$ to $\mathcal{D}_k$. Thus the lifted architecture $\mathcal{L}_{\mathrm{cyc}}$ attains mid-stream strict state conversion at \emph{zero} additional coordinate overhead beyond running the two minimal devices separately, whereas any attempt to compress the joint state below $r + 1$ coordinates strictly forces $\ell \ge r$ by Theorem~\ref{thm:pareto_nonsimultaneity}.
+\end{remark}
+
+This concludes Part~I. Having established the axiomatic foundations, single-precision Smith minimization, integral decidability, CRT factorization, and cross-precision Pareto non-simultaneity, we turn in Part~II to the four deeper compositional tradeoffs arising under repeated interfaces, closed trace loops, partial gauge boundaries, and multi-prime polygon networks.

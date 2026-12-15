@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+  >=Latex,
+  font=\scriptsize,
+  pbox/.style={draw=black!75, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=8mm, minimum width=27mm, fill=white},
+  abox/.style={draw=atfaccent, line width=0.75pt, rounded corners=2pt, align=center, inner sep=3.5pt, minimum height=7.5mm, minimum width=23.5mm, fill=atfaccent!5},
+  arr/.style={->, line width=0.65pt, draw=black!75},
+  aarr/.style={->, line width=0.75pt, draw=atfaccent}
+]
+  % Row 1: Parts I & II
+  \node[pbox] (P1) at (-4.3, 2.0) {\textbf{Part I (Secs 1--4)}\\[-1pt]Axiomatics, Realization,\\[-1pt]Cross-Precision Pareto\\[-1pt]\textit{(ATF-I, Book)}};
+  \node[pbox] (P2) at (0.0, 2.0)  {\textbf{Part II (Secs 5--8)}\\[-1pt]Loop Recurrences, Gauges,\\[-1pt]Multi-Prime Polygons\\[-1pt]\textit{(ATF-I, Book)}};
+  \node[pbox] (P3) at (4.3, 2.0)  {\textbf{Part III (Secs 9--11)}\\[-1pt]Shared Randomness,\\[-1pt]Hidden States, Refinement\\[-1pt]\textit{(ATF-II, III, IV)}};
+
+  % Row 2: Parts IV & V & VI
+  \node[pbox] (P4) at (-4.3, 0.0) {\textbf{Part IV (Secs 12--15)}\\[-1pt]Finite GFT, Subdivisions,\\[-1pt]Weyl, Distance, Probes\\[-1pt]\textit{(ATF-V, VI, VII, VIII)}};
+  \node[pbox] (P5) at (0.0, 0.0)  {\textbf{Part V (Secs 16--17)}\\[-1pt]Ordered Rule-History ATFs,\\[-1pt]Tree Interpreters, Queries\\[-1pt]\textit{(ATF-IX)}};
+  \node[pbox] (P6) at (4.3, 0.0)  {\textbf{Part VI (Secs 18--19)}\\[-1pt]Applications, Open Regimes,\\[-1pt]Lean 4.36.0 \& Audits\\[-1pt]\textit{(Synthesis, Apps A--C)}};
+
+  % Row 3: Five Application Pillars (Sec 18)
+  \node[abox] (A1) at (-5.2, -1.85) {Quantum Channels\\[-1pt]\& Tomography};
+  \node[abox] (A2) at (-2.6, -1.85) {Discrete Gravity\\[-1pt]\& Spin Foams};
+  \node[abox] (A3) at (0.0, -1.85)  {Verifiable AI \&\\[-1pt]Parser Memory};
+  \node[abox] (A4) at (2.6, -1.85)  {Calibrated Sensors\\[-1pt]\& Cryptography};
+  \node[abox] (A5) at (5.2, -1.85)  {Relational Field\\[-1pt]Theory \& Audits};
+
+  % Internal dependencies
+  \draw[arr] (P1) -- (P2);
+  \draw[arr] (P2) -- (P3);
+  \draw[arr] (P1.south) -- (P4.north);
+  \draw[arr] (P2.south) -- (P5.north);
+  \draw[arr] (P3.south) -- (P4.north east);
+  \draw[arr] (P3.south) -- (P6.north);
+  \draw[arr] (P4) -- (P5);
+  \draw[arr] (P5) -- (P6);
+
+  % Outward application projections
+  \draw[aarr] (P4.south) -- (A1.north);
+  \draw[aarr] (P4.south) -- (A2.north);
+  \draw[aarr] (P5.south) -- (A3.north);
+  \draw[aarr] (P4.south east) -- (A4.north);
+  \draw[aarr] (P6.south) -- (A5.north);
+\end{tikzpicture}

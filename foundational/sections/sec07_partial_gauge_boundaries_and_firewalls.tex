@@ -1,0 +1,304 @@
+\section{Partial Gauge Boundaries and Firewalled Geometric Rank Bounds}\label{sec:partial_gauge}
+
+Sections~\ref{sec:repeated_interfaces} and~\ref{sec:loop_intervals} analyzed repeated local interfaces and one-dimensional closed loops. In discrete gauge theories, spin foam models \citep{GR04,GR05}, and distributed quantum networks, observations are collected across spatially separated sites bounding a higher-dimensional cell complex. Two distinct phenomena then govern local state complexity: first, reducing a localized rational gauge partition sum modulo a coefficient prime $p$ projects onto the indicator tensor $T_C$ of a flat-connection subgroup $C$ whose cut ranks obey exact, characteristic-free graphical coding laws \citep{ForneyGraphs,KashyapTree,RA05}; second, realistic laboratories rarely inspect all boundary configurations simultaneously, observing exclusively selected rows or correlated setting masks at subsets of sites.
+
+To preserve absolute deductive hygiene across this treatise, this section enforces an explicit \emph{two-tier epistemic architecture} following \citet{Huang2026ATFComp,Huang2026ATFBook}. Subsections~\ref{subsec:sec7_flat_boundary} through~\ref{subsec:sec7_finite_transfer} establish \textbf{Tier~I (Unconditional ATF Theory)}: completely self-contained algebraic and combinatorial theorems requiring zero external spectral conjectures, encompassing flat boundary reduction, characteristic-free subgroup cut ranks, normal factor graph duality \citep{ForneyGraphs,RA05,RA04}, matching-test obstructions, and finite multi-copy local linear transfer from partially observed or correlated masks via translate covers \citep{Cover}. Subsection~\ref{subsec:sec7_firewall} then erects a formal \textbf{Epistemic Firewall} separating these unconditional results from \textbf{Tier~II (Conditional Geometric Corollaries)} obtained exclusively by importing external asymptotic tensor spectral functionals \citep{OAIeuclidean,OAIarithmetic,RA03}. Subsection~\ref{subsec:sec7_canonical} instantiates both tiers on the canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ four-loop square boundary, deriving exact balanced and single-site valuation profiles alongside sharp conditional and unconditional witnesses.
+
+\subsection{Finite Abelian Gauge Complexes and Flat Boundary Reduction}\label{subsec:sec7_flat_boundary}
+
+Let $\mathcal{K} = (V, E, F)$ be a finite oriented two-complex with vertex set $V$, oriented edge set $E$, and oriented two-cells (faces) $F$, together with a finite list of oriented marked boundary cycles. Fix a finite abelian label group $G$; for clean linear-algebraic accounting we take $G = \FF_\ell$ for a prime $\ell$ (every finite abelian group decomposes into primary cyclic factors by the same incidence structure). A vertex gauge potential $g \in \FF_\ell^V$ shifts an edge $e = (u \to v)$ by $(\partial_0 g)_e = g(v) - g(u)$, defining the coboundary map $\partial_0 : \FF_\ell^V \to \FF_\ell^E$. Let $D : \FF_\ell^E \to \FF_\ell^F$ compute the signed sum of edge labels around each face boundary, and let $B : \FF_\ell^E \to \FF_\ell^M$ compute the signed sum around each marked cycle. Because every closed walk telescopes on a vertex coboundary,
+\begin{equation}\label{eq:sec7_coboundary}
+D \partial_0 = 0, \qquad B \partial_0 = 0.
+\end{equation}
+Thus gauge transformations leave both face fluxes and marked-cycle holonomies invariant.
+
+Now fix a coefficient prime $p$ and a local face weight $w : \FF_\ell \to \Zp$ whose first-digit reduction $\rho_1 : \Zp \to \FF_p$ isolates zero flux: $\rho_1(w(f)) = \ind_{f = 0}$ in $\FF_p$. Summing over all edge configurations $x \in \FF_\ell^E$ before taking any gauge quotient yields the raw boundary observable array $A : \FF_\ell^M \to \Zp$ and the flat boundary subgroup $C \le \FF_\ell^M$:
+\begin{equation}\label{eq:sec7_raw_gauge}
+A(y) = \sum_{\substack{x \in \FF_\ell^E \\ Bx = y}} \prod_{f \in F} w\bigl((Dx)_f\bigr), \qquad C = B(\ker D).
+\end{equation}
+
+\begin{proposition}[Flat Boundary Reduction and Coefficient-Prime Dichotomy]\label{prop:sec7_flat_boundary}
+Let $d_0 = \dim_{\FF_\ell}(\ker D \cap \ker B)$ and $r = \dim_{\FF_\ell} C$. Then in $\FF_p$,
+\begin{equation}\label{eq:sec7_rho1_A}
+\rho_1(A) = \ell^{d_0} \ind_C, \qquad \rho_1\!\biggl(\sum_{y \in \FF_\ell^M} A(y)\biggr) = \ell^{d_0 + r}.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item Whenever $p \ne \ell$, both $A$ and the normalized probability table $A / \sum_y A(y)$ remain integral in $\Zp$, with $\rho_1(A / \sum_y A(y)) = \ell^{-r}\ind_C$ (strictly equal to $\ind_C$ at $p = 2$, where $\FF_2^\times = \{1\}$). Moreover, gluing two complexes along all shared oriented interface edges (counting every shared weight once and including every face crossing the interface) reduces modulo $p$ to the nonzero multiple of the indicator of compatible flat boundary holonomies.
+\item Whenever $p = \ell$, the raw table vanishes identically modulo $p$ if $d_0 > 0$, and the normalization denominator $\sum_y A(y)$ vanishes modulo $p$ whenever $r > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\rho_1(w((Dx)_f)) = \ind_{(Dx)_f = 0}$, every non-flat configuration ($Dx \ne 0$) vanishes modulo $p$, while every flat configuration ($x \in \ker D$) contributes $1 \in \FF_p$. For each $y \in C = B(\ker D)$, the fiber $\{x \in \ker D : Bx = y\}$ is a coset of $\ker D \cap \ker B$, hence has exact cardinality $\ell^{d_0}$. For $y \notin C$, the fiber is empty. Summing over all $y \in C$ multiplies $\ell^{d_0}$ by $|C| = \ell^r$, proving~\eqref{eq:sec7_rho1_A}.
+
+When $p \ne \ell$, $\ell \in \FF_p^\times$ is invertible, so $\sum_y A(y) \in \Zp^\times$ and dividing by it yields $\ell^{-r}\ind_C$ in $\FF_p$. For composition of two complexes $\mathcal{K}_1, \mathcal{K}_2$ along a complete shared edge interface, taking the kernel of the difference of their interface maps on $\ker D_1 \times \ker D_2$, intersecting with the kernels of all faces crossing the interface, and projecting onto the remaining marked cycles repeats the exact same coset counting because every nonempty fiber is a translate of an $\FF_\ell$-subspace of cardinality a power of $\ell$. Part~(ii) follows immediately from $\ell \equiv 0 \pmod p$ when $p = \ell$.
+\end{proof}
+
+Proposition~\ref{prop:sec7_flat_boundary} isolates two structural pitfalls in discrete gauge composition. First, the label field $\FF_\ell$ and coefficient prime $p$ play independent roles: setting $p = \ell$ erases the raw or normalized first-digit observable even when the underlying flat subgroup $C$ is nontrivial. Second, gluing along an \emph{incomplete} interface destroys flatness composition: if a left region enforces $x = u, z = 0$ and a right region enforces $y = u + z$, matching both $(u, z)$ yields $y = x$ (rank $3$ over $\QQ$ and $\FF_2$ at $\ell = 3$), whereas matching $u$ while summing over a fresh uncoupled $z$ yields the all-ones matrix on $(x, y)$ (support expanding from $3$ to $9$, rank collapsing from $3$ to $1$), and pinning the unmatched $z$ to $1$ yields a cyclic shift (rank $3$, identical row sums, yet distinct basis entries). Keeping gluing variables explicit separately from measured holonomies is therefore indispensable for compositional soundness.
+
+\subsection{Subgroup Indicator Matrix Rank and Normal Factor Graph Duality}\label{subsec:sec7_subgroup_rank}
+
+Passing from a single complex to an arbitrary multi-site flat boundary, let $S$ be a finite set of sites carrying finite abelian label groups $(A_i)_{i \in S}$, and let $C \le \prod_{i \in S} A_i$ be a subgroup. Over any coefficient field $\mathbb{K}$, define the \emph{subgroup indicator tensor} $T_C \in \bigotimes_{i \in S} \mathbb{K}^{A_i}$ by $(T_C)_{(x_i)_{i \in S}} = \ind_{x \in C}$. For any bipartition $S = J \sqcup J^c$, write $\pi_J : \prod_{i \in S} A_i \to \prod_{i \in J} A_i$ for coordinate projection and define the supported subgroups
+\begin{equation}\label{eq:sec7_CJ}
+C_J = \{x \in C : \pi_{J^c} x = 0\}, \qquad C_{J^c} = \{x \in C : \pi_J x = 0\}.
+\end{equation}
+
+\begin{theorem}[Characteristic-Free Subgroup Indicator Cut Rank]\label{thm:sec7_subgroup_rank}
+Let $C \le \prod_{i \in S} A_i$ be a subgroup of a finite abelian product group, and let $S = J \sqcup J^c$ be any bipartition. Over \emph{every} field $\mathbb{K}$ (independently of $\operatorname{char}\mathbb{K}$), the nonzero portion of the matrix flattening $T_C|_{J \mid J^c}$ permutes into disjoint all-ones blocks and has exact matrix rank
+\begin{equation}\label{eq:sec7_cut_rank}
+r_C(J) := \rank_{\mathbb{K}}\bigl(T_C|_{J \mid J^c}\bigr) = [C : C_J + C_{J^c}] = \frac{|C|}{|C_J|\,|C_{J^c}|} = \frac{|\pi_J C|\,|\pi_{J^c} C|}{|C|}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $C_J \cap C_{J^c} = \{0\}$, the internal sum $C_J + C_{J^c} \le C$ is direct and has cardinality $|C_J|\,|C_{J^c}|$. By the first isomorphism theorem, $|C| = |\pi_J C|\,|C_{J^c}| = |\pi_{J^c} C|\,|C_J|$, which establishes the algebraic identities $[C : C_J + C_{J^c}] = |C|/(|C_J|\,|C_{J^c}|) = |\pi_J C|\,|\pi_{J^c} C|/|C|$ purely as exact integer quotients.
+
+For any supported row index $a \in \pi_J C$, choose a lift $(a, b_0) \in C$. An element $b \in \prod_{i \in J^c} A_i$ satisfies $(a, b) \in C$ if and only if $(0, b - b_0) \in C$, meaning $b \in b_0 + \pi_{J^c} C_{J^c}$. Thus the support of row $a$ is a single coset of $\pi_{J^c} C_{J^c}$ inside $\pi_{J^c} C$. Two rows $a, a' \in \pi_J C$ share a compatible column $b$ if and only if $(a - a', 0) \in C$, i.e., $a - a' \in \pi_J C_J$, in which case their compatible column sets coincide identically. Otherwise their supports are strictly disjoint. Permuting rows by cosets of $\pi_J C_J$ in $\pi_J C$ and columns by cosets of $\pi_{J^c} C_{J^c}$ in $\pi_{J^c} C$ therefore transforms the nonzero part of $T_C|_{J \mid J^c}$ into a block-diagonal array of exactly $[\pi_J C : \pi_J C_J] = |C|/(|C_J|\,|C_{J^c}|)$ disjoint all-ones blocks. Because every nonempty all-ones block has matrix rank exactly $1$ over every field $\mathbb{K}$ (even when the block dimensions are divisible by $\operatorname{char}\mathbb{K}$), the total rank equals the number of blocks, proving~\eqref{eq:sec7_cut_rank}.
+\end{proof}
+
+Theorem~\ref{thm:sec7_subgroup_rank} unifies the ATF boundary cut width with normal factor graph duality \citep{ForneyGraphs,RA05}, minimal tree realizations of linear codes \citep{KashyapTree}, classical-spin mappings to quantum stabilizer states \citep{RA04}, affine incidence structures \citep{AffineFactors}, and small binary tensor rank classifications \citep{RA10}. Specifically, the quotient $C / (C_J + C_{J^c})$ is the canonical \emph{state space across cut $J$} in Forney's normal factor graph theory: dualizing via character orthogonality preserves the state-space cardinality across every cut (MacWilliams duality \citep{RA05}), while the block structure realizes the flattening through a single shared cut index of dimension $r_C(J)$. Note the contrast with Continuation Minimization (Part~I): if an observer reads exclusively the \emph{total count} of compatible columns on $J^c$ for each input $a \in \pi_J C$, every supported row returns the constant integer $|C_{J^c}|$, collapsing rank to $1$ if $\operatorname{char}\mathbb{K} \nmid |C_{J^c}|$ and to $0$ if $\operatorname{char}\mathbb{K} \mid |C_{J^c}|$.
+
+Even elementary cut ranks already separate genuinely multipartite flat gauge boundaries from tensors built out of products of pairwise shared wires, a distinction essential for delimiting external planar stability estimates.
+
+\begin{proposition}[Exclusion of Wire-Product Factorizations]\label{prop:sec7_no_wire_product}
+Suppose a tensor $T$ on site set $S$ is locally isomorphic over $\mathbb{K}$ to a product of shared equality indices $D_{I_\ell}(d_\ell) = \sum_{a=1}^{d_\ell} (\bigotimes_{i \in I_\ell} e_a) \otimes (\bigotimes_{i \notin I_\ell} \mathbf{1}_i)$. Whenever some nontrivial factor ($d_\ell > 1$) covers two distinct sites $i, j \in S$, the flattening ranks satisfy the strict submultiplicativity inequality
+\begin{equation}\label{eq:sec7_submult}
+r_T(\{i, j\}) < r_T(\{i\})\, r_T(\{j\}).
+\end{equation}
+Consequently, any multipartite code tensor $T_C$ satisfying $r_C(\{i, j\}) = r_C(\{i\})\, r_C(\{j\})$ with $r_C(\{i\}) > 1$ for every pair of distinct sites (including four-site absolutely maximally entangled codes \citep{GoyenecheAME}) cannot be locally isomorphic to a product of shared indices over any field.
+\end{proposition}
+
+\begin{proof}
+Matrix rank across any cut multiplies across tensor products of factors grouped by site. For a shared equality index $D_I(q)$ of size $q > 1$ containing both $i$ and $j$, the singleton cuts $\{i\}$ and $\{j\}$ each split $I$ nontrivially and acquire rank factor $q$, whereas the pair cut $\{i, j\}$ acquires rank factor $q$ (if $I \not\subseteq \{i, j\}$) or $1$ (if $I = \{i, j\}$), in both cases strictly smaller than $q^2$. Every other factor $D_{I'}(q')$ obeys $r_{D_{I'}}(\{i, j\}) \le r_{D_{I'}}(\{i\})\, r_{D_{I'}}(\{j\})$. Multiplying across all factors yields~\eqref{eq:sec7_submult}. Conversely, if $T_C$ were a product of shared indices with zero shared factor touching any pair $\{i, j\}$, then every factor would be supported on a single site, forcing $r_C(\{i\}) = 1$ for every $i$, contradicting $r_C(\{i\}) > 1$.
+\end{proof}
+
+\subsection{Unconditional Finite Transfer under Partial and Correlated Masks}\label{subsec:sec7_finite_transfer}
+
+We now analyze partial observations in which one or more laboratories inspect exclusively subsets of their boundary settings, setting all unobserved configurations to zero. Crucially, the transfer theorems proved below operate over \emph{every coefficient field $\mathbb{K}$} with finite multi-copy local linear maps and zero division by covering multiplicities, standing entirely on Tier~I (unconditional) foundations.
+
+For any subset $I \subseteq S$, write $C[I] = \{c \in C : c_i = 0 \text{ for all } i \notin I\}$ for codewords supported on $I$, and let $E(I, L) = \sum_{a=1}^{L} (\bigotimes_{i \in I} e_a) \otimes (\bigotimes_{i \notin I} \mathbf{1}_i)$ denote a shared equality index of size $L$ across $I$. We employ a deterministic existence bound in the spirit of translate coverings \citep{Cover}: if a finite group $H$ acts on a nonempty finite set $Y$ and a uniform random element $h \in H$ hits a prescribed target condition for any fixed $y \in Y$ with probability at least $p_0 > 0$, then choosing $L = \lceil p_0^{-1}(1 + \ln |Y|) \rceil$ independent uniform elements yields expected uncovered count at most $|Y| (1 - p_0)^L \le |Y| \exp(-p_0 L) \le e^{-1} < 1$, guaranteeing the existence of an ordered cover of size $L$.
+
+\begin{lemma}[Unconditional Single-Site Translated-Row Transfer]\label{lem:sec7_translated_rows}
+Let $C \le \prod_{i \in S} A_i$ be a subgroup, fix a tested site $s \in S$, put $A = \pi_s C$ ($N = |A|$), and select a nonempty subset of retained rows $D_0 \subseteq A$ of size $K = |D_0| > 0$. Let $U$ be the masked tensor agreeing with $T_C$ whenever $x_s \in D_0$ and vanishing otherwise. Choose any support $I \subseteq S$ containing $s$ such that $\pi_s C[I] = A$. Then for every integer $m \ge 1$ and every field $\mathbb{K}$, there exists a local linear restriction (acting independently on grouped coordinates at each site) mapping
+\begin{equation}\label{eq:sec7_single_transfer}
+U^{\otimes m} \otimes E(I, L_m) \longrightarrow T_C^{\otimes m}, \qquad
+L_m = \Bigl\lceil (N/K)^m (1 + m \ln N) \Bigr\rceil.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the group $A^m$ of size $N^m$, a uniform translate of $D_0^m$ covers any fixed element $a \in A^m$ with probability $(K/N)^m$. By the translate-covering bound above, there exists an ordered list of $L_m$ translations $t_1, \dots, t_{L_m} \in A^m$ such that $A^m = \bigcup_{\ell=1}^{L_m} (t_\ell + D_0^m)$. Because $\pi_s C[I] = A$, lift each $t_\ell$ coordinatewise to a codeword tuple $c_\ell \in C[I]^m$ supported on $I$ with $\pi_s(c_\ell) = t_\ell$.
+
+On the tensor $U^{\otimes m} \otimes E(I, L_m)$, each term carries a shared index $\ell \in \{1, \dots, L_m\}$ visible to every site in $I$. At each site $i \in I$, apply the linear shift sending basis label $(x_i, \ell)$ to $x_i + (c_\ell)_i$; sites outside $I$ act by the identity. Because $c_\ell \in C^m$, this shift preserves $C^m$ bijectively for each fixed $\ell$. To prevent overcounting (which would annihilate even-multiplicity codewords in characteristic $2$), apply at the single tested site $s$ the local \emph{first-occurrence mask}: on translated output $y_s \in A^m$ and shared index $\ell$, retain $y_s$ if and only if $\ell$ is the smallest index satisfying $y_s - t_\ell \in D_0^m$, and map all other pairs $(y_s, \ell)$ to zero. This rule depends solely on $(y_s, \ell)$ at site $s$. For every target codeword $y \in C^m$, exactly one index $\ell$ survives the mask, and its unique preimage $y - c_\ell \in C^m$ has $s$-coordinate in $D_0^m$, hence belongs to the support of $U^{\otimes m}$ with coefficient $1$. No non-codeword is ever produced, yielding $T_C^{\otimes m}$ identically over every field $\mathbb{K}$.
+\end{proof}
+
+When two laboratories $s, t \in S$ each apply local setting masks $D_A \subseteq A = \pi_s C$ and $D_B \subseteq B = \pi_t C$, their projected subgroup $P = \pi_{s,t} C \le A \times B$ can correlate the two sites so tightly that independent single-site lifts fail. Define the local kernels $A_0 = \{a \in A : (a, 0) \in P\}$ and $B_0 = \{b \in B : (0, b) \in P\}$, set the common quotient $Q = A / A_0$, and let $\alpha : A \to Q$ be the canonical projection. For each $b \in B$, choosing any $a \in A$ with $(a, b) \in P$ defines a well-defined surjective homomorphism $\beta : B \to Q$ with $\ker \beta = B_0$, satisfying Goursat's characterization
+\begin{equation}\label{eq:sec7_goursat}
+(a, b) \in P \iff \alpha(a) = \beta(b).
+\end{equation}
+Hence $P$ partitions into $|Q|$ disjoint rectangles $A_q \times B_q$ ($A_q = \alpha^{-1}(q)$, $B_q = \beta^{-1}(q)$), each of size $|A_0|\,|B_0|$, and each laboratory determines the shared class $q$ locally from its own label. Define the within-class retained fractions and active class set
+\begin{equation}\label{eq:sec7_uq_vq}
+u_q = \frac{|D_A \cap A_q|}{|A_0|}, \qquad v_q = \frac{|D_B \cap B_q|}{|B_0|}, \qquad Q_+ = \{q \in Q : u_q v_q > 0\},
+\end{equation}
+so that the total fraction of retained projected pairs is $\eta = |P \cap (D_A \times D_B)| / |P| = |Q|^{-1} \sum_{q \in Q_+} u_q v_q$.
+
+\begin{theorem}[Unconditional Finite Transfer for Correlated Two-Site Masks]\label{thm:sec7_correlated_transfer}
+Let $U$ be the restriction of $T_C$ to the product mask $D_A \times D_B$ at two sites $s, t \in S$ with $Q_+ \ne \emptyset$. Select lift supports $I_Q, I_A, I_B \subseteq S$ such that: (1) $s, t \in I_Q$ and every class $q \in Q$ lifts to $C[I_Q]$; (2) $s \in I_A$ and every $(a, 0)$ ($a \in A_0$) lifts to $C[I_A]$; and (3) $t \in I_B$ and every $(0, b)$ ($b \in B_0$) lifts to $C[I_B]$. For any $m \ge 1$ and any empirical type $\nu = (\nu_q)_{q \in Q_+}$ ($m\nu_q \in \ZZ_{\ge 0}$, $\sum_{q \in Q_+} \nu_q = 1$) with type class $\mathcal{H}_\nu \subseteq Q^m$ of size $|\mathcal{H}_\nu| = m! / \prod_q (m\nu_q)!$, set
+\begin{equation}\label{eq:sec7_LQ_LA_LB}
+\begin{aligned}
+L_Q &= \biggl\lceil \frac{|Q|^m}{|\mathcal{H}_\nu|}(1 + m \ln |Q|) \biggr\rceil, \\
+L_A &= \biggl\lceil \biggl(\prod_{q \in Q_+} u_q^{-m\nu_q}\biggr)(1 + m \ln |A|) \biggr\rceil, \qquad
+L_B = \biggl\lceil \biggl(\prod_{q \in Q_+} v_q^{-m\nu_q}\biggr)(1 + m \ln |B|) \biggr\rceil.
+\end{aligned}
+\end{equation}
+Then over every field $\mathbb{K}$, a local linear restriction transforms
+\begin{equation}\label{eq:sec7_two_site_transfer}
+U^{\otimes m} \otimes E(I_Q, L_Q) \otimes E(I_A, L_A) \otimes E(I_B, L_B) \longrightarrow T_C^{\otimes m}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Construct three fixed ordered translation lists independently of unobserved third-site labels:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Class list:} Choose $\delta_1, \dots, \delta_{L_Q} \in Q^m$ covering $Q^m$ by translates $\delta_i + \mathcal{H}_\nu$ (hit probability $|\mathcal{H}_\nu|/|Q|^m$), and lift each $\delta_i$ coordinatewise to $d_i \in C[I_Q]^m$.
+\item \emph{First internal list:} On the set $Y_A \subseteq A^m$ ($|Y_A| \le |A|^m$) of strings whose class sequence lies in $\mathcal{H}_\nu$, a uniform shift $a_0 \in A_0^m$ lands inside $D_A^m$ with exact probability $\prod_{q \in Q_+} u_q^{m\nu_q}$ because shifting by $A_0$ randomizes independently within each fixed class coset. Thus $L_A$ shifts $a_1^0, \dots, a_{L_A}^0 \in A_0^m$ cover every element of $Y_A$; lift each $(a_j^0, 0)$ to $e_j \in C[I_A]^m$.
+\item \emph{Second internal list:} Symmetrically choose $L_B$ shifts $b_1^0, \dots, b_{L_B}^0 \in B_0^m$ covering all strings in $B^m$ of class type $\nu$ into $D_B^m$, and lift each $(0, b_\ell^0)$ to $f_\ell \in C[I_B]^m$.
+\end{enumerate}
+Fixing the single type $\nu$ ensures that the internal shift lists work simultaneously across every class string in $\mathcal{H}_\nu$, requiring zero class communication to third sites inside $I_A$ or $I_B$.
+
+Each site adds the components of $d_i + e_j + f_\ell$ corresponding to the shared indices incident on it, mapping every codeword in $C^m$ to a codeword $y \in C^m$. At site $s$, apply two local first-occurrence masks: keep $i$ solely when it is the first index with $\alpha(y_s) - \delta_i \in \mathcal{H}_\nu$, and keep $j$ solely when it is the first index with $y_s - (d_i)_s - a_j^0 \in D_A^m$ (using $(e_j)_t = 0$ and $(f_\ell)_s = 0$). At site $t$, apply the symmetric first-occurrence rules on $\beta(y_t) - \delta_i \in \mathcal{H}_\nu$ and $y_t - (d_i)_t - b_\ell^0 \in D_B^m$. By~\eqref{eq:sec7_goursat}, $\alpha(y_s) = \beta(y_t)$, so sites $s$ and $t$ select the identical unique first $i$, and then select unique first internal indices $j, \ell$. The unique preimage $y - d_i - e_j - f_\ell$ lies in $C^m$ with $s$- and $t$-coordinates in $D_A^m$ and $D_B^m$, producing every entry of $T_C^{\otimes m}$ with exact multiplicity $1$ over every field $\mathbb{K}$.
+\end{proof}
+
+\begin{remark}[Common-Quotient $r$-Site Extension and Three-Site Boundary]\label{rem:sec7_rsite}
+Theorem~\ref{thm:sec7_correlated_transfer} extends verbatim to $r \ge 2$ tested laboratories whenever surjective homomorphisms $\alpha_j : \pi_j C \to Q$ satisfy $\pi_{1,\dots,r} C = \{(a_1, \dots, a_r) : \alpha_1(a_1) = \dots = \alpha_r(a_r)\}$: all $r$ laboratories compute the same class $q$ locally, share one class cover $E(I_Q, L_Q)$, and run private kernel covers $E(I_j, L_j)$. While Goursat's lemma~\eqref{eq:sec7_goursat} makes a common quotient automatic for $r = 2$, it can fail at $r = 3$: on the ternary flat projection $P = \{(x, y, u) : u = x + y\} \le \FF_3^3$, every pair of sites is unrestricted ($|P_{12}| = 9$), forcing any common quotient $Q$ to be trivial and contradicting $|P| = 9 < 27$. Likewise, a non-product joint mask (such as retaining only the diagonal $\{(0,0), (1,1)\}$ of $C = \FF_2 \times \FF_2$) cannot be implemented by local projections alone because the full indicator has matrix rank $1$ whereas the diagonal mask has rank $2$; implementing a disjoint union of $L$ product rectangles requires an additional shared equality index of size $L$.
+\end{remark}
+
+Before crossing the epistemic firewall, we record two purely elementary, unconditional lower bounds on the four-loop arrangement $C = \{(x, y, x+y, x-y) : x, y \in \FF_3^n\}$ ($N = 3^n$) placed at the vertices of a rectangle of sides $a, b > 0$ and diagonal $c = \sqrt{a^2 + b^2}$.
+
+\begin{proposition}[Unconditional Matching-Test and Single-Network Cut Obstructions]\label{prop:sec7_matching_test}
+Let $C = \{(x, y, x+y, x-y) : x, y \in \FF_3^n\}$ ($N = 3^n$) on four sites $(x, y, u, v)$ with $K \ge 1$ tested rows at site $x$ and at most $e_0$ erroneous entries inside those $K$ rows over an arbitrary field $\mathbb{K}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Matching-sum lower bound:} Any sum of $M$ tensors consisting exclusively of horizontal $(x,y) \mid (u,v)$ or vertical $(x,u) \mid (y,v)$ matching terms, with arbitrary wire dimensions, obeys
+\begin{equation}\label{eq:sec7_matching_lb}
+M \ge N - \lfloor e_0 / K \rfloor.
+\end{equation}
+\item \emph{Single-product pairwise-wire optimum:} Over a single product of pairwise wires on an $a \times b$ rectangle (side log-dimensions summing to $P$ along $a$ and $Q$ along $b$, diagonal log-dimensions summing to $L$, exact table $K = N, e_0 = 0$), ordinary balanced-cut ranks force
+\begin{equation}\label{eq:sec7_rect_cut}
+a P + b Q + c L \ge (a + b + c)\log_2 N,
+\end{equation}
+attained with equality by a single-source star wiring site $x$ to $(y, u, v)$ with three size-$N$ wires.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(i), averaging the at most $e_0$ errors over the $K$ tested rows selects a tested row $x_0$ containing at most $\lfloor e_0 / K \rfloor$ erroneous cells. Fix $x = x_0$ and contract (sum) over the opposite corner $u$. Because $(y, v) = (y, x_0 - y)$ traces a bijection as $y$ varies over $\FF_3^n$, the resulting $N \times N$ target matrix on $(y, v)$ is a permutation matrix of exact rank $N$ over every field $\mathbb{K}$. Under this same fixation and contraction, every horizontal matching term factors between $y$ and $v$ (rank at most $1$), and every vertical matching term likewise factors between $y$ and $v$ (rank at most $1$). Because each erroneous cell alters matrix rank by at most $1$, we obtain $M + \lfloor e_0 / K \rfloor \ge N$, proving~\eqref{eq:sec7_matching_lb}.
+
+For part~(ii), write $\ell = \log_2 N$. Because any two coordinates of $C$ uniquely determine the remaining two, Theorem~\ref{thm:sec7_subgroup_rank} gives balanced cut rank $N^2$ across all three bipartitions, enforcing the three linear cut inequalities $P + L \ge 2\ell$, $Q + L \ge 2\ell$, and $P + Q \ge 2\ell$. By the strict triangle inequalities for $a, b, c = \sqrt{a^2 + b^2}$, the weights $(a + c - b)/2$, $(b + c - a)/2$, and $(a + b - c)/2$ are strictly positive; taking the weighted linear combination yields~\eqref{eq:sec7_rect_cut}. Equality holds for the star sending $(y, u, v)$ directly to site $x$ via wires of size $N$ ($P = Q = L = \ell$), where site $x$ applies the local linear map returning $e_x$ if $(x, y, u, v) \in C$ and $0$ otherwise.
+\end{proof}
+
+\subsection{Epistemic Firewall and Conditional Geometric Rank Bounds}\label{subsec:sec7_firewall}
+
+Every theorem proved in Subsections~\ref{subsec:sec7_flat_boundary}--\ref{subsec:sec7_finite_transfer} is self-contained and unconditional. To convert the finite multi-copy transfers of Lemma~\ref{lem:sec7_translated_rows} and Theorem~\ref{thm:sec7_correlated_transfer} into lower bounds on multi-alternative tensor networks mixing arbitrary multi-site wires and diagonal connections, one may pass them through an asymptotic planar tensor spectral functional drawn from recent external work on Euclidean and arithmetic tensor geometry \citep{OAIeuclidean,OAIarithmetic,RA03}. We isolate this external dependency behind a strict epistemic firewall.
+
+\begin{principle}[Epistemic Firewall for External Asymptotic Spectral Inputs]\label{prin:sec7_firewall}
+Every result in this treatise carrying the explicit qualifier \emph{[Conditional on \citet{OAIeuclidean,OAIarithmetic,RA03}]} depends on the following external spectral axiom set over a finite planar site placement $\{x_i : i \in S\} \subset \RR^2$ with convex-hull half-perimeter $\Delta(J)$ ($\Delta(\{i,j\}) = \|x_i - x_j\|$, $\Delta(\{i\}) = 0$, $d = \Delta(S) > 0$):
+\begin{enumerate}[label=(F\arabic*)]
+\item \emph{Spectral functional axioms:} Over the coefficient field $\mathbb{K}$, there exists a real-valued functional $\phi_S = 2^{H_S / d} \ge 0$ that vanishes at $0$, equals $1$ on nonzero simple tensors, is monotone nonincreasing under local linear restrictions, is multiplicative on site-grouped tensor products ($\phi_S(T_1 \otimes T_2) = \phi_S(T_1)\phi_S(T_2)$), is additive across direct sums in separate local blocks, and assigns $\phi_S(E(J, L)) = L^{\Delta(J)/d}$ to every shared equality index $E(J, L)$.
+\item \emph{Subgroup-indicator Gaussian integral formula:} For every finite abelian subgroup $C \le \prod_{i \in S} A_i$, the logarithmic functional $H_S(T_C) = d \log_2 \phi_S(T_C)$ evaluates via the Gaussian half-space integral \citep[Appendix~A]{OAIarithmetic}
+\begin{equation}\label{eq:sec7_gaussian_H}
+H_S(T_C) = \frac{\sqrt{2\pi}}{2}\,\Eexp_{g \sim \mathcal{N}(0, I_2)} \int_{-\infty}^{\infty} \log_2 r_C\bigl(\{i \in S : g \cdot x_i > t\}\bigr)\, dt,
+\end{equation}
+where $r_C(J)$ is the unconditional cut rank of Theorem~\ref{thm:sec7_subgroup_rank}.
+\item \emph{Non-contamination and scope boundary:} No unconditional theorem in Parts~I through~V depends on~(F1)--(F2) or on the planar two-error estimate of \citet{OAIarithmetic}. Furthermore, the dyadic two-error stability bound $Y = Z + G + L$ ($Z \in 2^{-b}\ZZ^{D_Y}$, $G \in 2^q\ZZ^{D_Y}$) of \citet{OAIarithmetic} requires both dyadic denominators and a wire-product target $Y$; it excludes odd-denominator rings such as $\Ztwo$ (since $1/7 \notin 2^{-b}\ZZ$ for all $b$) and excludes non-product codes identified by Proposition~\ref{prop:sec7_no_wire_product} unless bridged by a separate proof.
+\end{enumerate}
+\end{principle}
+
+Inside Tier~II, combining our unconditional finite transfers with~(F1)--(F2) yields immediate, sharp multi-alternative geometric rank bounds in which the $m$-th root cancels the logarithmic covering overhead completely without imposing an asymptotic condition on the finite competitor.
+
+\begin{corollary}[Conditional Partial-Row Geometric Rank Bound {[Conditional on \citet{OAIeuclidean,OAIarithmetic,RA03}]}]\label{cor:sec7_conditional_row}
+Assume Principle~\ref{prin:sec7_firewall}(F1)--(F2) over a planar site placement $S$ with $d = \Delta(S) > 0$. In the setting of Lemma~\ref{lem:sec7_translated_rows}, set $\theta = \Delta(I)/d$. Suppose a candidate tensor over $\mathbb{K}$ is a sum of $M$ local linear restrictions of products of shared equality indices with endpoints in $S$, where alternative $j$ carries geometric wire charge $W_j = \sum_e \Delta(e)\log_2 d_e$, and agrees with $T_C$ on the $K$ tested rows at site $s$ except in at most $e_0$ cells. Then
+\begin{equation}\label{eq:sec7_cond_row_bound}
+\sum_{j=1}^{M} 2^{W_j / d} + e_0 \ge (K/N)^\theta\, 2^{H_S(T_C)/d}.
+\end{equation}
+In particular, setting $B_n = (K_n/N_n)^\theta\, 2^{H_S(T_{C_n})/d}$ along a growing sequence with $e_n < B_n$ yields
+\begin{equation}\label{eq:sec7_log_growth}
+\max_{1 \le j \le M_n} W_{n,j} \ge H_S(T_{C_n}) + \Delta(I)\log_2(K_n / N_n) - d \log_2 M_n + d \log_2(1 - e_n / B_n).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Applying monotonicity and multiplicativity from~(F1) to the unconditional transfer of Lemma~\ref{lem:sec7_translated_rows} yields $\phi_S(T_C)^m \le \phi_S(U)^m L_m^\theta$ for every $m \ge 1$. Extracting $m$-th roots and taking $m \to \infty$ gives $L_m^{1/m} = \lceil (N/K)^m (1 + m\ln N)\rceil^{1/m} \to N/K$, hence $\phi_S(U) \ge (K/N)^\theta \phi_S(T_C)$.
+
+On the candidate side, project each of the $M$ alternatives locally at site $s$ onto the tested rows $D_0$, and correct the at most $e_0$ discrepant entries by adding at most $e_0$ simple basis tensors (each having $\phi_S = 1$). Because an ordinary sum of tensors is a local linear folding of their separate-block direct sum, monotonicity and additivity from~(F1) give $\phi_S(U) \le \sum_{j=1}^M 2^{W_j/d} + e_0$. Combining both inequalities proves~\eqref{eq:sec7_cond_row_bound}, and bounding $\sum_j 2^{W_j/d} \le M_n 2^{\max_j W_{n,j}/d}$ yields~\eqref{eq:sec7_log_growth}. Sharpness over the class of codes is witnessed by the $N$-valued diagonal on $I$ (fixed labels outside $I$), whose masked tensor is the $K$-valued diagonal with exact ratio $\phi_S(U)/\phi_S(T_C) = (K/N)^\theta$.
+\end{proof}
+
+Observe how support geometry enters~\eqref{eq:sec7_cond_row_bound}: if site $s$ carries a coordinate independent of all other sites, then $I = \{s\}$, $\theta = 0$, and omitting rows incurs zero geometric penalty; if every lift must span the entire complex ($I = S$), then $\theta = 1$ and the retained fraction $K/N$ enters linearly. Passing our unconditional correlated transfer (Theorem~\ref{thm:sec7_correlated_transfer}) across the firewall yields the exact two-laboratory generalization.
+
+\begin{corollary}[Conditional Correlated Two-Site Lower Factor {[Conditional on \citet{OAIeuclidean,OAIarithmetic,RA03}]}]\label{cor:sec7_correlated_lower}
+Assume Principle~\ref{prin:sec7_firewall}(F1) and the hypotheses of Theorem~\ref{thm:sec7_correlated_transfer} with distinct tested sites $s, t$ ($\theta_Q = \Delta(I_Q)/d > 0$, $\theta_A = \Delta(I_A)/d$, $\theta_B = \Delta(I_B)/d$). If $Q_+ \ne \emptyset$, then
+\begin{equation}\label{eq:sec7_two_site_phi}
+\phi_S(U) \ge \phi_S(T_C)\biggl(\frac{1}{|Q|} \sum_{q \in Q_+} u_q^{\theta_A / \theta_Q} v_q^{\theta_B / \theta_Q}\biggr)^{\!\theta_Q},
+\end{equation}
+reducing to $\phi_S(U) \ge \eta\,\phi_S(T_C)$ when $I_Q = I_A = I_B = S$. Moreover,~\eqref{eq:sec7_two_site_phi} is sharp: on the four-site common-class code $C = \{((q, u), (q, u), (q, v), (q, v)) : q \in Q, u \in H, v \in K\}$ with $I_Q = S$, $I_A = \{s, s'\}$, $I_B = \{t, t'\}$, equality holds identically for every choice of class-wise subsets $H_q \subseteq H$ and $K_q \subseteq K$.
+\end{corollary}
+
+\begin{proof}
+Applying~(F1) to Theorem~\ref{thm:sec7_correlated_transfer} yields $\phi_S(T_C)^m \le \phi_S(U)^m L_Q^{\theta_Q} L_A^{\theta_A} L_B^{\theta_B}$ for every empirical type $\nu$ on $Q_+$. Fixing any probability distribution $\rho$ on $Q_+$, choosing rounded types $\nu^{(m)} \to \rho$, taking base-$2$ logarithms, dividing by $m$, and sending $m \to \infty$ cancels all $O(\log m)$ ceiling factors and uses $m^{-1}\log_2 |\mathcal{H}_{\nu^{(m)}}| \to H_2(\rho)$ to obtain
+\[
+\log_2 \frac{\phi_S(T_C)}{\phi_S(U)} \le \theta_Q\bigl(\log_2 |Q| - H_2(\rho)\bigr) - \sum_{q \in Q_+} \rho_q \log_2\bigl(u_q^{\theta_A} v_q^{\theta_B}\bigr).
+\]
+Put $s_q = u_q^{\theta_A/\theta_Q} v_q^{\theta_B/\theta_Q}$ and $Z = \sum_{q \in Q_+} s_q$. Rewriting the right-hand side as $\theta_Q \bigl(\log_2(|Q|/Z) + \KL(\rho \,\|\, s/Z)\bigr)$ and minimizing at the Gibbs optimum $\rho_q = s_q / Z$ proves~\eqref{eq:sec7_two_site_phi}. For sharpness on $C = \{((q,u),(q,u),(q,v),(q,v))\}$, distinct classes $q \in Q$ occupy separate direct-sum blocks at all four sites, so additivity and multiplicativity give $\phi_S(T_C) = |Q|\,|H|^{\theta_A}|K|^{\theta_B}$ and $\phi_S(U) = \sum_{q \in Q_+} |H_q|^{\theta_A}|K_q|^{\theta_B}$, whose ratio matches~\eqref{eq:sec7_two_site_phi} identically since $\theta_Q = 1$.
+\end{proof}
+
+On a unit square placing $\{s, s'\}$ and $\{t, t'\}$ on opposite sides ($\theta_A = \theta_B = 1/2$, $\theta_Q = 1$) with $Q = H = K = \FF_2$, keeping both values of $(u, v)$ in class $0$ and only value $0$ in class $1$ yields $u_0 = v_0 = 1$, $u_1 = v_1 = 1/2$, global retained fraction $\eta = 5/8$, and exact sharp ratio $\phi_S(U)/\phi_S(T_C) = 3/4 > 5/8$, achieved at the non-uniform class type $\rho = (2/3, 1/3)$ (which differs from both the uniform distribution $(1/2, 1/2)$ and the uniform retained-word distribution $(4/5, 1/5)$). Table~\ref{tab:sec7_firewall_registry} catalogs the complete Tier~I / Tier~II separation.
+
+\begin{table}[!t]
+\centering
+\caption{Epistemic Firewall Registry demarcating self-contained unconditional ATF theorems (Tier~I) from conditional geometric rank corollaries importing external asymptotic spectral inputs (Tier~II).}
+\label{tab:sec7_firewall_registry}
+\small
+\begin{tabularx}{\textwidth}{lYYl}
+\toprule
+Tier & Core result & Proof basis & External dependency \\
+\midrule
+Tier~I & Flat boundary reduction (Prop.~\ref{prop:sec7_flat_boundary}) & Coset fiber counting over $\FF_\ell$ and $\Zp$ & None (self-contained) \\
+Tier~I & Subgroup cut rank (Thm.~\ref{thm:sec7_subgroup_rank}) & Disjoint all-ones block permutation & None (self-contained) \\
+Tier~I & Wire-product exclusion (Prop.~\ref{prop:sec7_no_wire_product}) & Cut-rank multiplicativity on products & None (self-contained) \\
+Tier~I & Partial/correlated transfer (Lem.~\ref{lem:sec7_translated_rows}, Thm.~\ref{thm:sec7_correlated_transfer}) & Translate covers \citep{Cover} + first-occurrence mask & None (self-contained) \\
+Tier~I & Matching \& rectangle bounds (Prop.~\ref{prop:sec7_matching_test}) & Row fixation, opposite contraction, cut LP & None (self-contained) \\
+\midrule
+Tier~II & Conditional partial-row bound (Cor.~\ref{cor:sec7_conditional_row}) & Lem.~\ref{lem:sec7_translated_rows} + spectral axioms (F1)--(F2) & \citet{OAIeuclidean,OAIarithmetic,RA03} \\
+Tier~II & Conditional two-site factor (Cor.~\ref{cor:sec7_correlated_lower}) & Thm.~\ref{thm:sec7_correlated_transfer} + spectral axiom (F1) & \citet{OAIeuclidean,OAIarithmetic,RA03} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Canonical Four-Loop Square Instantiation and Cut Profiles}\label{subsec:sec7_canonical}
+
+We instantiate both tiers on the canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ four-loop boundary complex: a single vertex carrying four oriented loops labelled $(x, y, u, v) \in \FF_3^4$ bounded by two faces with fluxes $u - x - y$ and $v - x + y$. Because every edge is a loop at one vertex, vertex coboundaries act trivially ($\partial_0 = 0$) with no residual gauge-orbit multiplicity. Assigning parameterized face weights $w_t(f) = \frac{1 - t}{3} + t\ind_{f = 0}$ (with canonical parameter $t = 1/7$ giving $w_{1/7}(0) = 3/7$, $w_{1/7}(\pm 1) = 2/7$) defines the two-parameter boundary table
+\begin{equation}\label{eq:sec7_Ats}
+A_{t,s}(x, y, u, v) = w_t(u - x - y)\, w_s(v - x + y),
+\end{equation}
+and the associated ternary channel $K_t = \frac{1}{3}J_3 + t(I_3 - \frac{1}{3}J_3)$.
+
+\begin{proposition}[Balanced and Single-Site Valuation Profiles on the Four-Loop Square]\label{prop:sec7_canonical_square}
+Fix a prime $p \ne 3$ and nonzero parameters $t, s \in \Zp$ with valuations $a = \nu_p(t)$ and $c = \nu_p(s)$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Balanced cuts:} Across each of the three balanced bipartitions $(x,y) \mid (u,v)$, $(x,u) \mid (y,v)$, and $(x,v) \mid (y,u)$, the $9 \times 9$ flattening of $A_{t,s}$ permutes via independent row and column $\FF_3$-bijections into $K_t \otimes K_s$, sharing the identical valuation polynomial
+\begin{equation}\label{eq:sec7_Pbal}
+P_{\mathrm{bal}}(z) = (1 + 2 z^a)(1 + 2 z^c).
+\end{equation}
+The normalized joint probability table $A_{t,s}/9$ has the exact same balanced valuation polynomial over $\Zp$.
+\item \emph{Single-site cuts:} Isolating each individual site produces the single-site valuation polynomials
+\begin{equation}\label{eq:sec7_Psingle}
+P_u(z) = 1 + 2 z^a, \qquad P_v(z) = 1 + 2 z^c, \qquad P_x(z) = P_y(z) = 1 + 2 z^{\min(a, c)}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(i), define invertible $\FF_3$-linear coordinate changes writing the two face fluxes $(u - x - y, v - x + y)$ as differences of a row pair and a column pair:
+\begin{itemize}[nosep]
+\item $(x,y) \mid (u,v)$: rows $(-x - y, -x + y)$ ($\det = -2 \in \FF_3^\times$), columns $(-u, -v)$;
+\item $(x,u) \mid (y,v)$: rows $(u - x, -x)$, columns $(y, -v - y)$;
+\item $(x,v) \mid (y,u)$: rows $(-x, v - x)$, columns $(-u + y, -y)$.
+\end{itemize}
+In every cut the permuted entry at row $(i, k)$ and column $(j, \ell)$ equals $w_t(i - j) w_s(k - \ell) = (K_t)_{ij}(K_s)_{k\ell}$, establishing $K_t \otimes K_s$. Since $p \ne 3$, the basis $\{\mathbf{1}, e_0 - e_2, e_1 - e_2\}$ diagonalizes $K_t$ over $\Zp$ as $\operatorname{diag}(1, t, t)$ and $K_s$ as $\operatorname{diag}(1, s, s)$, yielding~\eqref{eq:sec7_Pbal} (and dividing by $9 \in \Zp^\times$ preserves every valuation).
+
+For part~(ii), viewing the $u$-flattening as columns in $\Zp^3$ yields multiples $w_s(v - x + y)$ of columns of $K_t$; summing over $v$ recovers the exact columns of $K_t$, proving $P_u(z) = 1 + 2z^a$ (and symmetrically $P_v(z) = 1 + 2z^c$). At site $x$, columns have entries $w_t(i - x) w_s(j - x)$ as $(i, j) = (u - y, v + y)$ varies freely over $\FF_3^2$. Summing over $j$ or $i$ places both $\im(K_t)$ and $\im(K_s)$ inside the column module, generating $\Zp \mathbf{1} + p^{\min(a,c)} \mathcal{D}_0$ where $\mathcal{D}_0 = \{w \in \Zp^3 : \mathbf{1}^\top w = 0\}$. Conversely, every product vector is constant modulo $p^{\min(a,c)}$, and subtracting its mean (legal since $3 \in \Zp^\times$) lies in $p^{\min(a,c)}\mathcal{D}_0$, giving $P_x(z) = 1 + 2z^{\min(a,c)}$ (and identically for $P_y$).
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ four-loop square boundary: raw ($A$) versus normalized ($A/9$) least nonnegative residues across the three numerator classes ($9/49, 6/49, 4/49$), showing exact agreement through modulo $8$ and first separation at modulo $16$.}
+\label{tab:sec7_square_residues}
+\small
+\begin{tabularx}{\textwidth}{rrrrrrrY}
+\toprule
+Modulus $2^k$ & $A\,(9)$ & $A\,(6)$ & $A\,(4)$ & $(A/9)\,(9)$ & $(A/9)\,(6)$ & $(A/9)\,(4)$ & Observational consequence \\
+\midrule
+$2$ & $1$ & $0$ & $0$ & $1$ & $0$ & $0$ & Flat indicator $\ind_C$ ($9$ surviving entries) \\
+$4$ & $1$ & $2$ & $0$ & $1$ & $2$ & $0$ & Single-flux terms exposed at $2 \bmod 4$ \\
+$8$ & $1$ & $6$ & $4$ & $1$ & $6$ & $4$ & Raw and normalized indistinguishable mod $8$ \\
+$16$ & $9$ & $6$ & $4$ & $1$ & $6$ & $4$ & First split on flat class ($1 - 1/9 = 8/9$) \\
+$32$ & $25$ & $6$ & $4$ & $17$ & $22$ & $4$ & Both flat and single-flux classes split \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{example}[Unconditional and Firewalled Computations on the Canonical Four-Loop Square]\label{ex:sec7_square_demo}
+At canonical parameters $t = s = 1/7$ and $p = 2$, $49 A_{1/7,1/7}$ has entries in $\{9, 6, 4\}$ with row sums $49$ and total mass $441$ (so $A$ has total mass $9$ and normalized joint probability law $A/9$).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Unconditional $2$-adic arithmetic (Tier~I):} By Proposition~\ref{prop:sec7_canonical_square}, $a = c = 0$, so every balanced cut has determinant $\pm 7^{-12} \in \Ztwo^\times$ and full width $9$ at every $k \ge 1$. Table~\ref{tab:sec7_square_residues} shows that raw $A$ and normalized $A/9$ remain identical modulo $8$ despite differing by a factor of $9$ in real mass, separating first at $k = 4$ (modulo $16$) because $1 - 1/9 = 8/9$ has $2$-adic valuation $3$. Shifting to $t = 2/7, s = 8/21$ ($a = 1, c = 3$) yields $P_{\mathrm{bal}}(z) = 1 + 2z + 2z^3 + 4z^4$, whose balanced widths grow through $1, 3, 3, 5, 9$ for $k = 1, \dots, 5$, strictly advancing from $5$ to $9$ at $k = 5$ even though all four single-site widths ($P_x = P_y = P_u = 1+2z$, $P_v = 1+2z^3$) already stabilized at $3$ by $k = 4$.
+\item \emph{Firewalled conditional geometric separation (Tier~II, conditional on \citet{OAIeuclidean,OAIarithmetic,RA03}):} Reducing $A_{1/7,1/7}$ modulo $2$ isolates the flat subgroup $C = \{(x, y, x+y, x-y)\} \le \FF_3^4$ (the four-qutrit code of \citet{GoyenecheAME}). Grouping $n$ copies ($N = 3^n$) on a unit square ($a = b = 1, c = \sqrt{2}, d = 2$) gives projected gaps $\min(|g_1|, |g_2|), ||g_1|-|g_2||, \min(|g_1|, |g_2|)$ weighted by cut ranks $(1, 2, 1)\log_2 N$, whose weighted sum equals $2\max(|g_1|, |g_2|) = |g_1 + g_2| + |g_1 - g_2|$. Evaluating the Gaussian integral~\eqref{eq:sec7_gaussian_H} gives $H_S(T_C) = 2\sqrt{2}\log_2 N$ and $\phi_S(T_C) = N^{\sqrt{2}}$. Any three corners including $s$ support lifts of $\pi_s C$ ($\theta = (2 + \sqrt{2})/4$), turning Corollary~\ref{cor:sec7_conditional_row} into
+\[
+\sum_{j=1}^{M} 2^{W_j/2} + e_0 \ge (K/N)^{(2 + \sqrt{2})/4} N^{\sqrt{2}}.
+\]
+At $N = 9, K = 8, e_0 = 1$, offering two matching alternatives of wire dimension $9$ gives left-hand side $2\cdot 9 + 1 = 19 < 20.2228 \approx (8/9)^{(2+\sqrt{2})/4} 9^{\sqrt{2}}$, ruling out the budget even though separate balanced cuts each pass (here Proposition~\ref{prop:sec7_matching_test}(i) unconditionally forces $M \ge 9$). More decisively, at $N = 27, K = 26, e_0 = 1$, adding two diagonal-wire alternatives of dimension $27$ (each charged Euclidean length $\sqrt{2}$) satisfies \emph{every} single-cut capacity test even after contracting any nonempty subset of sites with local covectors, yet the firewalled bound still rejects the four-alternative budget:
+\[
+2 \cdot 27 + 2 \cdot 27^{1/\sqrt{2}} + 1 \approx 75.57 < 102.39 \approx (26/27)^{(2 + \sqrt{2})/4} 27^{\sqrt{2}}.
+\]
+Note that the single-product rectangle bound~\eqref{eq:sec7_rect_cut} gives the strictly tighter unconditional charge $(2 + \sqrt{2})\log_2 N$ for $M = 1$, whereas Corollary~\ref{cor:sec7_conditional_row} handles exponentially many alternatives $M = 2^{o(n)}$ with arbitrary mixed topologies at the asymptotic rate $2\sqrt{2}\log_2 N$.
+\end{enumerate}
+\end{example}

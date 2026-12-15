@@ -1,0 +1,352 @@
+\section{Axiomatic Arithmetic Tensor Fields and the Dual-Place Boundary}
+\label{sec:axiomatics}
+
+This section establishes the formal algebraic definition of an Arithmetic Tensor Field (ATF) over a localized coefficient ring, proves the foundational invariance laws under finite diagram transport and lattice-basis changes, derives the exact arithmetic precision loss induced by partition-function normalization, and formalizes the operational boundary separating exact algebraic structure (Register~$\RegR$) from real-noise statistical measurement and basis-relative quantum rank (Register~$\RegM$). Every core theorem in this section is machine-checked in Lean~4 inside the module \texttt{Noetarium.Field.ATF.Core} (Appendix~\ref{app:lean_audit}).
+
+\subsection{Localized Coefficient Rings and Dual-Place Evaluation}
+\label{subsec:localized_rings}
+
+Let $p \ge 2$ be a rational prime (or more generally an integer $p \ge 2$ for basic localization arguments, specialized to prime $p$ whenever valuation additivity and discrete valuation ring structure are invoked). The localization of $\ZZ$ at the prime ideal $(p)$ is the discrete valuation ring
+\begin{equation}
+  \label{eq:zp_def}
+  \Zp \;=\; \left\{ \frac{a}{b} \in \QQ \;:\; a \in \ZZ,\; b \in \ZZ_{>0},\; \gcd(p, b) = 1 \right\}.
+\end{equation}
+More generally, for a finite nonempty set of primes $S = \{p_1, \dots, p_m\}$, the multi-prime localization
+\begin{equation}
+  \label{eq:zS_def}
+  R_S \;=\; \bigcap_{p \in S} \Zp \;=\; \left\{ \frac{a}{b} \in \QQ \;:\; \gcd(b, p) = 1 \text{ for all } p \in S \right\}
+\end{equation}
+is a semilocal principal ideal domain whose maximal ideals correspond bijectively to the primes $p \in S$ \citep{QU10}. Every element $x \in \Zp$ admits a canonical reduced representation $x = a/b$ with $b > 0$, $\gcd(|a|, b) = 1$, and $\gcd(p, b) = 1$.
+
+\begin{proposition}[Dual-Place Evaluation Homomorphisms]
+\label{prop:dual_place_hom}
+Let $p \ge 2$ and let $R = \Zp$. Then $R$ is a unital subring of $\QQ$ carrying two canonical families of ring homomorphisms:
+\begin{enumerate}
+  \item An injective archimedean embedding $\sigma: R \hookrightarrow \RR$ obtained by restricting the inclusion $\QQ \hookrightarrow \RR$.
+  \item For every precision $k \ge 1$, a surjective non-archimedean reduction homomorphism
+  \begin{equation}
+    \label{eq:mod_eval_hom}
+    \rho_{p,k} : R \twoheadrightarrow \ZZ/p^k\ZZ, \qquad \rho_{p,k}\!\left(\frac{a}{b}\right) \;=\; (a \bmod p^k)\,(b \bmod p^k)^{-1},
+  \end{equation}
+  which is independent of the choice of coprime-denominator fraction $a/b$ representing $x \in R$.
+  \item For every pair of precisions $1 \le k \le K$, the canonical projection $\pi_{K,k}: \ZZ/p^K\ZZ \twoheadrightarrow \ZZ/p^k\ZZ$ satisfies the projective tower identity
+  \begin{equation}
+    \label{eq:tower_compat}
+    \pi_{K,k} \circ \rho_{p,K} \;=\; \rho_{p,k}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Closure of $R = \Zp$ under $0, 1$, negation, addition, and multiplication follows directly from $\gcd(p, b_1) = \gcd(p, b_2) = 1 \implies \gcd(p, b_1 b_2) = 1$ and the fact that the reduced denominator of a sum or product divides $b_1 b_2$. Injectivity of $\sigma$ follows from injectivity of $\QQ \hookrightarrow \RR$. For well-definedness of $\rho_{p,k}$, observe that $\gcd(p, b) = 1$ implies $\gcd(p^k, b) = 1$, so $(b \bmod p^k)$ is a unit in $\ZZ/p^k\ZZ$. If $a_1/b_1 = a_2/b_2$ in $\QQ$ with $\gcd(p, b_1) = \gcd(p, b_2) = 1$, then $a_1 b_2 = a_2 b_1$ in $\ZZ$; reducing modulo $p^k$ and multiplying by $(b_1 b_2 \bmod p^k)^{-1}$ yields $\rho_{p,k}(a_1/b_1) = \rho_{p,k}(a_2/b_2)$. Homomorphism identities for addition and multiplication follow by clearing denominators: for $x = a_1/b_1$ and $y = a_2/b_2$,
+\[
+  b_1 b_2 \bigl(\rho_{p,k}(x) + \rho_{p,k}(y)\bigr) \;=\; a_1 b_2 + a_2 b_1 \;=\; b_1 b_2\,\rho_{p,k}(x + y) \pmod{p^k},
+\]
+and cancelling the unit $b_1 b_2 \bmod p^k$ establishes additivity; multiplicativity follows identically from $b_1 b_2\,\rho_{p,k}(x)\rho_{p,k}(y) = a_1 a_2 = b_1 b_2\,\rho_{p,k}(xy) \pmod{p^k}$. Finally, because $\pi_{K,k}$ is a ring homomorphism sending $b \bmod p^K$ to $b \bmod p^k$, applying $\pi_{K,k}$ to the defining identity $(b \bmod p^K)\rho_{p,K}(a/b) = (a \bmod p^K)$ yields $(b \bmod p^k)\,\pi_{K,k}(\rho_{p,K}(a/b)) = (a \bmod p^k)$, and multiplying by $(b \bmod p^k)^{-1}$ yields~\eqref{eq:tower_compat}. (Machine-checked in Lean~4 as \texttt{archEval\_injective}, \texttt{modEvalFun\_eq\_of\_eq\_div}, and \texttt{modEval\_tower\_compat}.)
+\end{proof}
+
+The simultaneous presence of $\sigma$ and $\{\rho_{p,k}\}_{k \ge 1}$ creates a sharp topological separation on $R$. Elements of $R$ can vanish arbitrarily fast in the archimedean topology while remaining fixed units modulo every prime power $p^k$, as the next elementary witness demonstrates.
+
+\begin{proposition}[Dual-Place Archimedean-Modular Separation]
+\label{prop:dual_place_sep}
+For every integer $p \ge 2$, precision $k \ge 1$, and real tolerance $\varepsilon > 0$, there exists $x \in \Zp$ such that
+\begin{equation}
+  \label{eq:dual_place_sep}
+  0 \;<\; \sigma(x) \;<\; \varepsilon \qquad \text{and} \qquad \rho_{p,k}(x) \;=\; 1 \in \ZZ/p^k\ZZ.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a positive integer $N$ such that $1 / (N p^k + 1) < \varepsilon$, and set $x = 1 / (N p^k + 1) \in \QQ$. Because $N p^k + 1 \equiv 1 \pmod{p}$, we have $\gcd(p, N p^k + 1) = 1$, so $x \in \Zp$. Clearly $0 < \sigma(x) = 1/(N p^k + 1) < \varepsilon$, while $(N p^k + 1) \equiv 1 \pmod{p^k}$ implies $\rho_{p,k}(x) = 1 \cdot 1^{-1} = 1$. (Machine-checked in Lean~4 as \texttt{dual\_place\_arch\_vanish\_mod\_one}.)
+\end{proof}
+
+Proposition~\ref{prop:dual_place_sep} encodes the foundational mechanism behind every dual-place obstruction in this treatise: real-metric closeness ($\sigma$-closeness) places zero restriction on non-archimedean residue classes ($\rho_{p,k}$-values) unless the denominators of the approximating rational tables are simultaneously bounded.
+
+\subsection{Axiomatic Definition of an Arithmetic Tensor Field}
+\label{subsec:atf_definition}
+
+We now formalize the central object of study, refining Definition~1 of \citet{Huang2026ATFComp} and \citet{Huang2026ATFBook} into a typed categorical-algebraic structure.
+
+\begin{definition}[Typed Open Diagram Signature]
+\label{def:open_diagram_sig}
+A \emph{typed boundary signature} $\Sigma = (\mathcal{T}, \{\Omega(a)\}_{a \in \mathcal{T}}, \mathcal{D})$ consists of:
+\begin{enumerate}
+  \item A set of elementary \emph{port types} $\mathcal{T}$, each assigned a finite nonempty label alphabet $\Omega(a)$ equipped with a chosen standard basis $\{e_x : x \in \Omega(a)\}$ and an involutive orientation reversal $a \mapsto a^*$ with $\Omega(a^*) = \Omega(a)$.
+  \item Composite boundaries formed as finite ordered lists $A = (a_1, \dots, a_r)$ of elementary types, with label set $\Omega(A) = \prod_{i=1}^r \Omega(a_i)$ and empty boundary $\Omega(\emptyset) = \{*\}$.
+  \item An admissible family $\mathcal{D}$ of finite open wiring diagrams $D : A \to B$ closed under identity wires $\mathrm{id}_A$, sequential composition $D_2 \circ D_1$ along matched intermediate boundaries, parallel juxtaposition $D_1 \otimes D_2$, and permitted partial trace closures $\Tr_C(D)$ along paired port lists $C$ and $C^*$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Arithmetic Tensor Field]
+\label{def:atf}
+Let $R$ be a localized rational ring ($R = \Zp$ or $R = R_S$) equipped with its archimedean embedding $\sigma: R \hookrightarrow \RR$ and non-archimedean reduction tower $\{\rho_{p,k}: R \twoheadrightarrow R/p^k R\}_{p \in S,\, k \ge 1}$. An \emph{Arithmetic Tensor Field} (ATF) over $(\Sigma, R)$ is a tuple
+\[
+  \mathcal{F} \;=\; \bigl(\{\Lambda_a\}_{a \in \mathcal{T}},\; \{M_a\}_{a \in \mathcal{T}},\; \{F_D\}_{D \in \mathcal{D}},\; \mathcal{H},\; \mathcal{C}\bigr)
+\]
+comprising:
+\begin{enumerate}
+  \item \textbf{Coefficient Lattices:} For every elementary type $a \in \mathcal{T}$, a finite free $R$-module $\Lambda_a = R^{\Omega(a)}$ with basis $\{e_x : x \in \Omega(a)\}$, extending multiplicatively to $\Lambda_A = \bigotimes_{i=1}^r \Lambda_{a_i} \cong R^{\Omega(A)}$ on composite boundaries and $\Lambda_\emptyset = R$.
+  \item \textbf{Boundary Measures:} For every type $a$, a distinguished bilinear pairing (or diagonal boundary weight) $M_a : \Lambda_{a^*} \times \Lambda_a \to R$ governing trace contraction along port $a$, with $M_a(e_x, e_y) = w_a(x)\,\delta_{x,y}$ in the diagonal case.
+  \item \textbf{Local Tensor Assignments:} For every admissible diagram $D : A \to B$ in $\mathcal{D}$, an $R$-linear operator $F_D \in \Hom_R(\Lambda_A, \Lambda_B)$ (equivalently a coefficient matrix in $R^{\Omega(B) \times \Omega(A)}$) satisfying strict functoriality:
+  \begin{align}
+    F_{\mathrm{id}_A} &= I_{\Lambda_A}, &
+    F_{D_2 \circ D_1} &= F_{D_2} F_{D_1}, \\
+    F_{D_1 \otimes D_2} &= F_{D_1} \otimes_R F_{D_2}, &
+    F_{\Tr_C(D)} &= \Tr_{M_C}(F_D),
+  \end{align}
+  where $\Tr_{M_C}$ contracts the paired ports $C$ and $C^*$ using the boundary measure $M_C$.
+  \item \textbf{History-Sum Presentation (optional microscopic specification):} A finite set of bulk histories $\mathcal{H}(D)$ with boundary restriction $\partial: \mathcal{H}(D) \to \Omega(A) \times \Omega(B)$ and local history weights $w: \mathcal{H}(D) \to R$ realizing
+  \begin{equation}
+    \label{eq:history_sum}
+    (F_D)_{y, x} \;=\; \sum_{h \in \mathcal{H}(D),\; \partial h = (x, y)} w(h),
+  \end{equation}
+  with associated partition total $Z_D = \sum_{h \in \mathcal{H}(D)} w(h) \in R$ whenever $D$ is closed or normalized.
+  \item \textbf{Charge Functional and Admissible Observation Rule:} A specification of the permitted external contexts $\mathcal{O}$, the evaluation mode (raw unnormalized scalars, normalized probabilities $F_D / Z_D$, real tolerance $\varepsilon$, and modular precision $k$), and a nonnegative complexity charge $\mathcal{C}$ (such as free module rank, shared alphabet size, denominator bit-length, or adaptive probe depth).
+\end{enumerate}
+\end{definition}
+
+Figure~\ref{fig:dual_place_arch} summarizes the structural flow of Definition~\ref{def:atf}, highlighting how a single integral tensor field $\mathcal{F}$ simultaneously drives both the archimedean evaluation channel and the projective non-archimedean reduction tower while preserving the three-register epistemic boundary.
+
+\begin{figure}[!t]
+  \centering
+  \resizebox{0.96\linewidth}{!}{\input{figures/tikz_01_dual_place_architecture}}
+  \caption{Commutative dual-place architecture of an Arithmetic Tensor Field. Open diagram contractions and microscopic history sums evaluate over $R = \Zp$ and map concurrently into the archimedean real channel ($\sigma$) and the non-archimedean modular tower ($\rho_{p,k}$), bounded below by the Three-Register Operational Guardrail ($\RegO$, $\RegR$, $\RegM$).}
+  \label{fig:dual_place_arch}
+\end{figure}
+
+\begin{remark}[Distinction Between Local Field Assignments and Configuration Integration]
+\label{rem:field_vs_integration}
+In Definition~\ref{def:atf}, the term \emph{field} designates the functorial compatibility of local tensor assignments across every open subdiagram in $\mathcal{D}$: every occurrence of a local interaction vertex carries the same algebraic transition law unless an explicit scale refinement or background field value is declared. Integrating over fluctuating bulk edge configurations via~\eqref{eq:history_sum} constitutes additional microscopic data. A fixed deterministic propagator weight (such as $z = 1/7$ on a lattice bond) and a summed gauge-group variable (such as $g \in \ZZ/3\ZZ$ on a tetrahedral face in Section~\ref{sec:gft_model}) play mathematically distinct roles inside the same field formalism.
+\end{remark}
+
+\subsection{Finite Transport and Lattice-Basis Invariance}
+\label{subsec:transport_and_invariance}
+
+Three algebraic rigidity properties govern how Arithmetic Tensor Fields transform under coefficient ring changes, basis changes of the free lattices $\Lambda_a$, and weighted trace closures.
+
+\begin{proposition}[Finite Transport Under Ring Homomorphisms]
+\label{prop:finite_transport}
+Let $R$ and $S$ be commutative rings and let $\varphi : R \to S$ be a unital ring homomorphism. Applying $\varphi$ entrywise to matrices ($\varphi_*(A)_{ij} = \varphi(A_{ij})$) commutes with identity matrices, sequential composition, Kronecker parallel products, and weighted traces:
+\begin{align}
+  \varphi_*(B A) &= \varphi_*(B)\,\varphi_*(A), &
+  \varphi_*(A \otimes_R B) &= \varphi_*(A) \otimes_S \varphi_*(B), \\
+  \varphi_*\bigl(\Tr(W A)\bigr) &= \Tr\bigl(\varphi_*(W)\,\varphi_*(A)\bigr).
+\end{align}
+Conversely, if $\mathcal{D}$ admits all $1 \times 1$ scalar diagrams, additive alternatives, and parallel and sequential scalar gluings, an entrywise coefficient map $\varphi: R \to S$ preserves constants $0, 1$, finite sums, and arbitrary diagram contractions if and only if $\varphi$ is a unital ring homomorphism.
+\end{proposition}
+
+\begin{proof}
+Because matrix multiplication, Kronecker product, and trace are finite polynomial expressions in matrix entries using only addition and multiplication, any unital ring homomorphism $\varphi$ passes directly through every finite sum and product:
+\[
+  \varphi_*(B A)_{ik} \;=\; \varphi\!\left(\sum_j B_{ij} A_{jk}\right) \;=\; \sum_j \varphi(B_{ij})\varphi(A_{jk}) \;=\; (\varphi_*(B)\varphi_*(A))_{ik},
+\]
+and identically for Kronecker products,
+\[
+  \varphi_*(A \otimes B)_{(i_1,i_2),(j_1,j_2)} \;=\; \varphi(A_{i_1 j_1} B_{i_2 j_2}) \;=\; \varphi(A_{i_1 j_1})\varphi(B_{i_2 j_2}) \;=\; \bigl(\varphi_*(A) \otimes \varphi_*(B)\bigr)_{(i_1,i_2),(j_1,j_2)}.
+\]
+Conversely, if an entrywise map $\varphi$ preserves $0, 1$, parallel scalar sums (additive alternatives of $1 \times 1$ tables), and sequential scalar composition ($1 \times 1$ products), then $\varphi(0)=0$, $\varphi(1)=1$, $\varphi(x+y)=\varphi(x)+\varphi(y)$, and $\varphi(xy)=\varphi(x)\varphi(y)$, which are precisely the axioms of a unital ring homomorphism. (Machine-checked in Lean~4 as \nolinkurl{transport_serial} and \nolinkurl{transport_parallel}.)
+\end{proof}
+
+Applying Proposition~\ref{prop:finite_transport} to $\sigma: \Zp \hookrightarrow \RR$ and $\rho_{p,k}: \Zp \twoheadrightarrow \ZZ/p^k\ZZ$ immediately guarantees that evaluating any open diagram over $\Zp$ and then reducing modulo $p^k$ (or embedding into $\RR$) produces the exact same observable tensor as reducing every local piece first and contracting inside $\ZZ/p^k\ZZ$ (or $\RR$).
+
+\begin{proposition}[Stabilizer of the Coefficient Lattice]
+\label{prop:lattice_basis_change}
+Let $\mathcal{F}$ be an ATF over $(\Sigma, R)$. For each elementary port type $a \in \mathcal{T}$, let $S_a \in \GL(\Lambda_a)$ be an invertible matrix over $R$ (so $\det(S_a) \in R^\times$), extending to $S_A = \bigotimes_{i=1}^r S_{a_i}$ on composite boundaries. Transforming every operator $T: \Lambda_A \to \Lambda_B$ by conjugation
+\[
+  T' \;=\; S_B^{-1} T S_A
+\]
+and transforming boundary pairings, preparations, and effects contravariantly leaves the scalar value of every closed diagram invariant over $R$, preserves sequential and parallel compositions, and induces the reduced basis change $\rho_{p,k}(S_a) \in \GL(\Omega(a), \ZZ/p^k\ZZ)$ at every arithmetic precision $k \ge 1$.
+\end{proposition}
+
+\begin{proof}
+For composable maps $A: \Lambda_a \to \Lambda_b$ and $B: \Lambda_b \to \Lambda_c$, internal factors cancel identically:
+\[
+  (S_c^{-1} B S_b)(S_b^{-1} A S_a) \;=\; S_c^{-1} B (S_b S_b^{-1}) A S_a \;=\; S_c^{-1} (B A) S_a.
+\]
+For a closed trace diagram with endomorphism $T: \Lambda_a \to \Lambda_a$, cyclicity of the trace over any commutative ring yields
+\[
+  \Tr(S_a^{-1} T S_a) \;=\; \Tr(T S_a S_a^{-1}) \;=\; \Tr(T).
+\]
+Because $\det(S_a) \in R^\times$ maps to a unit in $(\ZZ/p^k\ZZ)^\times$ under $\rho_{p,k}$, the reduced matrix $\rho_{p,k}(S_a)$ remains invertible over $\ZZ/p^k\ZZ$ with inverse $\rho_{p,k}(S_a^{-1})$. (Machine-checked in Lean~4 as \texttt{lattice\_basis\_change\_mul} and \texttt{lattice\_basis\_change\_trace}.)
+\end{proof}
+
+When a closed loop carries a nontrivial diagonal boundary measure $W = \operatorname{diag}(w_1, \dots, w_n)$ (for instance, stationary weights or multiplicity factors on a gauge quotient), cyclicity of the weighted trace imposes an exact commutation criterion that determines when internal insertions may slide past the loop weight.
+
+\begin{proposition}[Weighted Closure Commutation Criterion]
+\label{prop:weighted_closure}
+Let $R$ be a commutative ring, let $W = \operatorname{diag}(w_1, \dots, w_n) \in R^{n \times n}$ be a diagonal matrix, and let $A \in R^{n \times n}$ be fixed. The weighted trace identity
+\begin{equation}
+  \label{eq:weighted_closure}
+  \Tr(W A B) \;=\; \Tr(W B A)
+\end{equation}
+holds for every matrix $B \in R^{n \times n}$ if and only if $W A = A W$.
+\end{proposition}
+
+\begin{proof}
+If $W A = A W$, then cyclicity of the ordinary matrix trace gives $\Tr(W A B) = \Tr(A W B) = \Tr(W B A)$ for every $B$. Conversely, suppose~\eqref{eq:weighted_closure} holds for all $B \in R^{n \times n}$. Fix indices $i, j \in \{1, \dots, n\}$ and test~\eqref{eq:weighted_closure} against the elementary basis matrix $B = E_{ji}$ having entry $1$ in position $(j, i)$ and $0$ elsewhere. Direct expansion gives
+\[
+  \Tr(W A E_{ji}) \;=\; (W A)_{ij} \;=\; w_i A_{ij}, \qquad
+  \Tr(W E_{ji} A) \;=\; \Tr(A W E_{ji}) \;=\; (A W)_{ij} \;=\; A_{ij} w_j.
+\]
+Hence $w_i A_{ij} = A_{ij} w_j$ for all $i, j$, which is entrywise equivalent to $W A = A W$. (Machine-checked in Lean~4 as \texttt{weightedClosure\_comm\_iff}.)
+\end{proof}
+
+\subsection{Information Loss Under Partition Normalization}
+\label{subsec:normalization_loss}
+
+Physical experiments and probabilistic interpreters rarely expose raw unnormalized history sums $a_c(u) \in \Zp$; instead they report normalized ratios $r_c(u) = a_c(u) / b_c(u)$, where $b_c(u) = Z_c(u) \in \Zp \setminus \{0\}$ is the partition function of context $c$ on preparation $u$. Division by a partition total whose $p$-adic valuation $\nu_p(b_c(u))$ is positive strips away non-archimedean digits. The next theorem characterizes the exact uniform precision overhead required to survive normalization.
+
+\begin{theorem}[Uniform Precision Budget Under Normalization]
+\label{thm:normalization_budget}
+Let $p$ be a prime and let $R = \Zp$. Let $\mathcal{T}$ be a nonempty family of admissible observation pairs $(a_c(u), b_c(u)) \in R \times (R \setminus \{0\})$ such that every normalized ratio $a_c(u)/b_c(u)$ lies in $R$.
+\begin{enumerate}
+  \item \textbf{Sufficiency of the Valuation Cap:} Suppose $A = \sup_{u, c} \nu_p(b_c(u)) < \infty$. Then for every target precision $k \ge 1$, determining both raw readings $a_c(u)$ and $b_c(u)$ modulo $p^{k+A}$ uniquely determines the normalized ratio $a_c(u)/b_c(u)$ modulo $p^k$.
+  \item \textbf{Sharpness of the Uniform Budget:} If no constraint links $a_c(u)$ and $b_c(u)$ beyond $a_c(u)/b_c(u) \in R$ and $\nu_p(b_c(u)) \le A$, then for every smaller uniform budget $g < A$ and every $k \ge 1$ there exist pairs $(a_1, b)$ and $(a_2, b)$ in $\ZZ \times \ZZ$ with $p^A \mid b$, $b \mid a_i$, $a_1 \equiv a_2 \pmod{p^{k+g}}$, and $a_1/b \not\equiv a_2/b \pmod{p^k}$.
+  \item \textbf{Exact Least Uniform Allowance:} For any specific family $\mathcal{T} \subseteq R^2$ of pairs $(a, z)$ with $a/z \in R$, define for each pair of distinct records $(a, z)$ and $(a', z')$ with $a/z \neq a'/z'$:
+  \begin{equation}
+    \label{eq:least_allowance_tu}
+    t \;=\; \min\bigl\{\nu_p(a - a'),\, \nu_p(z - z')\bigr\}, \qquad
+    u \;=\; \nu_p(a z' - a' z) - \nu_p(z) - \nu_p(z').
+  \end{equation}
+  Then the least integer $g_{\min} \in \NN \cup \{+\infty\}$ such that raw agreement modulo $p^{k+g_{\min}}$ implies normalized agreement modulo $p^k$ for all $k \ge 1$ is exactly
+  \begin{equation}
+    \label{eq:least_allowance_formula}
+    g_{\min} \;=\; \sup_{\substack{(a,z),(a',z') \in \mathcal{T} \\ a/z \neq a'/z'}} \max(0,\, t - u) \;\le\; \sup_{(a,z) \in \mathcal{T}} \nu_p(z).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), write $b = p^{\alpha} u$ with $0 \le \alpha \le A$ and $u \in R^\times$. Since $a/b \in R$, we may write $a = p^\alpha r$ with $r = (a/b) u \in R$. Suppose a second admissible pair $(a', b')$ with $a'/b' \in R$ satisfies $a' \equiv a \pmod{p^{k+A}}$ and $b' \equiv b \pmod{p^{k+A}}$. Because $\alpha \le A < k + A$, we have $\nu_p(b') = \alpha$, so $b' = p^\alpha u'$ with $u' \equiv u \pmod{p^{k+A-\alpha}}$ and $a' = p^\alpha r'$ with $r' \equiv r \pmod{p^{k+A-\alpha}}$. Since $k + A - \alpha \ge k$ and $u, u' \in R^\times$, we obtain
+\[
+  \frac{a'}{b'} \;=\; \frac{r'}{u'} \;\equiv\; \frac{r}{u} \;=\; \frac{a}{b} \pmod{p^k}.
+\]
+For~(2), given any $k \ge 1$ and $0 \le g < A$, take $b = p^A$, $a_1 = 0$, and $a_2 = p^{k+A-1}$. Then $a_1/b = 0$ and $a_2/b = p^{k-1} \not\equiv 0 \pmod{p^k}$, whereas $a_2 - a_1 = p^{k+A-1}$ is divisible by $p^{k+g}$ because $g \le A - 1$. (Parts~(1) and~(2) are machine-checked in Lean~4 as \texttt{normalization\_precision\_sufficient} and \texttt{normalization\_precision\_sharp}.)
+
+For~(3), note that $u = \nu_p(a/z - a'/z') \in \NN$ is the exact $p$-adic valuation of the normalized discrepancy. A budget $g$ fails for the pair $((a, z), (a', z'))$ at precision $k$ if and only if $t \ge k + g$ and $u < k$, i.e., $u + 1 \le k \le t - g$. Such an integer $k \ge 1$ exists if and only if $u + 1 \le t - g$, which is equivalent to $g < t - u$. Hence $g$ succeeds for all $k \ge 1$ on every discordant pair if and only if $g \ge \max(0, t - u)$ for every such pair, proving~\eqref{eq:least_allowance_formula}. Finally, because $a z' - a' z = (a - a') z' + a' (z' - z)$ with $\nu_p(a') \ge \nu_p(z')$, we obtain $\nu_p(a z' - a' z) \ge t + \nu_p(z')$, whence $t - u = t + \nu_p(z) + \nu_p(z') - \nu_p(a z' - a' z) \le \nu_p(z)$, confirming $g_{\min} \le \sup \nu_p(z)$.
+\end{proof}
+
+Theorem~\ref{thm:normalization_budget} explains why the choice of prime $p = 2$ on the canonical $\ZZ/3\ZZ$ benchmark is operationally decisive: every gauge-orbit normalization factor $|G| = 3$ or $|H| = 9$ has $\nu_2 = 0$, causing zero precision loss, whereas an even degeneracy or a $2$-divisible partition mass immediately enforces a mandatory precision overhead $\nu_2(Z)$ that propagates upward into every upstream device.
+
+\subsection{The Three-Register Operational Boundary and Quantum Basis Relativity}
+\label{subsec:quantum_control}
+
+A critical foundational insight of Arithmetic Tensor Fields is that modular ranks and $p$-adic precision budgets live strictly inside Register~$\RegR$ relative to a \emph{fixed} integral basis (the computational or measurement basis in which local tables are recorded). Changing to a basis that is unitary over $\RR$ or $\CC$, yet fails to lie in $\GL_n(\Zp)$, alters the binary rank dramatically without changing any physical transition amplitude in Register~$\RegO$.
+
+\begin{proposition}[Quantum Hadamard Binary-Rank Relativity Witness]
+\label{prop:hadamard_rank_relativity}
+Consider the four-dimensional real orthogonal Hadamard transform $U = \frac{1}{2} H_4 \in O(4)$, where
+\begin{equation}
+  \label{eq:hadamard4}
+  H_4 \;=\;
+  \begin{pmatrix}
+    1 & 1 & 1 & 1 \\
+    1 & -1 & 1 & -1 \\
+    1 & 1 & -1 & -1 \\
+    1 & -1 & -1 & 1
+  \end{pmatrix} \in \ZZ^{4 \times 4}.
+\end{equation}
+Then $H_4 H_4^\top = 4 I_4$, so $U$ is an exact orthogonal isometry over $\RR$ (and unitary over $\CC$), yet $U \notin \GL_4(\Ztwo)$. Moreover, the integer tables $I_4$ and $H_4$ satisfy:
+\begin{equation}
+  \label{eq:hadamard_mod2_drop}
+  \rank_{\FF_2}\bigl(I_4 \bmod 2\bigr) \;=\; 4, \qquad
+  \rank_{\FF_2}\bigl(H_4 \bmod 2\bigr) \;=\; 1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Direct matrix multiplication verifies $H_4 H_4^\top = 4 I_4$, so $(H_4 / 2)(H_4 / 2)^\top = I_4$. Because $\det(H_4) = \pm 16$, the matrix $U = H_4 / 2$ has entries $\pm 1/2 \notin \Ztwo$ and fails to stabilize the $\Ztwo$-lattice. Reducing entrywise modulo $2$, $I_4 \bmod 2$ is the $4 \times 4$ identity matrix over $\FF_2$ of rank $4$, whereas every entry of $H_4$ is $\pm 1 \equiv 1 \pmod{2}$, so $H_4 \bmod 2 = \mathbf{1}\mathbf{1}^\top$ is the all-ones rank-$1$ matrix over $\FF_2$. (Machine-checked in Lean~4 as \texttt{hadamard4\_orthog}, \texttt{id4\_zmod2\_rank}, and \texttt{hadamard4\_zmod2\_rank}.)
+\end{proof}
+
+Proposition~\ref{prop:hadamard_rank_relativity} anchors our epistemic guardrail across all physical and quantum applications (Sections~\ref{sec:weyl_channels} and~\ref{sec:applications}). Any claim that a physical process requires a minimum modular width $d$ applies strictly relative to the fixed lattice of classical readout events or stabilizer bases defining the ATF over $\Zp$. An arbitrary unitary basis rotation outside $\GL_n(\Zp)$ can collapse a rank-$4$ mod-$2$ table into a rank-$1$ table at the expense of leaving the integral lattice $\Ztwo^n$. Conversely, whenever an experimental protocol fixes the computational measurement basis and constrains local devices to preserve odd-denominator transition tables in $\Ztwo$, Proposition~\ref{prop:lattice_basis_change} ensures that modular rank is an exact, basis-independent invariant of the lattice stabilizer $\GL_n(\Ztwo)$.
+
+\subsection{Conditional Independence in History Sums and Units of Boundary Measures}
+\label{subsec:history_cond_indep}
+
+When an Arithmetic Tensor Field is presented microscopically through a finite history sum~\eqref{eq:history_sum}, gluing two open diagrams $D_1 : A \to B$ and $D_2 : B \to C$ along an intermediate boundary $B$ admits a clean factorization whenever the microscopic history weights factorize multiplicatively across the cut $B$.
+
+\begin{proposition}[History-Sum Factorization and Invertible Boundary Measures]
+\label{prop:history_factorization}
+Let $D = D_2 \circ_B D_1$ be the gluing of two open diagrams along an intermediate boundary $B$ equipped with a diagonal boundary measure $M_B(e_x, e_y) = w_B(x)\,\delta_{x,y}$ over $R = \Zp$. Suppose that the bulk history space $\mathcal{H}(D)$ is the fibered product
+\[
+  \mathcal{H}(D) \;=\; \bigl\{ (h_1, h_2) \in \mathcal{H}(D_1) \times \mathcal{H}(D_2) : \partial_B(h_1) = \partial_B(h_2) \bigr\},
+\]
+and that the composite weight satisfies conditional independence across $B$:
+\begin{equation}
+  \label{eq:history_cond_indep}
+  w_D(h_1, h_2) \;=\; w_{D_1}(h_1)\,w_B\bigl(\partial_B(h_1)\bigr)\,w_{D_2}(h_2).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item The composite history tensor equals the weighted matrix product $F_D = F_{D_2}\,\operatorname{diag}(w_B)\,F_{D_1}$ over $R$, and reducing modulo $p^k$ preserves this factorization at every precision $k \ge 1$.
+  \item The boundary measure $M_B$ acts as a unit of composition (admitting an exact inverse gluing weight on $\Lambda_B$ without enlarging the coefficient ring $R$ or losing $p$-adic precision under reweighting) if and only if $w_B(x) \in R^\times$ (equivalently $\nu_p(w_B(x)) = 0$) for every label $x \in \Omega(B)$.
+  \item When all weights $w_{D_i}(h_i)$ and $w_B(x)$ are strictly positive in $\RR$ and $Z_D > 0$, conditioning on a fixed interface label $x \in \Omega(B)$ renders the sub-histories $h_1 \in \mathcal{H}(D_1)$ and $h_2 \in \mathcal{H}(D_2)$ statistically independent under the normalized Boltzmann-Gibbs distribution $w_D / Z_D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any boundary assignments $(a, c) \in \Omega(A) \times \Omega(C)$, partitioning the fibered product $\mathcal{H}(D)$ by the shared interface value $b = \partial_B(h_1) = \partial_B(h_2) \in \Omega(B)$ gives
+\begin{align*}
+  (F_D)_{c, a}
+  &= \sum_{b \in \Omega(B)} w_B(b) \left(\sum_{\substack{h_2 \in \mathcal{H}(D_2) \\ \partial h_2 = (b, c)}} w_{D_2}(h_2)\right)
+     \left(\sum_{\substack{h_1 \in \mathcal{H}(D_1) \\ \partial h_1 = (a, b)}} w_{D_1}(h_1)\right) \\
+  &= \sum_{b \in \Omega(B)} (F_{D_2})_{c, b}\,w_B(b)\,(F_{D_1})_{b, a} \;=\; \bigl(F_{D_2}\,\operatorname{diag}(w_B)\,F_{D_1}\bigr)_{c, a}.
+\end{align*}
+Transport under $\rho_{p,k}$ follows from Proposition~\ref{prop:finite_transport}. For~(2), $\operatorname{diag}(w_B)$ is invertible inside $\GL(\Lambda_B)$ over $R = \Zp$ if and only if $\det(\operatorname{diag}(w_B)) = \prod_{b \in \Omega(B)} w_B(b) \in R^\times$, which holds over the local ring $\Zp$ if and only if every factor $w_B(b)$ lies in $\Zp^\times$, i.e., $\nu_p(w_B(b)) = 0$. For~(3), fixing $\partial_B = b$ yields the conditional joint probability
+\[
+  \Pr(h_1, h_2 \mid \partial_B = b) \;=\; \frac{w_{D_1}(h_1)\,w_B(b)\,w_{D_2}(h_2)}{\sum_{h_1', h_2'} w_{D_1}(h_1')\,w_B(b)\,w_{D_2}(h_2')} \;=\; \frac{w_{D_1}(h_1)}{Z_{D_1}(b)} \cdot \frac{w_{D_2}(h_2)}{Z_{D_2}(b)},
+\]
+demonstrating exact conditional independence on every positive-weight interface configuration.
+\end{proof}
+
+\subsection{Canonical Benchmark Instantiation of the Dual-Place Axioms}
+\label{subsec:canonical_instantiation}
+
+We conclude Section~\ref{sec:axiomatics} by verifying every axiom of Definition~\ref{def:atf} explicitly on our unified canonical benchmark~\eqref{eq:canonical_benchmark}: $G = \ZZ/3\ZZ$, $z = 1/7$, $p = 2$, $R = \Ztwo$, and nine-element gauge quotient $H \cong \FF_3^2$.
+
+Define the elementary ternary attenuation kernel $K(z) \in \Ztwo^{3 \times 3}$ on $G = \ZZ/3\ZZ$ by
+\begin{equation}
+  \label{eq:elementary_ternary_kernel}
+  K(z) \;=\; \frac{1 - z}{3}\,\mathbf{1}_3\mathbf{1}_3^\top + z\,I_3 \;=\; \frac{1}{3}
+  \begin{pmatrix}
+    1 + 2z & 1 - z & 1 - z \\
+    1 - z & 1 + 2z & 1 - z \\
+    1 - z & 1 - z & 1 + 2z
+  \end{pmatrix}.
+\end{equation}
+At the canonical value $z = 1/7$, the entries of $K(1/7)$ are $3/7$ on the diagonal and $2/7$ off the diagonal:
+\[
+  K\!\left(\frac{1}{7}\right) \;=\; \frac{1}{7}
+  \begin{pmatrix}
+    3 & 2 & 2 \\
+    2 & 3 & 2 \\
+    2 & 2 & 3
+  \end{pmatrix} \in \Ztwo^{3 \times 3}.
+\]
+Because every denominator is $7 \in \Ztwo^\times$, the kernel $K(1/7)$ lies squarely in $\Ztwo^{3 \times 3}$, is doubly stochastic over $\RR$, and possesses the exact non-archimedean reduction modulo $2$:
+\[
+  \rho_{2,1}\!\left(K\!\left(\frac{1}{7}\right)\right) \;=\; I_3 \in \FF_2^{3 \times 3},
+\]
+because $3/7 \equiv 1 \pmod{2}$ and $2/7 \equiv 0 \pmod{2}$. More sharply, at precision $k = 3$ (modulo $8$), $7^{-1} \equiv 7 \pmod{8}$, so $3/7 \equiv 5 \pmod{8}$ and $2/7 \equiv 6 \pmod{8}$; at precision $k = 4$ (modulo $16$), $7^{-1} \equiv 7 \pmod{16}$ because $7^2 = 49 \equiv 1 \pmod{16}$, yielding $3/7 \equiv 5 \pmod{16}$ and $2/7 \equiv 14 \pmod{16}$.
+
+Passing to three-strand colored gauge-invariant states on the nine-element quotient $H = G^3 / G_{\mathrm{diag}} \cong \FF_3^2$ (partitioned into three translation blocks of size $3$), the bare gauge-projected transfer operator $C_H(z)$ acts diagonally on the character basis of $H$ with eigenvalue $1$ on the trivial mode $000$, eigenvalue $z^2$ on the six weight-$2$ modes (such as $012$), and eigenvalue $z^3$ on the two weight-$3$ modes ($111$ and $222$). Transforming back to the position basis on $H$ yields the exact $9 \times 9$ rational matrix at $z = 1/7$:
+\begin{equation}
+  \label{eq:canonical_CH_exact}
+  \bigl(C_H(1/7)\bigr)_{y, x} \;=\;
+  \begin{cases}
+    43 / 343 & \text{if } y = x, \\
+    36 / 343 & \text{if } y \neq x \text{ and } \lfloor y/3 \rfloor = \lfloor x/3 \rfloor, \\
+    38 / 343 & \text{if } \lfloor y/3 \rfloor \neq \lfloor x/3 \rfloor.
+  \end{cases}
+\end{equation}
+Check every dual-place invariant of~\eqref{eq:canonical_CH_exact}:
+\begin{itemize}
+  \item \textbf{Row and column stochasticity over $\RR$:} Each row contains one diagonal entry ($43/343$), two same-block entries ($2 \times 36/343$), and six cross-block entries ($6 \times 38/343$), summing exactly to $(43 + 72 + 228)/343 = 343/343 = 1$.
+  \item \textbf{Exact $\Ztwo$-integrality and mod-$2$ identity persistence:} Because $343 = 7^3$ is odd, $C_H(1/7) \in \Ztwo^{9 \times 9}$. Reducing modulo $2$ gives $43 \equiv 1$, $36 \equiv 0$, $38 \equiv 0$, and $343 \equiv 1 \pmod{2}$, so
+  \[
+    \rho_{2,1}\bigl(C_H(1/7)\bigr) \;=\; I_9 \in \FF_2^{9 \times 9}, \qquad \rank_{\FF_2}\bigl(\rho_{2,1}(C_H(1/7))\bigr) \;=\; 9.
+  \]
+  \item \textbf{Zero normalization precision loss:} Every uniform gauge average divides by $|G| = 3$ or $|H| = 9$, both units in $\Ztwo^\times$ with $\nu_2 = 0$, so Theorem~\ref{thm:normalization_budget} guarantees $g_{\min} = 0$ across all bare gauge projections.
+\end{itemize}
+This single $9 \times 9$ matrix $C_H(1/7)$ serves as the recurring concrete testbed across Parts~III and~IV: its one-step discrimination from uniform reset requires exactly $m = 306$ draws (Section~\ref{sec:shared_randomness}), its $6$th rational stochastic root $T_6$ has exact odd denominator $30{,}438{,}639$ while breaking translation symmetry (Section~\ref{sec:subdivision}), and its dyadic powers $C_H(1/7)^{1 + 2^j}$ simultaneously approach uniform reset $P_0$ in $\RR$ and return to $C_H(1/7)$ to $(j+3)$-bit precision in $\Ztwo$ (Section~\ref{sec:subdivision}).
+

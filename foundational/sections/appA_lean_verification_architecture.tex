@@ -1,0 +1,190 @@
+\section{Lean Kernel Verification Architecture and Declaration Traceability}
+\label{app:lean_audit}
+
+To anchor the algebraic-relational register $\RegR$ of this treatise in machine-checked deductive certainty, the core theorems spanning Parts~I through~V have been formalized and verified inside the Lean~4 proof assistant under the pinned toolchain \texttt{leanprover/lean4:v4.36.0}. This appendix documents the modular verification architecture, the exact cryptographic SHA-256 integrity manifest read directly from \texttt{results/lean\_audit\_certificate.json}, the strict axiom-hygiene boundary enforced across all kernel checks, and the complete declaration-to-treatise traceability ledger covering all $69$ audited ATF declarations.
+
+\subsection{Toolchain Provenance and Axiom Hygiene}
+\label{subsec:lean_architecture}
+
+The formalization is organized into four declaration-bearing Lean modules collected under one top-level umbrella module \texttt{Noetarium.Field.ArithmeticTensorFields}, comprising $2{,}940$ lines ($149{,}586$ bytes) of standalone source code inside a larger audited formal workspace of $1{,}127$ checked declarations. Table~\ref{tab:lean_modules} records the exact file path, line count, byte size, declaration breakdown, and SHA-256 content digest for every file in the ATF Lean suite.
+
+\begin{table}[!t]
+\centering
+\caption{Cryptographic provenance and declaration summary for the Lean~4.36.0 Arithmetic Tensor Field verification suite (\texttt{results/lean\_audit\_certificate.json}). Total workspace audited declarations: $1{,}127$; ATF suite totals: $69$ declarations ($9$ zero-axiom, $60$ standard axioms only, $0$ \texttt{sorryAx}, $0$ custom axioms, $0$ \texttt{Lean.ofReduceBool}).}
+\label{tab:lean_modules}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\linewidth}{@{}P{3.8cm}rrrrY@{}}
+\toprule
+Lean source file & Lines & Bytes & Decls & Zero-ax. & SHA-256 digest \\
+\midrule
+\nolinkurl{Noetarium/Field/ATF/Core.lean} & $549$ & $26{,}565$ & $20$ & $1$ & \nolinkurl{8238e2cd559144b690b61baa9477f894d5ec717c85415dbf52d6ba78cdbb6f5a} \\
+\nolinkurl{Noetarium/Field/ATF/Realization.lean} & $944$ & $46{,}380$ & $21$ & $8$ & \nolinkurl{72913bfbbd8dc43c81bbaca7926cbc0688022d5a401fe2750be55d521840cfaa} \\
+\nolinkurl{Noetarium/Field/ATF/Refinement.lean} & $955$ & $51{,}904$ & $17$ & $0$ & \nolinkurl{020047856f18288a060457ee8442ab119677ecd688afd2ba4bff85b88325d43c} \\
+\nolinkurl{Noetarium/Field/ATF/LanguageAndProbes.lean} & $461$ & $22{,}751$ & $11$ & $0$ & \nolinkurl{bc210bbc7ca2d7d31b05c058fbe34225c5a3d546b4449e53f70175f46c440981} \\
+\nolinkurl{Noetarium/Field/ArithmeticTensorFields.lean} & $31$ & $1{,}986$ & $0$ & $0$ & \nolinkurl{29a854a7f7b05420686de9a077d43d2d6c6f22aa703b9d1bf48d771f77311199} \\
+\midrule
+\textbf{ATF suite total ($5$ files)} & $\mathbf{2{,}940}$ & $\mathbf{149{,}586}$ & $\mathbf{69}$ & $\mathbf{9}$ & \textbf{Verified under \texttt{leanprover/lean4:v4.36.0}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every declaration listed in Tables~\ref{tab:lean_core_ledger} through~\ref{tab:lean_lang_ledger} has been audited by inspecting the transitive axiom dependencies reported directly by the Lean~4 kernel (\texttt{\#print axioms}). Three invariant integrity conditions hold across all $69$ declarations:
+\begin{enumerate}
+\item \emph{Zero unproved placeholders:} The placeholder axiom \texttt{sorryAx} appears in exactly $0$ of the $69$ declarations.
+\item \emph{Zero custom axioms or compiler trust assumptions:} Custom domain axioms and native-evaluation compiler shortcuts (\texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}) appear in exactly $0$ declarations; even the $9 \times 9$ rational sixth root verification (\texttt{gft\_sixth\_root\_verified}) executes purely inside the trusted kernel via integer arithmetic.
+\item \emph{Standard foundational axioms only:} Nine declarations require strictly zero axioms ($\emptyset$, purely constructive inside dependent type theory), while the remaining sixty rely exclusively on subsets of Lean's three standard foundational axioms: propositional extensionality (\texttt{propext}, abbreviated \textsf{P}), classical choice (\texttt{Classical.choice}, abbreviated \textsf{C}), and quotient soundness (\texttt{Quot.sound}, abbreviated \textsf{Q}).
+\end{enumerate}
+
+Equally important is the scope of kernel certification. Formal verification certifies that every encoded theorem follows deductively from Lean's type theory and Mathlib's definitions. As emphasized throughout the treatise, mapping a physical apparatus, spin-foam simulation, or natural-language dataset onto the mathematical hypotheses of a theorem remains an empirical and modeling step outside the kernel, and both quarantined large-order asymptotic regimes (Conjectures~\ref{conj:gft_large_order} and~\ref{conj:critical_wall}) alongside conditional asymptotic tensor-geometry corollaries (Section~7) sit deliberately outside the $69$ audited declarations.
+
+\subsection{Module~I: Axiomatic Core and Dual-Place Evaluation (\texttt{Core.lean})}
+\label{subsec:lean_core}
+
+The module \texttt{Noetarium.Field.ATF.Core} ($20$ declarations: $1$ zero-axiom, $19$ standard) formalizes Part~I, Section~2 directly over an arbitrary integer $p$ (specializing to every prime $p$). It constructs the localized coefficient subring $\Zp = \{q \in \QQ : \gcd(p, \operatorname{den}(q)) = 1\}$ as a canonical \texttt{Subring} $\QQ$ (\texttt{localRatSubring}), proves injectivity of the archimedean embedding $\sigma \colon \Zp \hookrightarrow \RR$ (\texttt{archEval\_injective}), and constructs the projective ring-homomorphism tower $\rho_{p,k} \colon \Zp \to \ZZ/p^k\ZZ$ obeying exact compatibility across precision drops $k \le K$ (\texttt{modEval\_tower\_compat}). Compositional transport through serial matrix multiplication and parallel Kronecker products, lattice basis-change invariance under $\GL_n(R)$, the exact weighted trace commutation criterion $\Tr(WAB) = \Tr(WBA)\;\forall B \iff WA = AW$, sharp normalization precision loss ($k + \alpha$ sufficient, $k + \alpha - 1$ failing), simultaneous archimedean collapse versus modular persistence, and the $4 \times 4$ Hadamard binary rank control ($4 \to 1$ modulo $2$) complete the module. Table~\ref{tab:lean_core_ledger} provides full traceability for all $20$ declarations.
+
+\begin{table}[!t]
+\centering
+\caption{Complete declaration-to-treatise traceability ledger for \texttt{Noetarium.Field.ATF.Core} ($20$ audited declarations). Axiom codes: $\emptyset$ = zero axioms; \textsf{P} = \texttt{propext}; \textsf{C} = \texttt{Classical.choice}; \textsf{Q} = \texttt{Quot.sound}.}
+\label{tab:lean_core_ledger}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}cP{4.9cm}P{1.1cm}P{1.0cm}Y@{}}
+\toprule
+\# & Lean declaration (\texttt{Core.*}) & Axioms & Anchor & Formalized mathematical statement \\
+\midrule
+1 & \texttt{isLocalAt\_\allowbreak zero} & \textsf{P, Q} & Sec.~2 & Zero lies in the localized subring $\Zp$ \\
+2 & \texttt{isLocalAt\_\allowbreak one} & \textsf{P, Q} & Sec.~2 & Multiplicative identity $1$ lies in $\Zp$ \\
+3 & \texttt{isLocalAt\_\allowbreak neg} & $\emptyset$ & Sec.~2 & Additive negation preserves $p$-integrality \\
+4 & \texttt{isLocalAt\_\allowbreak add} & \textsf{P, C, Q} & Sec.~2 & Addition closes the localized subring $\Zp$ \\
+5 & \texttt{isLocalAt\_\allowbreak mul} & \textsf{P, C, Q} & Sec.~2 & Multiplication closes the localized subring $\Zp$ \\
+6 & \texttt{archEval\_\allowbreak injective} & \textsf{P, C, Q} & Sec.~2 & Archimedean embedding $\sigma \colon \Zp \hookrightarrow \RR$ is injective \\
+7 & \texttt{den\_\allowbreak mul\_\allowbreak modEvalFun} & \textsf{P, C, Q} & Sec.~2 & Denominator clearing identity for $\rho_{p,k}$ \\
+8 & \texttt{modEvalFun\_\allowbreak eq\_\allowbreak of\_\allowbreak eq\_\allowbreak div} & \textsf{P, C, Q} & Sec.~2 & Quotient uniqueness of modular reduction $\rho_{p,k}$ \\
+9 & \texttt{modEval\_\allowbreak tower\_\allowbreak compat} & \textsf{P, C, Q} & Sec.~2 & Projective tower compatibility $\pi_{K,k} \circ \rho_{p,K} = \rho_{p,k}$ \\
+10 & \texttt{transport\_\allowbreak serial} & \textsf{P, C, Q} & Sec.~2 & Ring-homomorphism transport across matrix product \\
+11 & \texttt{transport\_\allowbreak parallel} & \textsf{P, Q} & Sec.~2 & Ring-homomorphism transport across Kronecker product \\
+12 & \texttt{lattice\_\allowbreak basis\_\allowbreak change\_\allowbreak mul} & \textsf{P, C, Q} & Sec.~2 & Serial contraction invariance under $\GL_n(R)$ conjugation \\
+13 & \texttt{lattice\_\allowbreak basis\_\allowbreak change\_\allowbreak trace} & \textsf{P, C, Q} & Sec.~2 & Closed-loop trace invariance under $\GL_n(R)$ conjugation \\
+14 & \texttt{weightedClosure\_\allowbreak comm\_\allowbreak iff} & \textsf{P, C, Q} & Sec.~2 & $\Tr(WAB)=\Tr(WBA)\;\forall B \iff WA = AW$ \\
+15 & \texttt{normalization\_\allowbreak precision\_\allowbreak sufficient} & \textsf{P, C, Q} & Sec.~2 & $k + \alpha$ raw digits determine normalized quotient mod $p^k$ \\
+16 & \texttt{normalization\_\allowbreak precision\_\allowbreak sharp} & \textsf{P, C, Q} & Sec.~2 & Explicit counterexample proving failure at $k + \alpha - 1$ digits \\
+17 & \texttt{dual\_\allowbreak place\_\allowbreak arch\_\allowbreak vanish\_\allowbreak mod\_\allowbreak one} & \textsf{P, C, Q} & Sec.~2 & Sequence tending to $0$ in $\RR$ while staying $1 \pmod{p^k}$ \\
+18 & \texttt{hadamard4\_\allowbreak orthog} & \textsf{P, C, Q} & Secs.~2, 18 & Integer Hadamard orthogonality $H_4 H_4^\top = 4 I_4$ \\
+19 & \texttt{id4\_\allowbreak zmod2\_\allowbreak rank} & \textsf{P, C, Q} & Secs.~2, 18 & Exact binary matrix rank $\rank_{\FF_2}(I_4) = 4$ \\
+20 & \texttt{hadamard4\_\allowbreak zmod2\_\allowbreak rank} & \textsf{P, C, Q} & Secs.~2, 18 & Binary rank collapse $\rank_{\FF_2}(H_4) = 1$ under $H_4$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Module~II: Context Equivalence and Cross-Precision Pareto Obstructions (\texttt{Realization.lean})}
+\label{subsec:lean_realization}
+
+The module \texttt{Noetarium.Field.ATF.Realization} ($21$ declarations: $8$ zero-axiom, $13$ standard) mechanizes Parts~I and~II (Sections~3 and~4). Its first block constructs abstract one-hole context equivalence over arbitrary typed signatures with preparations, unary constructors, binary constructors, and scalar readouts, establishing constructively with zero axioms that context equivalence is the maximal constructor- and readout-respecting congruence (\texttt{contextEquiv\_maximal}) and certifying the induced quotient realization (\texttt{quotientMachine\_eval}, \texttt{quotientMachine\_obs\_sound}). Its second block proves monotonicity of Smith-exponent free widths, strict two-copy Kronecker compression ($3 < 4$ at $k = 2$), and the Chinese Remainder Theorem composite width identity $d(m_1 m_2) = \max(d(m_1), d(m_2))$. Its flagship third block ($9$ declarations, items $13$--$21$ of Table~\ref{tab:lean_realization_ledger}) executes the complete general proof of the Cross-Precision Strict Comparison Pareto Non-Simultaneity Theorem over arbitrary primes $p$, exponents $a \ge 1$, and ranks $r \ge 2$: it constructs both Pareto corners $(r, r)$ and $(1, r+1)$ with exact tree-evaluation equivalence and proves via PID-submodule generator bounds over $\ZZ/p^2\ZZ$ that every strict comparison from an $r$-coordinate high cyclic device forces low width $\ell \ge r$ (\texttt{pareto\_low\_width\_obstruction}).
+
+\begin{table}[!t]
+\centering
+\caption{Complete declaration-to-treatise traceability ledger for \texttt{Noetarium.Field.ATF.Realization} ($21$ audited declarations). Axiom codes match Table~\ref{tab:lean_core_ledger}.}
+\label{tab:lean_realization_ledger}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}cP{5.1cm}P{1.1cm}P{1.0cm}Y@{}}
+\toprule
+\# & Lean declaration (\texttt{Realization.*}) & Axioms & Anchor & Formalized mathematical statement \\
+\midrule
+21 & \texttt{contextEquiv\_\allowbreak refl} & $\emptyset$ & Sec.~3 & Reflexivity of one-hole context equivalence \\
+22 & \texttt{contextEquiv\_\allowbreak symm} & $\emptyset$ & Sec.~3 & Symmetry of one-hole context equivalence \\
+23 & \texttt{contextEquiv\_\allowbreak trans} & $\emptyset$ & Sec.~3 & Transitivity of one-hole context equivalence \\
+24 & \texttt{contextEquiv\_\allowbreak respects\_\allowbreak read} & $\emptyset$ & Sec.~3 & Context-equivalent trees share identical terminal readouts \\
+25 & \texttt{contextEquiv\_\allowbreak respects\_\allowbreak unary} & $\emptyset$ & Sec.~3 & Context equivalence respects every unary constructor \\
+26 & \texttt{contextEquiv\_\allowbreak respects\_\allowbreak bin} & $\emptyset$ & Sec.~3 & Context equivalence respects every binary constructor \\
+27 & \texttt{contextEquiv\_\allowbreak maximal} & $\emptyset$ & Sec.~3 & Continuation Criterion: largest admissible congruence \\
+28 & \texttt{quotientMachine\_\allowbreak eval} & \textsf{Q} & Sec.~3 & Induced quotient evaluation commutes with projection \\
+29 & \texttt{quotientMachine\_\allowbreak obs\_\allowbreak sound} & \textsf{Q} & Sec.~3 & Quotient machine reproduces every terminal observation \\
+30 & \texttt{smithWidth\_\allowbreak mono} & \textsf{P, C, Q} & Sec.~3 & Monotonicity of Smith-exponent width in precision $k$ \\
+31 & \texttt{two\_\allowbreak copy\_\allowbreak strict\_\allowbreak compression} & $\emptyset$ & Sec.~3 & $\operatorname{diag}(1, p)^{\otimes 2}$ achieves strict width $3 < 4$ at $k = 2$ \\
+32 & \texttt{crt\_\allowbreak composite\_\allowbreak width\_\allowbreak eq\_\allowbreak max} & \textsf{P} & Secs.~3, 16 & CRT composite width identity $d(m_1 m_2) = \max(d_1, d_2)$ \\
+33 & \texttt{strictComp\_\allowbreak eval} & \textsf{P} & Sec.~4 & Structural induction transport along strict linear comparison \\
+34 & \texttt{strictComp\_\allowbreak read} & \textsf{P} & Sec.~4 & Strict comparison preserves every completed tree readout \\
+35 & \texttt{liftCyclic\_\allowbreak strictComp\_\allowbreak ref} & \textsf{P, Q} & Sec.~4 & Lifted $(r+1)$-dim device matches reference $r$-dim device \\
+36 & \texttt{liftCyclic\_\allowbreak strictComp\_\allowbreak scalar} & \textsf{P, Q} & Sec.~4 & Lifted $(r+1)$-dim device projects onto scalar low device \\
+37 & \texttt{refCyclic\_\allowbreak binComb} & \textsf{P, Q} & Sec.~4 & Exact evaluation of binary combs on cyclic reference device \\
+38 & \texttt{binary\_\allowbreak comb\_\allowbreak forces\_\allowbreak primitive\_\allowbreak prep} & \textsf{P, C, Q} & Sec.~4 & Binary multilinearity forces primitive low preparation \\
+39 & \texttt{cyclic\_\allowbreak comparison\_\allowbreak submodule\_\allowbreak contains\_\allowbreak p\_\allowbreak univ} & \textsf{P, C, Q} & Sec.~4 & Row span $N$ of strict comparison contains $p(\ZZ/p^2\ZZ)^r$ \\
+40 & \texttt{zmod\_\allowbreak p2\_\allowbreak surj\_\allowbreak p\_\allowbreak univ\_\allowbreak le\_\allowbreak dim} & \textsf{P, C, Q} & Sec.~4 & PID generator cardinality bound forcing $r \le \ell$ \\
+41 & \texttt{pareto\_\allowbreak low\_\allowbreak width\_\allowbreak obstruction} & \textsf{P, C, Q} & Sec.~4 & Pareto non-simultaneity: strict comparison forces $\ell \ge r$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Module~III: Stochastic Refinement and GFT Roots (\texttt{Refinement.lean})}
+\label{subsec:lean_refinement}
+
+The module \texttt{Noetarium.Field.ATF.Refinement} ($17$ declarations, all standard axioms only) verifies the core theorems of Parts~III and~IV (Sections~9, 11, 12, and~13) as well as the base-$3$ valuation input to Part~V (Section~\ref{sec:tree_interpreters}). Working at full arithmetic generality, it establishes the unified $2$-adic Lifting-the-Exponent law for arbitrary integers $q$ and initial valuations $v_0 \ge 3$ (\texttt{lte\_two\_adic\_pow\_two}, \texttt{lte\_two\_adic\_odd\_mul}), instantiating both $q = 7$ ($v_0 = 4$, GFT propagator subdivision) and $q = 3$ ($v_0 = 3$, binary-tree language interpreters) as single-line corollaries. It then proves simultaneous archimedean collapse to $P_0$ versus unbounded $2$-adic convergence to $C$ along $m_j = 1 + 2^j$ (\texttt{archimedean\_vs\_twoadic\_divergence}), the uniform $4$-bit connected GFT ceiling, the general shared-randomness alphabet floor $N - h + \ind_{M \nmid h}$ via rectangular-factorization determinant vanishing over arbitrary commutative rings, the renewal-versus-persistence variance identity, the inductive branch-splitting obstruction $a = b = 1/2 \notin \Ztwo$, and the complete GFT rational stochastic root package: divisibility necessity $m \mid 6$, impossibility of translation-invariant rational roots over $\QQ(\omega)$, and kernel-verified exact matrix multiplication checking that the strictly positive odd-denominator matrix $T_6$ ($\operatorname{den} = 30{,}438{,}639$) obeys $T_6^6 = C_H$. Table~\ref{tab:lean_refinement_ledger} lists all $17$ declarations.
+
+\begin{table}[!t]
+\centering
+\caption{Complete declaration-to-treatise traceability ledger for \texttt{Noetarium.Field.ATF.Refinement} ($17$ audited declarations). Axiom codes match Table~\ref{tab:lean_core_ledger}.}
+\label{tab:lean_refinement_ledger}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}cP{5.1cm}P{1.1cm}P{1.0cm}Y@{}}
+\toprule
+\# & Lean declaration (\texttt{Refinement.*}) & Axioms & Anchor & Formalized mathematical statement \\
+\midrule
+42 & \texttt{geom\_\allowbreak sum\_\allowbreak odd\_\allowbreak of\_\allowbreak odd} & \textsf{P, C, Q} & Sec.~13 & Odd-length geometric sum of odd base remains odd \\
+43 & \texttt{subdivision\_\allowbreak val\_\allowbreak even} & \textsf{P, C, Q} & Sec.~13 & Exact $1$-bit valuation $\nu_2(q^{m-1}-1)=1$ for even $m$ \\
+44 & \texttt{lte\_\allowbreak two\_\allowbreak adic\_\allowbreak pow\_\allowbreak two} & \textsf{P, C, Q} & Secs.~13, 17 & General $2$-adic LTE law $\nu_2(q^{2^j}-1) = v_0 + j - 1$ \\
+45 & \texttt{lte\_\allowbreak two\_\allowbreak adic\_\allowbreak odd\_\allowbreak mul} & \textsf{P, C, Q} & Secs.~13, 17 & Odd exponent multiplier preserves exact $2$-adic valuation \\
+46 & \texttt{canonical\_\allowbreak seven\_\allowbreak lte} & \textsf{P, C, Q} & Sec.~13 & GFT bare-line precision $h(m) = 3 + \nu_2(m - 1)$ for odd $m$ \\
+47 & \texttt{canonical\_\allowbreak three\_\allowbreak lte} & \textsf{P, C, Q} & Sec.~17 & Tree-grammar valuation law $\nu_2(3^{2^j u} - 1) = j + 2$ \\
+48 & \texttt{archimedean\_\allowbreak vs\_\allowbreak twoadic\_\allowbreak divergence} & \textsf{P, C, Q} & Sec.~13 & Real decay $7^{-3m_j}\to 0$ vs.\ $2$-adic $h(m_j) = j+3 \to \infty$ \\
+49 & \texttt{gft\_\allowbreak uniform\_\allowbreak four\_\allowbreak bit\_\allowbreak ceiling} & \textsf{P, C, Q} & Sec.~13 & Connected GFT ceiling: $\nu_2(3 - 7^{10} - 2 \cdot 7^4) = 4$ \\
+50 & \texttt{det\_\allowbreak mul\_\allowbreak rect\_\allowbreak eq\_\allowbreak zero} & \textsf{P, C, Q} & Sec.~9 & Vanishing determinant of $(d+1)\times(d+1)$ rank-$\le d$ product \\
+51 & \texttt{shared\_\allowbreak alphabet\_\allowbreak lower\_\allowbreak bound} & \textsf{P, C, Q} & Sec.~9 & Shared-randomness floor $d \ge N - h + \ind_{M \nmid h}$ \\
+52 & \texttt{renewal\_\allowbreak vs\_\allowbreak persistence\_\allowbreak variance} & \textsf{P, C, Q} & Sec.~13 & Pairwise variance identity separating renewal from persistence \\
+53 & \texttt{renewal\_\allowbreak vs\_\allowbreak persistence\_\allowbreak nonneg\_\allowbreak and\_\allowbreak eq} & \textsf{P, C, Q} & Sec.~13 & Nonnegativity and constant-support equality characterization \\
+54 & \texttt{rat\_\allowbreak eq\_\allowbreak one\_\allowbreak of\_\allowbreak all\_\allowbreak odd\_\allowbreak roots} & \textsf{P, C, Q} & Sec.~11 & Positive rational having all odd rational roots equals $1$ \\
+55 & \texttt{branch\_\allowbreak consistency\_\allowbreak obstruction} & \textsf{P, C, Q} & Sec.~11 & Parent-independent odd branching forces $a = b = 1/2 \notin \Ztwo$ \\
+56 & \texttt{gft\_\allowbreak rational\_\allowbreak root\_\allowbreak necessity} & \textsf{P, C, Q} & Sec.~12 & Determinant obstruction forcing $m \mid 6$ for rational roots \\
+57 & \texttt{gft\_\allowbreak translation\_\allowbreak invariant\_\allowbreak root\_\allowbreak impossible} & \textsf{P, C, Q} & Sec.~12 & $\QQ(\omega)$ norm proof that nontrivial roots break translation \\
+58 & \texttt{gft\_\allowbreak sixth\_\allowbreak root\_\allowbreak verified} & \textsf{P, C, Q} & Sec.~12 & Kernel verification of $9\times 9$ odd-denom.\ sixth root $T_6^6 = C_H$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Module~IV: Formal Languages and Inverse Boundary Probes (\texttt{LanguageAndProbes.lean})}
+\label{subsec:lean_lang}
+
+The fourth module \nolinkurl{Noetarium.Field.ATF.LanguageAndProbes} ($11$ declarations, all standard axioms only) mechanizes the flagship obstructions of Parts~IV and~V (Sections~15 and~\ref{sec:tree_interpreters}). For formal languages, it proves exact optimality and attainment of the minimum odd denominator sequence $B_r$ (\nolinkurl{denom_growth_min_bound}, \nolinkurl{denom_growth_min_attained}), establishes the binary-tree width separation between leaf-count parity $C$ and leftmost-depth parity $S$ (\nolinkurl{tree_interpreter_width_separation}), and certifies the three-position one-bit compression reversal at $p_1 = 1/2$ (\nolinkurl{one_bit_compression_reversal}). For calibrated latent-tree distance recovery, it proves both sufficiency and necessity (via explicit ordered-arm transposition) of $D < p + 2 \lor 2\varepsilon < 7^{-(D-p)} - 7^{-D}$ and verifies the $1/101$ pair-invisible full-table corruption tensor on $(\mathrm{Fin}\;3)^3$. Finally, for finite-field boundary rank probes over an \emph{arbitrary} finite field $K$, it proves the exact image-cardinality and rank-nullity law, the subspace-cover detection lower bound $q^m - 1 \le t(q^b - 1)$, the adaptive information lower bound $q^{ac} \le (b+1)^T$, and interior free-loop boundary blindness. Table~\ref{tab:lean_lang_ledger} concludes the $69$-declaration ledger.
+
+\begin{table}[!t]
+\centering
+\caption{Complete declaration-to-treatise traceability ledger for \texttt{Noetarium.Field.ATF.LanguageAndProbes} ($11$ audited declarations, completing all $69$ ATF declarations). Axiom codes match Table~\ref{tab:lean_core_ledger}.}
+\label{tab:lean_lang_ledger}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}cP{5.1cm}P{1.1cm}P{1.0cm}Y@{}}
+\toprule
+\# & Lean declaration (\texttt{LanguageAndProbes.*}) & Axioms & Anchor & Formalized mathematical statement \\
+\midrule
+59 & \texttt{denom\_\allowbreak growth\_\allowbreak min\_\allowbreak bound} & \textsf{P, C, Q} & Sec.~\ref{sec:tree_interpreters} & Odd denominator lower bound $b \ge B_r$ for $\alpha \equiv 3 \pmod{2^r}$ \\
+60 & \texttt{denom\_\allowbreak growth\_\allowbreak min\_\allowbreak attained} & \textsf{P, C, Q} & Sec.~\ref{sec:tree_interpreters} & Exact attainment of $B_r$ for every precision $r \ge 1$ \\
+61 & \texttt{tree\_\allowbreak interpreter\_\allowbreak width\_\allowbreak separation} & \textsf{P, C, Q} & Sec.~\ref{sec:tree_interpreters} & Width-$2$ separation ($C$ at $k \le 3$ vs.\ $S$ at $k = 1$) and failures \\
+62 & \texttt{one\_\allowbreak bit\_\allowbreak compression\_\allowbreak reversal} & \textsf{P, C, Q} & Sec.~\ref{sec:tree_interpreters} & Majority ($1/4$) vs.\ first-bit ($(1-p_1)/2$) crossover at $p_1 = 1/2$ \\
+63 & \texttt{uniform\_\allowbreak distance\_\allowbreak recovery\_\allowbreak sufficient} & \textsf{P, C, Q} & Sec.~15 & Sufficiency of $D < p+2 \lor 2\varepsilon < 7^{-(D-p)} - 7^{-D}$ \\
+64 & \texttt{uniform\_\allowbreak distance\_\allowbreak recovery\_\allowbreak necessary} & \textsf{P, C, Q} & Sec.~15 & Ordered transposition witness proving threshold necessity \\
+65 & \texttt{pair\_\allowbreak invisible\_\allowbreak full\_\allowbreak table\_\allowbreak corruption} & \textsf{P, C, Q} & Sec.~15 & Exact $1/101$ tensor vanishing on all pairwise marginals \\
+66 & \texttt{rank\_\allowbreak response\_\allowbreak card\_\allowbreak and\_\allowbreak nullity} & \textsf{P, C, Q} & Sec.~15 & Arbitrary-$\FF_q$ probe cardinality $q^{\mathrm{finrank}(A(C))}$ and nullity \\
+67 & \texttt{detection\_\allowbreak subspace\_\allowbreak cover\_\allowbreak lower\_\allowbreak bound} & \textsf{P, C, Q} & Sec.~15 & General subspace-cover bound $q^m - 1 \le t(q^b - 1)$ \\
+68 & \texttt{recovery\_\allowbreak information\_\allowbreak lower\_\allowbreak bound} & \textsf{P, C, Q} & Sec.~15 & General adaptive recovery floor $q^{ac} \le (b+1)^T$ \\
+69 & \texttt{interior\_\allowbreak free\_\allowbreak loop\_\allowbreak boundary\_\allowbreak blindness} & \textsf{P, C, Q} & Sec.~15 & Free ternary interior loop preserves mod-$2$ and real marginals \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Replaying the full kernel audit from source requires executing \texttt{lake build} on \nolinkurl{Noetarium.Field.ArithmeticTensorFields} under \nolinkurl{leanprover/lean4:v4.36.0}, followed by the workspace axiom-verification audit script, which reproduces \nolinkurl{results/lean_audit_certificate.json} identically with zero warnings and zero unproved goals.

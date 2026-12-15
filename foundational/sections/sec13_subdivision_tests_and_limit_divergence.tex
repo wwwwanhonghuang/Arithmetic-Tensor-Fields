@@ -1,0 +1,269 @@
+\section{Discrete Subdivision Tests and Archimedean versus Non-Archimedean Divergence}\label{sec:subdivision}
+
+Cylindrical consistency and background-independent renormalization ask whether replacing a coarse propagator edge by a chain of $m$ finer edges leaves boundary observables unchanged once intermediate labels are summed out \citep{GR08,GR09,DittrichMizeraSteinhaus}. Because an Arithmetic Tensor Field over $R = \Ztwo$ carries simultaneous real magnitudes and exact binary residues, subdivision invariance depends sharply on the retained probe family, the normalization protocol, and the place (archimedean or $2$-adic) in which convergence is tested. This section develops the unified $2$-adic Lifting-the-Exponent (LTE) subdivision theory for an arbitrary odd integer base $q$, then instantiates it on the canonical ternary GFT transfer $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ \citep{Huang2026Subdivision,Huang2026GFT}. We prove the exact bare precision formula $h(m) = \nu_2(7^{m-1} - 1)$, establish a uniform $4$-bit ceiling across arbitrary connected GFT substitutions, exhibit simultaneous $2$-adic convergence to the bare kernel and real convergence to the uniform reset along $m_j = 1 + 2^j$, quantify conditional selection loss and hidden-duration persistence variance, and completely classify all rational stochastic roots of the bare GFT transfer with mandatory translation-symmetry breaking and a Lean-verified sixth root.
+
+\subsection{Unified Two-Adic Lifting-the-Exponent Law for Arbitrary Odd Bases}\label{subsec:subdiv_general_lte}
+
+Across both discrete group field subdivisions (base $q = 7$) and formal-language weighted tree realizations (base $q = 3$, Part~V), modular return precisions reduce to the exact $2$-adic valuation of $q^n - 1$. The following general theorem unifies every odd base $q$ with $\nu_2(q^2 - 1) \ge 3$ and mirrors the machine-checked proofs in \texttt{Noetarium.Field.ATF.Refinement} (Appendix~\ref{app:lean_audit}).
+
+\begin{theorem}[Unified Two-Adic Lifting-the-Exponent Subdivision Law]\label{thm:subdiv_unified_lte}
+Let $q \in \ZZ$ be an odd integer, and write $v_0 = \nu_2(q^2 - 1) \ge 3$ (which holds for every odd $q$ because $8 \mid (q^2 - 1)$).
+\begin{enumerate}
+\item \emph{Even multiplicity under $q \equiv 3 \pmod 4$.} If $q \equiv 3 \pmod 4$ and $m \ge 2$ is even, then $\nu_2(q^{m-1} - 1) = 1$ (Lean: \texttt{subdivision\_val\_even}).
+\item \emph{Power-of-two exponent lifting.} For every integer $j \ge 1$,
+\begin{equation}\label{eq:lte_pow_two}
+\nu_2\!\left(q^{2^j} - 1\right) = v_0 + j - 1
+\end{equation}
+(Lean: \texttt{lte\_two\_adic\_pow\_two}).
+\item \emph{Odd-multiple preservation.} For every $j \ge 1$ and every odd integer $u \ge 1$,
+\begin{equation}\label{eq:lte_odd_mul}
+\nu_2\!\left(q^{2^j u} - 1\right) = v_0 + j - 1
+\end{equation}
+(Lean: \texttt{lte\_two\_adic\_odd\_mul}).
+\item \emph{Canonical specializations.} For $q = 7$ ($v_0 = \nu_2(48) = 4$), every $j \ge 1$ and odd $u \ge 1$ satisfy $\nu_2(7^{2^j u} - 1) = j + 3$ (Lean: \texttt{canonical\_seven\_lte}). For $q = 3$ ($v_0 = \nu_2(8) = 3$), every $j \ge 1$ and odd $u \ge 1$ satisfy $\nu_2(3^{2^j u} - 1) = j + 2$ (Lean: \texttt{canonical\_three\_lte}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), since $q^2 \equiv 1 \pmod 4$ and $q \equiv 3 \pmod 4$, every odd power $m - 1 = 2 k + 1$ satisfies $q^{2k+1} \equiv 3 \pmod 4$, so $2 \mid (q^{m-1} - 1)$ while $4 \nmid (q^{m-1} - 1)$.
+
+For (2), induct on $j \ge 1$. The base $j = 1$ holds by definition of $v_0 = \nu_2(q^2 - 1)$. Assuming $\nu_2(q^{2^j} - 1) = v_0 + j - 1$, factor
+\[
+q^{2^{j+1}} - 1 = \left(q^{2^j} - 1\right)\left(q^{2^j} + 1\right).
+\]
+Since $v_0 + j - 1 \ge 3 \ge 2$, we have $4 \mid (q^{2^j} - 1)$, whence $q^{2^j} + 1 = (q^{2^j} - 1) + 2 \equiv 2 \pmod 4$ has exact $2$-adic valuation $1$. Additivity of $\nu_2$ yields $\nu_2(q^{2^{j+1}} - 1) = (v_0 + j - 1) + 1 = v_0 + (j + 1) - 1$.
+
+For (3), write $a = q^{2^j}$ and factor $a^u - 1 = (a - 1)\sum_{i=0}^{u-1} a^i$. Since $a$ is odd, every summand $a^i$ is odd, and an odd sum of $u$ odd integers is odd (Lean: \texttt{geom\_sum\_odd\_of\_odd}); hence $\nu_2(a^u - 1) = \nu_2(a - 1) = v_0 + j - 1$. Item (4) evaluates $v_0 = \nu_2(7^2 - 1) = 4$ and $v_0 = \nu_2(3^2 - 1) = 3$.
+\end{proof}
+
+\subsection{Explicit Path Pullbacks and Bare Subdivision Precision}\label{subsec:subdiv_bare_precision}
+
+Let $G = \ZZ/3\ZZ$, $X = G^3$, $R = \Ztwo$, and $C = P K^{\otimes 3}$ with $K = U + z W$ ($z = 1/7$) as in Section~\ref{sec:gft_model}. On a path of $d \ge 1$ edges, assign to every $R$-valued test function $f : X^{d+1} \to R$ the unnormalized path functional (rescaling by the odd unit $1/27$ passes to a uniform initial law)
+\begin{equation}\label{eq:subdiv_path_functional}
+F_d(f) = \sum_{x_0, \dots, x_d \in X} f(x_0, \dots, x_d) \prod_{i=1}^{d} C[x_i, x_{i-1}].
+\end{equation}
+For any subdivision factor $m \ge 1$ and $e = m d$, define the injective pullback embedding $E_{d, e} : R^{X^{d+1}} \to R^{X^{e+1}}$ retaining every $m$th vertex by
+\begin{equation}\label{eq:subdiv_pullback}
+(E_{d, e} f)(y_0, \dots, y_e) = f(y_0, y_m, y_{2m}, \dots, y_{md}).
+\end{equation}
+Pullbacks compose functorially ($E_{e, l} E_{d, e} = E_{d, l}$ whenever $d \mid e \mid l$), making direct and intermediate endpoint comparisons identical as test embeddings \citep{Huang2026Subdivision}.
+
+\begin{lemma}[Sufficient Endpoint Probes]\label{lem:subdiv_sufficient_probes}
+For any fixed path length $d \ge 1$, subdivision multiplicity $m \ge 1$, and binary precision $k \ge 1$, the congruence $F_{md}(E_{d, md} f) \equiv F_d(f) \pmod{2^k R}$ holds for all $f \in R^{X^{d+1}}$ if and only if $C^m \equiv C \pmod{2^k R}$ entrywise. The same equivalence holds for exact rational equality.
+\end{lemma}
+
+\begin{proof}
+Summing the $m - 1$ unconstrained interior variables inside each subdivided interval replaces $C$ by $C^m$ across every retained step, yielding sufficiency by multilinearity of finite sums over $R$. Conversely, testing the indicator $f(x_0, \dots, x_d) = \ind_{x_0 = a}\ind_{x_1 = b}$ sums out $x_2, \dots, x_d$ with weight $1$ (since every column of $C$ sums to $1$), recovering $C[b, a]$ on the coarse path and $(C^m)[b, a]$ on the refined path.
+\end{proof}
+
+\begin{theorem}[Bare Subdivision Precision Criterion]\label{thm:subdiv_bare_criterion}
+For every subdivision multiplicity $m > 1$ of the canonical ternary covariance $C = P K^{\otimes 3}$ ($z = 1/7$), the exact number of binary digits shared by $C^m$ and $C$ is
+\begin{equation}\label{eq:subdiv_h_m}
+h(m) = \min_{x, y \in X} \nu_2\!\left((C^m - C)[y, x]\right) = \nu_2(7^{m-1} - 1) =
+\begin{cases}
+1, & m \text{ even}, \\
+3 + \nu_2(m - 1), & m \text{ odd}.
+\end{cases}
+\end{equation}
+Writing $t = 7^{-m}$, every column $(C^m)[\cdot, x]$ takes only three distinct probabilities determined by the difference pattern $r_i = y_i - x_i \in \ZZ/3\ZZ$:
+\begin{equation}\label{eq:subdiv_ABD}
+A_m = \frac{1 + 6 t^2 + 2 t^3}{27} \ (3 \text{ labels}), \quad
+B_m = \frac{1 - t^3}{27} \ (18 \text{ labels}), \quad
+D_m = \frac{1 - 3 t^2 + 2 t^3}{27} \ (6 \text{ labels}).
+\end{equation}
+Their exact discrepancy valuations satisfy $\nu_2(B_m - B_1) = h(m)$, $\nu_2(A_m - A_1) = h(m) + 1$, and $\nu_2(D_m - D_1) = h(m) + 1$ for even $m$ versus $h(m) + 2$ for odd $m$. In particular, the minimum $h(m)$ is always attained on the two-equal-differences pattern (e.g., $y = 001, x = 000$); at $m = 3$,
+\begin{equation}\label{eq:subdiv_m3_witness}
+(C^3 - C)[001, 000] = B_3 - B_1 = \frac{13{,}072}{121{,}060{,}821} \equiv 16 \pmod{32}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Decomposing $K^m = U + t W$ into orthogonal projectors $P_s$ summing tensor products with $s$ factors of $W$ times $P$ (where $P_1 = 0$ by translation invariance) gives
+\begin{equation}\label{eq:subdiv_Cm_minus_C}
+C^m - C = \sum_{s \in \{2, 3\}} 7^{-s m}(1 - 7^{s(m-1)}) P_s.
+\end{equation}
+Since $(7^{m-1} - 1) \mid (7^{s(m-1)} - 1)$ and $7^{-s m} \in R^\times$, every entry of $C^m - C$ lies in $(7^{m-1} - 1) R$. Testing on the integral eigenvector $v(x) = 3\ind_{x_1+x_2+x_3=0} - 1 \in \im(P_3)$ multiplies $v$ by $7^{-3m}(1 - 7^{3(m-1)})$, whose quotient by $1 - 7^{m-1}$ is the odd factor $1 + 7^{m-1} + 7^{2(m-1)}$; because $v$ carries unit entries $-1$, the entrywise minimum valuation equals $\nu_2(7^{m-1} - 1)$, which evaluates to~\eqref{eq:subdiv_h_m} by Theorem~\ref{thm:subdiv_unified_lte}.
+
+In raw coordinates, averaging $a^{n_h} b^{3 - n_h} / 81$ ($a = 1 + 2t$, $b = 1 - t$, $n_h = \#\{i : r_i = h\}$) over $h \in \ZZ/3\ZZ$ yields~\eqref{eq:subdiv_ABD}, with $3 A_m + 18 B_m + 6 D_m = 1$. Setting $H = t^2 + t z + z^2$ (odd), subtraction gives
+\begin{align*}
+27(A_m - A_1) &= 2(t - z)\{3(t + z) + H\}, \qquad 27(B_m - B_1) = -(t - z) H, \\
+27(D_m - D_1) &= (t - z)\{-3(t + z) + 2 H\}.
+\end{align*}
+Because $t + z$ is even and $H$ is odd, the first two brackets have exact $2$-adic valuations $1$ and $0$, yielding $h + 1$ and $h$. For $D_m - D_1$, reducing modulo $16$ via $7^2 \equiv 1 \pmod{16}$ gives $t \equiv 1, z \equiv 7$ (so $-3(t+z) \equiv 0 \pmod 4$ and $2 H \equiv 2 \pmod 4$, valuation $1$) for even $m$, whereas for odd $m$, $t \equiv z \pmod{16}$ makes $-3(t+z) + 2 H \equiv 6 z(z - 1) \pmod{16}$ of exact valuation $2$. Evaluating $B_3 = 1{,}494{,}578 / 40{,}353{,}607$ and $B_1 = 38 / 1{,}029$ yields~\eqref{eq:subdiv_m3_witness}.
+\end{proof}
+
+At any fixed precision $k$, the passing multiplicities $\{m \ge 1 : 7^{m-1} \equiv 1 \pmod{2^k}\}$ form a multiplicative monoid by $m s - 1 = s(m - 1) + (s - 1)$. Moreover, direct and intermediate comparisons test distinct precisions: a single tripling ($m = 3$) passes $4$ bits, whereas composing two triplings directly from $d = 1$ to $d = 9$ passes $h(9) = 6$ bits because $7^8 - 1$ carries two extra powers of $2$. Similarly, an endpoint-only detector observing solely $(x_0, x_d)$ compares $C^{m d}$ against $C^d$ and attains minimum valuation $\nu_2(7^{d(m-1)} - 1)$ ($4$ bits at $d = m = 2$, even though the first coarse interval $(x_0, x_1)$ already fails at bit $2$).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_06_gft_subdivision_and_weyl.pdf}
+\caption{Subdivision precision hierarchy and continuous Markov embeddability boundary for the canonical ternary GFT benchmark ($z = 1/7$). Panel~(a) plots the exact bare precision $h(m) = \nu_2(7^{m-1} - 1)$ across $m = 2, \dots, 33$, contrasting unbounded growth $h(1 + 2^j) = j + 3$ on odd multiplicities against the uniform $4$-bit connected substitution ceiling (Theorem~\ref{thm:subdiv_uniform_ceiling}) and highlighting rational-root divisors $m \in \{2, 3, 6\}$ (Theorem~\ref{thm:gft_rational_roots}). Panel~(b) displays the Markov ratio $r_2^3 / r_3^2$ of the interacting first-order transfer $B_1(z)$ across $z \in (0, 1)$ against the bare embeddability boundary $B_0 = 1$ (Theorem~\ref{thm:gft_markov_exclusion}), locating $z = 1/7$ at $5.791614 > 1$.}\label{fig:subdivision_and_markov}
+\end{figure}
+
+\subsection{Uniform Four-Bit Ceiling on Connected GFT Substitutions}\label{subsec:subdiv_four_bit_ceiling}
+
+Allowing each subdivided edge to carry an independently chosen normalized connected perturbative order $B_{j_i} = A_{j_i} / \lambda_{j_i}(0)$ ($j_i \in \NN_0$, $B_0 = C$) from Section~\ref{sec:gft_model} imposes a sharp universal precision ceiling strictly below the bare precision of high odd multiplicities (Figure~\ref{fig:subdivision_and_markov}(a)).
+
+\begin{theorem}[Uniform Four-Bit Ceiling for Connected Substitutions]\label{thm:subdiv_uniform_ceiling}
+For integers $m, k \ge 1$, the uniform congruence
+\begin{equation}\label{eq:subdiv_uniform_subst}
+B_{j_m} \cdots B_{j_1} \equiv C \pmod{2^k R} \qquad \text{for every } (j_1, \dots, j_m) \in \NN_0^m
+\end{equation}
+holds if and only if $k \le 4$ and $7^{m-1} \equiv 1 \pmod{2^k}$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:gft_universal_congruence}, every $B_j$ satisfies $B_j \equiv C \pmod{16 R}$, so every $m$-fold product obeys $B_{j_m} \cdots B_{j_1} \equiv C^m \pmod{16 R}$. When $k \le 4$ and $7^{m-1} \equiv 1 \pmod{2^k}$, Theorem~\ref{thm:subdiv_bare_criterion} gives $C^m \equiv C \pmod{2^k R}$, proving sufficiency.
+
+For necessity, the all-bare tuple $(0, \dots, 0)$ forces $C^m \equiv C \pmod{2^k R}$ and hence $7^{m-1} \equiv 1 \pmod{2^k}$. To rule out $k \ge 5$, compare the all-bare tuple $(0, \dots, 0)$ with the single first-order insertion $(1, 0, \dots, 0)$ on the integral eigenvector $v(x) = 3\ind_{x_1+x_2+x_3=0} - 1 \in \im(P_3)$. The eigenvalue difference between $B_1 C^{m-1}$ and $C^m$ on $v$ is $z^{3(m-1)}$ (a $2$-adic unit) times
+\begin{equation}\label{eq:subdiv_ceiling_witness}
+\frac{3 z^{13}}{1 + 2 z^6} - z^3 = \frac{3 - 7^{10} - 2 \cdot 7^4}{7^{13}(1 + 2 z^6)}.
+\end{equation}
+The numerator $3 - 7^{10} - 2 \cdot 7^4 = -282{,}480{,}048 = -16 \cdot 17{,}655{,}003$ satisfies $16 \mid \Delta$ and $32 \nmid \Delta$ (Lean: \texttt{gft\_uniform\_four\_bit\_ceiling}), while the denominator is odd. Hence $B_1 C^{m-1} - C^m$ has exact minimum valuation $4$, so $C^m$ and $B_1 C^{m-1}$ cannot both match $C$ modulo $32$.
+\end{proof}
+
+The universal quantifier over $(j_1, \dots, j_m)$ in Theorem~\ref{thm:subdiv_uniform_ceiling} is essential because individual order lists can exceed $4$ bits via inter-order cancellations. At the probe entry $(001, 000)$, direct inversion of the exact spectra~\eqref{eq:gft_lam1}--\eqref{eq:gft_lam2_b} gives $(C^3 - C)[001, 000] = 13{,}072 / 121{,}060{,}821$ ($4$ passing bits, first failure $16 \bmod 32$), $(C^2 B_1 - C)[001, 000] = 1{,}230{,}870{,}204{,}448 / 11{,}399{,}088{,}963{,}393{,}957$ ($5$ passing bits, first failure $32 \bmod 64$), and $(B_2 - C)[001, 000] = 6{,}895{,}711{,}684{,}036{,}480 / 63{,}861{,}185{,}905{,}863{,}525{,}753$ ($7$ passing bits, first failure $128 \bmod 256$), verified across all $3{,}905$ lists of lengths $1$--$5$ and orders $0$--$4$ \citep{Huang2026Subdivision}.
+
+\subsection{Archimedean versus Two-Adic Divergence and Conditional Selection Loss}\label{subsec:subdiv_limit_divergence}
+
+Subdividing a bare propagator along dyadic odd schedules reveals that the archimedean real limit and the $2$-adic limit of the exact same sequence of operators diverge completely, while post-selection on an event of even probability mass degrades modular agreement by the exact valuation of its acceptance mass.
+
+\begin{theorem}[Simultaneous Archimedean versus Two-Adic Limit Divergence]\label{thm:subdiv_arch_vs_2adic}
+Along the subdivision sequence $m_j = 1 + 2^j$ ($j \ge 1$) of the canonical ternary covariance $C = P K^{\otimes 3}$ ($z = 1/7$), the refined transfers $C^{m_j}$ satisfy two simultaneous limiting behaviors (Lean: \texttt{archimedean\_vs\_twoadic\_divergence}):
+\begin{enumerate}
+\item \emph{Non-archimedean convergence to the bare kernel:} $2^{j+3} \mid (7^{m_j - 1} - 1)$ for every $j \ge 1$, so $\min_{x, y} \nu_2((C^{m_j} - C)[y, x]) = j + 3 \to \infty$, whence $\lim_{j \to \infty} C^{m_j} = C$ in $\ZZ_2^{27 \times 27}$.
+\item \emph{Archimedean convergence to uniform reset:} in the real Euclidean operator norm, $\|C^{m_j} - P_0\|_{\mathrm{op}} = 7^{-2 m_j} \to 0$ and the $111$ contrast $(1/7)^{3 m_j} \to 0$ as $j \to \infty$, whence $\lim_{j \to \infty} C^{m_j} = P_0 = U^{\otimes 3}$ in $\RR^{27 \times 27}$.
+\end{enumerate}
+The identical dual-place divergence holds along the nested squaring schedule $m_j = 3^{2^{j-1}}$ ($m_j \mid m_{j+1}$, $h(m_j) = j + 3$ for $j \ge 2$).
+\end{theorem}
+
+\begin{proof}
+For $m_j = 1 + 2^j$, Theorem~\ref{thm:subdiv_unified_lte} gives $\nu_2(7^{2^j} - 1) = j + 3$, so Theorem~\ref{thm:subdiv_bare_criterion} yields $\min_{x, y} \nu_2((C^{m_j} - C)[y, x]) = j + 3 \to \infty$. Simultaneously, since $C^{m_j} = P_0 + 7^{-2 m_j} P_2 + 7^{-3 m_j} P_3$ with orthogonal projectors, $\|C^{m_j} - P_0\|_{\mathrm{op}} = 7^{-2 m_j}$ and Bernoulli's inequality $7^{3 m_j} \ge 1 + 18 m_j$ certifies $(1/7)^{3 m_j} \to 0$ in $\RR$. For the nested schedule $m_j = 3^{2^{j-1}}$, Theorem~\ref{thm:subdiv_unified_lte} with $q = 3$ gives $\nu_2(m_j - 1) = j + 1$ for $j \ge 2$ (and $1$ for $j = 1$), so $h(m_j) = 3 + \nu_2(m_j - 1) \to \infty$ while $7^{-2 m_j} \to 0$.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Simultaneous $2$-adic convergence to $C$ and archimedean collapse to uniform reset $P_0$ along $m_j = 1 + 2^j$ ($z = 1/7$, Appendix~\ref{app:reproducibility}). The real contrast column reports $\log_{10}(7^{-3 m_j})$ for the $111$ eigenmode.}\label{tab:subdiv_arch_vs_2adic}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Index $j$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+\midrule
+Subdivision $m_j = 1 + 2^j$ & $3$ & $5$ & $9$ & $17$ & $33$ & $65$ & $129$ & $257$ \\
+Exact $2$-adic bits $h(m_j)$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ \\
+Real contrast $\log_{10}(7^{-3 m_j})$ & $-7.61$ & $-12.68$ & $-22.82$ & $-43.10$ & $-83.66$ & $-164.79$ & $-327.05$ & $-651.57$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:subdiv_arch_vs_2adic} quantifies this contrast: at $m_8 = 257$, $C^{257}$ reproduces $C$ through $11$ exact binary digits modulo $2{,}048$ while erasing real nonconstant correlations by $651$ orders of magnitude.
+
+Conditioning a subdivided experiment on an accepted reference event can further erode modular precision when the acceptance mass carries a positive $2$-adic valuation.
+
+\begin{proposition}[Conditional Four-Label Selection Precision Loss]\label{prop:subdiv_conditional_loss}
+Start from $x_0 = 000$ and condition the next retained observation on the four-label event $S = \{000, 111, 001, 002\}$, reporting the conditional frequency $\Theta_m = B_m / M_m$ of outcome $001$, where $M_m = 2(A_m + B_m)$ is the acceptance probability.
+\begin{enumerate}
+\item For every $m \ge 1$, $M_m$ has exact $2$-adic valuation $1$, $\Theta_m \in R$, and for every $m > 1$,
+\begin{equation}\label{eq:subdiv_cond_loss}
+\nu_2(\Theta_m - \Theta_1) = h(m) - 1.
+\end{equation}
+At $m = 1$ and $m = 3$, the acceptance probabilities are $M_1 = 54/343$ and $M_3 = 17{,}935{,}394/\allowbreak 121{,}060{,}821$, while the conditional readings satisfy
+\begin{equation}\label{eq:subdiv_cond_witness}
+\Theta_1 = \frac{19}{81} \equiv 3 \pmod{16}, \qquad \Theta_3 = \frac{2{,}241{,}867}{8{,}967{,}697} \equiv 11 \pmod{16},
+\end{equation}
+breaking $4$-bit agreement at bit $4$ despite unconditioned $4$-bit agreement of $C^3$ and $C$. Replacing $S$ by $\{000, 001\}$ restores all $h(m)$ digits.
+\item In general, if accepted event masses $n, n' \in R$ and acceptance masses $d, d' \in R$ satisfy $n/d, n'/d' \in R$, $\nu_2(d) = \nu_2(d') = v$, and $n' \equiv n$, $d' \equiv d \pmod{2^k R}$ ($k \ge v$), then $n'/d' - n/d \in 2^{k-v} R$; this loss of $v$ digits is sharp on raw truncated laws, witnessed at $v = 1, k = 4$ by the normalized positive distributions $(2, 20, 15)/37$ and $(18, 4, 15)/37$ (agreeing modulo $16$ in every cell while having conditional success probabilities $1/11 \equiv 3$ and $9/11 \equiv 11 \pmod{16}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $A_m$ is odd in $R$ and $B_m$ has valuation $1$ in $R$, $A_m + B_m$ is odd and $M_m = 2(A_m + B_m)$ has valuation $1$, canceling one factor of $2$ in $\Theta_m = B_m / M_m \in R$. Subtracting gives
+\[
+\Theta_m - \Theta_1 = \frac{A_1(B_m - B_1) - B_1(A_m - A_1)}{2(A_m + B_m)(A_1 + B_1)}.
+\]
+By Theorem~\ref{thm:subdiv_bare_criterion}, $A_1(B_m - B_1)$ has valuation $h(m)$ whereas $B_1(A_m - A_1)$ has valuation $1 + (h(m) + 1) = h(m) + 2$, so the numerator has exact valuation $h(m)$ and the denominator has valuation $1$, proving~\eqref{eq:subdiv_cond_loss} and~\eqref{eq:subdiv_cond_witness}. Conditioning on $\{000, 001\}$ removes the factor $2$ from the denominator, restoring full precision $h(m)$. Item (2) follows from $n'/d' - n/d = ((n' - n) - (n/d)(d' - d))/d' \in 2^{k-v} R$ and direct substitution for $(2, 20, 15)/37$ versus $(18, 4, 15)/37$ (generalizing to $d = 2^v(2^{k-1} + 3)$, $n = 2^v$, $n' = 2^v(1 + 2^{k-1})$ over any odd total $H > d$).
+\end{proof}
+
+\subsection{Hidden-Duration Clocks and Renewal versus Persistence Variance}\label{subsec:subdiv_renewal_persistence}
+
+When the subdivision depth $M \in \ZZ_{\ge 1}$ is itself a random unobserved clock variable drawn from a distribution $\pi$ \citep{GR12,Huang2026GFT}, two multi-segment protocols yield identical one-segment marginal kernels $A_1 = P_0 + a_2 P_2 + a_3 P_3$ (with $a_\ell = \Eexp_\pi[z^{\ell M}]$) while separating at two segments: \emph{independent renewal} redraws $M$ freshly on each segment ($A_j^{\mathrm{new}} = P_0 + a_2^j P_2 + a_3^j P_3$), whereas \emph{persistence} retains a single draw $M$ across all segments ($A_j^{\mathrm{hold}} = P_0 + a_{2j} P_2 + a_{3j} P_3$). The algebraic separation rests on a general variance identity formally verified in Lean~4.
+
+\begin{theorem}[Renewal versus Persistence Variance Identity and Hidden-Duration Tests]\label{thm:subdiv_renewal_persistence}
+Let $(w_i)_{i \in s}$ be rational weights on a finite set $s$ with $\sum_{i \in s} w_i = 1$, and let $x : s \to \QQ$ be arbitrary.
+\begin{enumerate}
+\item \emph{Exact algebraic identity} (Lean: \texttt{renewal\_vs\_persistence\_variance}):
+\begin{equation}\label{eq:renewal_persistence_id}
+\sum_{i \in s} w_i x_i^2 - \left(\sum_{i \in s} w_i x_i\right)^2 = \frac{1}{2} \sum_{i \in s} \sum_{j \in s} w_i w_j (x_i - x_j)^2.
+\end{equation}
+When $w_i \ge 0$ for all $i \in s$, the difference is nonnegative, and vanishes if and only if $x$ is constant on $\{i \in s : w_i > 0\}$ (Lean: \texttt{renewal\_vs\_persistence\_nonneg\_and\_eq}).
+\item \emph{Two-segment hidden-duration criterion.} Evaluating the observable $f_2(y) = \cos(2\pi(y_1 - y_2)/3)$ from initial label $000$ at two segments yields $A_2^{\mathrm{hold}}(f_2) - A_2^{\mathrm{new}}(f_2) = \Var_\pi(z^{2M}) \ge 0$, so the full two-segment kernels $A_2^{\mathrm{hold}}$ and $A_2^{\mathrm{new}}$ coincide if and only if $M$ is constant almost surely.
+\item \emph{Four-length single-segment ambiguity and Lagrange precision loss.} Four candidate lengths admit disjoint distributions $A = (0, 393, 0, 16{,}807)/17{,}200$ and $B = (1, 0, 17{,}199, 0)/17{,}200$ (whose difference polynomial is $s(s - 1)(49 s - 1)(343 s - 1)$) sharing identical single-segment moments ($a_2 = 1/103{,}243$, $a_3 = 4/20{,}588{,}575$) while separating under two-segment persistence by $a_4^A - a_4^B = 337/85{,}025{,}049{,}949 - 295/12{,}146{,}435{,}707 = -1{,}728/85{,}025{,}049{,}949$ (exact valuation $6$). Perturbing $\pi_0 = (1, 2, 2, 2)/7$ by $\pm v/Q$ ($v = (-1, 393, -17{,}199, 16{,}807)$, large odd $Q$) lifts the ambiguity into strictly positive odd-denominator laws whose two-segment persistent discrepancy has valuation $11$. More generally, reconstructing a persistent duration law on $\{1, \dots, N\}$ from $N - 1$ consecutive $f_2$ moments $b_j = \sum_{m=1}^N \pi_m 49^{-j m}$ via Lagrange interpolation \citep{FiniteMoments} incurs exact uniform $2$-adic precision loss $g_{\max} = 4(N - 1) + \nu_2((N - 1)!)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $(x_i - x_j)^2 = x_i^2 - 2 x_i x_j + x_j^2$ inside the double sum and applying $\sum_{j \in s} w_j = \sum_{i \in s} w_i = 1$ yields~\eqref{eq:renewal_persistence_id}; for $w_i \ge 0$, every summand is nonnegative and vanishes on all positive-weight pairs iff $x_i = x_j$ whenever $w_i, w_j > 0$. Substituting $w_m = \pi(m)$ and $x_m = z^{2m}$ gives $A_2^{\mathrm{hold}}(f_2) - A_2^{\mathrm{new}}(f_2) = \Eexp[z^{4M}] - (\Eexp[z^{2M}])^2 = \Var(z^{2M})$, and injectivity of $m \mapsto z^{2m}$ forces $M$ to be constant almost surely at equality.
+
+For (3), the roots $s \in \{1, 49^{-1}, 343^{-1}\}$ of $-s + 393 s^2 - 17{,}199 s^3 + 16{,}807 s^4 = s(s - 1)(49 s - 1)(343 s - 1)$ certify identical total mass, $a_2$, and $a_3$ for $A$ and $B$ (and for $\pi_\pm = \pi_0 \pm v/Q$), while evaluating at $s = 7^{-4}$ yields $-1{,}728/85{,}025{,}049{,}949$ ($\nu_2 = 6$) for $A - B$ and $2 v(7^{-4})/Q$ of valuation $1 + \nu_2(7^4 - 1) + \nu_2(7^2 - 1) + \nu_2(7 - 1) = 1 + 5 + 4 + 1 = 11$ for $\pi_+ - \pi_-$. For Lagrange inversion on nodes $t_m = 49^{-m}$, Theorem~\ref{thm:subdiv_unified_lte} gives $\nu_2(t_i - t_m) = 4 + \nu_2(|i - m|)$, so the denominator $\prod_{m \ne i}(t_i - t_m)$ has exact valuation $g_i = 4(N - 1) + \nu_2((i - 1)!) + \nu_2((N - i)!)$, maximized at the endpoints $i \in \{1, N\}$ by $g_{\max} = 4(N - 1) + \nu_2((N - 1)!)$ and attained sharply by the zero-sum witness $u_i = 2^{g_{\max}} / \prod_{m \ne i}(t_i - t_m) \in \Ztwo$.
+\end{proof}
+
+\subsection{Rational Stochastic Roots of the Bare GFT Transfer and Symmetry Breaking}\label{subsec:subdiv_rational_roots}
+
+Repeating the bare kernel $C$ changes its real eigenvalues from $(1, z^2, z^3)$ to $(1, z^{2m}, z^{3m})$. Holding total heat time fixed requires an exact $m$th root $T$ with $T^m = C$. The single-slot real root $P(U + 7^{-1/m} W)^{\otimes 3}$ leaves $\QQ$ for every $m > 1$ because $m \nu_7(t) = -1$ has no integer solution. Allowing general coupled rational stochastic roots \citep{HighamLin} yields a complete arithmetic classification with mandatory translation-symmetry breaking on the nine-orbit quotient $H = \FF_3^2$ \citep{Huang2026GFT}, whose necessity, symmetry-breaking, and constructive sixth-root certificates are all formally verified in \texttt{Noetarium.Field.ATF.Refinement}.
+
+\begin{theorem}[Rational Stochastic Roots of the Bare GFT Transfer]\label{thm:gft_rational_roots}
+Let $C = P K^{\otimes 3}$ ($z = 1/7$) be the bare ternary GFT transfer on the $27$ raw labels $X = \FF_3^3$, and let $C_H$ be its $9 \times 9$ stochastic action on the gauge quotient $H = \FF_3^2$ (with $343\,C_H$ having entries $43$ on the diagonal, $36$ within the same $\ell$-coset, and $38$ across distinct $\ell$-cosets). For any integer $m \ge 1$:
+\begin{enumerate}
+\item \emph{Exact divisibility criterion} (Lean: \texttt{gft\_rational\_root\_necessity}). Both $C$ and $C_H$ admit a rational stochastic $m$th root if and only if $m \mid 6$.
+\item \emph{Translation-symmetry breaking} (Lean: \texttt{gft\_translation\_\allowbreak invariant\_root\_impossible}). For every $m > 1$, no rational $m$th root of $C_H$ commutes with all translations of $H = \FF_3^2$.
+\item \emph{Kernel-verified odd-denominator sixth root} (Lean: \texttt{gft\_sixth\_root\_verified}). There exists an explicit strictly positive, doubly stochastic, odd-denominator rational sixth root $T_6 \in \Ztwo^{9 \times 9}$ with common odd denominator $D_6 = 30{,}438{,}639$ satisfying $T_6^6 = C_H$. Every divisor $m \mid 6$ is realized on $H$ by $T_6^{6/m}$ and lifted to $X$ by $\widetilde{T}[y, x] = T_6[[y], [x]] / 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity (1), any rational matrix $L$ with $L^m = C_H$ (or $L^m = C$) commutes with $C_H$ and therefore leaves invariant the rational $2$-dimensional eigenspace $\im(\Pi_3)$ associated with eigenvalue $7^{-3}$. Restricting $L$ to $\im(\Pi_3)$ gives a rational $2 \times 2$ matrix $L_{\mathrm{sub}}$ whose determinant $d = \det(L_{\mathrm{sub}}) \in \QQ$ obeys $d^m = \det(7^{-3} I_2) = 7^{-6}$. Writing $|d| = a/b$ in lowest terms forces $a^m = 1$ and $b^m = 7^6$; unique prime factorization writes $b = 7^k$, so $k m = 6$ and $m \mid 6$.
+
+For translation-symmetry breaking (2), suppose a rational $m$th root $L \in \QQ^{9 \times 9}$ commutes with all translations of $H = \FF_3^2$. Then $L$ is simultaneously diagonalized by the characters of $H$, with eigenvalues in the quadratic cyclotomic field $\QQ(\omega)$ ($\omega^2 + \omega + 1 = 0$). Let $r = a + b \omega \in \QQ(\omega)$ ($a, b \in \QQ$) be the ratio of an eigenvalue of $L$ on the $7^{-3}$ sector to an eigenvalue on the $7^{-2}$ sector. Then $r^m = 7^{-3} / 7^{-2} = 1/7$. Taking the field norm $N_{\QQ(\omega)/\QQ}(r) = a^2 - a b + b^2 \in \QQ$ yields $(a^2 - a b + b^2)^m = 1/49 = 7^{-2}$, which forces $m \mid 2$ by the identical prime-exponent argument. At $m = 2$, expanding $(a + b\omega)^2 = (a^2 - b^2) + (2 a b - b^2)\omega = 1/7$ forces $b(2 a - b) = 0$. If $b = 0$, then $a^2 = 1/7$, impossible in $\QQ$; if $b = 2 a$, then $a^2 - b^2 = -3 a^2 = 1/7$, impossible since $-3 a^2 \le 0 < 1/7$. Therefore $m = 1$ is the unique translation-invariant rational root.
+
+For constructive sufficiency (3), order the nine states of $H$ into three consecutive blocks of size $3$ indexed by $\ell(x) \in \{0, 1, 2\}$, so the constant space, group-mean contrast space $\im(\Pi_3)$, and within-group zero-sum space $\im(\Pi_2)$ have dimensions $1, 2, 6$ with $C_H$ eigenvalues $1, 7^{-3}, 7^{-2}$. Define the permutation matrix $P_*$ sending basis columns $(0, \dots, 8)$ to $(0, 2, 1, 6, 7, 8, 4, 5, 3)$, which induces the transposition $\sigma = (1\,2)$ on blocks. Set $v = e_1 - e_0 + e_4 - e_3$, $v_j = P_*^j v$ ($v_6 = v_0$), and the dual row vector $w = \frac{1}{9}(-1, -1, 2, 0, 0, 0, 3, 0, -3)$, which annihilates block indicators and obeys $w v_j = \ind_{j = 5}$ ($0 \le j \le 5$), certifying $\{v_0, \dots, v_5\}$ as a basis of $\im(\Pi_2)$. On the three block means, define the column-stochastic matrix
+\begin{equation}\label{eq:gft_sixth_root_Q}
+Q = \frac{1}{63} \begin{pmatrix} 37 & 10 & 16 \\ 14 & 14 & 35 \\ 12 & 39 & 12 \end{pmatrix},
+\end{equation}
+which fixes constants and maps $U_1 - U_0 \mapsto \frac{3}{7}(U_2 - U_0)$ and $U_2 - U_0 \mapsto \frac{1}{3}(U_1 - U_0)$, so $Q^2$ acts by $1/7$ and $Q^6$ acts by $7^{-3}$ on $\im(\Pi_3)$. Put $a = 11/21$ and $b = 1 / (49 a^5) = 4{,}084{,}101 / 7{,}891{,}499$, and define the linear operator $T_6$ on $H$ sending $v_j \mapsto a v_{j+1}$ ($0 \le j < 5$) and $v_5 \mapsto b v_0$ (so $T_6^6$ acts by $a^5 b = 7^{-2}$ on $\im(\Pi_2)$). In position coordinates ($i, j$ denoting the blocks of $y, x$),
+\begin{equation}\label{eq:gft_sixth_root_T6}
+T_6[y, x] = \frac{1}{3} Q_{ij} + a\!\left((P_*)_{yx} - \frac{1}{3}\ind_{i = \sigma(j)}\right) + (b - a) v_y w_x.
+\end{equation}
+Clearing fractions gives the exact integer matrix $N_6 = D_6 T_6$ with common odd denominator $D_6 = 30{,}438{,}639 = 3 \cdot 63 \cdot 161{,}051$: every entry is strictly positive (the first two terms contribute at least $2/189$, exceeding the rank-$1$ correction $|b - a|/3$), every row and column sums to $D_6$, and $343 N_6^6 = D_6^6 (343 C_H)$ (kernel-verified in Lean~4 by \texttt{gft\_sixth\_root\_verified}). Lifting via $\widetilde{T}[y, x] = T_6[[y], [x]]/3$ averages uniformly over each three-element diagonal orbit, preserving powers $\widetilde{T}^6 = C$, odd denominators, strict positivity, and double stochasticity. Taking $T_6^{6/m}$ provides roots for every $m \mid 6$.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Exact structural classification of discrete subdivision operators for the canonical ternary covariance $C = P K^{\otimes 3}$ ($z = 1/7$). Every algebraic certificate is verified in \texttt{Noetarium.Field.ATF.Refinement}.}\label{tab:subdiv_classification}
+\footnotesize
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}P{4.2cm}Y@{}}
+\toprule
+Subdivision Protocol & Sharp Algebraic Criterion & Key Witness and Verification Status \\
+\midrule
+Bare power $C^m$ vs $C$ & $h(m) = \nu_2(7^{m-1} - 1)$ & $1$ (even $m$), $3 + \nu_2(m-1)$ (odd $m$); Lean LTE \\
+Connected list $B_{j_m} \cdots B_{j_1}$ & $k \le 4$ and $7^{m-1} \equiv 1 \pmod{2^k}$ & $\nu_2(3 - 7^{10} - 2 \cdot 7^4) = 4$; uniform $4$-bit ceiling \\
+Dyadic limit $m_j = 1 + 2^j$ & $C^{m_j} \to C$ in $\ZZ_2$, $C^{m_j} \to P_0$ in $\RR$ & $2^{j+3} \mid 7^{2^j} - 1$ vs $7^{-3 m_j} \to 0$; Lean verified \\
+$4$-label selection $S$ & $\nu_2(\Theta_m - \Theta_1) = h(m) - 1$ & $19/81 \equiv 3$ vs $2{,}241{,}867/8{,}967{,}697 \equiv 11 \pmod{16}$ \\
+Exact rational root $T^m = C_H$ & Exists iff $m \mid 6$; breaks $H$-trans. & $T_6 \in \Ztwo^{9 \times 9}$ ($D_6 = 30{,}438{,}639$); Lean verified \\
+Retuned $a \in R \cap (0,1)$ & $|a - 7^{-1/m}| < \epsilon$ and mod $2^k$ & Feasible for $k \ge 2$ iff $m$ is odd \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Finally, if one relaxes exact rational return to simultaneous real and finite-precision approximation by retuning the single-slot parameter $z \mapsto a \in R \cap (0, 1)$ across $m > 1$ identical steps, parity governs feasibility \citep{Huang2026GFT}.
+
+\begin{proposition}[Simultaneous Approximate Time Splitting]\label{prop:subdiv_approx_splitting}
+For integers $m > 1$, $k \ge 2$, and real tolerance $\epsilon > 0$, there exists $a \in \Ztwo \cap (0, 1)$ satisfying $|a - 7^{-1/m}| < \epsilon$ and $P(U + a W)^{\otimes 3 m} \equiv C \pmod{2^k R}$ if and only if $m$ is odd.
+\end{proposition}
+
+\begin{proof}
+Active-mode agreement requires $a^{2m} \equiv z^2$ and $a^{3m} \equiv z^3 \pmod{2^k R}$; the first makes $a$ a $2$-adic unit, and dividing yields $a^m \equiv z \pmod{2^k R}$ (which is also sufficient). For even $m$, every odd unit obeys $a^m \equiv 1 \pmod 4$, whereas $z = 1/7 \equiv 3 \pmod 4$, excluding even $m$. For odd $m$, the map $x \mapsto x^m$ is a bijection on the unit group $(\ZZ/2^k\ZZ)^\times$ of order $2^{k-1}$, yielding a unique residue $b \bmod 2^k$ with $b^m \equiv z \pmod{2^k}$. Choosing an arbitrarily large odd denominator $D$ and taking the nearest integer $j \equiv D b \pmod{2^k}$ to $D \cdot 7^{-1/m}$ sets $a = j / D \in \Ztwo \cap (0, 1)$ with $a \equiv b \pmod{2^k R}$ and $|a - 7^{-1/m}| \le 2^{k-1}/D < \epsilon$.
+\end{proof}
+
+Table~\ref{tab:subdiv_classification} summarizes all six subdivision regimes established in this section. Notice also that the constructed sixth root $T_6$ carries a simple negative eigenvalue $-7^{-1/3}$ on the six-cycle $\im(\Pi_2)$, excluding any real matrix logarithm and reinforcing the separation between discrete rational subdivision roots and continuous Markov generators. Having characterized classical stochastic subdivisions completely, Section~\ref{sec:weyl_channels} now lifts the canonical nine-orbit transition $C_H$ to coherent quantum channels over discrete phase space.

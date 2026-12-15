@@ -1,4 +1,13 @@
-# Arithmetic Tensor Fields and Quantum Spacetime
+# Arithmetic Tensor Fields
+
+**Foundational Treatise (December 2026, CC BY-NC 4.0).** [Arithmetic Tensor Fields (161 pages, PDF)](foundational/Arithmetic%20Tensor%20Fields.pdf) · [Guide and reproduction](foundational/README.md) · [LaTeX source](foundational/manuscript.tex) · [Lean 4.36.0 suite (69 audited declarations)](foundational/lean/) · [Exact-rational verification suite](foundational/experiments/verify_atf_all.py) · [Audit certificates](foundational/results/)
+
+This standalone 161-page foundational treatise formally proposes and unifies **Arithmetic Tensor Fields** (ATFs) as a compositional dual-place realization theory over localized rings (`Z_(p)` and `Z[S^-1]`), integrating and generalizing all ten published 2026 companion manuscripts (DOIs `10.17613/xtj60-6np83` through `10.17613/g8s5p-npd88`) into six structured parts, nineteen sections, three technical appendices, fourteen figures, thirty-eight tables, and 104 verified citations. Core theorems across all six parts are formally verified in Lean 4.36.0 (`69` kernel-audited declarations across 4 declaration-bearing modules, `0` `sorry`, `0` custom axioms, `0` `Lean.ofReduceBool`), paired with an independent exact-rational Python verification suite (`9` benchmark blocks, zero hardcoded numbers), explicit epistemic firewalls around external asymptotic tensor geometry estimates, explicit quarantine of two candidate large-order asymptotic conjectures (Section 19), and five rigorously bridged prospective application domains (Section 18).
+
+---
+
+## Companion Edition (Round 8, Ten Published Manuscripts)
+
 
 *Physical Realizability and Reconstruction under Refinement*
 
@@ -65,6 +74,7 @@ The [Lean pilot](lean/README.md) checks the integer formulas and parity of the t
 | [Round 7F](rounds/07F/README.md) | Internal review, corrected manuscripts, result register, transfer roots and statistical tests | `round-07F` |
 | [Round 8](https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields/tree/28a6ad0e4eb055116c0076470d9698fda902ca83/rounds/08) | Book and nine independent manuscripts, academic citations, result concordance and distribution archives | `round-08` |
 | [Round 8A](rounds/08/README.md) | Revised headings, theorem names, prose, numbered figures and tables with verified page placement | `round-08A` |
+| [Foundational Treatise](foundational/README.md) | 161-page unified treatise integrating all 10 published DOIs, 69 Lean 4.36.0 declarations, exact-rational suite, and 5 application domains | `foundational-v1` |
 
 Checkpoint names denote local annotated tags. The repository history preserves each milestone independently of remote tag availability.
 

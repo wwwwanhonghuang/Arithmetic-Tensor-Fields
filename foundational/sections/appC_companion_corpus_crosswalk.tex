@@ -1,0 +1,215 @@
+\section{Complete Crosswalk to Published Companion Manuscripts}
+\label{app:companion_crosswalk}
+
+This foundational treatise synthesizes, generalizes, and formally reconciles a ten-document published companion corpus by Wanhong Huang (2026) comprising one book monograph ($336$ pages, $85$ formal results) and nine research articles (Articles~I through~IX, totaling $484$ pages and $131$ formal results), for a combined archival extent of $820$ pages and $216$ formal definitions, lemmas, propositions, theorems, and corollaries. Every companion manuscript carries a permanent Humanities Commons / MLA Commons DOI under the \texttt{10.17613/} prefix and remains an independent published record; the present treatise integrates their disparate notations, elevates finite-case arguments to general algebraic theorems over arbitrary primes $p$, discrete valuation rings $\Zp$, and finite fields $\FF_q$, anchors sixty-nine core theorems in a single Lean~4.36.0 kernel suite (Appendix~\ref{app:lean_audit}), unifies every finite computation inside one exact-rational verification pipeline (Appendix~\ref{app:reproducibility}), firewalls conditional asymptotic corollaries (Section~7), and quarantines two unproved large-order analytic derivations as open conjectures (Section~\ref{sec:conjectures}).
+
+\subsection{Bibliographic Inventory and Treatise Section Mapping}
+\label{subsec:companion_inventory}
+
+Table~\ref{tab:companion_bibliography_crosswalk} lists all ten published companion manuscripts with their exact archival roles, citations, DOIs, page counts, formal result counts, and destination sections in this treatise.
+
+\begin{table}[!t]
+\centering
+\caption{Complete bibliographic and structural crosswalk linking all ten published companion manuscripts (Wanhong Huang, 2026; total $820$ pages, $216$ formal results) to their integrated sections in this foundational treatise.}
+\label{tab:companion_bibliography_crosswalk}
+\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\linewidth}{@{}P{1.4cm}P{4.4cm}P{2.8cm}rrP{1.9cm}Y@{}}
+\toprule
+Work & Companion title and citation & Archival DOI & Pages & Res. & Treatise secs. & Primary thematic scope \\
+\midrule
+Book &
+\emph{Arithmetic Tensor Fields and Quantum Spacetime} \citep{Huang2026ATFBook} &
+\nolinkurl{10.17613/xtj60-6np83} & $336$ & $85$ &
+Secs.~1--2, 9--15, 18--19 &
+Unified spacetime synthesis, refinement, inverse reconstruction \\
+\addlinespace[2pt]
+Art.~I &
+\emph{Cost of Preserving Observations under Composition} \citep{Huang2026ATFComp} &
+\nolinkurl{10.17613/j2hvs-20a39} & $125$ & $30$ &
+Secs.~2--8, 18 &
+ATF axioms, context minimization, Pareto front, loops, gauges \\
+\addlinespace[2pt]
+Art.~II &
+\emph{Shared Randomness and Arithmetic Precision} \citep{Huang2026SharedRand} &
+\nolinkurl{10.17613/vcczv-0ry28} & $16$ & $3$ &
+Secs.~9, 18 &
+Three-detector alphabet floor, $m = 306$ threshold, $O(7^{4L})$ scaling \\
+\addlinespace[2pt]
+Art.~III &
+\emph{Hidden State Dimension under Stochastic Refinement} \citep{Huang2026HiddenState} &
+\nolinkurl{10.17613/d0rgs-h0g95} & $15$ & $3$ &
+Secs.~10, 18--19 &
+Ternary refinement widths, horizons $H = 1, 2$, $D_2(156{,}240) > 7$ \\
+\addlinespace[2pt]
+Art.~IV &
+\emph{Compatible Markov Refinement and Coarse Graining} \citep{Huang2026MarkovRef} &
+\nolinkurl{10.17613/6xhsk-ezp68} & $15$ & $5$ &
+Secs.~11, 18--19 &
+Inductive semigroups $\|U(t)-I\|=2$, branch obstruction, $q^*$ jump \\
+\addlinespace[2pt]
+Art.~V &
+\emph{Finite Group Field Model of Quantum Spacetime} \citep{Huang2026GFT} &
+\nolinkurl{10.17613/4s1rr-19218} & $135$ & $27$ &
+Secs.~12--14, 18--19 &
+Colored $\ZZ/3\ZZ$ GFT, mod-$16$ factor, $m \mid 6$ roots, Weyl channels \\
+\addlinespace[2pt]
+Art.~VI &
+\emph{Subdivision Tests in a Finite Group Field Model} \citep{Huang2026Subdivision} &
+\nolinkurl{10.17613/k99nf-bbv20} & $15$ & $5$ &
+Secs.~13, 18 &
+LTE $h(m)$ law, $m_j = 1+2^j$ divergence, $4$-bit ceiling, selection \\
+\addlinespace[2pt]
+Art.~VII &
+\emph{Precision and Distance Recovery on a Three-Arm Network} \citep{Huang2026Distance} &
+\nolinkurl{10.17613/a1xw0-tpn14} & $17$ & $7$ &
+Secs.~15, 18--19 &
+Uniform recovery criterion, $6$-bit disjoint intervals, $1/101$ attack \\
+\addlinespace[2pt]
+Art.~VIII &
+\emph{Boundary Probes and Microscopic Relations} \citep{Huang2026BoundaryProbes} &
+\nolinkurl{10.17613/4t16x-das53} & $14$ & $5$ &
+Secs.~15, 18--19 &
+$\FF_q$ rank probes, subspace cover, $T_q(3,b)=2q$, free loop \\
+\addlinespace[2pt]
+Art.~IX &
+\emph{ATFs for Formal and Computational Language} \citep{Huang2026Language} &
+\nolinkurl{10.17613/g8s5p-npd88} & $132$ & $46$ &
+Secs.~\ref{sec:ordered_language}--\ref{sec:applications} &
+Ordered rule-history ATFs, periodic divisor, $6{,}917$ pairs, reversal \\
+\midrule
+\textbf{Total} & \textbf{$10$ published companion manuscripts (2026)} & \textbf{$10$ DOIs} & $\mathbf{820}$ & $\mathbf{216}$ & \textbf{Parts~I--VI} & \textbf{Unified into $19$ sections + $3$ appendices} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Structurally, the ten companion works fall into four natural architectural clusters that correspond directly to Parts~I through~V of this treatise. First, Article~I \citep{Huang2026ATFComp} supplies the abstract compositional core of Parts~I and~II: axiomatic ATFs over localized rings, lattice-basis invariance, normalization precision loss, Myhill--Nerode context minimization, the Cross-Precision Strict Comparison Pareto Non-Simultaneity Theorem, joint real-modular width on repeated affine detectors, open-interval versus closed-loop $p^k$ jumps, and partial gauge boundaries. Second, Articles~II, III, and~IV \citep{Huang2026SharedRand,Huang2026HiddenState,Huang2026MarkovRef} form the stochastic-refinement triad integrated into Part~III: shared-randomness alphabet floors and calibration sample complexity, finite-horizon hidden-state masking and universal obstructions, and compatible inductive Markov semigroups versus blocked-channel rational storage. Third, Articles~V, VI, VII, and~VIII \citep{Huang2026GFT,Huang2026Subdivision,Huang2026Distance,Huang2026BoundaryProbes}, together with the book monograph \citep{Huang2026ATFBook} that originally wove Articles~II--VIII into a spacetime synthesis, form the finite group field and inverse-reconstruction engine of Part~IV: colored tetrahedral $\ZZ/3\ZZ$ GFT dynamics, rational stochastic roots, Lifting-the-Exponent subdivision diagnostics, coherent Weyl-channel tomography, calibrated three-arm distance recovery, and finite-field adaptive boundary rank probes. Fourth, Article~IX \citep{Huang2026Language} extends the compositional formalism from unordered diagrams to ordered grammatical trees and deferred queries in Part~V, while Part~VI (Sections~\ref{sec:applications} and~\ref{sec:conjectures}) introduces a new cross-domain applications synthesis and an explicit conjecture quarantine spanning the entire corpus.
+
+\subsection{Epistemic Reconciliation Across Generalization and Quarantine}
+\label{subsec:epistemic_reconciliation}
+
+Consolidating $820$ pages of research into a standalone foundational monograph required more than editorial abridgment: every claim across all ten companions was audited for algebraic generality, deductive independence, machine-checkability, and exact numerical reproducibility. Five distinct forms of technical transformation took place during integration, tracked systematically in Table~\ref{tab:epistemic_reconciliation}.
+
+\begin{table}[!t]
+\centering
+\caption{Epistemic reconciliation ledger tracing how each major result family across the ten companion manuscripts was generalized, formalized in Lean~4.36.0 (Appendix~\ref{app:lean_audit}), verified in exact-rational Python (Appendix~\ref{app:reproducibility}), firewalled, or quarantined in this treatise.}
+\label{tab:epistemic_reconciliation}
+\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}P{1.6cm}P{3.6cm}P{2.6cm}Y@{}}
+\toprule
+Result family & Source works & Generalization in treatise & Formal verification status & Epistemic reconciliation action \\
+\midrule
+Dual-place core, basis invariance, norm.\ loss &
+Art.~I, Book &
+Unified over arbitrary $p$, $\Zp$, and $\GL_n(R)$ (Sec.~2) &
+Lean \texttt{Core} ($20$ decls; $1$ zero-axiom) &
+Promoted to axiomatic foundation with explicit $\RegO/\RegR/\RegM$ register split \\
+\addlinespace[2pt]
+Context quotient, Smith width, Pareto front &
+Art.~I, Book &
+Full abstract signature + arbitrary prime $p$, $a \ge 1$, $r \ge 2$ (Secs.~3--4) &
+Lean \texttt{Realization} ($21$ decls; $8$ zero-ax.) + Blk~1 &
+Closed gap between finite cyclic check and general PID proof of $\{(r,r),(1,r+1)\}$ \\
+\addlinespace[2pt]
+Loop jumps and partial gauge boundaries &
+Art.~I &
+Unified $p \in \{2,3,5\}$ jumps (Sec.~6); explicit external firewall (Sec.~7) &
+Python Blk~1 exact width verification &
+Firewalled conditional corollaries importing \citep{OAIeuclidean,OAIarithmetic,RA03} from core proofs \\
+\addlinespace[2pt]
+Shared randomness and hidden states &
+Arts.~II--III, Book &
+Arbitrary $N, M, h$ determinant proof (Sec.~9); unified $156{,}240$ witness (Sec.~10) &
+Lean \texttt{shared\_alphabet} + Python Blks~2--3 &
+Independent exact integer check of $S(305) < 2/3 < S(306)$ and $N = 156{,}240$ \\
+\addlinespace[2pt]
+Compatible Markov refinement and $q^*$ &
+Art.~IV, Book &
+Unified odd-root branch proof + exhaustive integer $q^*$ verification (Sec.~11) &
+Lean \texttt{branch\_consistency} + Python Blk~4 &
+Verified exact $q^*: 25 \to 49$ jump by exhaustive column search vs.\ closed form \\
+\addlinespace[2pt]
+Colored $\ZZ/3\ZZ$ GFT and stochastic roots &
+Art.~V, Book &
+Unconditional mod-$16$, $m \mid 6$, $\QQ(\omega)$ symmetry breaking, $T_6$ (Sec.~12) &
+Lean \texttt{Refinement} ($3$ root thms) + Python Blk~5 &
+Kernel-verified $T_6^6 = C_H$; sparse Gaussian DP independently confirmed $n \le 4$ \\
+\addlinespace[2pt]
+GFT Props.~A.5 and~A.7 (asymptotics) &
+Art.~V, Book &
+Separated cleanly from unconditional finite-order core (Sec.~\ref{sec:conjectures}) &
+Benchmarked at $n \le 4$ (Table~\ref{tab:gft_finite_order_benchmark}); outside Lean &
+Explicitly downgraded and quarantined as Conjectures~\ref{conj:gft_large_order} and~\ref{conj:critical_wall} \\
+\addlinespace[2pt]
+LTE subdivision and Weyl channels &
+Arts.~V--VI, Book &
+Unified arbitrary-base $2$-adic LTE law ($q = 7$ and $q = 3$, Sec.~13); Weyl (Sec.~14) &
+Lean \texttt{Refinement} ($8$ LTE/var decls) + Blks~5--6 &
+Unified GFT $q = 7$ and language $q = 3$ valuations under a single Lean induction \\
+\addlinespace[2pt]
+Distance recovery and $\FF_q$ rank probes &
+Arts.~VII--VIII, Book &
+Arbitrary finite field $K = \FF_q$ linear-algebra proofs (Sec.~15) &
+Lean \texttt{LanguageAndProbes} ($7$ decls) + Blks~7--8 &
+Kernel-certified recovery threshold, $1/101$ attack, covering/info bounds, free loop \\
+\addlinespace[2pt]
+Ordered languages, tree width, reversal &
+Art.~IX &
+Full proofs of periodic-divisor, $B_r$, $C$ vs.\ $S$, $1$-bit flip (Secs.~\ref{sec:ordered_language}--\ref{sec:tree_interpreters}) &
+Lean \texttt{LanguageAndProbes} ($4$ decls) + Blk~9 &
+Re-verified all $6{,}917$ pairs ($13{,}834$ trees) and $\{0,1\}^4$ decoder minima \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Five concrete reconciliation upgrades stand out across Table~\ref{tab:epistemic_reconciliation}:
+\begin{enumerate}
+\item \emph{Cross-corpus algebraic unification:} In the separate companion papers, the $2$-adic valuation law $\nu_2(7^{m-1} - 1) = 3 + \nu_2(m-1)$ (Article~VI \citep{Huang2026Subdivision}) and the tree-grammar law $\nu_2(3^{2^j} - 1) = j + 2$ (Article~IX \citep{Huang2026Language}) were derived independently for their respective bases $q = 7$ and $q = 3$. In this treatise and in \nolinkurl{Noetarium.Field.ATF.Refinement}, both emerge as immediate one-line specializations (\nolinkurl{canonical_seven_lte} and \nolinkurl{canonical_three_lte}) of a single parameterized Lifting-the-Exponent theorem (\nolinkurl{lte_two_adic_pow_two}, \nolinkurl{lte_two_adic_odd_mul}) valid for every base $q$ with initial valuation $v_0 \ge 3$. Likewise, the finite-field probe inequalities of Article~VIII \citep{Huang2026BoundaryProbes} are proved directly over an arbitrary finite field $K$ inside Mathlib's linear-algebra hierarchy (\nolinkurl{rank_response_card_and_nullity}, \nolinkurl{detection_subspace_cover_lower_bound}, \nolinkurl{recovery_information_lower_bound}).
+\item \emph{Full mechanization of the Pareto non-simultaneity obstruction:} Article~I \citep{Huang2026ATFComp} introduced the cyclic cross-precision tradeoff $\{(\ell, h)\} = \{(r, r), (1, r+1)\}$ alongside finite verification scripts. Here, \texttt{Noetarium.Field.ATF.Realization} formalizes the complete general theorem over arbitrary primes $p$, exponents $a \ge 1$, and ranks $r \ge 2$ inside Lean~4.36.0 (\texttt{pareto\_low\_width\_obstruction}), certifying both constructive corners and the PID generator lower bound with zero custom axioms.
+\item \emph{Independent algorithmic cross-verification:} Every finite benchmark across Articles~I--IX was re-implemented from scratch in \texttt{experiments/verify\_atf\_all.py} using independent algebraic pathways (for instance, deriving the connected order-$4$ GFT polynomials $F_{4,k}(T)$ through Gaussian occupation dynamic programming and power-series division without reading external graph-type tables, and checking $q^*(k)$ by brute-force integer column search). Every verified invariant agreed identically with the published companion records.
+\item \emph{Explicit deductive firewalling of external preprints:} Conditional lower bounds in Article~I \citep{Huang2026ATFComp} that invoke external asymptotic tensor-geometry preprints \citep{OAIeuclidean,OAIarithmetic,RA03} are isolated inside Section~7 behind an explicit epistemic firewall, ensuring that zero unconditional theorem in Parts~I--V depends on external asymptotic claims.
+\item \emph{Transparent quarantine of candidate analytic estimates:} Propositions~A.5 and~A.7 in Appendix~A.2 of Article~V \citep{Huang2026GFT} (and the corresponding sections of the Book monograph \citep{Huang2026ATFBook}) were explicitly presented as written derivations for independent review. Here, both are formally downgraded to Conjectures~\ref{conj:gft_large_order} and~\ref{conj:critical_wall} inside Section~\ref{sec:conjectures}, benchmarked quantitatively against exact finite-order data through $n = 4$ (Table~\ref{tab:gft_finite_order_benchmark}), and placed on the open-problem agenda for mechanized analytic resolution (Open Problem~10).
+\end{enumerate}
+
+\subsection{Companion-by-Companion Architectural Synopsis}
+\label{subsec:companion_synopses}
+
+To assist readers consulting individual published archival studies alongside this unified monograph, we summarize the specific scope, reconciled notation, and verification anchors of each of the ten companion documents in canonical bibliographic order.
+
+\paragraph{Book Monograph (\citet{Huang2026ATFBook}).}
+Archived under DOI~\nolinkurl{10.17613/xtj60-6np83} across $336$ pages and $85$ formal results, the book monograph synthesizes the physical-realizability, stochastic-refinement, group-field, and inverse-reconstruction program around the canonical three-label ternary transition and nine-orbit quotient $H = \FF_3^2$ at $z = 1/7$. In this treatise, its core definitions are lifted to arbitrary primes $p$ and localized rings $\Zp$ in Part~I, its stochastic chapters are consolidated into Part~III (Sections~9--11), its group-field and inverse-probe chapters are organized into Part~IV (Sections~12--15), and its two unproved candidate asymptotic derivations are placed under explicit quarantine in Section~\ref{sec:conjectures}.
+
+\paragraph{Article~I (\citet{Huang2026ATFComp}).}
+Archived under DOI~\nolinkurl{10.17613/j2hvs-20a39} across $125$ pages and $30$ formal results, Article~I introduces the axiomatic definition of an Arithmetic Tensor Field on typed finite diagrams, proves the continuation criterion for context equivalence, derives Smith-exponent minimal free widths over $\ZZ/p^k\ZZ$, proves the cyclic cross-precision tradeoff $\{(\ell, h)\} = \{(r, r), (1, r+1)\}$, establishes logarithmic-derivative $p^k$ coordinate jumps for joint interval-and-loop traces, and develops the partial gauge boundary program. Its core algebraic theorems are fully mechanized in \texttt{Core.lean} ($20$ declarations) and \texttt{Realization.lean} ($21$ declarations), while its conditional row bounds importing external asymptotic tensor estimates \citep{OAIeuclidean,OAIarithmetic,RA03} are isolated behind the explicit deductive firewall of Section~7.
+
+\paragraph{Article~II (\citet{Huang2026SharedRand}).}
+Archived under DOI~\nolinkurl{10.17613/vcczv-0ry28} across $16$ pages and $3$ principal formal results, Article~II analyzes three separated detectors driven by a common finite source with private odd-denominator randomness, proving the shared-alphabet lower bound $d_{\min} = N - h + \ind_{M \nmid h}$, the denominator-capped entropy lower bound ($\ln(13/9)$ at $N = 9, M = 4, H = 13$), the exact one-step multinomial discrimination floor $m^* = 306$ at Bayes threshold $2/3$, and the $\Theta(7^{4L})$ statistical blowup at arm length $L$. This treatise integrates all results into Section~9, verifies the general determinant-vanishing alphabet floor in Lean (\texttt{shared\_alphabet\_lower\_bound}), and re-verifies the exact $3087^{306}$-denominator multinomial threshold in Block~2.
+
+\paragraph{Article~III (\citet{Huang2026HiddenState}).}
+Archived under DOI~\nolinkurl{10.17613/d0rgs-h0g95} across $15$ pages and $3$ principal results, Article~III replaces one ternary Markov step by $n$ repetitions of a finer odd-denominator transition, proving exact encoded-return dimension $\max(3, n + 1)$ versus modular-tolerance dimension $\max(3, 1 + 2^{\nu_2(n)})$, exhibiting the horizon-masked reductions $(5, 7, 9)$ at $n = 8$ and $(7, 13)$ at $n = 12$ (explicit witness $b = 44/53, \delta = 1/53$), and proving the universal failure $D_2(156{,}240) > 7$. These results anchor Section~10, Block~3, and Open Problem~5.
+
+\paragraph{Article~IV (\citet{Huang2026MarkovRef}).}
+Archived under DOI~\nolinkurl{10.17613/6xhsk-ezp68} across $15$ pages and $5$ formal results, Article~IV constructs compatible scale-refinement diagrams across divisibility chains, proves the inductive real Markov semigroup discontinuity $\|U(t) - I\| = 2$ for every non-integer $t$, derives the odd-power branch-consistency obstruction ($a = b = 1/2 \notin \Ztwo$), and proves the exact minimum effective denominator $q^*$ for blocked channels ($q^* \colon 25 \to 49$ at $k = 4$, $Q = 49, \eta = 2/147$). These results form Section~11, with the branch obstruction mechanized in Lean (\texttt{branch\_consistency\_obstruction}) and $q^*$ cross-checked by exhaustive integer search in Block~4.
+
+\paragraph{Article~V (\citet{Huang2026GFT}).}
+Archived under DOI~\nolinkurl{10.17613/4s1rr-19218} across $135$ pages and $27$ formal results, Article~V constructs the four-color tetrahedral $\ZZ/3\ZZ$ group field model, proving the universal mod-$16$ matrix factor $A_n \equiv b_n C \pmod{16 \Ztwo}$, real divergence versus $2$-adic convergence, homogeneous Markov interpolation boundary $r_2^3 \le r_3^2$ (broken at $B_1(1/7) \approx 5.792$), rational stochastic root classification $m \mid 6$ with translation-symmetry breaking over $\QQ(\omega)$, explicit $9 \times 9$ sixth root $T_6$ ($\operatorname{den} = 30{,}438{,}639$), and coherent Weyl-channel lifts ($\|\Delta \Phi\|_\diamond = 4/99$, $10$-setting tomography). All unconditional theorems anchor Sections~12 and~14, with the three root theorems kernel-checked in Lean (\texttt{Refinement.lean}) and exact orders $n \le 4$ independently re-derived in Block~5; Candidate Propositions~A.5 and~A.7 are explicitly quarantined in Section~\ref{sec:conjectures}.
+
+\paragraph{Article~VI (\citet{Huang2026Subdivision}).}
+Archived under DOI~\nolinkurl{10.17613/k99nf-bbv20} across $15$ pages and $5$ formal results, Article~VI characterizes propagator subdivision via $h(m) = \nu_2(7^{m-1} - 1)$, proves the uniform $4$-bit connected GFT ceiling, constructs the $m_j = 1 + 2^j$ archimedean-versus-$2$-adic limit divergence, and demonstrates one-bit conditional-selection precision loss ($19/81 \equiv 3$ versus $2{,}241{,}867/8{,}967{,}697 \equiv 11 \pmod{16}$). Section~13 integrates all five results under the unified Lean LTE proofs (\texttt{Refinement.lean}) and Block~6.
+
+\paragraph{Article~VII (\citet{Huang2026Distance}).}
+Archived under DOI~\nolinkurl{10.17613/a1xw0-tpn14} across $17$ pages and $7$ formal results, Article~VII analyzes calibrated three-arm latent-tree distance recovery, establishing the sharp uniform threshold $D < p_k + 2 \lor 2\varepsilon < 7^{-(D-p_k)} - 7^{-D}$, the disjoint six-bit certified sample intervals ($3{,}983 \le m_{\mathrm{full}} \le 8{,}400 < 11{,}601 \le m_{\mathrm{pairs}} \le 16{,}500$), and the explicit $1/101$ pair-invisible full-table corruption tensor. All results enter Section~15, with three core theorems verified in Lean (\texttt{LanguageAndProbes.lean}) and exact triple-class enumerations verified in Block~7.
+
+\paragraph{Article~VIII (\citet{Huang2026BoundaryProbes}).}
+Archived under DOI~\nolinkurl{10.17613/4t16x-das53} across $14$ pages and $5$ formal results, Article~VIII introduces width-$b$ boundary rank probes over $\FF_q$, proving the rank-response formula $q^{r - \dim(U \cap C^\perp)}$, subspace-cover detection floor $N_q(m, b)$, recovery lower bounds (including Brouwer--Schrijver affine blocking), exact three-coordinate adaptive depth $T_q(3, 2) = T_q(3, 3) = 2q$, and interior free-loop blindness. These results enter Section~15, with four general finite-field theorems verified in Lean (\texttt{LanguageAndProbes.lean}) and $19$ live finite-field rank checks confirmed in Block~8.
+
+\paragraph{Article~IX (\citet{Huang2026Language}).}
+Archived under DOI~\nolinkurl{10.17613/g8s5p-npd88} across $132$ pages and $46$ formal results, Article~IX develops ordered rule-history ATFs for formal and computational language, proving the Common Arithmetic Width Theorem, the Periodic-Divisor Minimal State Formula, the synchronous equal-triple polygon phase law $\rho(\alpha) = \frac{3}{2}\max\{h(4/5), h(\min(\alpha, 1/2))\}$, the binary-tree width and denominator-slope separations ($C$ versus $S$ across $6{,}917$ matched contexts), and post-compression query-law and squared-loss reversals. These results form Part~V (Sections~\ref{sec:ordered_language} and~\ref{sec:tree_interpreters}), with four core theorems kernel-checked in Lean (\texttt{LanguageAndProbes.lean}) and the complete $13{,}834$-tree and $\{0,1\}^4$ benchmarks verified in Block~9.
+
+\subsection{Archival Provenance and Continuity of the Research Record}
+\label{subsec:archival_provenance}
+
+The complete historical research record documenting the incremental development of the Book monograph and Articles~I through~IX, including successive manuscript revisions, preliminary computational notebooks, verification reports, and errata, is archived publicly at \url{https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields}. As recorded in the front matter of all ten published companions, the initial mathematical problems were conceived by Wanhong Huang and explored collaboratively with GPT-6.3~Astra for drafting, proof exploration, and experimental design, while the present unified foundational treatise was synthesized, re-verified across all sixty-nine Lean~4.36.0 declarations and all nine exact-rational Python blocks, and typeset as a single coherent architecture under sole human scholarly responsibility. Readers citing specific standalone results may cite either the individual archival DOI from Table~\ref{tab:companion_bibliography_crosswalk} or the unified treatment and machine-checked certificates of this foundational treatise.

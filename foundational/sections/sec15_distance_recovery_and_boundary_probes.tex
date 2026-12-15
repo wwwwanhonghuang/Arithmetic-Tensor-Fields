@@ -1,0 +1,243 @@
+\section{Calibrated Distance Recovery and Adaptive Boundary Rank Probes}\label{sec:distance_and_probes}
+
+Inverse reconstruction in an Arithmetic Tensor Field asks how much interior geometric or relational structure boundary records determine. Two complementary inverse regimes emerge from Part~IV. In the first, a calibrated latent network pairs noisy real correlations with exact probability residues modulo $2^k$ \citep{Huang2026Distance,ChoiLatent,Banos}. In the second, a boundary apparatus appends linear combinations over a finite field $\FF_q$ and returns one flattening rank, linking linear codes with projective geometry and subspace covers \citep{Huang2026BoundaryProbes,ForneyGraphs,Khare,HegerSearch,Blocking}. We establish both theories in generality before instantiating every phase boundary, sample-complexity gap, corruption witness, and blindness theorem on the ternary benchmark, cross-referencing \texttt{Noetarium.Field.ATF.LanguageAndProbes} (Appendix~\ref{app:lean_audit}).
+
+\subsection{Calibrated Latent Star Networks and Calibration Fibers}\label{subsec:dist_general_setup}
+
+Let $G$ be a finite abelian group of odd order $g$, let $p \nmid g$ be a prime with local ring $R = \Zp$, and let $\zeta = q_0^{-1} \in R^\times \cap (0, 1)$ be a known one-step attenuation constant. Consider a calibrated three-arm latent star network with a uniform hidden center $S \in G$ transmitting conditionally independently along three ordered arms of positive integer lengths $\ell = (\ell_1, \ell_2, \ell_3) \in \ZZ_{\ge 1}^3$ to ordered leaf detectors $X_1, X_2, X_3 \in G$ \citep{ChoiLatent,Banos}. Each step applies the symmetric group channel $K_G(\zeta) = U_G + \zeta W_G$, which preserves the uniform distribution and scales every nontrivial character $\chi \in \widehat{G} \setminus \{1_G\}$ by $\zeta$. Fixing a maximum pairwise distance $D \ge 2$, the admissible family consists of all ordered triples $\ell \in \ZZ_{\ge 1}^3$ obeying
+\begin{equation}\label{eq:dist_admissible}
+d_{ij} = \ell_i + \ell_j \le D \quad (1 \le i < j \le 3), \qquad s = \ell_1 + \ell_2 + \ell_3.
+\end{equation}
+For every nontrivial character $\chi \in \widehat{G}$, conditional independence yields exact pair correlations $\Eexp[\chi(X_i)\overline{\chi(X_j)}] = \zeta^{d_{ij}}$. The observer receives two records: (i) noisy real correlation readings $y_{ij} \in \RR$ obeying $|y_{ij} - \zeta^{d_{ij}}| \le \varepsilon$ ($\varepsilon \ge 0$, allowing adversarial errors inside the $\varepsilon$-box); and (ii) an exact arithmetic calibration record modulo $p^k$ ($k \ge 1$), given either by the full joint table $P_\ell \bmod p^k R$ or by three pairwise marginal entries. Write $p_k = \ord_{(\ZZ/p^k\ZZ)^\times}(\zeta)$ for the multiplicative order of $\zeta$ modulo $p^k$. Whenever distinct admissible distances $2 \le x < y \le D$ share a residue class modulo $p_k$, their correlations separate by at least $\zeta^{D - p_k} - \zeta^D$, yielding the universal identification boundary $D < p_k + 2 \lor 2\varepsilon < \zeta^{D - p_k} - \zeta^D$.
+
+Instantiate now on the canonical benchmark $(G = \ZZ/3\ZZ, z = 1/7, p = 2, R = \Ztwo)$ \citep{Huang2026Distance}. One arm step adds shift $0$ with probability $3/7$ and shift $\pm 1$ with probability $2/7$ each. Putting $h(t) = 3\ind_{t = 0} - 1$ on $\ZZ/3\ZZ$, conditional arm laws $p_{\ell_i}(x_i \mid u) = (1 + 7^{-\ell_i} h(x_i - u))/3$ average over uniform $u \in \ZZ/3\ZZ$ to the exact joint boundary distribution and pairwise marginals
+\begin{equation}\label{eq:dist_joint_and_marginal}
+27 P_\ell(x_1, x_2, x_3) = 1 + \sum_{1 \le i < j \le 3} h(x_i - x_j) 7^{-d_{ij}} + h(x_1 + x_2 + x_3) 7^{-s}, \qquad P_{ij}(0, 1) = \frac{1 - 7^{-d_{ij}}}{9}.
+\end{equation}
+
+\begin{proposition}[Classification of Calibration Fibers]\label{prop:dist_fibers}
+Let $p_k = \ord_{(\ZZ/2^k\ZZ)^\times}(7)$ for $k \ge 1$. Then $p_1 = 1$ and $p_k = 2^{\max(1, k - 3)}$ for $k \ge 2$ (yielding $p_4 = 2$, $p_5 = 4$, $p_6 = 8$, $p_7 = 16$).
+\begin{enumerate}
+\item The three reduced pairwise marginals $P_{ij}(0, 1) \bmod 2^k R$ coincide for two preparations $\ell, \ell'$ if and only if $d_{ij} \equiv d'_{ij} \pmod{p_k}$ for every $1 \le i < j \le 3$.
+\item The full reduced tables $P_\ell \bmod 2^k R$ coincide if and only if $\ell_i \equiv \ell'_i \pmod{p_k}$ for every $i \in \{1, 2, 3\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The order formula follows directly from Theorem~\ref{thm:subdiv_unified_lte} with $q = 7$: $\nu_2(7 - 1) = 1$, $\nu_2(7^2 - 1) = 4$, and $\nu_2(7^{2^j} - 1) = j + 3$, giving $p_1 = 1$, $p_2 = p_3 = p_4 = 2$, and $p_k = 2^{k-3}$ for $k \ge 4$. Since $9$ and $27$ are $2$-adic units, equation~\eqref{eq:dist_joint_and_marginal} recovers $7^{-d_{ij}} \bmod 2^k$ bijectively from $P_{ij}(0, 1) \bmod 2^k$, establishing (1). Evaluating~\eqref{eq:dist_joint_and_marginal} at $(0, 0, 1)$ gives $h(0 + 0 + 1) = -1$, recovering $7^{-s} \bmod 2^k$ from the full table; conversely, the four powers $7^{-d_{ij}}$ and $7^{-s}$ determine all $27$ entries of $P_\ell$. Because $\ell_1 = s - d_{23}$ and cyclic permutations avoid dividing by $2$, matching $(d_{12}, d_{13}, d_{23}, s) \bmod p_k$ is equivalent to matching $(\ell_1, \ell_2, \ell_3) \bmod p_k$, establishing (2). When $p_k$ is even, the map $(\ell_1, \ell_2, \ell_3) \mapsto (d_{12}, d_{13}, d_{23})$ over $\ZZ/p_k\ZZ$ has the two-element kernel $\{0, (p_k/2, p_k/2, p_k/2)\}$, which $s \bmod p_k$ separates whenever $p_k \ge 2$ (e.g., $(1, 1, 1)$ versus $(5, 5, 5)$ at $p_6 = 8$).
+\end{proof}
+
+\subsection{Uniform Distance Recovery Threshold and Pair-Invisible Corruption}\label{subsec:dist_uniform_and_corruption}
+
+Although the full table resolves the two-element kernel ambiguity missed by pairwise marginals, both calibration records share the exact same worst-case threshold for uniform error-box identification.
+
+\begin{theorem}[Uniform Distance Recovery Threshold]\label{thm:dist_uniform_recovery}
+Fix maximum pair distance $D \ge 2$, precision $k \ge 1$ with period $p_k = \ord_{(\ZZ/2^k\ZZ)^\times}(7)$, and correlation error bound $\varepsilon \ge 0$. With either the pairwise marginal record or the full $27$-cell residue record modulo $2^k$, every admissible ordered triple $\ell$ is uniquely identified if and only if
+\begin{equation}\label{eq:dist_uniform_threshold}
+D < p_k + 2 \qquad \text{or} \qquad 2\varepsilon < 7^{-(D - p_k)} - 7^{-D}.
+\end{equation}
+Both directions are formally verified in Lean~4 (\texttt{uniform\_distance\_recovery\_sufficient} and \texttt{uniform\_distance\_recovery\_necessary}).
+\end{theorem}
+
+\begin{proof}
+Write $p = p_k$. Every admissible distance $d_{ij}$ lies in $\{2, \dots, D\}$. For sufficiency, if $D < p + 2$, then $\{2, \dots, D\}$ contains fewer than $p + 1$ integers, so every residue class modulo $p$ contains at most one distance; the pairwise residues alone determine all three $d_{ij}$ exactly, and ordinary integer halving $\ell_1 = (d_{12} + d_{13} - d_{23})/2$ recovers $\ell$. Otherwise, let $2 \le x < y \le D$ be two distinct distances in the same class modulo $p$, so $y - x \ge p$ and $x \le y - p \le D - p$. Monotonicity of $n \mapsto 7^{-n}$ yields
+\begin{equation}\label{eq:dist_gap_monotone}
+7^{-x} - 7^{-y} \ge 7^{-(y - p)} - 7^{-y} = 7^{-(y - p)}(1 - 7^{-p}) \ge 7^{-(D - p)}(1 - 7^{-p}) = 7^{-(D - p)} - 7^{-D}.
+\end{equation}
+Under $2\varepsilon < 7^{-(D - p)} - 7^{-D}$, the closed intervals $[7^{-x} - \varepsilon, 7^{-x} + \varepsilon]$ and $[7^{-y} - \varepsilon, 7^{-y} + \varepsilon]$ are disjoint, uniquely identifying each $d_{ij}$ and hence $\ell$.
+
+For necessity, suppose $D \ge p + 2$ and $2\varepsilon \ge 7^{-(D - p)} - 7^{-D}$. Put $x = D - p \ge 2$, $b = \lfloor x / 2 \rfloor \ge 1$, $a = x - b \ge 1$, and $c = b + p$. Then $a + b = x = D - p$, $a + c = x + p = D$, $b + c = 2b + p \le x + p = D$, and $c - b = p \ge 1$ so $b \ne c$. Thus the two distinct ordered triples $\ell = (a, b, c)$ and $\ell' = (a, c, b)$ are both admissible, satisfy $\ell_i \equiv \ell'_i \pmod p$ for all $i$ (so even their full residue tables modulo $2^k$ coincide identically by Proposition~\ref{prop:dist_fibers}), share the identical distance $d_{23} = b + c$, and swap distances $d_{12}, d_{13}$ between $D - p$ and $D$. Assigning the midpoint $\frac{1}{2}(7^{-(D - p)} + 7^{-D})$ to both $y_{12}$ and $y_{13}$ and $7^{-(b+c)}$ to $y_{23}$ produces an identical valid observation for $\ell$ and $\ell'$, obstructing uniform identification even under the full residue table.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_07_distance_recovery_phases.pdf}
+\caption{Phase boundaries and certified sample-complexity separation for calibrated distance recovery on the ternary three-arm network ($z = 1/7$). Panel~(a) plots the critical correlation tolerance $\varepsilon_{\mathrm{crit}} = \frac{1}{2}(7^{-(D - p_k)} - 7^{-D})$ across $D \in [4, 14]$ for $k = 4, 5, 6$ ($p_k = 2, 4, 8$), highlighting the canonical $D = 10$ benchmark. Panel~(b) exhibits the disjoint finite-sample intervals at $D = 10, k = 6$ for $90\%$ worst-case identification: $[3{,}983, 8{,}400]$ with full residue tables versus $[11{,}601, 16{,}500]$ with pairwise residues (Theorem~\ref{thm:dist_sample_separation}).}\label{fig:distance_recovery_phases}
+\end{figure}
+
+Figure~\ref{fig:distance_recovery_phases}(a) plots the critical tolerance $\varepsilon_{\mathrm{crit}} = \frac{1}{2}(7^{-(D - p_k)} - 7^{-D})$ across $D \in [4, 14]$ and $k \in \{4, 5, 6\}$. At $D = 10$ and $k = 6$ ($p_6 = 8$), the $215$ admissible ordered triples partition into $199$ pairwise residue classes ($186$ singletons, $12$ doubletons, and $1$ quintuple $\{(1,1,1), (1,1,9), (1,9,1), (9,1,1), (5,5,5)\}$, leaving $13$ ambiguous classes), whereas full-table residues collapse ambiguity to a single $4$-element class $\{(1,1,1), (1,1,9), (1,9,1), (9,1,1)\}$ alongside $211$ singletons, because $(5,5,5)$ carries total $s = 15 \equiv 7 \pmod 8$ whereas the remaining four carry $s \in \{3, 11\} \equiv 3 \pmod 8$. At $k = 7$ ($p_7 = 16 > D - 2$), zero real samples are required.
+
+Validating an external full table against the star-model family requires inspecting all $27$ entries, because a strictly positive non-star corruption can evade every pairwise marginal and the cell $(0, 0, 1)$ simultaneously.
+
+\begin{proposition}[Pair-Invisible Full-Table Corruption]\label{prop:dist_pair_invisible}
+Let $P$ be the joint boundary law of the admissible star preparation $\ell = (1, 2, 4)$ ($d_{12} = 3, d_{13} = 5, d_{23} = 6$). Define the signed perturbation $\delta : (\ZZ/3\ZZ)^3 \to \QQ$ supported on $\{0, 1\}^2 \times \{0, 2\}$ by
+\begin{equation}\label{eq:dist_corruption_delta}
+\delta(i, j, 2r) = \frac{(-1)^{i + j + r}}{101} \quad (i, j, r \in \{0, 1\}), \qquad Q = P + \delta.
+\end{equation}
+Then $Q$ is a strictly positive probability distribution on $(\ZZ/3\ZZ)^3$ with identical pairwise marginals $Q_{ij} = P_{ij}$ for all $i < j$ and identical entry $Q(0, 0, 1) = P(0, 0, 1)$, while $Q(0, 0, 0) = P(0, 0, 0) + 1/101$, so $Q \bmod 2^k R$ disagrees with every admissible star preparation at every binary precision $k \ge 1$ (Lean: \texttt{pair\_invisible\_full\_table\_corruption}).
+\end{proposition}
+
+\begin{proof}
+Every conditional arm transition probability is at least $2/7$, so every cell of $P$ exceeds $(2/7)^3 = 8/343 > 1/101$, guaranteeing strict positivity of $Q$. Summing $\delta(x_1, x_2, x_3)$ along any single coordinate axis cancels opposite signs $(-1)^0 + (-1)^1 = 0$, preserving total mass $1$ and all three pairwise marginals identically, while $(0, 0, 1)$ lies outside the support of $\delta$. If any admissible star law $P_{\ell'}$ agreed with $Q$ modulo $2^k$, matching the three pair marginals and $(0, 0, 1)$ would force $P_{\ell'} \equiv P \pmod{2^k}$ everywhere via~\eqref{eq:dist_joint_and_marginal}, contradicting $Q(0, 0, 0) - P(0, 0, 0) = 1/101 \equiv 1 \pmod 2$.
+\end{proof}
+
+\subsection{Disjoint Finite-Sample Regimes at Six-Bit Calibration}\label{subsec:dist_sample_separation}
+
+Replace the adversarial correlation box by $m$ independent draws of the joint leaf triple $(X_1, X_2, X_3) \sim P_\ell^{\otimes m}$, targeting worst-case identification error at most $1/10$ across all admissible preparations. Writing $\Delta = 7^{-D}(7^{p_k} - 1)$ for $D \ge p_k + 2$, Chebyshev's inequality on the empirical character agreements $Y_{ij} = (3 A_{ij} - m)/(2 m)$ (variance at most $9/16$) and a Cauchy--Schwarz $\chi^2$ Le~Cam bound on the transposition pair $(a, b, c)$ versus $(a, c, b)$ give the baseline scaling \citep{Huang2026Distance}
+\begin{equation}\label{eq:dist_general_sample_bounds}
+\frac{321 \ln(89/25)}{1{,}372\,\Delta^2} \le m^* \le \left\lceil \frac{2{,}430}{16\,\Delta^2} \right\rceil,
+\end{equation}
+yielding $714 \le m^* \le 364{,}653$ at $(D = 10, k = 6)$ (sharpened to $36{,}749$ via sub-Gaussian Chernoff tails $3\exp(-2 m \Delta^2 / 9)$). Using the full joint likelihood of all $27$ cells and exact integer tail recurrences reveals that although pairwise and full-table calibration share the identical worst-case gap $\Delta$, they separate strictly in finite-sample complexity (Figure~\ref{fig:distance_recovery_phases}(b)).
+
+\begin{theorem}[Disjoint Certified Sample Intervals at Six Bits]\label{thm:dist_sample_separation}
+At $D = 10$ and $k = 6$ ($p_6 = 8$, $215$ ordered triples) with independent joint samples and worst-case decoding error at most $1/10$, the minimum required sample counts $m_{\mathrm{full}}$ (full residue table) and $m_{\mathrm{pairs}}$ (three pairwise residues) obey the strictly disjoint bounds
+\begin{equation}\label{eq:dist_disjoint_intervals}
+3{,}983 \le m_{\mathrm{full}} \le 8{,}400 < 11{,}601 \le m_{\mathrm{pairs}} \le 16{,}500,
+\end{equation}
+where the lower bounds allow arbitrary randomized decoders and the upper bounds are achieved by deterministic decoders.
+\end{theorem}
+
+\begin{proof}
+Let $P_0$ denote the law of $(1, 1, 1)$, let $P_{ij}$ denote the law with arm length $1$ at $i, j$ and $9$ at the remaining leaf, and let $Q$ denote the law of $(5, 5, 5)$. Under full-table calibration, the sole nonsingleton fiber is $\{P_0, P_{12}, P_{13}, P_{23}\}$; under pairwise calibration, $Q$ joins this fiber to form the $5$-element class, alongside $12$ doubletons.
+
+\emph{Full-record lower bound ($m_{\mathrm{full}} \ge 3{,}983$).} Restrict to the binary problem between $P_{12}$ and $P_{13}$ (which share identical full residues). Under $P_{12}$, assigning score $+1$ to the $6$ cells where $x_1 = x_2 \ne x_3$ (total mass $p = 457{,}340{,}876 / 7^{11}$), $-1$ to the $6$ cells where $x_1 = x_3 \ne x_2$ (mass $q = 430{,}438{,}476 / 7^{11}$), and $0$ elsewhere ($r = 1 - p - q$) yields likelihood ratio $(p/q)^{S_j}$, where $S_j$ is the $j$-trial score sum. Putting $u_j = \Pr_{P_{12}}(S_j = 0)$ and $b_j = \Pr_{P_{12}}(S_j > 0) + u_j/2$, symmetry gives the exact Bayes success recursion $b_0 = 1/2$, $b_{j+1} = b_j + \frac{1}{2}(p - q) u_j$. Generating-function extraction of $[X^0](r + p X + q X^{-1})^j$ yields $\sum_{j \ge 0} u_j z^j = (1 - 2 r z + (r^2 - 4 p q) z^2)^{-1/2}$, differentiating to the exact three-term recurrence
+\begin{equation}\label{eq:dist_tie_recurrence}
+(j + 1) u_{j+1} = (2 j + 1) r u_j - j(r^2 - 4 p q) u_{j-1}, \qquad u_{-1} = 0, \quad u_0 = 1.
+\end{equation}
+Evaluating~\eqref{eq:dist_tie_recurrence} in exact cleared integers with denominator $7^{11}$ certifies $b_{3982} \approx 0.899984124 < 9/10 < 0.900012364 \approx b_{3983}$, proving $m_{\mathrm{full}} \ge 3{,}983$.
+
+\emph{Full-record upper bound ($m_{\mathrm{full}} \le 8{,}400$).} In the sole $4$-element fiber over $m = 8{,}400$ trials, let $A_{ij}$ count agreements of leaves $i, j$. Prefer $P_0$ over $P_{ij}$ when $B_{ij} = A_{ik} + A_{jk} \ge 5{,}714$, and prefer $P_{ij}$ over $P_{ik}$ by larger short-pair count. Each pairwise test depends on a single-trial score in $\{0, 1, 2\}$ with exact rational weights $(a, b, c)/(a + b + c)$; the exact coefficient $C_j = [X^j](a + b X + c X^2)^m$ obeys the integer polynomial recurrence
+\begin{equation}\label{eq:dist_poly_recurrence}
+C_{-1} = 0, \qquad C_0 = a^m, \qquad (j + 1) a C_{j+1} = (m - j) b C_j + (2 m - j + 1) c C_{j-1}.
+\end{equation}
+Exact integer evaluation of~\eqref{eq:dist_poly_recurrence} certifies $\Pr_{P_0}(B_{12} < 5{,}714) < 3{,}238/10^5$, $\Pr_{P_{12}}(B_{12} \ge 5{,}714) < 3{,}313/10^5$, and $\Pr_{P_{12}}(A_{12} \le A_{13}) < 3{,}193/10^5$, giving union-bound risk $\max(3 \cdot 3{,}238,\, 3{,}313 + 2 \cdot 3{,}193)/10^5 = 9{,}714/10^5 < 1/10$.
+
+\emph{Pair-record lower bound ($m_{\mathrm{pairs}} \ge 11{,}601$).} Suppose a randomized decoder succeeds with risk $\le 1/10$ at $m = 11{,}600$. Under $Q$ (which shares the pairwise record $(48, 48, 48) \bmod 64$), the three disjoint error events of reporting $P_{12}, P_{13}, P_{23}$ have total probability $\le 1/10$; relabel so that event $E = \{\text{report } P_{12}\}$ obeys $Q^{\otimes m}(E) \le 1/30$ while $P_{12}^{\otimes m}(E) \ge 9/10$. Compare against the uniform law $Q^*(x) = 1/27$ and the single-pair law $P^*(x) = (1 + 7^{-2} h(x_1 - x_2))/27$. Dropping $O(7^{-10})$ terms bounds $\TV(P_{12}^{\otimes m}, (P^*)^{\otimes m})$ and $\TV(Q^{\otimes m}, (Q^*)^{\otimes m})$ below $10^{-4}$ at $m = 11{,}600$, forcing $(Q^*)^{\otimes m}(E) \le 1/30 + 10^{-4}$ and $(P^*)^{\otimes m}(E) \ge 9/10 - 10^{-4}$. Because the likelihood ratio $(P^*/Q^*)^{\otimes m}$ increases strictly in the binomial count $A_{12}$ (parameters $1/3$ under $Q^*$ and $17/49$ under $P^*$), Neyman--Pearson optimality applied to $T = \{A_{12} \ge 3{,}960\}$ using~\eqref{eq:dist_poly_recurrence} certifies $(Q^*)^{\otimes m}(T) > 3{,}393/10^5 > 1/30 + 10^{-4}$ while $(P^*)^{\otimes m}(T) < 89{,}766/10^5 < 9/10 - 10^{-4}$, a contradiction. Thus $m_{\mathrm{pairs}} \ge 11{,}601$.
+
+\emph{Pair-record upper bound ($m_{\mathrm{pairs}} \le 16{,}500$).} For any pair reading $48 \bmod 64$ at $m = 16{,}500$, decide $d_{ij} = 2$ if $A_{ij} \ge 5{,}612$ and $d_{ij} = 10$ otherwise. Exact binomial evaluation via~\eqref{eq:dist_poly_recurrence} bounds the error at $d_{ij} = 2$ below $3{,}216/10^5$ and at $d_{ij} = 10$ below $3{,}295/10^5 + 2 m / (3 \cdot 7^{10}) < 1/30$; summing over at most $3$ ambiguous pairs keeps worst-case risk below $1/10$.
+\end{proof}
+
+Notice that without a known elementary attenuation constant $z = 1/7$, even exact full probabilities determine arm lengths only up to a common rational scale factor: writing $b_{ij} = -\ln((3 c_{ij} - 1)/2)$ and $u_i = (b_{ij} + b_{ik} - b_{jk})/2 = -\ell_i \ln a$ reduces $(u_1, u_2, u_3)$ to a primitive integer triple $v$, leaving the entire scaled family $\ell = h v$, $a = \exp(-\lambda / h)$ indistinguishable (e.g., arms $(2, 4, 4)$ at $z = 1/7$ match arms $(1, 2, 2)$ at $z = 1/49$ identically in every real cell and every residue).
+
+\subsection{Boundary Rank Probes and Subspace-Covering Detection over Finite Fields}\label{subsec:probes_rank_detection}
+
+We now pass from metric distance recovery to the algebraic reconstruction of linear microscopic relation spaces over an arbitrary finite field $\FF_q$ ($q$ a prime power) \citep{Huang2026BoundaryProbes}. In a finite abelian gauge theory over $G = \FF_3$ with face-incidence map $D$, marked cycle map $B$, and weights $3/7$ on zero flux versus $2/7$ otherwise, reducing modulo $2$ isolates flat assignments $D x = 0$ whose nonempty marked fibers are translates of $\ker D \cap \ker B$ (of odd cardinality $3^d$), rendering the boundary indicator $\ind_C$ for the linear code $C = B(\ker D) \le \FF_3^m$ \citep{ForneyGraphs}. More generally, let $C \le \FF_q^m$ be an unknown $\FF_q$-linear subspace, and write $H = C^\perp = \{v \in \FF_q^m : v \cdot z = 0 \ \forall z \in C\}$ for its space of microscopic boundary relations.
+
+Coordinate projections alone cannot separate distinct codes: in $\FF_3^3$, the repetition code $\{(x, x, x)\}$ and the zero-sum code $\{(x, y, -x - y)\}$ produce identical flattening rank $3$ across every nontrivial coordinate bipartition, and coordinate projections of width $b < m$ fail to separate $\FF_q^m$ from the hyperplane $\sum_i z_i = 0$. Appending linear combinations resolves this blindness.
+
+\begin{definition}[Boundary Rank Probe of Prescribed Width]\label{def:boundary_rank_probe}
+Fix $1 \le b \le m$. A \emph{width-$b$ boundary rank probe} selects a matrix $A \in \FF_q^{r \times m}$ of $r$ linearly independent rows ($1 \le r \le b$), retains the input label $z \in \FF_q^m$, appends $y = A z \in \FF_q^r$, and returns the rank (over any fixed coefficient field) of the zero-one matrix
+\begin{equation}\label{eq:probe_matrix}
+T_A[y, z] = \ind_{z \in C}\,\ind_{y = A z}.
+\end{equation}
+A deterministic adaptive protocol chooses each subsequent probe matrix $A$ as a function of previous rank responses. Let $N_q(m, b)$ denote the minimum worst-case query depth to detect whether $C \ne \FF_q^m$ ($H \ne \{0\}$), and let $T_q(m, b)$ denote the minimum worst-case depth to recover $C$ (equivalently $H$) exactly.
+\end{definition}
+
+\begin{lemma}[Exact Rank-Response Formula]\label{lem:probes_rank_response}
+For any finite field $\FF_q$, linear code $C \le \FF_q^m$, and matrix $A \in \FF_q^{r \times m}$ of rank $r$ with row space $U \le \FF_q^m$, the returned matrix rank over any coefficient field is
+\begin{equation}\label{eq:probe_rank_response}
+\rank(T_A) = |A(C)| = q^{r - \dim_{\FF_q}(U \cap C^\perp)}.
+\end{equation}
+Both $|A(C)| = q^{\dim A(C)}$ and rank-nullity $\dim A(C) + \dim \ker(A|_C) = \dim C$ hold over arbitrary finite fields in Lean~4 (\texttt{rank\_response\_\allowbreak card\_and\_nullity}).
+\end{lemma}
+
+\begin{proof}
+Because each $z \in C$ selects a unique row $y = A z$, distinct nonzero rows of $T_A$ have pairwise disjoint column supports and are linearly independent over every coefficient field; hence $\rank(T_A) = |A(C)| = q^{\dim_{\FF_q} A(C)}$. Evaluating the $r$ linearly independent linear forms of $A$ on $C$ defines a linear map $U \to C^*$ whose kernel is precisely $U \cap C^\perp$, giving $\dim_{\FF_q} A(C) = r - \dim_{\FF_q}(U \cap C^\perp)$.
+\end{proof}
+
+Returning to the ternary repetition and zero-sum codes in $\FF_3^3$, the width-$1$ linear probe $A = (1, -1, 0)$ (testing $z_1 - z_2$) yields $\rank(T_A) = 1$ on the repetition code and $\rank(T_A) = 3$ on the zero-sum code, immediately distinguishing interiors that share identical coordinate cuts.
+
+\begin{theorem}[Subspace-Covering Detection Complexity]\label{thm:probes_detection}
+For every prime power $q$ and every $1 \le b \le m$, the optimal adaptive and nonadaptive detection depths coincide and equal
+\begin{equation}\label{eq:probes_detection_exact}
+N_q(m, b) = \left\lceil \frac{q^m - 1}{q^b - 1} \right\rceil.
+\end{equation}
+The general finite-field covering lower bound $q^m - 1 \le t(q^b - 1)$ is formally verified in Lean~4 (\texttt{detection\_subspace\_cover\_lower\_bound}).
+\end{theorem}
+
+\begin{proof}
+For the lower bound, follow the branch on which every query $A_i$ ($i = 1, \dots, t$, row spaces $U_i$ of dimension $\le b$) returns full rank $q^{r_i}$, compatible with $C = \FF_q^m$. If any nonzero vector $v \in \FF_q^m \setminus \{0\}$ escapes $\bigcup_{i=1}^t U_i$, then the hyperplane code $C = v^\perp$ satisfies $U_i \cap \langle v \rangle = \{0\}$ for all $i$ and produces the identical adaptive transcript, preventing certification of $C = \FF_q^m$. Hence $\bigcup_{i=1}^t (U_i \setminus \{0\}) = \FF_q^m \setminus \{0\}$; since $|U_i \setminus \{0\}| \le q^b - 1$, counting nonzero vectors forces $q^m - 1 \le t(q^b - 1)$, i.e., $t \ge \lceil (q^m - 1)/(q^b - 1) \rceil$.
+
+For the matching nonadaptive upper bound \citep{Khare}, if $m = b$ one probe of $I_m$ suffices ($N_q(m, m) = 1$). If $m \ge 2b$, split $\FF_q^m = \FF_q^b \oplus \FF_q^{m - b}$ and pick an injective linear map $J : \FF_q^b \hookrightarrow \FF_q^{m - b}$ (or view $\FF_q^b$ as a subspace of $\FF_{q^{m-b}}$): the $q^{m-b}$ graph $b$-spaces $\{(x, \alpha \cdot x) : x \in \FF_q^b\}$ indexed by $\alpha \in \FF_{q^{m-b}}$ cover every nonzero vector with $x \ne 0$, and recursively covering $\{0\} \oplus \FF_q^{m-b}$ achieves exact count $q^{m-b} + \lceil (q^{m-b} - 1)/(q^b - 1) \rceil = \lceil (q^m - 1)/(q^b - 1) \rceil$. Finally, if $b < m < 2b$, fix a $(2b - m)$-dimensional subspace $W \le \FF_q^m$; identifying $\FF_q^m / W \cong \FF_{q^{m-b}}^2$ and pulling back its $q^{m-b} + 1$ projective lines yields $q^{m-b} + 1$ subspaces of dimension $b$ covering all of $\FF_q^m \setminus \{0\}$, matching $\lceil (q^m - 1)/(q^b - 1) \rceil = q^{m-b} + 1$ because $0 < (q^{m-b} - 1)/(q^b - 1) < 1$.
+\end{proof}
+
+\subsection{Adaptive Recovery Bounds and Exact Three-Coordinate Complexity}\label{subsec:probes_recovery}
+
+Full reconstruction of the relation space $H = C^\perp$ faces three distinct lower-bound barriers: subspace covering, information-theoretic leaf counting, and affine hyperplane blocking \citep{Blocking,HegerSearch,Huang2026BoundaryProbes}.
+
+\begin{theorem}[Adaptive Recovery Interval and Affine Blocking Bound]\label{thm:probes_recovery_interval}
+For every prime power $q$, dimension $m \ge 2$, and probe width $1 \le b \le m$, put $w_n = \min(b, n)$. The adaptive recovery depth $T_q(m, b)$ satisfies
+\begin{align}
+T_q(m, b) &\ge \max\!\left\{N_q(m, b),\; \left\lceil \frac{\lfloor m^2 / 4 \rfloor \ln q}{\ln(b + 1)} \right\rceil,\; (m - 1)(q - 1) + 2\right\}, \label{eq:probes_recovery_lb}\\
+T_q(m, b) &\le \sum_{n=1}^{m} \bigl[N_q(n, w_n) + w_n + (q - 2)(w_n - 1)\bigr]. \label{eq:probes_recovery_ub}
+\end{align}
+Moreover, $T_q(m, 1) = N_q(m, 1)$ for all $m \ge 1$, $T_q(2, b) = q + 1$ for $b \in \{1, 2\}$, and if $H = C^\perp$ is promised to have dimension at most $1$ with $b \ge m - 1$, then the exact worst-case depth equals $(m - 1)(q - 1) + 2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Covering and information lower bounds.} Recovery includes detection, giving $T_q(m, b) \ge N_q(m, b)$. Writing $a = \lfloor m/2 \rfloor$ and $c = \lceil m/2 \rceil$ ($a c = \lfloor m^2/4 \rfloor$), the graphs of all linear maps $\FF_q^a \to \FF_q^c$ form $q^{a c}$ distinct codes in $\FF_q^m$. By Lemma~\ref{lem:probes_rank_response}, every width-$b$ probe returns one of at most $b + 1$ values ($\dim(U \cap H) \in \{0, \dots, b\}$), so an injective depth-$T$ transcript forces $q^{ac} \le (b + 1)^T$ (Lean: \texttt{recovery\_information\_lower\_bound}), proving the middle term of~\eqref{eq:probes_recovery_lb}. At $b = 1$, testing all $(q^m - 1)/(q - 1)$ projective lines recovers $H$ completely, proving $T_q(m, 1) = N_q(m, 1)$.
+
+\emph{Brouwer--Schrijver affine blocking lower bound.} Restrict $H$ to be either $\{0\}$ or a $1$-dimensional line. Maintain the surviving candidate lines: whenever some candidate line lies outside the queried space $U$, the adversary answers $\dim(U \cap H) = 0$ (a miss) and discards all lines inside $U$; otherwise the adversary answers $1$ (a hit), eliminating $\{0\}$ while retaining all surviving candidate lines. Any terminating protocol must end with a unique surviving line $\langle e_1 \rangle$ and at least one hit (to rule out $\{0\}$), while the $d \ge 1$ missed query spaces cover every line other than $\langle e_1 \rangle$ without containing $e_1$. Extend each missed space to a hyperplane $x_1 + a_j \cdot x' = 0$ avoiding $e_1$ ($x' = (x_2, \dots, x_m) \in \FF_q^{m-1}$, $a_j \in \FF_q^{m-1}$). As functions on $\FF_q^m$,
+\begin{equation}\label{eq:brouwer_schrijver_poly}
+\prod_{j=1}^{d} (x_1 + a_j \cdot x') = x_1^d \prod_{i=2}^{m} (1 - x_i^{q-1}),
+\end{equation}
+since both sides vanish whenever $x' \ne 0$ and equal $x_1^d$ on the axis $x' = 0$. Reducing exponents via $x_i^q = x_i$ never increases total degree and yields a unique polynomial of degree $< q$ in each variable (by iterated univariate root counting). The reduced right-hand side retains total degree $1 + ((d - 1) \bmod (q - 1)) + (m - 1)(q - 1) \ge 1 + (m - 1)(q - 1)$, whereas the left-hand side began at degree $d$; thus $d \ge (m - 1)(q - 1) + 1$ misses \citep{Blocking}. Adding the mandatory confirming hit proves $T_q(m, b) \ge (m - 1)(q - 1) + 2$, which at $m = 2$ gives $q + 1 = N_q(2, 1)$. Under the promise $\dim H \le 1$ with $b \ge m - 1$, querying coordinate hyperplanes $x_i = 0$ ($i = 1, \dots, m - 1$) until the first miss, then querying ratio hyperplanes $x_j = t x_i$ ($j > i$, at most $q - 1$ values of $t$ each), and finally confirming the unique surviving line if all answers were misses uses at most $i + (m - i)(q - 1) + 1 \le (m - 1)(q - 1) + 2$ queries (one more than the guaranteed-line optimum $(m - 1)(q - 1) + 1$ of \citet{HegerSearch}).
+
+\emph{Constructive elimination upper bound.} Maintain the projection of $C$ onto $n$ live coordinates (initially $n = m$). Query a width-$w_n$ detection cover ($N_q(n, w_n)$ queries); if no rank drop occurs, the projection is full and reconstruction halts. Otherwise pick a deficient block and delete rows one by one while keeping the remaining restrictions nonempty and dependent, isolating a minimal dependent family in at most $w_n$ tests. If a single row remains, its coordinate is zero; otherwise express its last row $v = \sum_{i} a_i u_i$ in the remaining independent rows ($a_i \ne 0$ by minimality) and recover each $a_i \in \FF_q^\times$ via at most $q - 2$ probes testing $v - t u_i$ alongside $\{u_j : j \ne i\}$ (inferring the last nonzero field element by exclusion). Solving the resulting ambient relation eliminates one live coordinate with unique lifting, giving stage cost at most $N_q(n, w_n) + w_n + (q - 2)(w_n - 1)$ and summing to~\eqref{eq:probes_recovery_ub}.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_08_boundary_probes_bounds.pdf}
+\caption{Nonadaptive detection and adaptive recovery complexity for finite-field boundary rank probes across $q \in \{2, 3, 4, 5, 7\}$ ($m = 3$, Appendix~\ref{app:reproducibility}). Panel~(a) compares the scalar subspace-covering bound $N_q(3, 1) = q^2 + q + 1$ against the affine blocking bound $(m - 1)(q - 1) + 2 = 2 q$. Panel~(b) contrasts the exact adaptive recovery depth $T_q(3, 2) = T_q(3, 3) = 2 q$ (Theorem~\ref{thm:probes_three_coord}) against the logarithmic information-theoretic entropy floors $\lceil 2\log_3 q \rceil$ ($b = 2$) and $\lceil \log_2 q \rceil$ ($b = 3$).}\label{fig:boundary_probes_bounds}
+\end{figure}
+
+In three boundary coordinates ($m = 3$), the affine blocking bound $2 q$ is exact for both $b = 2$ and $b = 3$ over every finite field $\FF_q$, opening an exponential gap between linear-in-$q$ adaptive query complexity and the logarithmic entropy floor (Figure~\ref{fig:boundary_probes_bounds}(b)).
+
+\begin{theorem}[Exact Three-Coordinate Adaptive Search Complexity]\label{thm:probes_three_coord}
+For every prime power $q$,
+\begin{equation}\label{eq:probes_3coord_exact}
+T_q(3, 2) = T_q(3, 3) = 2 q.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:probes_recovery_interval} gives the lower bound $T_q(3, 3) \ge 2(q - 1) + 2 = 2q$ even with width-$3$ probes. For the matching upper bound using probes of width at most $2$, interpret $1$- and $2$-dimensional subspaces of $\FF_q^3$ as points and lines of $\mathrm{PG}(2, \FF_q)$ \citep{RA07,RA08,RA09}, reading $d(U) = \dim_{\FF_q}(U \cap H)$ from Lemma~\ref{lem:probes_rank_response}. Query the line at infinity $U_\infty = \{z_3 = 0\}$ first.
+\begin{itemize}
+\item \emph{Case $d(U_\infty) = 2$.} Either $H = U_\infty$ or $H = \FF_q^3$; one affine point separates them ($2 \le 2q$ probes).
+\item \emph{Case $d(U_\infty) = 0$.} Either $H = \{0\}$ or $H$ is an affine point. Query the $q$ parallel vertical lines $x = c$ until one hits; all misses certify $H = \{0\}$ ($1 + q \le 2q$), while a hit leaves $q$ affine points resolved by at most $q - 1$ point queries ($1 + q + (q - 1) = 2q$).
+\item \emph{Case $d(U_\infty) = 1$.} Either $H$ is a point at infinity $P_d \in U_\infty$ or an affine line completed by $P_d$. Query $q - 2$ distinct points at infinity, stopping at a hit. A hit isolates $P_d$ and its $q$ parallel affine lines, tested for equality ($d(L) = 2$) in at most $q$ line queries (total $1 + (q - 2) + q = 2q - 1$). After $q - 2$ misses, three directions remain. Pick $q - 1$ distinct affine points on a line of a discarded direction (or one arbitrary affine point when $q = 2$). A hit leaves one line per surviving direction through that point, resolved by at most $2$ line tests (total $\le 1 + (q - 2) + (q - 1) + 2 = 2q$). If all $q - 1$ affine points miss, exactly one affine line $L_1, L_2, L_3$ survives in each of the three remaining directions $P_1, P_2, P_3$. Testing $L_1$ and $L_2$ produces six mutually distinct response pairs $(d(L_1), d(L_2))$ across $\{P_1, P_2, P_3, L_1, L_2, L_3\}$, namely $(1, 0), (0, 1), (0, 0), (2, 1), (1, 2), (1, 1)$, resolving all six candidates in total depth $1 + (q - 2) + (q - 1) + 2 = 2q$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Exact detection and adaptive recovery depths in three coordinates ($m = 3$) across finite fields $\FF_q$ ($q \in \{2, 3, 4, 5, 7\}$, Appendix~\ref{app:reproducibility}). At $q = 4$, a branch of $8$ consecutive probes can all return identical numerical rank $4$ while uniquely isolating $C = \{(t, 0, \beta t) : t \in \FF_4\}$.}\label{tab:probes_three_coord}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Field Size $q$ & Codes & $N_q(3, 1)$ & $N_q(3, 2)$ & Info LB ($b = 2$) & Info LB ($b = 3$) & Exact $T_q(3, 2) = T_q(3, 3)$ \\
+\midrule
+$2$ & $16$ & $7$ & $3$ & $2$ & $1$ & $4$ \\
+$3$ & $28$ & $13$ & $4$ & $2$ & $2$ & $6$ \\
+$4$ & $44$ & $21$ & $5$ & $3$ & $2$ & $8$ \\
+$5$ & $64$ & $31$ & $6$ & $3$ & $3$ & $10$ \\
+$7$ & $116$ & $57$ & $8$ & $4$ & $3$ & $14$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:probes_three_coord} records exact small-field detection and recovery complexities confirmed by exhaustive decision-tree memoization ($q = 2, 3$) and full-branch verification across $1{,}052$ codes over eight fields \citep{Huang2026BoundaryProbes}. Remarkably, over $\FF_4 = \FF_2[\alpha]/(\alpha^2 + \alpha + 1)$ ($\beta = \alpha + 1$), the $8$-step branch of Theorem~\ref{thm:probes_three_coord} isolating the $1$-dimensional code $C = \{(t, 0, \beta t) : t \in \FF_4\}$ ($H = \langle (\beta, 0, 1), (0, 1, 0) \rangle$) returns the identical integer rank $R = 4$ on all eight queries (surjective width-$1$ steps and deficient width-$2$ steps alike), narrowing the $44$ candidate subspaces down to $25 \to 20 \to 15 \to 12 \to 9 \to 6 \to 3 \to 1$. Notice also that charging a probe by its number of nonzero output labels $q^r - 1$ eliminates the width advantage entirely, pinning both detection and reconstruction to exactly $q^m - 1$ at every width.
+
+\subsection{Interior Free-Loop Boundary Blindness and Noisy-Rank Amplification}\label{subsec:probes_blindness}
+
+Even complete error-free identification of the boundary linear code $C \le \FF_q^m$ determines solely the visible boundary relation space and leaves unconstrained interior topological cycles strictly unobservable \citep{Huang2026BoundaryProbes}.
+
+\begin{theorem}[Interior Free-Loop Boundary Blindness]\label{thm:probes_loop_blindness}
+Let a finite ternary gauge complex ($G = \FF_3$) have unnormalized flat boundary fiber counts $N(x)$ ($x \in \FF_3^m$) and total partition sum $Z = \sum_x N(x) > 0$. Attach a single unmarked, unconstrained free loop carrying a label in $\FF_3$ at an interior vertex with uniform weight and no new face relation.
+\begin{enumerate}
+\item Every raw fiber count and the partition sum scale uniformly by $3$: $N'(x) = 3 N(x)$ and $Z' = 3 Z$.
+\item Both the binary boundary reduction modulo $2$ and every normalized rational boundary probability remain identically invariant (Lean: \texttt{interior\_free\_loop\_boundary\_blindness}):
+\begin{equation}\label{eq:probes_loop_invariance}
+N'(x) \equiv N(x) \pmod 2, \qquad \frac{N'(x)}{Z'} = \frac{N(x)}{Z} \qquad \text{for every } x \in \FF_3^m.
+\end{equation}
+\item Every width-$b$ boundary rank probe $T_A$ returns the identical rank $\rank(T_A) = |A(C)|$, while the first cellular homology rank $\beta_1$ of the interior complex increases strictly by $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each previously admissible interior assignment admits exactly $3$ unconstrained extensions on the new loop, giving $N'(x) = 3 N(x)$ and $Z' = 3 Z$. Because $3 \equiv 1 \pmod 2$ and $3 / 3 = 1$ in $\QQ$, both equalities in~\eqref{eq:probes_loop_invariance} hold identically, preserving the support $C = \{x : N(x) \equiv 1 \pmod 2\}$ and therefore every rank response $\rank(T_A)$ via Lemma~\ref{lem:probes_rank_response}. In the cellular chain complex over any field, the loop has zero boundary and is bounded by no $2$-cell, contributing a new direct summand to $H_1$ and raising $\beta_1$ by $1$.
+\end{proof}
+
+Exposing a matched port for the loop expands the support from $C \times \{0\}$ to $C \times \FF_3$, revealing the cycle in one width-$1$ query (rank $1$ versus $3$). Under conditionally independent per-query fault rate $\eta \in (0, 1/2)$, repeating each probe an odd number $l$ of times with majority vote bounds depth-$H$ tree error by $H (2\sqrt{\eta(1-\eta)})^l$ (at $\eta = 1/10$, $H = 8$, $l = 15$: $< 8(3/5)^{15} < 0.004$ using $\le 120$ readings). Together, Sections~\ref{sec:gft_model}--\ref{sec:distance_and_probes} establish a unified dual-place theory for finite group field dynamics, subdivision consistency, coherent Weyl lifts, calibrated distance inference, and finite-field boundary reconstruction; Part~V next extends these principles to ordered formal-language interpreters.

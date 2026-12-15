@@ -1,0 +1,290 @@
+\section{Multi-Prime Polygon Networks and Combinatorial Slice Attainment}\label{sec:polygons}
+
+Sections~\ref{sec:repeated_interfaces} through~\ref{sec:partial_gauge} established repeated-interface scaling, closed-loop derivative obstructions, and partial-boundary transfers primarily at a single prime $p$. Real-world rational tensor models, however, live over $S$-arithmetic rings $\ZZ[T^{-1}]$ (such as $\ZZ[1/7]$ for our canonical group channel) where denominators avoid a whole finite family of distinct audit primes $S$, so a single rational realization can be queried simultaneously modulo $p^{k_p}$ across every $p \in S$ while also meeting a global archimedean Frobenius accuracy tolerance. At the same time, passing from two-register matrices ($s = 2$) to synchronized $s$-register polygon networks ($s \ge 3$) replaces Eckart--Young singular-value truncation \citep{LA05} by mixed-orientation tensor slice decompositions \citep{Tao}, producing rigid combinatorial criteria that decide exact attainment at tied real error boundaries.
+
+This section develops the general multi-prime polygon network theory of \citet{Huang2026ATFComp,Huang2026ATFBook,Huang2026Language}, grounded in Dedekind unique factorization and the Chinese remainder theorem \citep{QU10}. We first prove the composite-modulus free width formula via CRT register coupling. Next, we establish unconditional arithmetic and weighted real slice lower bounds for regular $s$-gon networks ($s \ge 3$) with arbitrary rational internal denominators. We then prove the exact \emph{Combinatorial Slice Attainment Theorem}, distinguishing arithmetic feasibility ($r \ge B = \max_{p \in S} |V_p|$) from exact boundary attainment (requiring a largest-weight selection of size $r$ to contain the entire visible union $U = \bigcup_{p \in S} V_p$). Using Behrend's progression-free equal-norm digit construction \citep{Behrend,Triangles}, we show that single-alternative polygon networks realize arbitrary product sums with sublinear overhead $O_s(\sqrt{\log_2 r} + 1)$. Finally, we prove the exact asymptotic multi-prime polygon charge rate $\frac{s}{2}\max\{L(\beta), \max_{p \in S} A_p(\alpha_p)\}$ and instantiate the framework on binary synchronous grammars, two-prime lexical hierarchies, and the canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ benchmark.
+
+\subsection{Multi-Prime Localization and Chinese Remainder Factorization}\label{subsec:sec8_crt}
+
+Let $S$ be a finite nonempty set of distinct rational primes, and let $T_{\mathrm{inv}}$ be a set of primes disjoint from $S$ (for example, $T_{\mathrm{inv}} = \{7\}$ giving the localized rational ring $\ZZ[1/7]$, or $T_{\mathrm{inv}} = \mathcal{P} \setminus S$ giving the semilocal Dedekind domain $R_S = \bigcap_{p \in S} \Zp = \ZZ[(\mathcal{P}\setminus S)^{-1}]$). Every rational tensor with entries in $\ZZ[T_{\mathrm{inv}}^{-1}]$ embeds simultaneously into $\Zp$ for every audit prime $p \in S$. Assigning precision $k_p \ge 1$ to each $p \in S$ defines the composite modulus $m = \prod_{p \in S} p^{k_p}$. By unique factorization of ideals in the Dedekind domain $R_S$ and the Chinese remainder theorem \citep[Theorem~3.26]{QU10}, reduction induces the canonical ring isomorphism
+\begin{equation}\label{eq:sec8_crt_ring}
+R_S / m R_S \;\cong\; \ZZ / m\ZZ \;\cong\; \prod_{p \in S} \ZZ / p^{k_p}\ZZ,
+\end{equation}
+equipped with pairwise orthogonal central idempotents $\{e_p : p \in S\} \subset \ZZ/m\ZZ$ satisfying $e_p \equiv 1 \pmod{p^{k_p}}$, $e_p \equiv 0 \pmod{q^{k_q}}$ for $q \ne p$, $e_p^2 = e_p$, $e_p e_q = 0$ ($p \ne q$), and $\sum_{p \in S} e_p = 1$.
+
+\begin{theorem}[Composite-Modulus Simultaneous Free Width via CRT]\label{thm:sec8_crt_width}
+Let an Arithmetic Tensor Field signature carry exact rational local tables with denominators coprime to $m = \prod_{p \in S} p^{k_p}$ ($k_p \ge 1$). For each sort $s$ and prime $p \in S$, denote by $d_{s,p}(k_p)$ the minimal free coordinate width over $\ZZ/p^{k_p}\ZZ$ realizing all completed scalar observations modulo $p^{k_p}$. Then the minimal free coordinate width over the composite ring $\ZZ/m\ZZ$ realizing all observations modulo $m$ equals
+\begin{equation}\label{eq:sec8_ds_m}
+d_s(m) = \max_{p \in S} d_{s,p}(k_p).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every free multilinear realization over $\ZZ/m\ZZ$ of sort widths $(w_s)$ reduces componentwise modulo $p^{k_p}$ via~\eqref{eq:sec8_crt_ring} to a valid realization over $\ZZ/p^{k_p}\ZZ$ of identical widths, proving $d_s(m) \ge \max_{p \in S} d_{s,p}(k_p)$.
+
+Conversely, put $w_s = \max_{p \in S} d_{s,p}(k_p)$ for each sort $s$. For each prime $p \in S$, choose a minimal free realization over $\ZZ/p^{k_p}\ZZ$ of widths $d_{s,p}(k_p)$, and pad every sort space $(\ZZ/p^{k_p}\ZZ)^{d_{s,p}(k_p)}$ by $w_s - d_{s,p}(k_p)$ zero coordinates to reach the uniform dimension $w_s$, extending every multilinear operation by projecting onto the active coordinates and injecting into the active output coordinates. Combining corresponding tensor entries across all $p \in S$ via the CRT idempotent sum $\theta = \sum_{p \in S} e_p \theta^{(p)}$ defines a single multilinear realization on $(\ZZ/m\ZZ)^{w_s}$. Because the projection $\ZZ/m\ZZ \to \ZZ/p^{k_p}\ZZ$ is a unital ring homomorphism sending $e_p \mapsto 1$ and $e_q \mapsto 0$ ($q \ne p$), every completed scalar evaluation agrees modulo $p^{k_p}$ for every $p \in S$, hence agrees modulo $m$ by~\eqref{eq:sec8_crt_ring}.
+\end{proof}
+
+Theorem~\ref{thm:sec8_crt_width} exposes a sharp operational distinction between \emph{free CRT-coupled coordinates} and \emph{fixed basis-label deletion}. On the $2 \times 2$ diagonal pairing $\operatorname{diag}(2, 3)$ audited at $m = 6 = 2^1 \cdot 3^1$, each prime sees one coordinate ($d_2 = d_3 = 1$), so a single free coordinate over $\ZZ/6\ZZ$ suffices: encoding basis preparations as $(4, 3) \in (\ZZ/6\ZZ)^2$ and readouts as $(2, 3) \in (\ZZ/6\ZZ)^2$ reproduces the outer product $\bigl(\begin{smallmatrix} 2 & 0 \\ 0 & 3 \end{smallmatrix}\bigr) \bmod 6$ because $4 \cdot 3 \equiv 0 \pmod 6$. By contrast, deleting a basis word simultaneously across all primes discards one visible observation, requiring $2$ fixed labels (and $2d$ versus $d$ on $\operatorname{diag}(2, 3)^{\otimes n}$, as noted in Example~\ref{ex:sec5_canonical}(c)). Free CRT registers reuse the exact same coordinate to encode distinct active directions at distinct primes.
+
+\subsection{Polygon Network Charge and Weighted Slice Bounds}\label{subsec:sec8_slices}
+
+We now couple simultaneous multi-prime congruences with an archimedean squared Frobenius norm budget on higher-order diagonal tensors distributed around a regular polygon. Fix an order $s \ge 3$ and $N \ge 1$ synchronized register labels $\{1, \dots, N\}$, and consider a nonzero integer-weighted diagonal tensor
+\begin{equation}\label{eq:sec8_diag_T}
+T = \sum_{i=1}^{N} d_i\, e_i^{\otimes s} \in \ZZ^{N^{\times s}}, \qquad d_i \in \ZZ \setminus \{0\}.
+\end{equation}
+(Rational diagonal targets over $\ZZ[T_{\mathrm{inv}}^{-1}]$ with common denominator $Q$ coprime to every $p \in S$ reduce to~\eqref{eq:sec8_diag_T} after scaling by $Q \in R_S^\times$, rescaling the squared Frobenius budget by $Q^2$ while leaving every $p$-adic valuation untouched.) Zero diagonal coordinates can be dropped without altering either real error or modular congruences.
+
+\begin{definition}[Regular Polygon Network Charge and Slice Decomposition]\label{def:sec8_polygon}
+Place the $s \ge 3$ output registers at the vertices of a regular $s$-gon of unit side length in $\RR^2$, with chord length $\ell_{uv} \ge 1$ between distinct vertices $u < v$. A \emph{single-alternative polygon network} assigns each pair $u < v$ an integer bond dimension $n_{uv} \ge 1$ and assigns each vertex $u$ an arbitrary rational local tensor indexed by its output label $i \in \{1, \dots, N\}$ and all incident edge indices; contracting over all internal edge indices yields an $N^{\times s}$ tensor over $\QQ$ with geometric wire cost
+\begin{equation}\label{eq:sec8_single_cost}
+c = \sum_{1 \le u < v \le s} \ell_{uv} \log_2 n_{uv}.
+\end{equation}
+A \emph{multi-alternative polygon network} sums $a \ge 1$ single-alternative networks of individual costs $c_1, \dots, c_a$ and carries total \emph{polygon charge}
+\begin{equation}\label{eq:sec8_poly_charge}
+C = \max_{1 \le j \le a} c_j + \frac{s}{2}\log_2 a,
+\end{equation}
+where $s/2$ is the half-perimeter of the unit regular $s$-gon (matching the geometric normalization of \citet{OAIarithmetic} while requiring zero external spectral assumptions in the proofs below). A \emph{slice in direction $u \in \{1, \dots, s\}$} is a tensor of the form $v^{(u)} \otimes M^{(-u)}$ where $v^{(u)} \in \RR^N$ (or $\QQ^N$) lies on register $u$ and $M^{(-u)}$ is an arbitrary tensor on the remaining $s - 1$ registers.
+\end{definition}
+
+Every polygon network of charge $C$ admits an elementary, unconditional upper bound on its total mixed-orientation slice count. In alternative $j$ with wire sizes $(n_{uv}^{(j)})$, summing first over all edges not incident on a chosen vertex $u$ expresses the tensor as a sum of at most $\prod_{v \ne u} n_{uv}^{(j)}$ slices in direction $u$. Choosing the cheapest vertex $u$ in alternative $j$ bounds its slice count by the geometric mean over all $s$ vertices:
+\begin{equation}\label{eq:sec8_slice_vs_charge}
+\min_{1 \le u \le s} \prod_{v \ne u} n_{uv}^{(j)} \le \biggl(\prod_{1 \le u < v \le s} (n_{uv}^{(j)})^2\biggr)^{\!1/s} \le 2^{2 c_j / s},
+\end{equation}
+using $\ell_{uv} \ge 1$ for every chord. Summing over all $a$ alternatives bounds the total slice count $r$ by $a \cdot 2^{2 \max_j c_j / s} = 2^{2C/s}$, establishing the universal geometric lower bound
+\begin{equation}\label{eq:sec8_C_from_r}
+C \ge \frac{s}{2}\log_2 \max(1, r).
+\end{equation}
+
+We next derive two unconditional lower bounds on the slice count $r$: one purely non-archimedean (handling arbitrary rational internal denominators divisible by $p$, generalizing Tao's diagonal slice-rank lemma \citep{Tao} to localized rings), and one purely archimedean with a rigid equality characterization unique to $s \ge 3$.
+
+\begin{lemma}[Unconditional Arithmetic Slice Bound with Unrestricted Rational Denominators]\label{lem:sec8_arith_slice}
+Fix a prime $p$ and precision $k \ge 1$, and define the $p$-visible set $V_p = \{i \in \{1, \dots, N\} : p^k \nmid d_i\}$. Suppose a rational tensor $Z \in \QQ^{N^{\times s}}$ ($s \ge 2$) is a sum of $r$ rational slices (of arbitrary orientations and with unrestricted rational entries, possibly having denominators divisible by $p$) and satisfies the completed entrywise congruence $Z - T \in p^k \Zp^{N^{\times s}}$. Then $r \ge |V_p|$.
+\end{lemma}
+
+\begin{proof}
+Restrict every register to the index subset $V_p$; if $|V_p| = 0$ the claim is trivial. We induct on the order $s \ge 2$. At $s = 2$, every slice is a rank-$1$ matrix, so $\rank_{\QQ}(Z|_{V_p \times V_p}) \le r$. Dividing row $i \in V_p$ of $Z|_{V_p \times V_p}$ by $d_i$ turns the diagonal entry into $1 + p^{k - \nu_p(d_i)}\Zp \subseteq 1 + p\Zp$ and every off-diagonal entry into $p^{k - \nu_p(d_i)}\Zp \subseteq p\Zp$, because $\nu_p(d_i) \le k - 1$ for every $i \in V_p$. Hence the row-scaled matrix lies in $\Zp^{|V_p| \times |V_p|}$ and reduces modulo $p$ to the identity matrix $I_{|V_p|}$. Its determinant is a unit in $\Zp$, hence nonzero over $\QQ$, forcing $r \ge \rank_{\QQ}(Z|_{V_p \times V_p}) = |V_p|$.
+
+For $s \ge 3$, let $r_1$ count the slices oriented along register $1$. If $r_1 \ge |V_p|$ we are finished. Otherwise stack the $r_1$ first-register vectors (restricted to $V_p$) as the rows of an $r_1 \times |V_p|$ matrix over $\QQ$. Perform least-valuation row elimination: at each step pick a nonzero unprocessed row, locate an entry of minimum $p$-adic valuation in that row, divide the row by that pivot so the normalized pivot row lies in $\Zp^{|V_p|}$ with pivot $1$ and zeros in all prior pivot columns, and clear the pivot column from all other rows (note that clearing from previously normalized rows uses multipliers in $\Zp$, keeping all normalized rows integral at $p$). Upon termination, set every free (non-pivot) coordinate to $1$ and back-solve the normalized pivot equations to obtain a vector $h \in \Zp^{|V_p|}$ annihilated by all $r_1$ first-register rows and equal to $1$ on the free set $J \subseteq V_p$ of size $|J| \ge |V_p| - r_1$.
+
+Contract register $1$ of $Z$ and $T$ against $h$ and restrict all remaining $s - 1$ registers to $J$. Every one of the $r_1$ slices in direction $1$ vanishes identically, while the remaining $r - r_1$ slices restrict to rational slices of order $s - 1$. Because $h \in \Zp^{|V_p|}$ and $h_i = 1$ for $i \in J$, the contracted target equals $\sum_{i \in J} d_i e_i^{\otimes (s-1)}$ and the contracted residual remains in $p^k \Zp^{|J|^{\times (s-1)}}$. By the induction hypothesis at order $s - 1$, $r - r_1 \ge |J| \ge |V_p| - r_1$, giving $r \ge |V_p|$.
+\end{proof}
+
+Notice why least-valuation pivoting is essential in Lemma~\ref{lem:sec8_arith_slice}: for $p = 2$, the two rational rows $(1/2, 1/8, 1/4, 0)$ and $(3/4, 0, 1/2, 1/4)$ have undefined entrywise reductions modulo $2$, yet dividing row $1$ by its minimum-valuation entry $1/8$ produces $(4, 1, 2, 0)$ and normalizing row $2$ yields $(1, 0, 2/3, 1/3)$, giving the $\Ztwo$-integral annihilator $h = (-1, 2, 1, 1)^\top$ with free set $J = \{3, 4\}$.
+
+On the archimedean side, list the squared weights $w_i = d_i^2 > 0$ in nonincreasing order (breaking ties arbitrarily) and define the real tail loss
+\begin{equation}\label{eq:sec8_Er}
+E_r = \sum_{i > r} w_i \quad (0 \le r \le N), \qquad E_r = 0 \quad (r > N).
+\end{equation}
+For $0 < r < N$, call a subset $K \subseteq \{1, \dots, N\}$ of size $r$ a \emph{largest-weight selection} if $K$ contains the strictly heavier set $G = \{i : w_i > w_r\}$ and is disjoint from the strictly lighter set $L = \{i : w_i < w_r\}$ (taking $K = \emptyset$ at $r = 0$ and $K = \{1, \dots, N\}$ at $r = N$).
+
+\begin{lemma}[Weighted Real Slice Loss and Rigid Equality Structure]\label{lem:sec8_real_slice}
+Let $T = \sum_{i=1}^{N} d_i e_i^{\otimes s}$ ($s \ge 3$, $d_i \in \RR \setminus \{0\}$). For every real tensor $Z \in \RR^{N^{\times s}}$ expressible as a sum of at most $r$ slices of arbitrary orientations,
+\begin{equation}\label{eq:sec8_real_lb}
+\|T - Z\|_F^2 \ge E_r.
+\end{equation}
+Moreover, when $0 \le r < N$, equality $\|T - Z\|_F^2 = E_r$ forces the following rigid structure: at most one slice direction $j(i) \in \{1, \dots, s\}$ is active at each label $i \in \{1, \dots, N\}$, and there exists a symmetric orthogonal projection $P$ of rank $r$ on $\RR^N$ such that $Z = \sum_{i \text{ active}} d_i\, e_i^{\otimes (j(i)-1)} \otimes (P e_i) \otimes e_i^{\otimes (s - j(i))}$, where $P$ fixes every basis vector in $G = \{i : w_i > w_r\}$ ($P e_i = e_i$) and kills every basis vector in $L = \{i : w_i < w_r\}$ ($P e_i = 0$).
+\end{lemma}
+
+\begin{proof}
+For $r \ge N$,~\eqref{eq:sec8_real_lb} is immediate. Assume $0 \le r < N$. Let $r_j$ count the slices in direction $j \in \{1, \dots, s\}$ ($\sum_{j=1}^s r_j \le r$), let $Q_j$ project orthogonally onto the span of their single-register vectors ($\rank Q_j \le r_j$), and set $R_j = I_N - Q_j$. The product orthogonal projection $\mathcal{R} = \bigotimes_{j=1}^s R_j$ annihilates every slice of $Z$, hence $\mathcal{R} Z = 0$.
+
+Flatten $\mathcal{R} T$ along register $s$ into an $N^{s-1} \times N$ matrix $A D R_s$, where $D = \operatorname{diag}(d_1, \dots, d_N)$ and $A : \RR^N \to (\RR^N)^{\otimes (s-1)}$ sends $e_i \mapsto R_1 e_i \otimes \dots \otimes R_{s-1} e_i$. Because $e_i \mapsto e_i^{\otimes(s-1)}$ is an isometry and $\bigotimes_{j<s} R_j$ is an orthogonal projection, $A$ is a contraction ($A^\top A \le I_N$ and $A A^\top \le I$). Setting $q_{ji} = (Q_j)_{ii} \in [0, 1]$, we have $\prod_{j < s}(1 - q_{ji}) \ge 1 - \sum_{j < s} q_{ji}$ (the union bound for independent indicator variables of means $q_{ji}$, with equality if and only if at most one $q_{ji}$ is positive), whence
+\begin{equation}\label{eq:sec8_tr_AA}
+\Tr(A^\top A) = \sum_{i=1}^{N} \prod_{j < s}(1 - q_{ji}) \ge N - \sum_{j < s} \rank Q_j \ge N - \sum_{j < s} r_j.
+\end{equation}
+Now let $M$ project orthogonally onto $\im(A D Q_s)^\perp$, so that $M A D R_s = M A D$ and $\rank(I - M) \le \rank Q_s \le r_s$. Since $A A^\top \le I$, we obtain $\Tr(A^\top(I - M)A) = \Tr((I - M) A A^\top) \le r_s$, and subtracting from~\eqref{eq:sec8_tr_AA} gives
+\[
+\Tr(A^\top M A) = \Tr(A^\top A) - \Tr(A^\top(I - M)A) \ge N - \sum_{j=1}^{s} r_j \ge N - r.
+\]
+The positive contraction $A^\top M A$ has diagonal entries $p_i \in [0, 1]$ summing to at least $N - r$. Because orthogonal projections contract Frobenius norm,
+\begin{equation}\label{eq:sec8_frob_chain}
+\|T - Z\|_F^2 \ge \|\mathcal{R}(T - Z)\|_F^2 = \|\mathcal{R} T\|_F^2 = \|A D R_s\|_F^2 \ge \|M A D\|_F^2 = \sum_{i=1}^{N} p_i w_i \ge E_r,
+\end{equation}
+where the final step allocates mass at least $N - r$ to the smallest weights subject to $0 \le p_i \le 1$.
+
+Now assume equality $\|T - Z\|_F^2 = E_r$. Because every $w_i > 0$, every inequality in~\eqref{eq:sec8_tr_AA} and~\eqref{eq:sec8_frob_chain} must be tight; in particular,~\eqref{eq:sec8_tr_AA} holds with equality at every label $i$, forcing $q_{ji} q_{\ell i} = 0$ for all distinct $j, \ell < s$. Because $s \ge 3$, any pair of distinct directions $j \ne \ell$ can be placed before a third reserved direction; repeating the proof with that third direction last proves $q_{ji} q_{\ell i} = 0$ for \emph{every} pair $j \ne \ell$ and every $i$. Since $\|Q_j e_i\|_2^2 = q_{ji}$, a zero diagonal entry forces column $i$ and row $i$ of $Q_j$ to vanish identically. Thus the coordinate supports of $Q_1, \dots, Q_s$ are pairwise disjoint, making $P = \sum_{j=1}^s Q_j$ a symmetric orthogonal projection of exact rank $\sum_j \rank Q_j = r$.
+
+Equality in the first step of~\eqref{eq:sec8_frob_chain} forces $T - Z = \mathcal{R} T$, so $Z = T - \mathcal{R} T$. Because at each label $i$ at most one $Q_j$ has nonzero action on $e_i$ (namely $Q_{j(i)} e_i = P e_i$ while $R_\ell e_i = e_i$ for $\ell \ne j(i)$), $Z$ has the exact single-direction form asserted, and the terms of $T - Z = \mathcal{R} T$ are pairwise orthogonal (for $i \ne \ell$, at least one of the $s \ge 3$ registers remains unaltered in both terms), giving $E_r = \sum_{i=1}^{N} w_i (1 - P_{ii})$. Since $P_{ii} \in [0, 1]$ and $\sum_i P_{ii} = r$, optimality forces $P_{ii} = 1$ (hence $P e_i = e_i$) for every $i \in G$ and $P_{ii} = 0$ (hence $P e_i = 0$) for every $i \in L$.
+\end{proof}
+
+Observe how $s \ge 3$ creates qualitative rigidity absent in matrix approximation ($s = 2$): reserving a third register forces pairwise disjoint supports for $Q_1, \dots, Q_s$, preventing a tied singular subspace from rotating across multiple orientations simultaneously.
+
+\subsection{Combinatorial Slice Attainment Criterion and Finite Optimum}\label{subsec:sec8_attainment}
+
+Combining Lemmas~\ref{lem:sec8_arith_slice} and~\ref{lem:sec8_real_slice} across a finite nonempty set of audit primes $S$ with precisions $(k_p)_{p \in S}$ yields the complete multi-prime characterization of both infimum loss and exact finite attainment. Define the prime-specific visible sets, maximum visible count, and visible union:
+\begin{equation}\label{eq:sec8_Vp_B_U}
+V_p = \{i \in \{1, \dots, N\} : p^{k_p} \nmid d_i\}, \qquad
+B = \max_{p \in S} |V_p|, \qquad
+U = \bigcup_{p \in S} V_p.
+\end{equation}
+
+\begin{theorem}[Multi-Prime Combinatorial Slice Attainment Theorem]\label{thm:sec8_attainment}
+Fix order $s \ge 3$, nonzero diagonal integer tensor $T = \sum_{i=1}^N d_i e_i^{\otimes s}$, and finite audit prime set $S$ with precisions $k_p \ge 1$. Consider rational tensors $Z \in \QQ^{N^{\times s}}$ expressible as sums of at most $r$ rational slices (or, equivalently, at most $r$ rank-$1$ products of $s$ rational vectors) satisfying $Z - T \in p^{k_p} \Zp^{N^{\times s}}$ for every $p \in S$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Arithmetic feasibility:} The feasible set is nonempty if and only if $r \ge B$.
+\item \emph{Exact infimum:} For every integer $r$ with $B \le r \le N$, the infimum squared Frobenius loss $\|T - Z\|_F^2$ over the feasible set equals $E_r$.
+\item \emph{Combinatorial attainment criterion:} For $B \le r \le N$, the infimum $E_r$ is \emph{attained} if and only if there exists a largest-weight selection of size $r$ containing the entire visible union $U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(i) and part~(ii).} Lemma~\ref{lem:sec8_arith_slice} applied at each $p \in S$ enforces $r \ge |V_p|$, giving necessity of $r \ge B$, while Lemma~\ref{lem:sec8_real_slice} enforces $\|T - Z\|_F^2 \ge E_r$. Conversely, fix $B \le r \le N$. For each $p \in S$, list the $|V_p| \le r$ visible diagonal products $\{d_i e_i^{\otimes s} : i \in V_p\}$ and pad with $r - |V_p|$ zero products. Applying the Chinese remainder theorem~\eqref{eq:sec8_crt_ring} entrywise across the $r$ factor tuples produces a single integer list of $r$ rank-$1$ products $\sum_{a=1}^r \widetilde{v}_{1a} \otimes \dots \otimes \widetilde{v}_{sa}$ whose sum agrees with $T$ modulo $p^{k_p}$ for every $p \in S$ simultaneously (even though position $a$ may represent distinct labels at distinct primes). Now take any largest-weight diagonal truncation of size $r$, written as $\sum_{a=1}^r b_{1a} \otimes \dots \otimes b_{sa}$ with integer factors $b_{ja}$. Set $m = \prod_{p \in S} p^{k_p}$, pick any positive integer $q \equiv 1 \pmod m$, and define lifted rational rank-$1$ factors
+\begin{equation}\label{eq:sec8_lifted_prod}
+Z_q = \sum_{a=1}^{r} v_{1a} \otimes \dots \otimes v_{sa}, \qquad v_{ja} = b_{ja} + \frac{\widetilde{v}_{ja} - b_{ja}}{q} \in R_S^N.
+\end{equation}
+Because $q \equiv 1 \pmod m$, every factor satisfies $v_{ja} \equiv \widetilde{v}_{ja} \pmod{m R_S}$, so $Z_q \equiv T \pmod{p^{k_p}\Zp}$ for every $p \in S$. As $q \to \infty$ along $q \equiv 1 \pmod m$, $Z_q$ converges entrywise to the real truncation, driving $\|T - Z_q\|_F^2 \to E_r$ and proving~(i) and~(ii) (both for slices and for rank-$1$ products). Notice further that when the integer factors are nonnegative and the numerator is taken as least nonnegative residue modulo $m$, every local factor in~\eqref{eq:sec8_lifted_prod} remains nonnegative.
+
+\emph{Part~(iii).} Sufficiency is immediate: if a largest-weight selection $K$ of size $r$ contains $U$, then the exact diagonal truncation $Z = \sum_{i \in K} d_i e_i^{\otimes s}$ uses $r$ rank-$1$ products, attains $\|T - Z\|_F^2 = E_r$, and omits exclusively indices outside $U$ (each divisible by $p^{k_p}$ for every $p \in S$).
+
+For necessity, the endpoints $r = 0$ and $r = N$ are automatic. Let $0 < r < N$, let $Z$ attain $\|T - Z\|_F^2 = E_r$ with $r$ slices while passing every prime test $p \in S$, and let $P$ be its rank-$r$ orthogonal projection from Lemma~\ref{lem:sec8_real_slice}. Fix any prime $p \in S$ and any visible label $i \in V_p$. Because $Z_{i \cdots i} \equiv d_i \not\equiv 0 \pmod{p^{k_p}\Zp}$, label $i$ must have an active direction $j(i)$. Fixing the other $s - 1 \ge 2$ coordinates equal to $i$ and varying coordinate $j(i)$ isolates the fiber $d_i P e_i$ identically: for every other label $\ell \ne i$, at most one register of its term in $Z$ is altered by $P$, so at least one of the $s - 1 \ge 2$ fixed coordinates retains $\ell \ne i$ and vanishes. Entrywise congruence modulo $p^{k_p}$ on this fiber yields $d_i(P e_i - e_i) \in p^{k_p}\Zp^N$, hence
+\begin{equation}\label{eq:sec8_Pei_cong}
+P e_i - e_i \in p^{k_p - \nu_p(d_i)}\Zp^N \subseteq p\Zp^N \qquad (\forall\, i \in V_p).
+\end{equation}
+Since $P e_i = 0$ for every $i \in L = \{i : w_i < w_r\}$,~\eqref{eq:sec8_Pei_cong} prohibits $V_p \cap L \ne \emptyset$; taking the union over $p \in S$ forces $U \cap L = \emptyset$.
+
+Next, for every $i \in G = \{i : w_i > w_r\}$, Lemma~\ref{lem:sec8_real_slice} gives $P e_i = e_i$ exactly. Thus on the index subset $G \cup V_p$, the principal submatrix of $P$ lies in $\Zp^{|G \cup V_p| \times |G \cup V_p|}$ and reduces modulo $p$ to the identity matrix by~\eqref{eq:sec8_Pei_cong}, hence has nonzero determinant over $\QQ$, forcing $|G \cup V_p| \le \rank P = r$ for each $p \in S$. Now consider the tied cutoff weight class $W_{=w_r} = \{i : w_i = w_r\}$. If $U \cap W_{=w_r} = \emptyset$, then $U \subseteq G$, and completing $G$ arbitrarily with elements of $W_{=w_r}$ yields a largest-weight selection of size $r$ containing $U$. If $U \cap W_{=w_r} \ne \emptyset$, pick any label $i_* \in U \cap W_{=w_r}$ and any prime $p \in S$ with $i_* \in V_p$. Every label $i \in W_{=w_r}$ has identical squared weight $d_i^2 = d_{i_*}^2$, hence identical absolute integer value $|d_i| = |d_{i_*}|$ and identical $p$-adic valuation $\nu_p(d_i) = \nu_p(d_{i_*}) < k_p$. Therefore $W_{=w_r} \subseteq V_p$, so $|G \cup W_{=w_r}| \le |G \cup V_p| \le r$, implying that $G \cup W_{=w_r}$ (which contains all of $U$) has size at most $r$. Because $|G \cup W_{=w_r}| \ge r$ by definition of $w_r$, we conclude $|G \cup W_{=w_r}| = r$, making $G \cup W_{=w_r}$ the unique largest-weight selection of size $r$ and proving $U \subseteq G \cup W_{=w_r}$.
+\end{proof}
+
+\begin{corollary}[Exact Finite Polygon Charge Optimum]\label{cor:sec8_poly_opt}
+Under the hypotheses of Theorem~\ref{thm:sec8_attainment} and a closed squared Frobenius loss budget $D \ge 0$, let $r_* \in [B, N]$ be the smallest integer satisfying either (1) $E_{r_*} < D$, or (2) $E_{r_*} = D$ and some largest-weight selection of size $r_*$ contains $U$. Then the exact minimum multi-alternative polygon charge~\eqref{eq:sec8_poly_charge} equals
+\begin{equation}\label{eq:sec8_Cstar}
+C_* = \frac{s}{2}\log_2 \max(1, r_*).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:sec8_C_from_r} and Theorem~\ref{thm:sec8_attainment}, every feasible polygon network has slice count at least $r_*$, proving $C \ge \frac{s}{2}\log_2 \max(1, r_*)$. Conversely, assigning each of the $r_*$ rank-$1$ products from Theorem~\ref{thm:sec8_attainment} its own alternative with all wire dimensions $n_{uv} = 1$ ($c_j = 0$) achieves exact charge $\frac{s}{2}\log_2 r_*$ (and $0$ when $r_* \le 1$).
+\end{proof}
+
+To certify finite strict-case realizations without materializing $N^s$ entries,~\eqref{eq:sec8_lifted_prod} admits an exact $O(s r^2 N)$ symbolic Gram check:
+\[
+\|T - Z_q\|_F^2 = \sum_{i=1}^{N} d_i^2 - 2\sum_{i=1}^{N} d_i \sum_{a=1}^{r} \prod_{j=1}^{s} (v_{ja})_i + \sum_{a,b=1}^{r} \prod_{j=1}^{s} \langle v_{ja}, v_{jb} \rangle.
+\]
+Table~\ref{tab:sec8_attainment} illustrates Theorem~\ref{thm:sec8_attainment} on tied and multi-prime witnesses. For $d = (4, 3, 3)$, $p = 2, k = 1, r = 2$, the explicit family $Z_q = 3 e_2^{\otimes s} + (4x e_1 + 3y e_3) \otimes (x e_1 + y e_3)^{\otimes(s-1)}$ ($x = 1 - 1/q$, $y = 1/q$, $q$ odd) passes modulo $2$ and gives $\|T - Z_q\|_F^2 = 9 + (16s^2 + 16(s-1) + 9)q^{-2} + O_s(q^{-3}) \to 9$, yet never attains $9$ at any finite $q$ because $|G \cup U| = 3 > 2$. Similarly, on the two-prime witness $d = (2, 3)$ over $S = \{2, 3\}$ ($k_2 = k_3 = 1$, $B = 1$, $|U| = 2$), the single CRT-coupled product $Z_q = (2e_1/q + 3e_2) \otimes (4e_1/q + (1 + 2/q)e_2)^{\otimes(s-1)}$ ($q \equiv 1 \pmod 6$) satisfies both congruences simultaneously and approaches $E_1 = 4$, yet strictly exceeds $4$ for every finite $q$, whereas $r = 2$ attains $E_2 = 0$ exactly.
+
+\begin{table}[!t]
+\centering
+\caption{Combinatorial slice attainment witnesses at budget $r$ (Theorem~\ref{thm:sec8_attainment}): single-prime ties at $p = 2, k = 1, r = 2$ and two-prime CRT coupling on $d = (2, 3)$ over $S = \{2, 3\}$ ($k_2 = k_3 = 1$).}
+\label{tab:sec8_attainment}
+\small
+\begin{tabularx}{\textwidth}{lrrrrrY}
+\toprule
+Weights $d$ & Primes $S$ & $r$ & $B$ & $|U|$ & $E_r$ & Boundary attainment status \\
+\midrule
+$(4, 3, 3)$ & $\{2\}$ & $2$ & $2$ & $2$ & $9$ & Infimum only ($|G \cup U| = 3 > 2$; excluded by tie) \\
+$(3, 3, 2)$ & $\{2\}$ & $2$ & $2$ & $2$ & $4$ & Attained (keep both visible weights $3, 3$) \\
+$(6, 4, 1)$ & $\{2\}$ & $2$ & $1$ & $1$ & $1$ & Infimum only (visible label $1 \in L$ below cutoff) \\
+$(3, 2, 2)$ & $\{2\}$ & $2$ & $1$ & $1$ & $4$ & Attained (keep $3$ and either tied weight $2$) \\
+$(4, 2, 2)$ & $\{2\}$ & $2$ & $0$ & $0$ & $4$ & Attained ($U = \emptyset$; either largest pair works) \\
+$(2, 3)$ & $\{2, 3\}$ & $1$ & $1$ & $2$ & $4$ & Infimum only ($B = 1 \le r < |U| = 2$; CRT product) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Progression-Free Single-Network Cycle Realization}\label{subsec:sec8_cycle}
+
+Corollary~\ref{cor:sec8_poly_opt} attained the finite optimum $C_* = \frac{s}{2}\log_2 r_*$ by employing $a = r_*$ separate alternatives. Remarkably, restricting the architecture to a \emph{single} polygon network ($a = 1$) using exclusively side indices (zero chords) achieves the exact same leading charge up to an $O_s(\sqrt{\log_2 r} + 1)$ sublinear overhead, via a higher-order extension of Behrend's progression-free set construction \citep{Behrend,Triangles}.
+
+\begin{lemma}[Behrend Progression-Free Cycle Realization]\label{lem:sec8_cycle}
+For every fixed polygon order $s \ge 3$ and every sum of $r \ge 1$ rational rank-$1$ products of order $s$, there exists a single-alternative ($a = 1$) regular $s$-gon network carrying nontrivial bond indices exclusively along the $s$ unit sides (all non-adjacent chords having dimension $1$) that realizes the sum exactly with polygon charge at most
+\begin{equation}\label{eq:sec8_cycle_charge}
+\frac{s}{2}\log_2 r + O_s\!\bigl(\sqrt{\log_2 r} + 1\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $r = 1$, a single rank-$1$ product requires all wire dimensions $1$ (charge $0$). For $r \ge 2$, fix an integer parameter $d \ge 1$, put $q = 2^d$, $b = (s - 1)q$, and $L = b^d$. Encode each digit vector $u = (u_0, \dots, u_{d-1}) \in \{0, \dots, q-1\}^d$ as the positive integer $t(u) = 1 + \sum_{j=0}^{d-1} u_j b^j \in \{1, \dots, L\}$. Because $\sum_{j=0}^{d-1} u_j^2$ assumes at most $d(q - 1)^2 + 1$ distinct integer values, the pigeonhole principle selects a single spherical shell $S_{\mathrm{step}} \subseteq \{1, \dots, L\}$ of constant squared Euclidean digit norm satisfying
+\begin{equation}\label{eq:sec8_S_size}
+|S_{\mathrm{step}}| \ge \frac{q^d}{d(q - 1)^2 + 1}.
+\end{equation}
+Suppose $t_1, \dots, t_s \in S_{\mathrm{step}}$ satisfy the $(s-1)$-averaging equation $t_1 + \dots + t_{s-1} = (s - 1) t_s$. Subtracting $s - 1$ from both sides removes the constant shifts $+1$; because $(s - 1)(q - 1) < b$, no base-$b$ carries occur, so the underlying digit vectors obey $u^{(1)} + \dots + u^{(s-1)} = (s - 1) u^{(s)}$ coordinatewise. Thus $u^{(s)}$ is the average of $u^{(1)}, \dots, u^{(s-1)}$, and since all $s$ vectors share the identical squared Euclidean norm $R^2$, the variance identity
+\[
+\sum_{m=1}^{s-1} \|u^{(m)} - u^{(s)}\|_2^2 = \sum_{m=1}^{s-1} \|u^{(m)}\|_2^2 - (s - 1)\|u^{(s)}\|_2^2 = 0
+\]
+forces $u^{(1)} = \dots = u^{(s)}$, hence $t_1 = \dots = t_s$.
+
+Assign each of the $s$ polygon sides an index in $\{1, \dots, sL\}$, and designate the $L |S_{\mathrm{step}}|$ cyclic arithmetic progressions
+\[
+(x,\; x + t,\; x + 2t,\; \dots,\; x + (s - 1)t), \qquad 1 \le x \le L,\;\; t \in S_{\mathrm{step}}.
+\]
+At each vertex $v \in \{1, \dots, s\}$, the ordered pair of its two incident side indices uniquely determines $(x, t)$: vertices $2, \dots, s$ read consecutive differences $(x + (v-2)t, x + (v-1)t)$ recovering $t$ directly, while the closing vertex $1$ reads $(x + (s-1)t, x)$ and divides the difference by $s - 1$. Using $d(q-1)^2 + 1 \le (d+1)2^{2d}$,~\eqref{eq:sec8_S_size} gives $\log_2(L|S_{\mathrm{step}}|) \ge 2d^2 + d\log_2(s-1) - 2d - \log_2(d+1)$. Choosing $d = \lceil\sqrt{(\log_2 r)/2}\rceil + 2$ ensures $\log_2(L|S_{\mathrm{step}}|) \ge 2d^2 - 2d \ge \log_2 r$, supplying at least $r$ designated progressions.
+
+Assign one rank-$1$ product to each of $r$ chosen designated progressions. At every vertex, define the local tensor to output that product's vertex vector on its designated incident pair and the zero vector on every unused pair. Consider any global side-index assignment $(y_1, \dots, y_s)$ yielding a nonzero contribution. Each step $t_m = y_{m+1} - y_m$ ($1 \le m \le s - 1$) belongs to $S_{\mathrm{step}}$, and the closing pair satisfies $y_s - y_1 = (s - 1) t_s$ with $t_s \in S_{\mathrm{step}}$, so $t_1 + \dots + t_{s-1} = (s - 1) t_s$. By our no-carry sphere property, $t_1 = \dots = t_s$, forcing $(y_1, \dots, y_s)$ to be one of the designated progressions and matching all $s$ vertices to the exact same product. Consequently the single-network contraction equals the exact target sum with zero spurious cross-terms. Finally, its charge equals $s \log_2(sL) = s\log_2 s + s(d^2 + d\log_2(s-1)) = \frac{s}{2}\log_2 r + O_s(\sqrt{\log_2 r} + 1)$.
+\end{proof}
+
+A small negative control confirms why progression avoidance is strictly necessary: on the square ($s = 4$) with unrestricted step set $\{1, 2, 3\}$, every adjacent pair uniquely identifies $(x, t)$, yet the mixed side assignment $(5, 6, 8, 11)$ has consecutive steps $1, 2, 3$ and closing difference $6 = 3 \cdot 2$, activating four different progressions (starting at $5, 4, 2, 5$ with steps $1, 2, 3, 2$) and injecting a spurious mixed product. Restricting to the average-free step set $\{1, 3\}$ eliminates every mixed cycle immediately.
+
+\subsection{Asymptotic Multi-Prime Polygon Charge Rate}\label{subsec:sec8_asymptotic}
+
+We now determine the exact asymptotic polygon charge rate per symbol for multi-prime lexical and group-weighted product families. Let $\Sigma$ be a finite alphabet of size $b \ge 2$, where each symbol $a \in \Sigma$ carries a positive integer multiplicity $m_a \ge 1$. At length $n \ge 1$, the synchronous $s$-register tensor over $\Sigma^n$ ($N = b^n$) has diagonal word weight $d_x = \prod_{i=1}^{n} m_{x_i}$ ($x \in \Sigma^n$) and total squared Frobenius norm $(\sum_{a \in \Sigma} m_a^2)^n$. Define the induced single-letter squared-weight probability law $P$ on $\Sigma$ and $p$-adic symbol valuations $v_{p,a}$ by
+\begin{equation}\label{eq:sec8_Pa_vpa}
+P_a = \frac{m_a^2}{\sum_{c \in \Sigma} m_c^2}, \qquad v_{p,a} = \nu_p(m_a) \qquad (a \in \Sigma,\; p \in S),
+\end{equation}
+assuming that for each audit prime $p \in S$ there exists at least one $p$-unit symbol ($v_{p,a} = 0$). On the probability simplex $\Delta(\Sigma)$, define the two variational entropy rate functions
+\begin{equation}\label{eq:sec8_Ap_Lbeta}
+A_p(\alpha) = \max\Bigl\{H_2(q) : \sum_{a \in \Sigma} q_a v_{p,a} \le \alpha\Bigr\}, \qquad
+L(\beta) = \max\bigl\{H_2(q) : \KL(q \,\|\, P) \le \beta\bigr\},
+\end{equation}
+where $\KL(q \,\|\, P) = \sum_{a: q_a > 0} q_a \log_2(q_a / P_a)$ and an infinite argument drops the corresponding constraint.
+
+\begin{theorem}[Asymptotic Multi-Prime Polygon Charge Rate]\label{thm:sec8_asymptotic_rate}
+Fix a finite nonempty set of audit primes $S$ and polygon order $s \ge 3$. Suppose along lengths $n \ge 1$ the prime precisions $k_{p,n} \ge 1$ satisfy $k_{p,n}/n \to \alpha_p \in [0, \infty]$ for each $p \in S$, and the normalized squared Frobenius tolerance $0 \le \delta_n \to 0$ (meaning $\|T_n - Z_n\|_F^2 \le \delta_n \|T_n\|_F^2$) obeys $-n^{-1}\log_2 \delta_n \to \beta \in [0, \infty]$ (with $-\log_2 0 = \infty$). Let $C_n$ denote the exact minimum finite polygon charge~\eqref{eq:sec8_poly_charge}. Then
+\begin{equation}\label{eq:sec8_main_rate}
+\lim_{n\to\infty} \frac{C_n}{n} = \frac{s}{2}\max\Bigl\{L(\beta),\, \max_{p \in S} A_p(\alpha_p)\Bigr\}.
+\end{equation}
+Moreover, restricting to a single-alternative polygon network ($a = 1$) at every length $n$ yields the identical limit~\eqref{eq:sec8_main_rate}.
+\end{theorem}
+
+\begin{proof}
+Group words $x \in \Sigma^n$ by their empirical type $q \in \Delta(\Sigma)$ ($n q_a \in \ZZ_{\ge 0}$). There are at most $(n + 1)^b$ types. By successive application of the elementary binomial bounds $(n + 1)^{-1} 2^{n h_2(t/n)} \le \binom{n}{t} \le 2^{n h_2(t/n)}$ along the multinomial factorization, the cardinality $N(q)$ of type class $q$ satisfies $(n + 1)^{-b} 2^{n H_2(q)} \le N(q) \le 2^{n H_2(q)}$. Every word of type $q$ carries normalized squared weight $\prod_a P_a^{n q_a} = 2^{-n(H_2(q) + \KL(q\|P))}$, so the total normalized squared mass of type $q$ lies between $(n + 1)^{-b} 2^{-n\KL(q\|P)}$ and $2^{-n\KL(q\|P)}$.
+
+\emph{Arithmetic visible exponent.} A type $q$ is visible at prime $p$ precisely when $\sum_a q_a v_{p,a} < k_{p,n}/n$. Selecting a maximal-entropy visible type at each $n$, passing to a convergent subsequence, and dividing by the polynomial type count $(n+1)^b$ gives $\limsup_{n\to\infty} n^{-1}\log_2 |V_{p,n}| \le A_p(\alpha_p)$. For the lower bound: at $0 < \alpha_p < \infty$, mixing a maximizer with an arbitrarily small positive mass on a $p$-unit symbol creates strict slack before floor-rounding counts, proving $\liminf_{n\to\infty} n^{-1}\log_2 |V_{p,n}| \ge A_p(\alpha_p)$; at $\alpha_p = 0$, all types supported solely on $p$-unit symbols are visible for every $k_{p,n} \ge 1$, achieving $A_p(0)$; at $\alpha_p = \infty$, all $b^n$ words become visible eventually. Hence $n^{-1}\log_2 |V_{p,n}| \to A_p(\alpha_p)$ for every $p \in S$, giving $n^{-1}\log_2 B_n \to \max_{p \in S} A_p(\alpha_p)$.
+
+\emph{Real approximation lower bound.} Let $r_n$ be the optimal slice count from Corollary~\ref{cor:sec8_poly_opt}. Any largest-weight selection of size $r_n$ discards normalized squared mass at most $\delta_n$. For $\beta > 0$, take any $q \in \Delta(\Sigma)$ with $\KL(q \,\|\, P) < \beta$ and round to length-$n$ types $q^{(n)} \to q$. The mass of type $q^{(n)}$ exceeds $\delta_n$ by an exponential factor, forcing the selection to retain a fraction tending to $1$ of $N(q^{(n)})$ and yielding $\liminf_{n\to\infty} n^{-1}\log_2 r_n \ge H_2(q)$. Convexity of $\KL(\cdot \,\|\, P)$ lets any boundary point $\KL(q \,\|\, P) = \beta$ be approached from the strict interior by mixing with $P$, giving $\liminf_{n\to\infty} n^{-1}\log_2 r_n \ge L(\beta)$ (and identically at $\beta = \infty$). At $\beta = 0$, Chebyshev's inequality and a union bound show that the typical window $W_n = \{x : \max_a |q_a(x) - P_a| \le n^{-1/4}\}$ carries $P^{\otimes n}$-probability $1 - o(1)$, with every word in $W_n$ having probability at most $2^{-n H_2(P) + O(n^{3/4})}$; retaining mass $1 - \delta_n \to 1$ therefore forces at least $2^{n H_2(P) - o(n)}$ words, matching $L(0) = H_2(P)$. Combining both lower bounds via Corollary~\ref{cor:sec8_poly_opt} yields $\liminf_{n\to\infty} C_n / n \ge \frac{s}{2}\max\{L(\beta), \max_{p \in S} A_p(\alpha_p)\}$.
+
+\emph{Matching upper bound and single-alternative attainment.} For finite $\beta$ and any $\eta > 0$, retain all words in types with $\KL(q \,\|\, P) \le \beta + \eta$ together with the visible union $U_n = \bigcup_{p \in S} V_{p,n}$. Every omitted entry is divisible by $p^{k_{p,n}}$ for all $p \in S$, and the total discarded normalized squared mass is at most $(n + 1)^b 2^{-n(\beta + \eta)} < \delta_n$ for all large $n$. The union cardinality has exponential growth rate at most $\max\{L(\beta + \eta), \max_{p \in S} A_p(\alpha_p)\}$; compactness of $\Delta(\Sigma)$ implies $L(\beta + \eta) \to L(\beta)$ as $\eta \downarrow 0$ (and at $\beta = \infty$, retaining all $b^n$ words achieves $\log_2 b = L(\infty)$). Realizing this exact diagonal product list via Corollary~\ref{cor:sec8_poly_opt} matches the lower bound; passing the same product list through Lemma~\ref{lem:sec8_cycle} adds at most $O_s(\sqrt{n})$ to the charge, vanishing upon division by $n$ and establishing identical asymptotic rate for $a = 1$.
+\end{proof}
+
+Both variational rate functions in~\eqref{eq:sec8_Ap_Lbeta} admit explicit one-parameter exponential-tilt solutions. For $A_p(\alpha)$ (compare Proposition~\ref{prop:sec5_gibbs}), with uniform valuation mean $\bar{v}_p = b^{-1}\sum_a v_{p,a}$, $A_p(\alpha) = \log_2 b$ for $\alpha \ge \bar{v}_p$, $A_p(0) = \log_2 |\{a : v_{p,a} = 0\}|$, and on $0 < \alpha < \bar{v}_p$ the unique tilt $\tau > 0$ matching mean $\alpha$ under $q_a(\tau) = 2^{-\tau v_{p,a}}/Z(\tau)$ achieves $A_p(\alpha) = \log_2 Z(\tau) + \tau\alpha$. For $L(\beta)$, write $U_b$ for the uniform law on $\Sigma$: $L(\beta) = \log_2 b$ for $\beta \ge \KL(U_b \,\|\, P)$, $L(0) = H_2(P)$, and on $0 < \beta < \KL(U_b \,\|\, P)$ the R\'enyi-tilted family $Q_{t,a} = P_a^t / Z_t$ ($Z_t = \sum_a P_a^t$, $0 < t < 1$) strictly decreases $\KL(Q_t \,\|\, P)$ from $\KL(U_b \,\|\, P)$ to $0$ with derivative $(t - 1)(\ln 2)\Var_{Q_t}(\log_2 P_a) < 0$; choosing $t$ with $\KL(Q_t \,\|\, P) = \beta$ gives $(1 - t)L(\beta) = t\beta + \log_2 Z_t$ via $\KL(q \,\|\, Q_t) \ge 0$. Remarkably, at $t = 1/2$, $Q_{1/2,a} \propto m_a$ recovers the linear multiplicity sampling law inside a squared-Frobenius optimization problem.
+
+\subsection{Multi-Prime Benchmarks and Canonical Group Instantiation}\label{subsec:sec8_benchmarks}
+
+We conclude Part~II by instantiating Theorems~\ref{thm:sec8_attainment} and~\ref{thm:sec8_asymptotic_rate} across three concrete systems: the binary synchronous benchmark, a two-prime ternary lexical benchmark separating CRT-coupled products from visible-union deletions, and our canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ group channel.
+
+\begin{example}[Binary Synchronous Breakpoints and Normalized Sampling Contrast]\label{ex:sec8_binary}
+Take $\Sigma = \{0, 1\}$, $m = (1, 2)$, $S = \{2\}$ ($v_{2,0} = 0$, $v_{2,1} = 1$), so $P = (1/5, 4/5)$ and $\|T_n\|_F^2 = 5^n$. Here $A_2(\alpha) = h_2(\min(\alpha, 1/2))$ and $\beta_c = \KL(U_2 \,\|\, P) = \log_2(5/4) \approx 0.3219$, yielding the exact polygon charge rate
+\[
+\lim_{n\to\infty} \frac{C_n}{n} = \frac{s}{2}\max\bigl\{h_2(q_\beta),\, h_2(\min(\alpha, 1/2))\bigr\},
+\]
+where $q_\beta \in [1/2, 4/5]$ solves $\KL((q_\beta, 1-q_\beta) \,\|\, P) = \beta$ for $0 \le \beta \le \beta_c$ and $q_\beta = 1/2$ for $\beta > \beta_c$. At $s = 3$ and $\beta = 0$ (any subexponentially vanishing tolerance $\delta_n \to 0$, or even any fixed constant tolerance $0 < \delta < 1$), $h_2(4/5) \approx 0.7219$ sets a real-dominated plateau rate of $\frac{3}{2} h_2(4/5) \approx 1.0829$ bits per symbol across $0 \le \alpha \le 1/5$. At $\alpha = 1/5$, the $2$-adic visible word count catches up with the real typical set (even though visible words cluster near weight $n/5$ while real squared energy concentrates near $4n/5$, forming nearly disjoint sets), driving the charge upward to the peak rate $\frac{3}{2}$ bits per symbol at $\alpha = 1/2$. By contrast, evaluating total-variation error $\TV(P_{\mathrm{lin}}, P_A) = P_{\mathrm{lin}}(A^c)$ under linear history sampling $P_{\mathrm{lin}}(u) = 2^{s(u)}/3^n$ after retaining a subset $A \supseteq V_k$ yields the optimal retention exponent $\max\{h_2(2/3), h_2(\min(\alpha, 1/2))\}$, shifting the catch-up breakpoint from $\alpha = 1/5$ to $\alpha = 1/3$.
+\end{example}
+
+\begin{example}[Two-Prime Ternary System and Canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ Benchmark]\label{ex:sec8_multi_and_canonical}
+Two three-symbol families display the interplay between CRT coupling and prime-specific visibility:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Two-prime lexical system $m = (1, 2, 3)$ over $S = \{2, 3\}$:} The squared-weight law is $P = (1, 4, 9)/14$ with $H_2(P) \approx 1.1981$ bits and $\KL(U_3 \,\|\, P) \approx 0.4991$ bits. Each prime sees two unit letters and one valuation-$1$ letter, giving $A_p(\alpha) = h_2(a) + 1 - a$ for $a = \min(\alpha, 1/3)$. Under $k_{2,n} = \max(1, \lfloor n/4 \rfloor)$ ($\alpha_2 = 1/4$, $A_2(1/4) \approx 1.5613$) and $k_{3,n} = \max(1, \lfloor n/6 \rfloor)$ ($\alpha_3 = 1/6$, $A_3(1/6) \approx 1.4834$) with constant relative squared tolerance $\delta = 1/10$ ($\beta = 0$), Theorem~\ref{thm:sec8_asymptotic_rate} gives charge rate $\frac{s}{2}(h_2(1/4) + 3/4) \approx 1.5613 \cdot (s/2)$. Table~\ref{tab:sec8_twoprime} displays exact finite counts across lengths $n = 1, \dots, 16$: at $n = 8$, the visible union $|U_8| = 1{,}527$ fails the real tolerance by discarding $1{,}055{,}398{,}464$ out of $14^8 = 1{,}475{,}789{,}056$ squared mass units (over $71.5\%$), forcing an optimal diagonal truncation to retain $D_8 = 2{,}284$ words, whereas CRT-coupled rank-$1$ products (Theorem~\ref{thm:sec8_attainment}) meet both primes and the real tolerance in just $r_* = B_8 = 1{,}280$ products.
+\item \emph{Canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ instantiation:} In the Fourier basis of $G = \ZZ/3\ZZ$, the canonical transfer $K(1/7) = P_0 + \frac{1}{7}(I_3 - P_0)$ lives over $\ZZ[1/7] \subset \Ztwo \cap \ZZ_{(3)}$ with diagonal eigenvalues $(1, 1/7, 1/7)$. Clearing the denominator $7$ yields the exact integer $s$-register tensor $T_n = \sum_{x \in G^n} d_x e_x^{\otimes s}$ with symbol multiplicities $m = (7, 1, 1)$ over $\Sigma = \ZZ/3\ZZ$. Auditing simultaneously over the multi-prime set $S = \{2, 7\}$ produces an extreme dual-place contrast: at $p = 2$, every symbol is a unit ($v_{2,a} = 0$ for all $a \in \ZZ/3\ZZ$), forcing $A_2(\alpha_2) = \log_2 3 \approx 1.5850$ bits for \emph{every} $\alpha_2 \ge 0$; at $p = 7$, the zero mode carries $v_{7,0} = 1$ while both contrast modes are units ($v_{7,1} = v_{7,2} = 0$), giving $A_7(\alpha_7) = h_2(\min(\alpha_7, 1/3)) + 1 - \min(\alpha_7, 1/3)$; meanwhile the real squared-weight law is $P = (49/51, 1/51, 1/51)$ with tiny typical entropy $L(0) = H_2(P) \approx 0.2779$ bits. By Theorem~\ref{thm:sec8_asymptotic_rate}, omitting the $2$-adic audit ($S = \{7\}$) allows real-and-$7$-adic compression down to $\frac{s}{2} A_7(\alpha_7)$ (as low as $\frac{s}{2}$ bits per site at $\alpha_7 = 0$), whereas restoring even a single binary audit digit ($p = 2, k_{2,n} = 1$) pins the exact polygon charge rate rigidly to its saturation ceiling $\frac{s}{2}\log_2 3$ across every tolerance $\beta \ge 0$.
+\end{enumerate}
+\end{example}
+
+\begin{table}[!t]
+\centering
+\caption{Prime-specific visibility counts $|V_2|, |V_3|$, visible union $|U|$, and optimal CRT-coupled rank-$1$ product count $r_*$ (Theorem~\ref{thm:sec8_attainment}) for the two-prime ternary system $m = (1, 2, 3)$, $S = \{2, 3\}$, precisions $k_{2,n} = \max(1, \lfloor n/4 \rfloor)$, $k_{3,n} = \max(1, \lfloor n/6 \rfloor)$, and constant relative squared Frobenius tolerance $\delta = 1/10$.}
+\label{tab:sec8_twoprime}
+\small
+\begin{tabularx}{\textwidth}{rlrrrrY}
+\toprule
+Length $n$ & $(k_{2,n}, k_{3,n})$ & $|V_2|$ & $|V_3|$ & $|U|$ & Optimal $r_*$ & Active constraint \\
+\midrule
+$1$ & $(1, 1)$ & $2$ & $2$ & $3$ & $2$ & CRT coupling ($r_* = B < |U|$) \\
+$2$ & $(1, 1)$ & $4$ & $4$ & $7$ & $5$ & Real ($E_5 < 14^2/10$, still below $|U|$) \\
+$3$ & $(1, 1)$ & $8$ & $8$ & $15$ & $12$ & Real ($12 > B = 8$) \\
+$4$ & $(1, 1)$ & $16$ & $16$ & $31$ & $30$ & Real ($30 > B = 16$) \\
+$5$ & $(1, 1)$ & $32$ & $32$ & $63$ & $74$ & Real exceeds union ($74 > 63$) \\
+$6$ & $(1, 1)$ & $64$ & $64$ & $127$ & $177$ & Real exceeds union ($177 > 127$) \\
+$8$ & $(2, 1)$ & $1{,}280$ & $256$ & $1{,}527$ & $1{,}280$ & Binary audit overtakes ($D_8 = 2{,}284$ for deletions) \\
+$16$ & $(4, 2)$ & $7{,}143{,}424$ & $589{,}824$ & $7{,}723{,}335$ & $7{,}143{,}424$ & Binary audit asymptotically dominant \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,228 @@
+% !TEX program = lualatex
+\RequirePackage{fix-cm}
+% Standalone Foundational Treatise: Arithmetic Tensor Fields (CC BY-NC 4.0)
+% House Template: Legal_Interpretation_Meta_Framework (11pt, A4, margin=25mm,
+% NimbusRoman / NimbusSans / NimbusMonoPS, #983765 citations/URLs, plain style).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[no-math]{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf}{%
+\setmainfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusRoman-Regular.otf,BoldFont=NimbusRoman-Bold.otf,ItalicFont=NimbusRoman-Italic.otf,BoldItalicFont=NimbusRoman-BoldItalic.otf]{NimbusRoman}%
+}{\setmainfont{Liberation Serif}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf}{%
+\setsansfont[Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusSans-Regular.otf,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]{NimbusSans}%
+}{\setsansfont{DejaVu Sans}}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf}{%
+\setmonofont[Scale=0.84,RawFeature={-liga;-clig;-dlig},Path=/usr/share/fonts/opentype/urw-base35/,UprightFont=NimbusMonoPS-Regular.otf,BoldFont=NimbusMonoPS-Bold.otf,ItalicFont=NimbusMonoPS-Italic.otf,BoldItalicFont=NimbusMonoPS-BoldItalic.otf]{NimbusMonoPS}%
+}{\setmonofont[Scale=0.84,RawFeature={-liga;-clig;-dlig}]{DejaVu Sans Mono}}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-> rsfs10}{}
+\DeclareFontShape{U}{rsfs}{b}{n}{<-> ssub * rsfs/m/n}{}
+
+\usepackage{graphicx,booktabs,tabularx,array,multirow,needspace}
+\usepackage{xcolor,etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\allowdisplaybreaks[3]
+\AtBeginEnvironment{tabularx}{\hbadness=10000}
+\usepackage[authoryear,round,sort]{natbib}
+\setlength{\bibsep}{0.0pt plus 0.40pt}
+\renewcommand{\bibfont}{\fontsize{8.4}{9.6}\selectfont\raggedright}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+\usepackage[nobottomtitles*]{titlesec}
+
+\definecolor{limf_pink}{HTML}{983765}
+\definecolor{atfaccent}{HTML}{983765}
+\definecolor{diag_ink}{HTML}{1E1E1E}
+\definecolor{diag_mid}{HTML}{595959}
+\definecolor{diag_light}{HTML}{F4F4F4}
+\definecolor{diag_rule}{HTML}{B8B8B8}
+
+\newcounter{monographpart}
+\newcommand{\monographpart}[2]{%
+  \refstepcounter{monographpart}%
+  \par\needspace{12\baselineskip}%
+  \vspace{11pt plus 3pt minus 2pt}%
+  \noindent\rule{\textwidth}{0.9pt}\par\nopagebreak\vspace{3.5pt}%
+  \noindent{\sffamily\footnotesize\bfseries PART #1}\par\nopagebreak\vspace{1.5pt}%
+  \noindent{\Large\bfseries\raggedright #2\par}\nopagebreak\vspace{3.5pt}%
+  \noindent\rule{\textwidth}{0.45pt}\par\nopagebreak\vspace{5pt}%
+  \addtocontents{toc}{\protect\needspace{4.0\baselineskip}}%
+  \addcontentsline{toc}{section}{\textbf{Part #1: #2}}\nopagebreak%
+}
+
+\titleformat{\section}{\large\bfseries\raggedright}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\raggedright}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\raggedright}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.9ex plus 1.0ex minus 0.3ex}{0.75ex plus 0.3ex minus 0.1ex}
+\titlespacing*{\subsection}{0pt}{1.35ex plus 0.65ex minus 0.2ex}{0.45ex plus 0.2ex minus 0.1ex}
+\titlespacing*{\subsubsection}{0pt}{0.95ex plus 0.4ex minus 0.15ex}{0.30ex plus 0.15ex minus 0.1ex}
+\renewcommand{\bottomtitlespace}{0.10\textheight}
+\captionsetup{labelfont=bf,font=small,justification=raggedright,singlelinecheck=false}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.0pt plus 5.6pt minus 0.5pt}
+\tolerance=1800
+\setlength{\emergencystretch}{3.0em}
+\relpenalty=100
+\binoppenalty=150
+\AtBeginDocument{%
+  \lefthyphenmin=2\righthyphenmin=3%
+  \setlength{\abovedisplayskip}{5.8pt plus 3.6pt minus 1.8pt}%
+  \setlength{\belowdisplayskip}{5.8pt plus 3.6pt minus 1.8pt}%
+}
+\widowpenalty=1400
+\clubpenalty=1400
+\displaywidowpenalty=1400
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.20}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.95}
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{3}
+\setlength{\textfloatsep}{9.5pt plus 6.5pt minus 2.5pt}
+\setlength{\floatsep}{7.5pt plus 4.5pt minus 2pt}
+\setlength{\intextsep}{8.5pt plus 3.0pt minus 2pt}
+\setlist{leftmargin=1.6em,topsep=3.0pt plus 2.0pt minus 1pt,itemsep=0.6pt plus 1.2pt minus 0.3pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\hspace{0pt}}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\hspace{0pt}}p{#1}}
+
+% Unified mathematical macros (safely braced)
+\newcommand{\RegO}{\ensuremath{\mathsf{O}}}
+\newcommand{\RegR}{\ensuremath{\mathsf{R}}}
+\newcommand{\RegM}{\ensuremath{\mathsf{M}}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+\newcommand{\Ztwo}{\mathbb{Z}_{(2)}}
+\newcommand{\Eexp}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\diam}[1]{\|#1\|_{\diamond}}
+
+\newcommand{\paperfulltitle}{Arithmetic Tensor Fields}
+
+\title{\vspace*{-10pt}\fontsize{16pt}{20pt}\selectfont\bfseries\paperfulltitle}
+\author{Wanhong HUANG\\[3pt]\small\href{mailto:huangwanhong@serendip.ngo}{\texttt{huangwanhong@serendip.ngo}}\\[2pt]\small December 2026}
+\date{}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=limf_pink,
+  urlcolor=limf_pink,
+  linkcolor=black,
+  pdftitle={Arithmetic Tensor Fields},
+  pdfauthor={Wanhong Huang},
+  pdfdisplaydoctitle=true,
+  pdflang={en},
+  pdfsubject={Foundational mathematical treatise proposing Arithmetic Tensor Fields as a compositional dual-place realization theory over localized rings, unifying realization complexity, cross-precision Pareto frontiers, stochastic refinement, finite group field theory, calibrated inverse reconstruction, formal languages, and potential applications},
+  pdfkeywords={arithmetic tensor fields, localized rings, compositional realization, cross-precision Pareto frontier, lifting the exponent, Markov refinement, finite group field theory, calibrated distance recovery, boundary rank probes, formal language interpreters, Lean 4 formal verification}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\pagestyle{plain}
+\flushbottom
+
+\begin{document}
+\maketitle
+\vspace*{-12pt}
+
+\begin{abstract}
+\noindent Tensor networks, Markov transition kernels, finite group field models of discrete geometry, and weighted automata all encode complex macroscopic observations through repeated local compositions of finite tensors. When those tensors carry entries in a localized rational ring such as $\Zp$ or $\ZZ[S^{-1}]$, every open composition induces two concurrent observational regimes: an archimedean regime governing real probabilities, spectral norms, and finite-sample statistical discrimination, and a non-archimedean regime governing exact congruences modulo prime powers $p^k$. This foundational treatise formally introduces and develops \emph{Arithmetic Tensor Fields} (ATFs) as a unified compositional theory governing local state complexity, realizability, scale refinement, and inverse reconstruction under simultaneous archimedean and non-archimedean constraints.
+
+Integrating and generalizing ten published companion studies into a self-contained six-part architecture, we first establish general algebraic theorems over arbitrary primes $p$, discrete valuation rings $\Zp$, and finite fields $\FF_q$, and then instantiate every obstruction and phase boundary on a unified canonical benchmark over the cyclic group $G = \ZZ/3\ZZ$ with odd-denominator attenuation $z = 1/7$ at $p = 2$. Part~I formulates the axiomatic definition of an Arithmetic Tensor Field, lattice-basis invariance, normalization precision loss, Myhill--Nerode context minimization over local rings, and the Cross-Precision Strict Comparison Pareto Non-Simultaneity Theorem, proving that enforcing a strict linear transfer from precision $K \ge a+2$ to $k = a+1$ forbids simultaneous Smith-exponent optimality and leaves exactly two incomparable Pareto minima $(\ell, h) \in \{(r, r), (1, r+1)\}$. Part~II characterizes joint real-modular width $D_{n,k}(\tau)$, logarithmic-derivative loop-interval coordinate jumps of order $p^k$ under arbitrarily small uniform real trace deviations, partial gauge boundaries cleanly firewalled from external asymptotic spectral estimates, and multi-prime polygon charge rates. Part~III develops stochastic refinement theory, proving the shared-randomness alphabet floor $d_{\min} = N - h + \ind_{M \nmid h}$, the hidden-state obstruction $D_2(156{,}240) > 7$, inductive Markov semigroups with $\|U(t)-I\| = 2$ for every non-integer $t$, branching refinement failure outside $\Ztwo$, and blocked-channel denominator jumps. Part~IV constructs the colored tetrahedral group field model over $\ZZ/3\ZZ$, establishing universal congruences, perturbative convergence dichotomies between real divergence and $2$-adic convergence, exact rational stochastic roots iff $m \mid 6$ with mandatory translation-symmetry breaking, lifting-the-exponent subdivision tests exhibiting simultaneous archimedean convergence to uniform reset and $2$-adic convergence to the bare kernel, coherent Weyl-channel lifts, calibrated distance recovery, and finite-field adaptive boundary rank probes. Part~V extends the theory to ordered rule-history ATFs for formal and computational languages, separating count-parity and tree-structure interpreters across $6{,}917$ matched tree pairs and proving query-law reversals under one-bit compression. Part~VI synthesizes potential applications across quantum channel tomography, discrete gravity, verifiable AI parsing, calibrated sensing, and relational field theory, while explicitly quarantining two candidate large-order asymptotic estimates as open conjectures. Core theorems across all six parts are formally verified in Lean~4 with zero unproved gaps and zero custom axioms, accompanied by an independent exact-rational computational verification suite.
+\end{abstract}
+
+\vspace{4pt}
+\noindent\textbf{Keywords:} arithmetic tensor fields; localized rings; compositional realization; cross-precision Pareto frontier; lifting the exponent; Markov refinement; finite group field theory; calibrated distance recovery; boundary rank probes; weighted tree interpreters; formal verification.
+
+\noindent\textbf{Classification:} MSC 2020: 15A69, 13F05, 11S85, 68Q45, 60J10, 81P45, 83C27, 03B35; ACM CCS: Theory of computation $\rightarrow$ Formal languages and automata theory; Theory of computation $\rightarrow$ Logic and verification; Mathematics of computing $\rightarrow$ Discrete mathematics.
+
+\paragraph{License.} This foundational treatise is distributed under the Creative Commons Attribution-Non\-Commercial~4.0 International License (\textbf{CC BY-NC 4.0}, \url{https://creativecommons.org/licenses/by-nc/4.0/}). Copyright \copyright\ 2026 Wanhong Huang. Independent scholarly work published without institutional endorsement or affiliation. All cited external frameworks, preprints, and datasets remain the property of their respective authors and publishers.
+
+\paragraph{Epistemic Discipline and Three-Register Guardrails.} Throughout this treatise we enforce three methodological covenants: (1) strict separation among physical or computational reality ($\RegO$), algebraic-relational formalization ($\RegR$), and finite empirical or numerical records ($\RegM$), locating every Arithmetic Tensor Field, lattice stabilizer, and complexity bound strictly inside $\RegR$ and forbidding the conflation of modular synthesis bounds with finite-sample statistical inference or basis-dependent quantum amplitudes; (2) explicit firewalling of conditional corollaries that import external asymptotic tensor estimates \citep{OAIeuclidean,OAIarithmetic,RA03} from self-contained unconditional ATF theorems; and (3) transparent quarantine of unproved candidate large-order asymptotic estimates in Section~\ref{sec:conjectures}, separated strictly from machine-checked theorems in Appendix~\ref{app:lean_audit} and exact-rational finite-order computations in Appendix~\ref{app:reproducibility}.
+
+\paragraph{AI Disclosure Statement.} The ten published companion manuscripts integrated into this treatise were initially developed from human-conceived mathematical problems by Wanhong Huang in collaboration with GPT-6.3~Astra for drafting and proof exploration. Preparation of this unified foundational treatise employed AI-assisted research workflows for cross-corpus mathematical synthesis, Lean~4 kernel proof engineering, independent exact-rational Python verification, publication-grade figure generation, and LaTeX typesetting. Every definition, theorem statement, proof verification decision, epistemic firewall, conjecture quarantine, and sole scholarly responsibility rests exclusively with the human author, Wanhong Huang.
+
+\needspace{10\baselineskip}
+\vspace{4pt}
+{\small\tableofcontents}
+\vspace{5pt}
+
+\monographpart{I}{Axiomatic Foundations and Compositional Realization Theory}
+\input{sections/sec01_introduction_and_positioning}
+\input{sections/sec02_axiomatic_atf_and_dual_place}
+\input{sections/sec03_context_equivalence_and_local_realization}
+\input{sections/sec04_cross_precision_pareto_frontier}
+
+\monographpart{II}{Dual-Place Tradeoffs and Closed-Loop Compositional Laws}
+\input{sections/sec05_repeated_interfaces_and_joint_width}
+\input{sections/sec06_open_intervals_and_closed_traces}
+\input{sections/sec07_partial_gauge_boundaries_and_firewalls}
+\input{sections/sec08_multi_prime_polygon_networks}
+
+\monographpart{III}{Stochastic Dynamics and Scale Consistency under Refinement}
+\input{sections/sec09_shared_randomness_and_calibration}
+\input{sections/sec10_hidden_state_dimension_refinement}
+\input{sections/sec11_compatible_markov_refinement_cost}
+
+\monographpart{IV}{Finite Group Field Theory and Inverse Boundary Reconstruction}
+\input{sections/sec12_colored_gft_and_convergence_dichotomies}
+\input{sections/sec13_subdivision_tests_and_limit_divergence}
+\input{sections/sec14_weyl_channels_and_tomography_thresholds}
+\input{sections/sec15_distance_recovery_and_boundary_probes}
+
+\monographpart{V}{Formal and Computational Language Realization}
+\input{sections/sec16_ordered_rule_history_fields}
+\input{sections/sec17_tree_interpreters_and_query_reversal}
+
+\monographpart{VI}{Potential Applications and Open Theoretical Frontiers}
+\input{sections/sec18_potential_applications}
+\input{sections/sec19_conjectures_and_open_problems}
+
+\appendix
+\input{sections/appA_lean_verification_architecture}
+\input{sections/appB_exact_rational_reproducibility}
+\input{sections/appC_companion_corpus_crosswalk}
+
+\bibliographystyle{plainnat_ext}
+\bibliography{references}
+\end{document}

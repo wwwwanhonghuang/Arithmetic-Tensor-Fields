@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  box/.style={draw=black!75, rounded corners=2pt, align=center, inner sep=5pt, minimum height=9mm, fill=white},
+  accentbox/.style={draw=atfaccent, line width=0.8pt, rounded corners=2pt, align=center, inner sep=5pt, minimum height=9mm, fill=atfaccent!5},
+  regbox/.style={draw=black!55, dashed, rounded corners=2pt, align=center, inner sep=5pt, minimum height=9mm, fill=black!2},
+  arr/.style={->, line width=0.7pt, draw=black!80},
+  aarr/.style={->, line width=0.8pt, draw=atfaccent}
+]
+  % Core algebraic object
+  \node[accentbox, minimum width=40mm] (field) at (0, 2.3)
+    {\textbf{Arithmetic Tensor Field} $\mathcal{F}$\\[-1pt]
+     $R = \mathbb{Z}_{(p)}$ (or $\mathbb{Z}[S^{-1}]$), lattices $\Lambda_a$, measures $M_a$};
+
+  % Open diagram composition input
+  \node[box, minimum width=32mm] (diag) at (-5.8, 2.3)
+    {\textbf{Open Diagram} $D$\\[-1pt]
+     Series $\circ$, parallel $\otimes$,\\[-1pt]
+     closure $\mathrm{Tr}$};
+
+  % History sum presentation
+  \node[box, minimum width=34mm] (hist) at (6.2, 2.3)
+    {\textbf{History Presentation}\\[-1pt]
+     $F_D = \sum_{h \in \mathcal{H}(D)} w(h)\,e_{\partial h}$\\[-1pt]
+     with partition mass $Z_D$};
+
+  % Archimedean channel (left bottom)
+  \node[box, minimum width=46mm] (arch) at (-3.5, 0.25)
+    {\textbf{Archimedean Channel} ($\sigma: R \hookrightarrow \mathbb{R}$)\\[-1pt]
+     Real probabilities, TV / $\ell^\infty$ accuracy $\varepsilon$,\\[-1pt]
+     finite-sample statistical inference};
+
+  % Non-archimedean channel (right bottom)
+  \node[box, minimum width=46mm] (nonarch) at (3.5, 0.25)
+    {\textbf{Non-Archimedean Tower} ($\rho_{p,k}$)\\[-1pt]
+     Projective reductions $R \twoheadrightarrow R/p^k R$,\\[-1pt]
+     exact mod-$p^k$ compositional invariants};
+
+  % Three-register operational guardrail
+  \node[regbox, minimum width=118mm] (reg) at (0, -1.55)
+    {\textbf{Three-Register Operational Boundary}\\[-1pt]
+     $\mathsf{O}$ (Object: exact $R$-tensor algebra) \;$\big|$\;
+     $\mathsf{R}$ (Representation: basis, lattice, Smith width) \;$\big|$\;
+     $\mathsf{M}$ (Measurement: noise $\varepsilon$, quantum rank)};
+
+  \draw[arr] (diag) -- node[above, font=\scriptsize]{$\mathcal{F}$} (field);
+  \draw[arr] (hist) -- node[above, font=\scriptsize]{sum} (field);
+  \draw[aarr] (field.south west) -- node[left, xshift=-3pt, font=\scriptsize]{$\sigma$} (arch.north);
+  \draw[aarr] (field.south east) -- node[right, xshift=3pt, font=\scriptsize]{$\rho_{p,k}$} (nonarch.north);
+  \draw[arr, dashed] (arch.south) -- (arch.south |- reg.north);
+  \draw[arr, dashed] (nonarch.south) -- (nonarch.south |- reg.north);
+\end{tikzpicture}

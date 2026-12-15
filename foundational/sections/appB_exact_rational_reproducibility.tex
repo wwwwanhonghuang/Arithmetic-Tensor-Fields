@@ -1,0 +1,116 @@
+\section{Exact-Rational Computational Verification and Reproducibility Manifest}
+\label{app:reproducibility}
+
+Complementing the deductive Lean~4 kernel certificates in Appendix~\ref{app:lean_audit} (register $\RegR$), every quantitative table, finite-order enumeration, statistical threshold, and graphical curve reported in this treatise is backed by an independent, deterministic, exact-rational computational verification suite located in \nolinkurl{experiments/verify_atf_all.py} (register $\RegM$). This appendix specifies the exact-arithmetic methodology, documents the nine verified computational blocks serialized to \nolinkurl{results/atf_verified_results.json}, and provides the end-to-end deterministic artifact manifest covering all ten vector-PDF plots and four TikZ architectural diagrams.
+
+\subsection{Exact-Rational Design Principles and Zero-Hardcoding Guarantee}
+\label{subsec:exact_rational_design}
+
+Standard IEEE-754 double-precision floating-point arithmetic ($53$ bits of significand) fails silently across multiple calculations central to Arithmetic Tensor Fields. Three examples illustrate why arbitrary-precision exact integer and rational arithmetic is mandatory:
+\begin{enumerate}
+\item \emph{Extreme archimedean scale dynamic range:} Along the GFT subdivision sequence $m_j = 1 + 2^j$ (Section~13), the real contrast decays as $7^{-3 m_j}$, dropping below $10^{-327}$ already at $j = 7$ ($m_7 = 129$) and reaching $10^{-2598.68}$ at $j = 10$ ($m_{10} = 1{,}025$), far below IEEE-754 subnormal underflow ($\approx 5 \times 10^{-324}$), while its $2$-adic valuation grows linearly as $h(m_j) = j + 3$.
+\item \emph{Exact multinomial likelihood thresholds:} Certifying the sharp one-step shared-randomness sample threshold $S(305) < 2/3 < S(306)$ (Section~9) requires evaluating a triple multinomial sum over $(i, j, l)$ with $i + j + l = 306$ and common denominator $2 \cdot 3087^{306} > 10^{1068}$; rounding intermediate likelihood ratios destroys the $2.57 \times 10^{-4}$ margin straddling $2/3$.
+\item \emph{Exact cancellation in connected GFT series and rational matrix powers:} Extracting the connected order-$4$ GFT polynomials $F_{4,k}(T)$ via the quotient $M_k(t, T) / Z(t, T)$ involves exact subtractions among $27^4 = 531{,}441$ ordered tetrahedral flow choices (compressed to $27{,}405$ distinct occupation states) whose connected coefficients must land identically on nonnegative integers, while checking $T_6^6 = C_H$ for the $9 \times 9$ sixth root multiplies integer entries against denominator $30{,}438{,}639^6 \approx 8.02 \times 10^{44}$.
+\end{enumerate}
+
+To eliminate floating-point artifacts entirely, \texttt{experiments/verify\_atf\_all.py} enforces three strict implementation invariants:
+\begin{itemize}
+\item \emph{First-principles exact arithmetic:} All algebraic recurrences, modular inversions, $p$-adic valuations, exact multinomial probabilities, matrix products, connected Feynman-graph quotients, and finite-field subspace checks execute using Python's built-in arbitrary-precision integers (\texttt{int}) and exact rational fractions (\texttt{fractions.Fraction}). Floating-point conversions (\texttt{float}, \texttt{math.log2}) occur solely at the terminal serialization or plotting boundary after every exact assertion has passed.
+\item \emph{Zero hardcoding of derived outputs:} Every verification block computes its tables from structural primitives (such as the $27$ conserved tetrahedral flows of $\ZZ/3\ZZ$, the $16$ binary words of $\{0,1\}^4$, and the Catalan ballot recurrence) and cross-checks closed-form theorems directly against exhaustive discrete search (for example, testing every odd denominator $1 \le q \le 49$ and every integer column partition $(d, b_1, b_2)$ in Block~4 before asserting equality with the closed formula $q^* = Q - 3 M \lfloor (Q - a)/(3M) \rfloor$).
+\item \emph{Deterministic single-command replay:} Running \texttt{python3 experiments/verify\_atf\_all.py} from the treatise root executes all nine verification blocks sequentially, runs every embedded \texttt{assert} invariant, writes the sealed ledger \texttt{results/atf\_verified\_results.json}, and regenerates all ten vector figures in \texttt{figures/} deterministically using Matplotlib's headless \texttt{Agg} backend at $300$~DPI with zero stochastic seeding.
+\end{itemize}
+
+\subsection{Complete Nine-Block Quantitative Verification Manifest}
+\label{subsec:nine_block_manifest}
+
+Table~\ref{tab:repro_blocks} summarizes all nine computational verification blocks executed by \nolinkurl{experiments/verify_atf_all.py}, mapping each JSON section of \nolinkurl{results/atf_verified_results.json} to its corresponding treatise sections, exact computational engine, and principal verified numerical invariants.
+
+\begin{table}[!t]
+\centering
+\caption{Complete nine-block exact-rational computational verification manifest executed by \texttt{experiments/verify\_atf\_all.py} and serialized to \texttt{results/atf\_verified\_results.json}. Every numerical invariant listed passes an exact Python \texttt{int}/\texttt{Fraction} assertion during replay.}
+\label{tab:repro_blocks}
+\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}cP{2.5cm}P{1.2cm}P{3.6cm}Y@{}}
+\toprule
+Blk & JSON key & Anchor & Exact arithmetic engine & Key verified quantitative invariants \\
+\midrule
+1 & \texttt{block1\_core\_\allowbreak and\_pareto} & Secs.~4, 6 &
+Exact integer Pareto grids ($r = 2 \dots 6$) and loop-interval width laws ($p \in \{2,3,5\}$) &
+Duty-cycle switch $c_H/c_L = r-1$; loop jumps $1 \to 1 + (N-1)p^k \to 1 + N p^k$ (reaching $1{,}876$ at $p=5, k=4, N=3$) \\
+\addlinespace[2pt]
+2 & \texttt{block2\_shared\_\allowbreak randomness} & Sec.~9 &
+Exact integer multinomial sum clearing denominator $2 \cdot 3087^m$; alphabet floor scan &
+$S(305) = 0.66648730 < 2/3 < 0.66674404 = S(306)$ ($m^* = 306$); $d_{\min}(9, M, h)$ for $M \in \{2,4,8\}$; entropy $\ln(13/9) \approx 0.367725$ \\
+\addlinespace[2pt]
+3 & \texttt{block3\_hidden\_\allowbreak state} & Sec.~10 &
+Exact $\lcm$ computation and odd-denominator \texttt{Fraction} verification &
+Universal obstruction $N = 16 \cdot 9{,}765 = 156{,}240$; $n=12, H=2$ witness $b = 44/53, \delta = 1/53$; $n=8$ dims $(5,7,9)$ and $n=12$ dims $(7,13)$ \\
+\addlinespace[2pt]
+4 & \texttt{block4\_markov\_\allowbreak refinement} & Sec.~11 &
+Exhaustive odd-$q$ integer column search over $(d, b_1, b_2)$ cross-checked against Eq.~(15) &
+At $Q=49, \eta=2/147$: $q^*(k) = 25$ ($k=1,2,3$) jumping to $49$ ($k=4,5,6$); scale $L=1 \dots 32$: $5.615$ to $179.671$ bits vs.\ depth $1$ to $6$ \\
+\addlinespace[2pt]
+5 & \texttt{block5\_gft} & Secs.~12, 14, 19 &
+Sparse occupation DP on $27$ conserved $\ZZ/3\ZZ$ flows ($n \le 4$); exact $9 \times 9$ integer $T_6^6$ &
+Connected types $(1, 7, 97, 2{,}143)$; assigns $(3, 45, 1{,}035, 30{,}741)$; $6$ singular $T_3$ removed ($91$ left); $B_1 = 545{,}338{,}513/94{,}160{,}017 \approx 5.7916$; $T_6$ den $30{,}438{,}639$; Weyl $\Delta = 4/99$, $10$ settings \\
+\addlinespace[2pt]
+6 & \texttt{block6\_\allowbreak subdivision} & Sec.~13 &
+Exact binary valuation $\nu_2$ across $m = 2 \dots 65$ and modular inversions mod $16$ &
+$h(m) = \nu_2(7^{m-1}-1)$ verified ($m \le 65$); $m_j = 1 + 2^j$ ($j = 1 \dots 10$: $4 \dots 13$ bits, $10^{-7.61} \dots 10^{-2598.68}$); ceiling $\nu_2 = 4$; $19/81 \equiv 3$, $2{,}241{,}867/8{,}967{,}697 \equiv 11 \pmod{16}$ \\
+\addlinespace[2pt]
+7 & \texttt{block7\_distance\_\allowbreak recovery} & Sec.~15 &
+Exact orders $\ord_{2^k}(7)$, exhaustive $D=10$ triple classes, $27$-cell marginal sum audit &
+Orders $(2,2,4,8,16,32,64)$ ($k=3 \dots 9$); $215$ triples ($13$ ambig.\ pair classes max $5$ vs.\ $1$ full class max $4$); intervals $[3{,}983,8{,}400]$ vs.\ $[11{,}601,16{,}500]$; $1/101$ check passed \\
+\addlinespace[2pt]
+8 & \texttt{block8\_boundary\_\allowbreak probes} & Sec.~15 &
+Exact subspace-cover and Brouwer--Schrijver tables; live $\FF_2, \FF_3$ linear-image checks &
+Bounds for $q \in \{2,3,4,5,7\}$, $m \in \{3,4,5\}$, $b \in \{1,2\}$; $19$ live rank-response checks passed; exact $T_q(3,2)=T_q(3,3)=2q$ vs.\ entropy floors \\
+\addlinespace[2pt]
+9 & \texttt{block9\_formal\_\allowbreak language} & Secs.~\ref{sec:ordered_language}, \ref{sec:tree_interpreters} &
+Exact Catalan ballot counts ($q = 2 \dots 10$); $B_r$ growth; exact $\{0,1\}^4$ decoder risk &
+$6{,}917$ pairs ($13{,}834$ trees; splits $45 / 19 / 4{,}066 / 2{,}787$); polygon plateau $1.082892$, peak $1.500$; $4$-pos errors \texttt{maj4} $= 5/16$, \texttt{maj3} $= 5/16$, \texttt{first} $= 3/8$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two details of the independent verification design merit explicit notice. First, in Block~5 (\nolinkurl{compute_gft_exact_orders}), our script bypasses diagram-by-diagram topological enumeration and computes the connected marked two-point polynomials $F_{n,k}(T)$ purely algebraically via the Gaussian occupation expansion of $V^n$ and formal power-series division $C_n = M_n - \sum_{r=1}^{n-1} C_r Z_{n-r}$, asserting that every rational coefficient reduces to an exact integer matching the published graph-enumeration counts in \citet{Huang2026GFT} ($[T^0]F_{1,000}=1$, $[T^0]F_{2,000}=7$, $[T^0]F_{3,000}=97$, $[T^3]F_{3,012}=7$, $[T^8]F_{3,111}=6$, $[T^0]F_{4,000}=2{,}143$, $[T^3]F_{4,012}=97$, $[T^8]F_{4,111}=42$, and exact row sums $3, 45, 1{,}035, 30{,}741$). In the same block, the exact integer numerator array $N_6$ of the $9 \times 9$ sixth root $T_6 = N_6 / 30{,}438{,}639$ undergoes five independent assertions: odd denominator ($30{,}438{,}639 \equiv 1 \pmod 2$), strict positivity of all $81$ entries, exact row and column sums equal to $30{,}438{,}639$ (doubly stochasticity), and entrywise integer equality $343\, N_6^6 = 30{,}438{,}639^6\, C_H$ across all $81$ matrix coordinates.
+
+Second, across the statistical and combinatorial blocks, the verification script records full multi-point trajectories alongside single threshold assertions. In Block~2, exact integer multinomial evaluation tracks Bayes discrimination success $S(m)$ between $p = (72, 228, 43)/343$ and $q = (2, 6, 1)/9$ across $m \in \{1, 10, 25, 50, 100, 150, 200, 250, 305, 306, 350, 420\}$, rising smoothly from $S(1) = 0.50712666$ through $S(100) = 0.59729922$ and $S(250) = 0.65155473$ before crossing $2/3$ strictly between $S(305) = 0.6664873015$ and $S(306) = 0.6667440375$ and reaching $S(420) = 0.69317300$. In Block~7, the critical real tolerance table $\varepsilon_{\mathrm{crit}}(D, k) = (7^{-(D-p_k)} - 7^{-D})/2$ is computed in exact rational arithmetic across $k \in \{4, 5, 6, 7\}$ and $D \in \{4, \dots, 14\}$: at $k = 6$ ($p_6 = 8$), modular residues uniquely identify every triple with zero real samples for $D \le 9$, whereas at $D = 10$ the critical error tolerance opens at $\varepsilon_{\mathrm{crit}}(10, 6) \approx 1.0204 \times 10^{-2}$ and tightens geometrically by $1/7$ per step down to $\varepsilon_{\mathrm{crit}}(14, 6) \approx 4.2499 \times 10^{-6}$. Finally, in Block~9 (\texttt{verify\_block9\_formal\_language}), the script independently verifies every Catalan count $C_{q-1}$ ($1, 2, 5, 14, 42, 132, 429, 1{,}430, 4{,}862$ for $q = 2, \dots, 10$) and every insertion-depth stratum via the exact ballot identity $N(q, d) = \frac{d}{2m-d}\binom{2m-d}{m}$, confirms the four-way split ($45 / 19 / 4{,}066 / 2{,}787$ summing to $6{,}917$ matched pairs and $13{,}834$ distinct trees), and evaluates the exact four-position uniform $0$--$1$ decoding errors over all $16$ input masks (\texttt{maj4} $= 5/16$, \texttt{maj3\_of\_4} $= 5/16$, \texttt{first\_bit\_of\_4} $= 3/8$).
+
+\subsection{Deterministic Figure Generation and Build Provenance}
+\label{subsec:figure_build_provenance}
+
+Every quantitative plot in this treatise is generated programmatically by \texttt{generate\_all\_figures} inside \texttt{experiments/verify\_atf\_all.py} directly from the in-memory verified results dictionary (augmented by a live read of \texttt{results/lean\_audit\_certificate.json} for Figure~\ref{fig:compression_and_lean_audit}(b)). Four additional conceptual architecture schematics are maintained as pure LaTeX TikZ sources under \texttt{figures/tikz\_01} through \texttt{figures/tikz\_04} using the identical ink/slate and berry accent (\texttt{\#983765}) palette defined in \texttt{manuscript.tex}. Table~\ref{tab:repro_figures} provides the complete deterministic artifact map linking every visual element to its generating source and treatise location.
+
+\begin{table}[!t]
+\centering
+\caption{Complete deterministic figure and schematic provenance manifest linking all ten Matplotlib vector-PDF plots and four TikZ architectural diagrams to their generating data blocks and treatise sections.}
+\label{tab:repro_figures}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}P{4.7cm}P{2.7cm}P{1.4cm}Y@{}}
+\toprule
+Artifact file (\texttt{figures/*}) & Source generator & Anchor & Visualized mathematical content \\
+\midrule
+\nolinkurl{tikz_01_dual_place_architecture.tex} & TikZ vector source & Sec.~2 & Dual-place evaluation diagram ($\RR$ and $\ZZ/p^k\ZZ$ over $\Zp$) \\
+\nolinkurl{tikz_02_cross_precision_comparison.tex} & TikZ vector source & Sec.~4 & Strict linear comparison commutative square across $K \to k$ \\
+\nolinkurl{tikz_03_gft_and_refinement_squares.tex} & TikZ vector source & Secs.~11--12 & Scale-refinement compatibility and $\ZZ/3\ZZ$ colored vertex gluing \\
+\nolinkurl{tikz_04_corpus_and_applications_map.tex} & TikZ vector source & Sec.~\ref{sec:intro} & Six-part treatise architecture and five application pillars (Fig.~\ref{fig:corpus_map}) \\
+\nolinkurl{fig_01_pareto_frontier.pdf} & Block~1 (\texttt{verify\_atf\_all.py}) & Sec.~4 & Pareto frontier $(r,r), (1,r+1)$ and duty-cycle phase law $c_H/c_L = r-1$ \\
+\nolinkurl{fig_02_loop_interval_jumps.pdf} & Block~1 (\texttt{verify\_atf\_all.py}) & Sec.~6 & Exact $p^k$ closed-loop width jumps ($p \in \{2,3,5\}$) and mod-$8$ separation \\
+\nolinkurl{fig_03_shared_randomness_tradeoff.pdf} & Block~2 (\texttt{verify\_atf\_all.py}) & Sec.~9 & Shared-alphabet floor $d_{\min}$ ($N=9$) and exact $m=306$ Bayes threshold \\
+\nolinkurl{fig_04_refinement_and_divergence.pdf} & Blocks~4, 6 (\texttt{verify\_atf\_all.py}) & Secs.~11, 13 & Blocked-channel $q^*$ jump ($25 \to 49$) and real vs.\ $2$-adic divergence \\
+\nolinkurl{fig_05_gft_order_spectra.pdf} & Block~5 (\texttt{verify\_atf\_all.py}) & Secs.~12, \ref{sec:conjectures} & Connected $\ZZ/3\ZZ$ GFT counts and finite-order eigenvalues ($n \le 4$) \\
+\nolinkurl{fig_06_gft_subdivision_and_weyl.pdf} & Blocks~5, 6 (\texttt{verify\_atf\_all.py}) & Secs.~12--13 & LTE subdivision precision $h(m)$ ($4$-bit ceiling) and $B_1$ Markov exclusion \\
+\nolinkurl{fig_07_distance_recovery_phases.pdf} & Block~7 (\texttt{verify\_atf\_all.py}) & Sec.~15 & Exact distance recovery boundary $\varepsilon_{\mathrm{crit}}$ and disjoint $6$-bit intervals \\
+\nolinkurl{fig_08_boundary_probes_bounds.pdf} & Block~8 (\texttt{verify\_atf\_all.py}) & Sec.~15 & Subspace cover vs.\ Brouwer--Schrijver detection and $T_q(3,b)=2q$ \\
+\nolinkurl{fig_09_language_dual_test.pdf} & Block~9 (\texttt{verify\_atf\_all.py}) & Secs.~\ref{sec:ordered_language}--\ref{sec:tree_interpreters} & Polygon charge rate $\rho(\alpha)$ and $C$ vs.\ $S$ denominator slopes (Fig.~\ref{fig:language_dual_test}) \\
+\nolinkurl{fig_10_compression_and_lean_audit.pdf} & Block~9 + Lean cert. & Sec.~\ref{sec:tree_interpreters}, App.~\ref{app:lean_audit} & One-bit query reversal ($p_1 = 1/2$) and Lean~4.36.0 $69$-decl audit (Fig.~\ref{fig:compression_and_lean_audit}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To reproduce the complete treatise artifact chain from raw sources, an independent verifier executes three deterministic steps: (1)~run \texttt{lake build Noetarium.Field.ArithmeticTensorFields} and regenerate \texttt{results/lean\_audit\_certificate.json} under \texttt{leanprover/lean4:v4.36.0}; (2)~run \texttt{python3 experiments/verify\_atf\_all.py} (requiring Python~3.10+ with NumPy and Matplotlib) to pass all nine exact-rational blocks and regenerate \texttt{results/atf\_verified\_results.json} together with all ten PDF figures; and (3)~compile \texttt{manuscript.tex} through three LuaLaTeX + BibTeX passes to achieve byte-identical PDF convergence with zero errors, zero overfull boxes, and zero unresolved references.

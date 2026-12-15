@@ -1,0 +1,45 @@
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  box/.style={draw=black!75, rounded corners=2pt, align=center, inner sep=5pt, minimum height=9mm, fill=white},
+  accentbox/.style={draw=atfaccent, line width=0.8pt, rounded corners=2pt, align=center, inner sep=5pt, minimum height=9mm, fill=atfaccent!5},
+  arr/.style={->, line width=0.7pt, draw=black!80},
+  aarr/.style={->, line width=0.8pt, draw=atfaccent}
+]
+  % High precision row
+  \node[box, minimum width=44mm] (Hstate) at (-4.1, 2.2)
+    {\textbf{High-Precision Device} $\mathcal{D}_K$\\[-1pt]
+     State module $M_H \cong (\mathbb{Z}/p^K\mathbb{Z})^h$, $K \ge a+2$};
+  \node[box, minimum width=40mm] (Hstep) at (4.1, 2.2)
+    {\textbf{High-Precision Evolution}\\[-1pt]
+     $U_H(s)$ unary, $B_H(x,y)$ binary};
+
+  % Low precision row
+  \node[box, minimum width=44mm] (Lstate) at (-4.1, 0.25)
+    {\textbf{Low-Precision Device} $\mathcal{D}_k$\\[-1pt]
+     State module $M_L \cong (\mathbb{Z}/p^k\mathbb{Z})^\ell$, $k = a+1$};
+  \node[box, minimum width=40mm] (Lstep) at (4.1, 0.25)
+    {\textbf{Low-Precision Evolution}\\[-1pt]
+     $U_L(s)$ unary, $B_L(u,v)$ binary};
+
+  % Arrows
+  \draw[arr] (Hstate) -- node[above, font=\scriptsize, align=center]{dynamics /\\[-1pt]readout $\lambda_H$} (Hstep);
+  \draw[arr] (Lstate) -- node[above, font=\scriptsize, align=center]{dynamics /\\[-1pt]readout $\lambda_L$} (Lstep);
+  \draw[aarr] (Hstate) -- node[left, xshift=-3pt, font=\scriptsize, align=right]{strict linear\\[-1pt]conversion $\Phi$} (Lstate);
+  \draw[aarr] (Hstep) -- node[right, xshift=3pt, font=\scriptsize, align=left]{exact\\[-1pt]commutation} (Lstep);
+
+  % Dedicated centered obstruction banner
+  \node[draw=black!45, dashed, rounded corners=2pt, fill=black!2, inner sep=3.5pt, font=\scriptsize, align=center] (obs) at (0, -0.95)
+    {Unconstrained Smith optimum $(1, r)$ forbidden: $p(\mathbb{Z}/p^2\mathbb{Z})^r \subseteq \operatorname{rowspan}(\Phi \bmod p^2) \implies \ell \ge r$};
+
+  % Bottom bifurcation summary
+  \node[accentbox, minimum width=52mm] (p1) at (-3.5, -2.25)
+    {\textbf{Low-Wide Optimum:} $(\ell, h) = (r, r)$\\[-1pt]
+     Keep minimal high width $h=r$; widen $\ell$ to $r$};
+  \node[accentbox, minimum width=52mm] (p2) at (3.5, -2.25)
+    {\textbf{High-Wide Optimum:} $(\ell, h) = (1, r+1)$\\[-1pt]
+     Keep minimal low width $\ell=1$; add $1$ high unit};
+
+  \draw[aarr] (obs.south west) ++(1.4,0) -- (p1.north);
+  \draw[aarr] (obs.south east) ++(-1.4,0) -- (p2.north);
+\end{tikzpicture}

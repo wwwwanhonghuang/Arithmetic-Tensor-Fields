@@ -1,0 +1,387 @@
+\section{Repeated Interfaces and Joint Real-Modular Width Minimization}\label{sec:repeated_interfaces}
+
+Part~I established the single-interface structure of an Arithmetic Tensor Field over a discrete valuation ring $R = \Zp$: context minimization reduces every finite-precision sort to a quotient module $M_s(k) \cong \bigoplus_{a_i < k} R/p^{k-a_i}R$, whose minimal free coordinate width equals the number of Smith elementary divisors strictly below the precision threshold $k$, and enforcing a strict linear comparison across precisions prohibits simultaneous Smith optimality and creates a two-point Pareto frontier. In compositional physics, distributed quantum computation, and multi-slot information processing, however, local interfaces rarely appear in isolation. An apparatus transmits $n$ independent copies of an interface in parallel, subjects subsets of copies to limited joint measurements, or approximates a high-dimensional observation table simultaneously under a real least-squares tolerance and an exact modular congruence.
+
+This section develops the general compositional theory of repeated interfaces and joint archimedean--non-archimedean width minimization over arbitrary primes $p$ and localized rings $\Zp$, synthesizing and extending the compositional scaling analysis of \citet{Huang2026ATFComp,Huang2026ATFBook}. We proceed in five stages: first, exact generating-polynomial counts and fixed-excess polynomial growth; second, the strict precision cutoff theorem and its Gibbs-tilt variational rate; third, the interior local limit theorem governing both coordinate width and class-count logarithm together with the central Gaussian transition and limited pairwise equality tests; fourth, the parallel affine joint real-modular width formula $D_{n,k}(\tau) = \max\{d_{n,k}, r_n(\tau)\}$ unifying Eckart--Young spectral truncation \citep{LA05} with Smith-width minimization over chain rings \citep{AffineFactors,LA04}; and fifth, boundary separation witnesses at closed tolerances followed by explicit instantiation on the canonical $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ benchmark. Throughout, in accordance with our three-register discipline, every width, exponent, and Frobenius approximation bound resides strictly in the algebraic-relational register $\RegR$, whereas laboratory sampling and physical hardware realizations belong respectively to $\RegM$ and $\RegO$.
+
+\subsection{Generating Polynomials and Exact Finite-Copy Widths}\label{subsec:sec5_finite_counts}
+
+Fix a prime $p$ and work over the discrete valuation ring $R = \Zp$ with residue ring $A_k = R/p^k R \cong \ZZ/p^k\ZZ$ for $k \ge 1$. Consider a single-interface integral bilinear pairing $M$ over $R$ between finite free lattices of preparations and effects, admitting nonzero Smith elementary divisors $p^{a_1}, \dots, p^{a_r}$ with $0 \le a_1 \le \dots \le a_r$ listed with full multiplicities ($r \ge 1$). Zero Smith entries vanish at every finite precision and carry zero coordinate cost. When $n \ge 1$ independent copies of the interface are grouped into a single composite boundary, the $n$-fold tensor product of the left and right unimodular Smith basis changes diagonalizes the product pairing $M^{\otimes n}$ over $R$. Each $n$-tuple of factor indices $(i_1, \dots, i_n) \in \{1, \dots, r\}^n$ contributes a nonzero elementary divisor of valuation $a_{i_1} + \dots + a_{i_n}$.
+
+\begin{definition}[Valuation Profile, Repeated Width, and Class Logarithm]\label{def:sec5_profile}
+For a single-interface Smith exponent list $(a_1, \dots, a_r)$ over $\Zp$ ($r \ge 1$), define its \emph{valuation generating polynomial}
+\begin{equation}\label{eq:sec5_val_poly}
+P(z) = \sum_{i=1}^{r} z^{a_i}.
+\end{equation}
+For $n \ge 1$ independent grouped copies and precision $k \ge 1$, let $c_n(j) = [z^j]\, P(z)^n$ denote the multiplicity of total valuation $j$. The \emph{minimal free coordinate width} $D_n(k)$ and the \emph{base-$p$ observation class logarithm} $L_n(k) = \log_p |M_n(k)|$ are given by
+\begin{equation}\label{eq:sec5_Dn_Ln}
+D_n(k) = \sum_{0 \le j < k} c_n(j) = [z^{k-1}]\,\frac{P(z)^n}{1 - z}, \qquad
+L_n(k) = \sum_{0 \le j < k} (k - j)\, c_n(j) = \sum_{u=1}^{k} D_n(u).
+\end{equation}
+\end{definition}
+
+The second identity in~\eqref{eq:sec5_Dn_Ln} holds because each surviving factor of valuation $j < k$ contributes a cyclic summand $R/p^{k-j}R$ of size $p^{k-j}$ to the composite observation module $M_n(k)$, and summing indicator terms $\ind_{j < u}$ over $u = 1, \dots, k$ counts the exact multiplicity $k - j$. Raising precision from $k$ to $k + 1$ therefore increases the minimal coordinate width by $c_n(k)$ and increases the class logarithm $L_n$ by $D_n(k+1)$. Because every $a_i \ge 0$, the coefficients obey the dynamic programming recurrence $c_0(0) = 1$, $c_0(j) = 0$ for $j \ne 0$, and $c_{m+1}(j) = \sum_{i=1}^{r} c_m(j - a_i)$ (with $c_m$ zero at negative arguments). Retaining solely indices $0 \le j < k$ computes $D_n(k)$ and $L_n(k)$ in $O(nrk)$ integer additions using $O(k)$ registers of at most $1 + n\log_2 r$ bits, avoiding explicit enumeration of the $r^n$ product basis elements.
+
+Before transitioning to linear precision schedules, we characterize the finite-excess and sublinear scaling regimes just above the minimum exponent floor. Set $b = \min_i a_i$, let $r_0 = \#\{i : a_i = b\} \ge 1$ be its multiplicity, and define the shifted profile $Q(z) = z^{-b} P(z) = r_0 + U(z)$ where $U(z) = \sum_{a_i > b} z^{a_i - b}$. When $r_0 < r$, denote by $g = \min\{a_i - b : a_i > b\} \ge 1$ the smallest positive gap and by $r_1 = \#\{i : a_i = b + g\} \ge 1$ its multiplicity.
+
+\begin{proposition}[Fixed-Excess Polynomial Growth and Sublinear Scaling]\label{prop:sec5_fixed_excess}
+Let $b = \min_i a_i$ have multiplicity $r_0$, and assume $r_0 < r$ with least positive gap $g \ge 1$.
+\begin{enumerate}[label=(\roman*)]
+\item For any fixed integer $t \ge 0$ and cutoff $k_n = nb + t + 1$, let $s = \lfloor t/g \rfloor$. Then for every $n \ge 1$,
+\begin{equation}\label{eq:sec5_fixed_excess}
+D_n(k_n) = r_0^n \sum_{\ell=0}^{s} \binom{n}{\ell} r_0^{-\ell} \sum_{j=0}^{t} [z^j]\, U(z)^\ell.
+\end{equation}
+The factor multiplying $r_0^n$ is a degree-$s$ polynomial in $n$ whose positive leading coefficient equals $(s!\, r_0^s)^{-1} \sum_{j=0}^{t} [z^j]\, U(z)^s$.
+\item If $t_n = k_n - 1 - nb \ge 0$ satisfies $t_n \to \infty$ with $t_n = o(n)$, then setting $s_n = \lfloor t_n / g \rfloor$ yields the asymptotic expansion in natural logarithms
+\begin{equation}\label{eq:sec5_sublinear}
+\ln D_n(k_n) = n \ln r_0 + s_n \ln(n / s_n) + O(s_n).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(i), any $n$-tuple of factor indices with total valuation strictly below $k_n = nb + t + 1$ has total excess valuation at most $t$. Choosing $\ell$ positions to carry positive excess yields $\binom{n}{\ell}$ positional choices, $r_0^{n-\ell}$ choices on the remaining floor positions, and generating polynomial $U(z)^\ell$ on the chosen positions. Since every monomial of $U(z)$ has degree at least $g$, any term with $\ell > s = \lfloor t/g \rfloor$ has minimal degree $\ell g > t$ and contributes zero to $\sum_{j=0}^t [z^j] U(z)^\ell$. At $\ell = s$, the degree-$sg$ coefficient of $U(z)^s$ equals $r_1^s > 0$ (with the standard convention $0^0 = 1$ at $s = 0$), so the degree-$s$ term of $\binom{n}{s}$ survives with the stated positive leading coefficient.
+
+For part~(ii), a lower bound retains exclusively words placing the $r_1$ minimal-gap letters in exactly $s_n$ positions and floor letters elsewhere, contributing $\binom{n}{s_n} r_1^{s_n} r_0^{n-s_n}$. Because $(n-i)/(s_n-i) \ge n/s_n$ for $0 \le i < s_n$, we obtain $\binom{n}{s_n} \ge (n/s_n)^{s_n}$, giving $\ln D_n(k_n) \ge n\ln r_0 + s_n \ln(n/s_n) + s_n \ln(r_1/r_0)$. For the upper bound, admitting every positive-excess letter at any subset of at most $s_n$ positions yields
+\[
+\frac{D_n(k_n)}{r_0^n} \le \sum_{\ell=0}^{s_n} \binom{n}{\ell} \left(\frac{r - r_0}{r_0}\right)^\ell.
+\]
+Since $s_n = o(n)$, the ratio of successive summands exceeds $1$ for all sufficiently large $n$ throughout $0 \le \ell < s_n$. Hence the sum is bounded above by $(s_n + 1)\binom{n}{s_n}((r-r_0)/r_0)^{s_n}$. Applying the integral factorial lower bound $\ln(s_n!) \ge \int_1^{s_n} \ln x\, dx = s_n \ln s_n - s_n + 1$ gives $\binom{n}{s_n} \le (en/s_n)^{s_n}$, and taking logarithms proves~\eqref{eq:sec5_sublinear}.
+\end{proof}
+
+Proposition~\ref{prop:sec5_fixed_excess} reveals three sharply separated growth laws governed by a single precision schedule: when $r_0 = 1$ and $t$ is fixed, $D_n(nb+t+1)$ grows polynomially of degree $\lfloor t/g \rfloor$; when $t_n \to \infty$ sublinearly (for example $s_n \sim \sqrt{n}$, adding $\frac{1}{2}\sqrt{n}\ln n$ to $\ln D_n$), growth is superpolynomial yet subexponential; and when $k_n$ grows linearly in $n$, growth becomes strictly exponential. Table~\ref{tab:sec5_finite_widths} illustrates exact finite counts for the binary two-level profile $P(z) = 1 + z$ alongside the canonical $\ZZ/3\ZZ$ channel $K(1/7)$ and its attenuated cousin $K(2/7)$ at $p = 2$.
+
+\begin{table}[!t]
+\centering
+\caption{Exact repeated-interface free coordinate widths $D_n(k)$ over $\ZZ/2^k\ZZ$ for the binary profile $P(z)=1+z$ and the canonical $\ZZ/3\ZZ$ family $K(t) = P_0 + t(I - P_0)$ at $t = 1/7$ ($P(z)=3$) and $t = 2/7$ ($P(z)=1+2z$).}
+\label{tab:sec5_finite_widths}
+\small
+\begin{tabularx}{\textwidth}{Yrrrrrrr}
+\toprule
+Profile & Copies $n$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & Full width $r^n$ \\
+\midrule
+Binary $P(z) = 1 + z$ & $2$ & $1$ & $3$ & $4$ & $4$ & $4$ & $4$ \\
+Binary $P(z) = 1 + z$ & $4$ & $1$ & $5$ & $11$ & $15$ & $16$ & $16$ \\
+Binary $P(z) = 1 + z$ & $8$ & $1$ & $9$ & $37$ & $93$ & $163$ & $256$ \\
+Binary $P(z) = 1 + z$ & $16$ & $1$ & $17$ & $137$ & $697$ & $2{,}517$ & $65{,}536$ \\
+\midrule
+Canonical $K(1/7)$, $P(z)=3$ & $4$ & $81$ & $81$ & $81$ & $81$ & $81$ & $81$ \\
+Attenuated $K(2/7)$, $P(z)=1+2z$ & $2$ & $1$ & $5$ & $9$ & $9$ & $9$ & $9$ \\
+Attenuated $K(2/7)$, $P(z)=1+2z$ & $4$ & $1$ & $9$ & $33$ & $65$ & $81$ & $81$ \\
+Attenuated $K(2/7)$, $P(z)=1+2z$ & $8$ & $1$ & $17$ & $129$ & $577$ & $1{,}697$ & $6{,}561$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Linear Precision Cutoff and Variational Rate}\label{subsec:sec5_variational_rate}
+
+We now pass to linear precision growth $k_n / n \to \alpha \ge 0$. Denote the uniform arithmetic mean of the single-interface exponents by $\mu = r^{-1} \sum_{i=1}^{r} a_i$, and write $H_2(q) = -\sum_{i=1}^{r} q_i \log_2 q_i$ for the binary Shannon entropy of a probability vector $q$ on $\{1, \dots, r\}$ (with $0\log_2 0 = 0$).
+
+\begin{theorem}[Strict Precision Cutoff at a Linear Scale]\label{thm:sec5_linear_cutoff}
+Let $k_n \ge 1$ be integers with $k_n / n \to \alpha \ge 0$, and define for $\alpha \ge b$ the constrained maximum entropy
+\begin{equation}\label{eq:sec5_rate_F}
+F(\alpha) = \max\Bigl\{H_2(q) : q_i \ge 0,\; \sum_{i=1}^{r} q_i = 1,\; \sum_{i=1}^{r} q_i a_i \le \alpha\Bigr\}.
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item If $\alpha > b$, then $\lim_{n\to\infty} n^{-1} \log_2 D_n(k_n) = F(\alpha)$.
+\item If $\alpha = b$, then $n^{-1} \log_2 D_n(k_n) \to \log_2 r_0 = F(b)$ along every infinite subsequence satisfying $k_n > nb$, whereas $D_n(k_n) = 0$ on every index with $k_n \le nb$. In particular, when $b = 0$ and $\alpha = 0$, the unconditional limit $\log_2 r_0$ holds for every sequence of positive precisions $k_n \ge 1$.
+\item If $\alpha < b$, then $D_n(k_n) = 0$ for all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Group words of length $n$ over $\{1, \dots, r\}$ by their empirical frequency vectors $q_i = n_i / n$. Integrating the monotone function $\ln x$ above and below $\sum_{m'=1}^m \ln m'$ yields $\ln(m!) = m\ln m - m + O(\ln(m+1)+1)$ uniformly for $m \ge 0$. Consequently, the cardinality $n! / \prod_{i=1}^r n_i!$ of each type class has base-$2$ logarithm $n H_2(q) + O(r\log_2(n+1))$, and the number of distinct empirical types is at most $(n+1)^r$.
+
+Suppose $\alpha > b$. Along any subsequence on which $n^{-1}\log_2 D_n(k_n)$ approaches its limit superior, choose for each $n$ an admissible type class $q^{(n)}$ of maximal cardinality; admissibility enforces $\sum_i q_i^{(n)} a_i \le (k_n - 1)/n$. Passing to a convergent subsequence $q^{(n_m)} \to q^*$ in the compact probability simplex gives $\sum_i q_i^* a_i \le \alpha$. Continuity of $H_2$ and the polynomial upper bound $(n+1)^r$ on the number of types yield $\limsup_{n\to\infty} n^{-1}\log_2 D_n(k_n) \le H_2(q^*) \le F(\alpha)$. For the matching lower bound, let $q^{\mathrm{opt}}$ attain $F(\alpha)$ and pick an index $i_0$ with $a_{i_0} = b$. For any $\delta \in (0, 1)$, the mixture $q^{(\delta)} = (1-\delta)q^{\mathrm{opt}} + \delta e_{i_0}$ satisfies $\sum_i q_i^{(\delta)} a_i \le (1-\delta)\alpha + \delta b < \alpha$, creating strict slack even when $q^{\mathrm{opt}}$ lies on the boundary of the feasible set. Define integer counts $n_i = \lfloor n q_i^{(\delta)} \rfloor$ for $i \ne i_0$ and assign the remaining $n - \sum_{i\ne i_0} n_i$ positions to $i_0$. Reallocating fractional remainders to a minimum-cost letter can only decrease the average valuation, so for all large $n$ this rounded type satisfies $\sum_i (n_i/n) a_i < (k_n - 1)/n$ and is strictly admissible. Its normalized log-cardinality tends to $H_2(q^{(\delta)})$; letting $\delta \downarrow 0$ gives $\liminf_{n\to\infty} n^{-1}\log_2 D_n(k_n) \ge F(\alpha)$.
+
+At $\alpha = b$, any index with $k_n \le nb$ admits zero words because every word has valuation at least $nb$. Along any infinite subsequence with $k_n > nb$, all $r_0^n$ words formed exclusively from the $r_0$ floor letters are admissible, giving $\liminf n^{-1}\log_2 D_n(k_n) \ge \log_2 r_0$. Conversely, any limit point of admissible types satisfies $\sum_i q_i a_i \le b$, hence is supported solely on the $r_0$ floor letters and satisfies $H_2(q) \le \log_2 r_0$. Finally, when $\alpha < b$, we have $k_n \le nb$ for all large $n$, so $D_n(k_n) = 0$ eventually.
+\end{proof}
+
+The variational maximum~\eqref{eq:sec5_rate_F} admits an explicit one-parameter Legendre dual over the exponential tilt $z \in (0, 1]$ (equivalently $\lambda = -\log_2 z \ge 0$), which determines both numerical rates and the curvature needed for sharp prefactors.
+
+\begin{proposition}[Gibbs-Tilt Variational Identity and Strict Concavity]\label{prop:sec5_gibbs}
+For every $z > 0$, define the tilted distribution $\pi_i(z) = z^{a_i}/P(z)$ on $\{1, \dots, r\}$, with mean $m(z) = z P'(z)/P(z)$ and variance $\sigma^2(z) = \sum_{i=1}^r \pi_i(z)(a_i - m(z))^2 = z m'(z)$. Then for every $\alpha \ge b$,
+\begin{equation}\label{eq:sec5_gibbs_dual}
+F(\alpha) = \inf_{0 < z \le 1}\bigl\{\log_2 P(z) - \alpha \log_2 z\bigr\}.
+\end{equation}
+When the exponents are nonconstant ($b < \mu$), for every $\alpha \in (b, \mu)$ there exists a unique $z_\alpha \in (0, 1)$ solving $m(z_\alpha) = \alpha$, the tilted law $\pi(z_\alpha)$ uniquely achieves $F(\alpha)$, and on $(b, \mu)$ the rate is smooth and strictly concave with
+\begin{equation}\label{eq:sec5_F_derivs}
+F'(\alpha) = -\log_2 z_\alpha > 0, \qquad F''(\alpha) = -\frac{1}{(\ln 2)\,\sigma^2(z_\alpha)} < 0.
+\end{equation}
+For $\alpha \ge \mu$, $F(\alpha) = \log_2 r$ is attained uniquely at $z = 1$ by the uniform distribution.
+\end{proposition}
+
+\begin{proof}
+For any probability vector $q$ and any $z > 0$, applying $\ln u \le u - 1$ to $u = \pi_i(z)/q_i$ on the support of $q$ gives nonnegativity of relative entropy:
+\[
+\sum_{i: q_i > 0} q_i \ln \frac{\pi_i(z)}{q_i} \le \sum_{i: q_i > 0} (\pi_i(z) - q_i) \le 0,
+\]
+with equality if and only if $q = \pi(z)$. Rearranging in base $2$ yields $H_2(q) \le \log_2 P(z) - (\sum_i q_i a_i)\log_2 z$. For $0 < z \le 1$, we have $-\log_2 z \ge 0$, so every $q$ with $\sum_i q_i a_i \le \alpha$ obeys $H_2(q) \le \log_2 P(z) - \alpha \log_2 z$, establishing $F(\alpha) \le \inf_{0 < z \le 1}\{\log_2 P(z) - \alpha\log_2 z\}$.
+
+For the reverse inequality, differentiating $m(z) = z P'(z)/P(z)$ directly yields $z m'(z) = \sigma^2(z) > 0$ whenever the exponents are nonconstant. As $z$ rises from $0^+$ to $1$, $m(z)$ increases continuously and strictly from $b$ to $\mu$. Thus for $\alpha \in (b, \mu)$, a unique $z_\alpha \in (0, 1)$ satisfies $m(z_\alpha) = \alpha$, and setting $q = \pi(z_\alpha)$ achieves equality in both steps of the relative-entropy bound. For $\alpha \ge \mu$, $z = 1$ gives the uniform law with $H_2 = \log_2 r$. At $\alpha = b$, $\log_2 P(z) - b\log_2 z = \log_2(r_0 + U(z)) \to \log_2 r_0$ as $z \downarrow 0$. Finally, differentiating $F(\alpha) = \log_2 P(z_\alpha) - \alpha\log_2 z_\alpha$ with respect to $\alpha$ cancels the coefficient of $z_\alpha'$ because $P'(z_\alpha)/(P(z_\alpha)\ln 2) - \alpha/(z_\alpha \ln 2) = (m(z_\alpha) - \alpha)/(z_\alpha \ln 2) = 0$, yielding $F'(\alpha) = -\log_2 z_\alpha$. Differentiating a second time via $z_\alpha' = 1/m'(z_\alpha) = z_\alpha/\sigma^2(z_\alpha)$ gives $F''(\alpha) = -1/((\ln 2)\sigma^2(z_\alpha))$.
+\end{proof}
+
+\begin{remark}[Multi-Sort Shared Tilt versus Independent Sort Budgets]\label{rem:sec5_multisort}
+When a composite boundary gathers $n_s$ independent copies of finitely many interface sorts $s$ with generating polynomials $P_s(z)$ and proportions $n_s / n \to \lambda_s$ ($\sum_s \lambda_s = 1$), the joint generating polynomial is $\prod_s P_s(z)^{n_s}$. For $\alpha > \sum_s \lambda_s b_s$, the exact same type-counting and Gibbs-tilt argument proves that the optimal exponential rate equals
+\[
+\max\biggl\{\sum_s \lambda_s H_2(q^{(s)}) : \sum_s \lambda_s \sum_i q_i^{(s)} a_{s,i} \le \alpha\biggr\} = \inf_{0 < z \le 1}\biggl\{\sum_s \lambda_s \log_2 P_s(z) - \alpha \log_2 z\biggr\},
+\]
+governed on the rising interior by a \emph{single common tilt} $z$ solving $\sum_s \lambda_s m_s(z) = \alpha$. Imposing separate precision caps on each sort replaces this shared tilt by independent per-sort tilts, which already alters finite feasible sets: combining one copy of $1 + z$ with one copy of $1 + z^2$ under joint cap $j \le 2$ retains exactly costs $\{0, 1, 2\}$, whereas accepting $(1, 0)$ and $(0, 2)$ under separate caps necessarily admits $(1, 2)$ of cost $3$.
+\end{remark}
+
+\subsection{Interior Local Limit Asymptotics and Pairwise Equality Tests}\label{subsec:sec5_local_limit}
+
+On the rising interior $b < \alpha < \mu$, the exponential rate $F(\alpha)$ leaves open both the polynomial prefactor of $D_n(k_n)$ and the ratio $L_n(k_n)/D_n(k_n)$ measuring the average base-$p$ digit depth per surviving coordinate. Assuming the single-interface exponents are nonconstant, define the \emph{lattice spacing}
+\begin{equation}\label{eq:sec5_lattice_h}
+h = \gcd\{a_i - b : a_i > b\} \ge 1.
+\end{equation}
+Every word of length $n$ has total valuation congruent to $nb \pmod h$. The largest lattice point strictly below $k_n$ is therefore
+\begin{equation}\label{eq:sec5_jn_deltan}
+j_n = nb + h \biggl\lfloor \frac{k_n - 1 - nb}{h} \biggr\rfloor, \qquad \delta_n = k_n - j_n \in \{1, \dots, h\}.
+\end{equation}
+
+\begin{lemma}[Uniform Tilted Local Limit Estimate]\label{lem:sec5_local_limit}
+Assume the single-interface exponents are nonconstant with lattice spacing $h$. Let $X_1, \dots, X_n$ be independent identically distributed costs drawn from $\pi(z)$, and set $S_n = \sum_{m=1}^{n} X_m$. Uniformly over $z$ in any compact subinterval $I_0 \subset (0, \infty)$ and over all integers $j \equiv nb \pmod h$,
+\begin{equation}\label{eq:sec5_llt}
+\sqrt{n}\, \Pr_z(S_n = j) = \frac{h}{\sqrt{2\pi}\,\sigma(z)} \exp\!\left(-\frac{(j - n m(z))^2}{2n \sigma^2(z)}\right) + o(1) \qquad (n \to \infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pass to the normalized integer random variable $Y = (X_1 - b)/h$, whose support contains $0$ and generates $\ZZ$ by definition of $h$. Write $\eta(z) = (m(z) - b)/h$, $\tau(z) = \sigma(z)/h$, and $\psi_z(t) = \Eexp_z[\exp(it(Y - \eta(z)))]$. On the compact interval $I_0$, $\tau(z)$ is bounded below by a positive constant and the third absolute centered moment $\Eexp_z[|Y - \eta(z)|^3]$ is uniformly bounded above. For $\ell = (j - nb)/h \in \ZZ$, Fourier orthogonality on $[-\pi, \pi]$ gives the exact inversion identity
+\begin{equation}\label{eq:sec5_fourier_inv}
+\Pr_z(S_n = j) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \psi_z(t)^n \exp(-it(\ell - n\eta(z)))\, dt,
+\end{equation}
+since the mean phase shifts $\exp(-itn\eta(z))$ and $\exp(+itn\eta(z))$ cancel inside the integral.
+
+By uniform Taylor expansion of $\psi_z(t)$ around $t = 0$, we have $\psi_z(t) = 1 - \frac{1}{2}\tau(z)^2 t^2 + O(|t|^3)$ uniformly for $z \in I_0$, supplying constants $c, \epsilon > 0$ such that $|\psi_z(t)| \le \exp(-c t^2)$ for all $|t| \le \epsilon$ and $z \in I_0$. On the compact complement $\epsilon \le |t| \le \pi$, strict equality $|\psi_z(t)| = 1$ would require every support value $y$ of $Y$ to share the phase $\exp(ity) = \exp(it\cdot 0) = 1$; since $\gcd(\mathrm{supp}(Y)) = 1$, this forces $t \in 2\pi\ZZ$, which is empty on $[\epsilon, \pi]$. Compactness therefore supplies a uniform constant $\rho \in (0, 1)$ with $|\psi_z(t)| \le \rho$ on $\epsilon \le |t| \le \pi$.
+
+Multiply~\eqref{eq:sec5_fourier_inv} by $\sqrt{n}$ and substitute $u = t\sqrt{n}$. The outer region $|t| \ge \epsilon$ contributes at most $\sqrt{n}\,\rho^n = o(1)$ uniformly in $z$ and $\ell$. On any bounded $u$-window $|u| \le M$, $\psi_z(u/\sqrt{n})^n \to \exp(-\frac{1}{2}\tau(z)^2 u^2)$ uniformly in $z \in I_0$, while on $M \le |u| \le \epsilon\sqrt{n}$ the integrable tail bound $\exp(-c u^2)$ controls the difference uniformly in $\ell$ because $|\exp(-iu(\ell - n\eta(z))/\sqrt{n})| = 1$. Letting $M \to \infty$ replaces the integral by the Gaussian transform
+\[
+\frac{1}{2\pi} \int_{-\infty}^{\infty} \exp\Bigl(-\frac{\tau(z)^2 u^2}{2} - ix u\Bigr)\, du = \frac{1}{\sqrt{2\pi}\,\tau(z)} \exp\Bigl(-\frac{x^2}{2\tau(z)^2}\Bigr)
+\]
+at $x = (\ell - n\eta(z))/\sqrt{n} = (j - n m(z))/(h\sqrt{n})$, which simplifies directly to~\eqref{eq:sec5_llt}.
+\end{proof}
+
+\begin{theorem}[Sharp Interior Width and Bounded Class-to-Width Ratio]\label{thm:sec5_interior}
+Suppose the single-interface exponents are nonconstant with lattice spacing $h$, and let $k_n / n \to \alpha$ with $b < \alpha < \mu$. Set $\beta_n = j_n / n$, let $z_n \in (0, 1)$ be the unique solution of $m(z_n) = \beta_n$ for all sufficiently large $n$, and put $\delta_n = k_n - j_n \in \{1, \dots, h\}$. Then as $n \to \infty$,
+\begin{align}
+D_n(k_n) &= \frac{h\, 2^{n F(\beta_n)}}{\sqrt{2\pi n}\,\sigma(z_n)(1 - z_n^h)}\bigl(1 + o(1)\bigr), \label{eq:sec5_sharp_Dn} \\
+\frac{L_n(k_n)}{D_n(k_n)} &= \delta_n + \frac{h z_n^h}{1 - z_n^h} + o(1). \label{eq:sec5_sharp_LnDn}
+\end{align}
+Moreover, shifting the precision cutoff by one full lattice step produces the exact asymptotic width multiplier $D_n(k_n + h)/D_n(k_n) \to z_\alpha^{-h}$.
+\end{theorem}
+
+\begin{proof}
+Under the tilted measure $\pi(z_n)^{\otimes n}$, each word of total valuation $j$ has probability $z_n^j / P(z_n)^n$, yielding the exact exponential-tilting identity $c_n(j) = P(z_n)^n z_n^{-j} \Pr_{z_n}(S_n = j)$. Summing over all lattice positions $j = j_n - \ell h$ ($\ell \ge 0$, with $c_n(j) = 0$ for $j < nb$) and using $P(z_n)^n z_n^{-j_n} = 2^{n(\log_2 P(z_n) - \beta_n \log_2 z_n)} = 2^{n F(\beta_n)}$ from Proposition~\ref{prop:sec5_gibbs}, we obtain
+\begin{equation}\label{eq:sec5_tilted_sum}
+\frac{\sqrt{n}\, D_n(k_n)}{2^{n F(\beta_n)}} = \sum_{\ell = 0}^{\infty} z_n^{h\ell}\, \sqrt{n}\, \Pr_{z_n}(S_n = j_n - \ell h).
+\end{equation}
+Since $\beta_n \to \alpha \in (b, \mu)$, $z_n \to z_\alpha \in (0, 1)$ stays inside a fixed compact subinterval of $(0, 1)$. By Lemma~\ref{lem:sec5_local_limit}, the factors $\sqrt{n}\Pr_{z_n}(S_n = j_n - \ell h)$ are uniformly bounded across all $n$ and $\ell$, and for each fixed $\ell \ge 0$ converge to $h/(\sqrt{2\pi}\,\sigma(z_\alpha))$ because $(j_n - \ell h - n m(z_n))^2 / (2n\sigma^2(z_n)) = (\ell h)^2 / (2n\sigma^2(z_n)) \to 0$. Since $z_n^h$ is bounded uniformly away from $1$, dominated convergence over the summable geometric series $\sum_{\ell \ge 0} z_n^{h\ell} = (1 - z_n^h)^{-1}$ establishes~\eqref{eq:sec5_sharp_Dn}.
+
+For the class logarithm, each lattice level $j_n - \ell h$ contributes $(k_n - (j_n - \ell h)) = \delta_n + \ell h$ digits per word, so multiplying the $\ell$-th term of~\eqref{eq:sec5_tilted_sum} by $\delta_n + \ell h$ yields
+\[
+\frac{\sqrt{n}\, L_n(k_n)}{2^{n F(\beta_n)}} = \delta_n \frac{\sqrt{n}\, D_n(k_n)}{2^{n F(\beta_n)}} + h \sum_{\ell = 0}^{\infty} \ell z_n^{h\ell}\, \sqrt{n}\, \Pr_{z_n}(S_n = j_n - \ell h).
+\]
+By the same dominated convergence argument and $\sum_{\ell \ge 0} \ell u^\ell = u/(1 - u)^2$, dividing by~\eqref{eq:sec5_sharp_Dn} produces~\eqref{eq:sec5_sharp_LnDn}. Finally, advancing $k_n$ to $k_n + h$ shifts $j_n$ to $j_n + h$ and $\beta_n$ to $\beta_n + h/n$; applying the mean value theorem to $n F(\beta_n + h/n) - n F(\beta_n) = h F'(\beta_n) + O(1/n) \to -h\log_2 z_\alpha$ in~\eqref{eq:sec5_sharp_Dn} proves $D_n(k_n + h)/D_n(k_n) \to z_\alpha^{-h}$.
+\end{proof}
+
+Theorem~\ref{thm:sec5_interior} exposes a striking operational compression phenomenon inside the rising interior: even as $k_n$ grows linearly in $n$, the average base-$p$ class depth $L_n(k_n)/D_n(k_n)$ remains $O(1)$, whereas a naive free block of $D_n(k_n)$ coordinates over $\ZZ/p^{k_n}\ZZ$ allocates $k_n D_n(k_n)$ base-$p$ digits. Moreover, replacing $j_n$ by $k_n$ inside the leading prefactor fails whenever $h \ge 2$: for the doubled-lattice profile $P(z) = 1 + z^2$ ($h = 2$) at $n$ divisible by $4$ and mean $\alpha = 1/2$ ($z = 1/\sqrt{3}$, $\sigma^2 = 3/4$), cutoffs $k = n/2 + 1$ and $k' = n/2 + 2$ share identical coordinate widths $D_n = \sum_{i=0}^{n/4} \binom{n}{i}$, yet their limiting class-to-width ratios $L_n/D_n$ jump from $2$ to $3$ because $\delta_n$ advances from $1$ to $2$. On the unit-lattice binary profile $P(z) = 1 + z$ at $k_n = n/4 + 1$ ($z_n = 1/3$, $\sigma^2 = 3/16$), the exact analytical leading term $A_n = \frac{3}{2} (4/3^{3/4})^n / \sqrt{3\pi n / 8}$ matches the exact binomial sum $D_n(k_n)$ with ratios $D_n/A_n$ climbing steadily from $0.7632$ ($n = 4$, $D_4 = 5$) through $0.8424$ ($n = 8$, $D_8 = 37$) and $0.9014$ ($n = 16$, $D_{16} = 2{,}517$) to $0.9421$ ($n = 32$, $D_{32} = 15{,}033{,}173$).
+
+Across the saturation boundary $\alpha = \mu$, the geometric ratio $z_n^h$ approaches $1$, transitioning into a central Gaussian scaling window governed by the uniform law $z = 1$ with standard deviation $\sigma_* = \sigma(1) > 0$.
+
+\begin{proposition}[Central Gaussian Transition and Above-Mean Class Growth]\label{prop:sec5_central}
+Assume nonconstant exponents with uniform mean $\mu$ and standard deviation $\sigma_* = \sigma(1) > 0$, and let $\Phi(x) = (2\pi)^{-1/2} \int_{-\infty}^{x} e^{-u^2/2}\, du$ denote the standard normal distribution function.
+\begin{enumerate}[label=(\roman*)]
+\item If $(k_n - n\mu)/(\sigma_* \sqrt{n}) \to x \in \RR$, then
+\begin{equation}\label{eq:sec5_central_limits}
+\frac{D_n(k_n)}{r^n} \longrightarrow \Phi(x), \qquad
+\frac{L_n(k_n)}{r^n \sigma_* \sqrt{n}} \longrightarrow x\Phi(x) + \frac{e^{-x^2/2}}{\sqrt{2\pi}}.
+\end{equation}
+\item If $k_n / n \to \alpha > \mu$, then $D_n(k_n)/r^n \to 1$ and $L_n(k_n)/(n r^n) \to \alpha - \mu$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Under the uniform measure $\pi(1)^{\otimes n}$, $D_n(k_n)/r^n = \Pr_1(S_n \le j_n)$. Setting $Z_n = (S_n - n\mu)/(\sigma_*\sqrt{n})$ and $x_n = (k_n - n\mu)/(\sigma_*\sqrt{n})$, the lattice shift $k_n - j_n \le h$ perturbs the standardized boundary by $O(n^{-1/2})$. On any bounded interval $[-A, A]$, summing the uniform local limit estimate of Lemma~\ref{lem:sec5_local_limit} at $z = 1$ over grid spacing $h/(\sigma_*\sqrt{n})$ forms a Riemann sum converging to $\int_{-A}^{x} (2\pi)^{-1/2} e^{-u^2/2}\, du$, while Chebyshev's inequality bounds the tail outside $[-A, A]$ by $A^{-2}$. Sending $A \to \infty$ gives the first limit in~\eqref{eq:sec5_central_limits}. Similarly, $L_n(k_n)/(r^n \sigma_*\sqrt{n}) = \Eexp_1[(x_n - Z_n)_+]$; replacing $x_n$ by $x$ incurs error at most $|x_n - x|$, the Riemann sum on $[-A, A]$ converges to $\int_{-A}^{x} (x - u)(2\pi)^{-1/2} e^{-u^2/2}\, du$, and the tail is bounded by $|x|/A^2 + 1/A$ since $\Eexp_1[Z_n^2] = 1$. Letting $A \to \infty$ integrates directly to $x\Phi(x) + (2\pi)^{-1/2} e^{-x^2/2}$. For part~(ii), $L_n(k_n)/(nr^n) = \Eexp_1[(k_n/n - S_n/n)_+]$ differs from $\alpha - \mu$ by at most $|k_n/n - \alpha| + \Eexp_1[|S_n/n - \mu|] \le |k_n/n - \alpha| + \sigma_*/\sqrt{n} \to 0$.
+\end{proof}
+
+Between strictly independent product readouts and arbitrary unrestricted global readouts lies a sharp intermediate resource law when an observer is granted a bounded budget of joint pairwise equality tests across copies.
+
+\begin{proposition}[Limited Disjoint Pairwise Equality Tests]\label{prop:sec5_limited_eq}
+Consider $n$ binary interfaces over $\Zp$ with all basis preparations and independent one-site readouts $\ell_0 = e_0^*$, $\ell_1 = p e_1^*$. Permit in addition at most $b \ge 0$ simultaneous disjoint pairwise equality measurements $\ell_= = e_0^* \otimes e_0^* + e_1^* \otimes e_1^*$ on arbitrary pairs of sites (each site participating in at most one pair per measurement). Then in the resulting composite effect lattice, every binary basis word $x \in \{0, 1\}^n$ of Hamming weight $w$ carries exact Smith exponent
+\begin{equation}\label{eq:sec5_ab_w}
+a_b(w) = w - 2 \min\bigl\{b,\, \lfloor w/2 \rfloor\bigr\},
+\end{equation}
+and the minimal free joint coordinate width modulo $p^k$ equals
+\begin{equation}\label{eq:sec5_limited_eq_width}
+D_n^{(b)}(k) = \sum_{\substack{0 \le w \le n \\ a_b(w) < k}} \binom{n}{w}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Evaluating any legal product measurement on a basis word $x$ of weight $w$ returns zero unless every paired site matches and every unpaired coordinate matches its selected one-site readout. When nonzero, every unpaired $1$-coordinate contributes a factor of $p$, while at most $\min\{b, \lfloor w/2 \rfloor\}$ disjoint pairs can each cover two $1$-coordinates simultaneously. Hence every legal measurement evaluates on $x$ to a multiple of $p^{a_b(w)}$, placing the effect lattice inside $\bigoplus_{x} p^{a_b(w(x))} R\, e_x^*$.
+
+Conversely, fix a word $x$ of weight $w$ and choose $m = \min\{b, \lfloor w/2 \rfloor\}$ disjoint pairs among the $1$-positions of $x$. On each chosen pair apply the linear combination $\ell_= - \ell_0 \otimes \ell_0 = e_1^* \otimes e_1^*$, and on every remaining position apply $\ell_{x_i}$. Expanding the resulting tensor product yields an integral linear combination of legal measurements (each summand uses a subset of the $m \le b$ disjoint pairs) that vanishes on every basis word other than $x$ and equals $p^{w - 2m} = p^{a_b(w)}$ on $x$. Therefore the effect lattice coincides identically with the diagonal lattice $\bigoplus_x p^{a_b(w(x))} R\, e_x^*$, and the full basis of preparations yields~\eqref{eq:sec5_limited_eq_width}.
+\end{proof}
+
+Proposition~\ref{prop:sec5_limited_eq} shows how even a bounded budget of joint measurements transforms the precision threshold: for $k \ge 2$, every word with $w \le 2b$ satisfies $a_b(w) \le 1 < k$ and survives, while for $w > 2b$ we have $a_b(w) = w - 2b$, so $D_n^{(b)}(k)$ coincides with the independent-product width at shifted precision $k + 2b$. At $k = 1$ with unrestricted pairing ($b = \lfloor n/2 \rfloor$), all $2^{n-1}$ even-weight words survive, whereas independent product measurements retain just $1$ coordinate. If a fixed interaction graph $G_{\mathrm{pair}}$ restricts which pairs of sites may be compared, the exact same proof replaces $\min\{b, \lfloor w/2 \rfloor\}$ by the maximum matching number of the subgraph induced by the $1$-positions of $x$ capped at $b$, rendering the arithmetic width sensitive to the spatial configuration of excitations.
+
+\subsection{Parallel Affine Joint Real-Modular Width Minimization}\label{subsec:sec5_joint_width}
+
+The preceding subsections quantified purely non-archimedean widths. We now couple the modular congruence requirement directly to an archimedean low-rank approximation criterion on the parallel-class affine incidence detector \citep{AffineFactors,Huang2026ATFComp}, establishing an exact formula unifying Smith normal form minimization over $\ZZ/p^k\ZZ$ with Eckart--Young singular value truncation \citep{LA05}.
+
+\begin{definition}[Parallel-Class Affine Detector and Joint Real-Modular Width]\label{def:sec5_affine}
+Fix a prime $p$, let $X = \FF_p^2$ ($v = p^2$ points) and $\mathcal{D} = \FF_p \cup \{\infty\}$ ($p + 1$ slope directions). Define $L_d(x, y) = y - dx$ for $d \in \FF_p$ and $L_\infty(x, y) = x$. The \emph{parallel-class incidence matrix} $H \in \{0, 1\}^{(p(p+1)) \times v}$ has entries
+\begin{equation}\label{eq:sec5_H_def}
+H_{(d, b), (x, y)} = \ind_{L_d(x, y) = b} \qquad (d \in \mathcal{D},\; b \in \FF_p,\; (x, y) \in X),
+\end{equation}
+and the $n$-slot parallel detector is $H_n = H^{\otimes n}$. For a real approximation $Y$ of the same dimensions, define the relative squared Frobenius error $e_n(Y) = \|H_n - Y\|_F^2 / \|H_n\|_F^2$. Given tolerance $\tau > 0$ and precision $k \ge 1$, the \emph{strict joint real-modular width} $D_{n,k}(\tau)$ is the least integer $r \ge 0$ for which there exist matrices $A \in \Zp^{m \times r}$ and $B \in \Zp^{r \times l}$ ($m = (p(p+1))^n$, $l = v^n$) whose product $Y = AB$ satisfies both $e_n(Y) < \tau$ over $\RR$ and $Y \equiv H_n \pmod{p^k\Zp}$ entrywise.
+\end{definition}
+
+For $p = 2$, $H$ is a $6 \times 4$ matrix whose four columns sum to $0 \bmod 2$ while any three columns are linearly independent over $\FF_2$, yet all four columns are linearly independent over $\RR$. The general prime invariant factors follow from a two-line Gram calculation and polynomial interpolation over $\FF_p$ (matching the affine incidence theory of \citet{AffineFactors}).
+
+\begin{proposition}[Smith Divisors and Modular Width of Parallel Affine Queries]\label{prop:sec5_affine_smith}
+Set $v = p^2$ and $d = p(p+1)/2$.
+\begin{enumerate}[label=(\roman*)]
+\item Over $\ZZ$, the nonzero Smith elementary divisors of $H$ consist of $d$ copies of $1$ and $v - d$ copies of $p$.
+\item Over $A_k = \ZZ/p^k\ZZ$, the minimal free coordinate width of $H_n = H^{\otimes n}$ is
+\begin{equation}\label{eq:sec5_dnk}
+d_{n,k} = \sum_{0 \le j \le \min(n, k-1)} \binom{n}{j} d^{n-j} (v - d)^j.
+\end{equation}
+\item Auditing $H_n$ at any prime $\ell \ne p$ leaves all $v^n$ elementary divisors invertible, forcing width $v^n$ at every precision. Conversely, applying a stochastic smearing matrix $S = (1 - pu)I_p + u J_p$ ($0 < u < 1/p$, $u \in \Zp$) independently to every setting block preserves all $p$-adic Smith divisors and $d_{n,k}$ identically while rescaling every contrast eigenvalue of $H^\top H$ from $p$ to $(1 - pu)^2 p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because every pair of distinct points in $\FF_p^2$ determines a unique line and every point lies on $p + 1$ lines, the Gram matrix satisfies
+\begin{equation}\label{eq:sec5_gram}
+H^\top H = p I_v + J_v,
+\end{equation}
+where $J_v = \mathbf{1}\mathbf{1}^\top$. Summing the $p$ rows of any single setting produces the all-ones row $\mathbf{1}^\top$ in the integer row lattice of $H$; subtracting $\mathbf{1}^\top$ from each row of $H^\top H$ places $p e_i^\top$ in the row lattice for every $i \in X$. Hence $\ZZ^v / \mathrm{row}_{\ZZ}(H)$ is annihilated by $p$, so $H$ has full column rank $v$ and every nonzero Smith entry divides $p$.
+
+To count the unit entries, compute $\rank_{\FF_p}(H \bmod p)$. At fixed slope $d$, linear combinations of the indicator rows $\ind_{L_d = b}$ span all functions of $L_d$, hence all powers $L_d^s$ for $0 \le s \le p - 1$; conversely, $\ind_{L_d = b} = 1 - (L_d - b)^{p-1}$ over $\FF_p$ has total degree at most $p - 1$ in $(x, y)$. For each homogeneous degree $0 \le s \le p - 1$, choosing $s + 1$ distinct finite slopes $d_0, \dots, d_s \in \FF_p$ expands $(y - d_m x)^s = \sum_{j=0}^{s} (-1)^j \binom{s}{j} d_m^j x^j y^{s-j}$. Because every binomial coefficient $\binom{s}{j}$ is nonzero in $\FF_p$ for $s < p$ and the Vandermonde matrix $(d_m^j)$ is invertible, these powers span all $s + 1$ monomials of degree $s$. Since polynomials of degree $< p$ in each variable are uniquely determined by their values on $\FF_p^2$, evaluation is injective and $\rank_{\FF_p}(H) = \sum_{s=0}^{p-1} (s + 1) = p(p+1)/2 = d$, proving~(i).
+
+Part~(ii) follows immediately from Definition~\ref{def:sec5_profile} applied to $P(z) = d + (v - d)z$: any factorization $H_n \equiv AB \pmod{p^k}$ of inner dimension $r$ encloses $\im(H_n)$ inside $\im(A)$, a quotient of $A_k^r$; by induction on cyclic summands over the chain ring $A_k$ \citep{LA04}, every submodule of $A_k^r$ is generated by at most $r$ elements, whereas $\im(H_n) / p\im(H_n)$ has $\FF_p$-dimension $d_{n,k}$. For part~(iii), when $\ell \ne p$, both integer Smith elementary divisors $1$ and $p$ from part~(i) are units in $\ZZ_{(\ell)}$, so every elementary divisor $p^j$ of $H_n$ is a unit in $\ZZ_{(\ell)}$ and all $v^n$ coordinates survive at every $\ell$-adic precision. For the stochastic smearing $S = (1-pu)I_p + u J_p$, $S^{-1} = (I_p - u J_p)/(1-pu) \in \GL_p(\Zp)$ since $1-pu \equiv 1 \pmod p$, preserving all $p$-adic Smith divisors; meanwhile, setting $\alpha = 1 - pu$ and using $H_d^\top J_p H_d = J_v$ for each setting block $H_d$ yields the smeared Gram matrix $\alpha^2(p I_v + J_v) + \frac{(p+1)(1-\alpha^2)}{p} J_v$, leaving the constant eigenvalue $p(p+1)$ invariant while scaling all $v - 1$ contrast eigenvalues to $\alpha^2 p$.
+\end{proof}
+
+On the archimedean side,~\eqref{eq:sec5_gram} shows that $H^\top H$ has eigenvalues $p(p+1)$ (multiplicity $1$, on the constant vector) and $p$ (multiplicity $v - 1$, on zero-sum contrasts). For $H_n = H^{\otimes n}$, the Gram matrix $H_n^\top H_n$ therefore has total Frobenius energy $E_n = \|H_n\|_F^2 = (v(p+1))^n$ and distinct eigenvalues
+\begin{equation}\label{eq:sec5_eigs}
+\lambda_j = p^n (p + 1)^{n - j}, \qquad m_j = \binom{n}{j}(v - 1)^j \qquad (0 \le j \le n).
+\end{equation}
+Listing all $v^n$ eigenvalues in nonincreasing order with multiplicity as $\gamma_1 \ge \dots \ge \gamma_{v^n}$, the Eckart--Young theorem \citep{LA05} gives the exact unconstrained real rank required for $e_n(Y) < \tau$ as
+\begin{equation}\label{eq:sec5_rn_tau}
+r_n(\tau) = \min\biggl\{r \in \{0, \dots, v^n\} : \sum_{i=1}^{r} \gamma_i > (1 - \tau) E_n\biggr\}.
+\end{equation}
+
+\begin{theorem}[Strict Joint Real-Modular Width Theorem]\label{thm:sec5_joint_width}
+For every prime $p$, slot count $n \ge 1$, modular precision $k \ge 1$, and strict relative squared tolerance $\tau > 0$, the strict joint real-modular width of $H_n$ over $\Zp$ is given exactly by
+\begin{equation}\label{eq:sec5_Dnk_max}
+D_{n,k}(\tau) = \max\bigl\{d_{n,k},\, r_n(\tau)\bigr\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every feasible factorization $Y = AB$ over $\Zp$ of inner dimension $r$ satisfies $e_n(Y) < \tau$ over $\RR$ (forcing $r \ge r_n(\tau)$ by Eckart--Young \citep{LA05}) and $AB \equiv H_n \pmod{p^k}$ (forcing $r \ge d_{n,k}$ by Proposition~\ref{prop:sec5_affine_smith}), proving $D_{n,k}(\tau) \ge \max\{d_{n,k}, r_n(\tau)\}$.
+
+For attainment, set $r = \max\{d_{n,k}, r_n(\tau)\}$. If $r = 0$, then $d_{n,k} = 0$ and $\tau > 1$, so the zero factorization suffices. Otherwise, choose a real factorization $A_* B_*$ ($A_* \in \RR^{m \times r}$, $B_* \in \RR^{r \times l}$) satisfying $\|H_n - A_* B_*\|_F < \sqrt{\tau}\,\|H_n\|_F$ and an integral factorization $\widetilde{A}\widetilde{B} \equiv H_n \pmod{p^k}$ ($\widetilde{A} \in \ZZ^{m \times r}$, $\widetilde{B} \in \ZZ^{r \times l}$), padding either factorization with zero columns and matching zero rows to reach the common width $r$. Let the strict real margin be $\sigma = \sqrt{\tau}\,\|H_n\|_F - \|H_n - A_* B_*\|_F > 0$.
+
+Fix a positive integer denominator $q \equiv 1 \pmod{p^k}$. For each entry $(z, b)$ of $(A_*, \widetilde{A})$ or $(B_*, \widetilde{B})$, select an integer $a \equiv b \pmod{p^k}$ minimizing $|a - qz|$. Then $a/q \in \Zp$, $a/q \equiv b \pmod{p^k\Zp}$, and $|a/q - z| \le \xi := p^k / (2q)$. Let $A_q, B_q$ denote the resulting matrices over $\Zp$. Since reduction modulo $p^k$ is a ring homomorphism, $A_q B_q \equiv \widetilde{A}\widetilde{B} \equiv H_n \pmod{p^k\Zp}$ holds identically. Writing $\Delta A = A_q - A_*$ and $\Delta B = B_q - B_*$, we have $\|\Delta A\|_F \le \xi\sqrt{mr}$ and $\|\Delta B\|_F \le \xi\sqrt{rl}$. By submultiplicativity of the Frobenius norm,
+\begin{equation}\label{eq:sec5_frob_slack}
+\begin{aligned}
+\|A_q B_q - A_* B_*\|_F &\le \|\Delta A\|_F \|B_*\|_F + \|A_*\|_F \|\Delta B\|_F + \|\Delta A\|_F \|\Delta B\|_F \\
+&\le \xi\bigl(\sqrt{mr}\|B_*\|_F + \sqrt{rl}\|A_*\|_F\bigr) + \xi^2 r \sqrt{ml}.
+\end{aligned}
+\end{equation}
+Choosing $q \equiv 1 \pmod{p^k}$ large enough that the right-hand side of~\eqref{eq:sec5_frob_slack} falls strictly below $\sigma$ ensures $\|H_n - A_q B_q\|_F < \sqrt{\tau}\,\|H_n\|_F$, hence $e_n(A_q B_q) < \tau$ with exact congruence modulo $p^k$.
+\end{proof}
+
+Notice that~\eqref{eq:sec5_frob_slack} yields an explicit constructive denominator certificate, which can be tightened before rounding by real rescaling $(A_*, B_*) \mapsto (s A_*, s^{-1} B_*)$ to equalize the two linear terms $\sqrt{mr}\|B_*\|_F$ and $\sqrt{rl}\|A_*\|_F$. Crucially, the proof exploits the independence of the two factor matrices $A$ and $B$: when a single transition matrix is repeated across multiple compositional stages, nonlinear power identities couple the entries and can obstruct simple entrywise lifting (a phenomenon that governs the loop-interval jumps of Section~\ref{sec:loop_intervals} and the weighted automata limits of \citet{LA07,LA08}).
+
+\begin{proposition}[Asymptotic Exponential Rate Crossover]\label{prop:sec5_rate_crossover}
+Fix a prime $p$ and a real tolerance $0 < \tau < 1$. Set $\theta = (p-1)/p$ and write $h(x) = -x\ln x - (1-x)\ln(1-x)$ in natural logarithms. Then
+\begin{equation}\label{eq:sec5_real_rate}
+\lim_{n\to\infty} \frac{\ln r_n(\tau)}{n} = h(\theta) + \theta \ln(v - 1) = \ln\bigl(p(p + 1)^{(p-1)/p}\bigr).
+\end{equation}
+At any fixed modular precision $k \ge 1$, the modular width satisfies $n^{-1}\ln d_{n,k} \to \ln d = \ln(p(p+1)/2)$, strictly below the real rate~\eqref{eq:sec5_real_rate} by the factor $2/(p+1)^{1/p} > 1$. Along a linear precision schedule $k_n / n \to x \in (0, (v-d)/v)$, the modular rate equals $\ln d + h(x) + x\ln((v-d)/d)$ and overtakes the real rate~\eqref{eq:sec5_real_rate} at a unique critical slope $x_*(p) \in (0, (v-d)/v)$.
+\end{proposition}
+
+\begin{proof}
+Dividing the $j$-th spectral energy block $m_j \lambda_j$ from~\eqref{eq:sec5_eigs} by $E_n = (v(p+1))^n$ gives
+\[
+\frac{m_j \lambda_j}{E_n} = \binom{n}{j} \left(\frac{p^2 - 1}{p(p+1)}\right)^j \left(\frac{p + 1}{p(p+1)}\right)^{n-j} = \binom{n}{j} \theta^j (1 - \theta)^{n-j},
+\]
+the exact $\mathrm{Binomial}(n, \theta)$ probability mass with mean $n\theta$ and variance $n\theta(1-\theta)$. Choose $\delta > 0$ small enough that $0 < \theta - \delta < \theta + \delta < (v-1)/v$. By Chebyshev's inequality, for every fixed $\tau \in (0, 1)$ the total energy below level $n(\theta - \delta)$ vanishes and the total energy through level $n(\theta + \delta)$ approaches $1$ as $n \to \infty$. Hence for all large $n$, $r_n(\tau)$ lies between $\sum_{j \le n(\theta-\delta)} \binom{n}{j}(v-1)^j$ and $\sum_{j \le n(\theta+\delta)} \binom{n}{j}(v-1)^j$. Since $x < (v-1)/v$, the summands $\binom{n}{j}(v-1)^j$ increase monotonically through $\lfloor nx \rfloor$ for large $n$, trapping each partial sum between its last term and $(n+1)$ times its last term. Applying Stirling's estimate gives normalized logarithm $h(x) + x\ln(v-1)$, and letting $\delta \downarrow 0$ yields the first equality in~\eqref{eq:sec5_real_rate}. Substituting $\theta = (p-1)/p$ and $v - 1 = (p-1)(p+1)$ simplifies
+\[
+h(\theta) + \theta\ln((p-1)(p+1)) = \ln p + \frac{p-1}{p}\ln(p+1) = \ln\bigl(p(p+1)^{(p-1)/p}\bigr).
+\]
+The ratio of the real base to the fixed-$k$ modular base $d = p(p+1)/2$ equals $2/(p+1)^{1/p}$, which strictly exceeds $1$ because $2^p > p + 1$ for every prime $p \ge 2$. The linear-$k$ rate follows identically from Theorem~\ref{thm:sec5_linear_cutoff} applied to $P(z) = d + (v-d)z$, saturating at $\ln v = \ln(p^2) > \ln(p(p+1)^{(p-1)/p})$ at $x = (v-d)/v$, guaranteeing a unique crossover slope $x_*(p)$.
+\end{proof}
+
+\subsection{Closed-Equality Separation Witnesses and Canonical Benchmark Instantiation}\label{subsec:sec5_separations}
+
+Theorem~\ref{thm:sec5_joint_width} relies essentially on the \emph{strict} real inequality $e_n(Y) < \tau$, which supplies positive slack $\sigma > 0$ for lifting residues into $\Zp$. Replacing $<$ by $\le$ at an exact spectral boundary breaks the maximum formula~\eqref{eq:sec5_Dnk_max}, producing explicit finite separation witnesses where the closed joint width strictly exceeds both individual minima.
+
+\begin{theorem}[Closed-Equality Joint Width Separations]\label{thm:sec5_closed_separation}
+Replace the strict real test $e_n(Y) < \tau$ by the closed test $e_n(Y) \le \tau$ together with exact first-digit congruence $Y \equiv H_n \pmod{p\Zp}$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One-slot spectral thresholds:} For every prime $p$ and every integer $r$ satisfying $d \le r < v = p^2$, set $\tau_r = p(v - r)/(v(p+1))$. The closed real minimum is $r$ and the one-digit modular minimum is $d \le r$, whereas the closed joint minimum equals $r + 1$.
+\item \emph{Two-slot ternary tie:} At $p = 3$, $n = 2$, and $\tau = 1/4$ (captured energy threshold $972$ out of $E_2 = 1{,}296$), the closed real minimum is $45$ and the one-digit modular minimum is $d_{2,1} = 36$, whereas the closed joint minimum equals $46$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(i), suppose $Y = AB$ over $\Zp$ has inner dimension $r < v$ and satisfies $e_1(Y) \le \tau_r$ and $Y \equiv H \pmod{p\Zp}$. Since $e_1(Y) \le \tau_r$ equals the exact Eckart--Young minimum squared error $p(v - r)$ at rank $r$, the row space of $Y$ must be an $r$-dimensional subspace containing the unique top eigendirection $\RR \mathbf{1}$ (forced by the strict spectral gap $p(p+1) > p$), and $Y$ must equal the orthogonal projection $Y = HP$ onto that row space, where $P$ is a symmetric orthogonal projector of rank $r$ with $P\mathbf{1} = \mathbf{1}$. Put $D = I_v - P$, so $\rank(D) = v - r \ge 1$ and $J_v D = 0$. Using~\eqref{eq:sec5_gram},
+\begin{equation}\label{eq:sec5_one_slot_D}
+(H - Y)^\top (H - Y) = D (p I_v + J_v) D = p D.
+\end{equation}
+Because $H - Y$ has entries in $p\Zp$, $(H - Y)^\top (H - Y)$ has entries in $p^2\Zp$, forcing $D \in p\,\mathrm{Mat}_v(\Zp)$. Since $D$ is idempotent, $D = D^m \in p^m\,\mathrm{Mat}_v(\Zp)$ for every $m \ge 1$, which implies $D = 0$, contradicting $\rank(D) = v - r \ge 1$. On the other hand, width $r + 1$ satisfies even the strict test $e_1(Y) < \tau_r$ by Theorem~\ref{thm:sec5_joint_width}.
+
+For part~(ii), at $p = 3$ and $n = 2$ the Gram eigenvalues of $H_2$ are $\lambda_0 = 144$ ($m_0 = 1$), $\lambda_1 = 36$ ($m_1 = 16$), and $\lambda_2 = 9$ ($m_2 = 64$), with $E_2 = 1{,}296$. The first $17$ directions capture $144 + 16\cdot 36 = 720$, and $28$ additional directions in the last eigenspace capture $28\cdot 9 = 252$, hitting $972 = (1 - 1/4)E_2$ exactly at rank $r = 45$. Suppose a width-$45$ factorization $Y$ over $\ZZ_{(3)}$ attained $e_2(Y) \le 1/4$ and $Y \equiv H_2 \pmod{3\ZZ_{(3)}}$. As above, $Y = H_2(I - D)$ where $D$ is a symmetric orthogonal projector of rank $81 - 45 = 36$ whose image lies wholly in the last eigenspace (the tensor square of the real zero-sum subspace in $\RR^9$). On that eigenspace $H_2^\top H_2$ acts by multiplication by $9$, giving
+\[
+D = \frac{1}{9}(H_2 - Y)^\top (H_2 - Y) \in \mathrm{Mat}_{81}(\ZZ_{(3)}).
+\]
+Because $D$ is an integral idempotent over $\ZZ_{(3)}$, the lattice $\ZZ_{(3)}^{81}$ splits as $\im(D) \oplus \ker(D)$ into free summands, so reducing modulo $3$ yields a symmetric idempotent $\overline{D}$ over $\FF_3$ of rank $36$ whose image $\im(\overline{D})$ is nondegenerate for the standard dot product (since $\im(\overline{D})^\perp = \ker(\overline{D})$ has trivial intersection with $\im(\overline{D})$).
+
+In $\FF_3^9$, let $W = \{x : \mathbf{1}^\top x = 0\}$ ($\dim W = 8$) and $K = \ker(\overline{H})$, where $\overline{H} = H \bmod 3$. Summing one setting shows $K \subset W$, and Proposition~\ref{prop:sec5_affine_smith} gives $\dim K = 9 - 6 = 3$. Moreover, $K$ is totally isotropic ($K \subseteq K^\perp$): lifting $x, y \in K$ to integer columns $X, Y$ makes $HX$, $HY$, $\mathbf{1}^\top X$, and $\mathbf{1}^\top Y$ divisible by $3$, so in $(HX)^\top HY = 3 X^\top Y + (\mathbf{1}^\top X)(\mathbf{1}^\top Y)$ both the left-hand side and the second term on the right are divisible by $9$, forcing $X^\top Y \equiv 0 \pmod 3$. Every column of $D$ has zero sums in both slots and satisfies $H_2 D = H_2 - Y \equiv 0 \pmod 3$, hence $\im(\overline{D})$ lies inside
+\[
+N = \ker\bigl((\overline{H}|_W)^{\otimes 2}\bigr) = K \otimes W + W \otimes K \subset W \otimes W, \qquad \dim N = 8^2 - (8 - 3)^2 = 39.
+\]
+Every vector in the $9$-dimensional subspace $K \otimes K \subset N$ is orthogonal to all of $N$ by isotropy of $K$. Since $\im(\overline{D})$ is nondegenerate, $\im(\overline{D}) \cap (K \otimes K) = \{0\}$, which forces $\dim \im(\overline{D}) \le 39 - 9 = 30 < 36$, a contradiction. (Sharper bilinear-form analysis shows that the dot product on $N$ in fact has Gram rank exactly $8$, since the pairing of $K$ with $W$ has rank $2$.) Because width $46$ succeeds even strictly by Theorem~\ref{thm:sec5_joint_width}, the closed joint minimum is $46$.
+\end{proof}
+
+Table~\ref{tab:sec5_affine_table} compares the exact real and modular widths of the ternary affine detector at $\tau = 1/4$ across $n = 1, 2, 3, 4, 8$, illustrating a deceptive finite-size reversal: at $n = 8$, the two-digit modular width $d_{8,2} = 8{,}398{,}080$ still exceeds the real width $r_8(1/4) = 8{,}016{,}706$, even though Proposition~\ref{prop:sec5_rate_crossover} proves that $r_n(1/4)$ grows asymptotically as $(3 \cdot 4^{2/3})^n \approx 7.5595^n$ and permanently overtakes $d_{n,2} = \Theta(n \cdot 6^n)$ at larger $n$.
+
+\begin{table}[!t]
+\centering
+\caption{Separate real width $r_n(1/4)$ and modular widths $d_{n,k}$ for the ternary parallel-class affine detector ($p = 3$, $v = 9$, $d = 6$, $\tau = 1/4$). The strict joint width is $D_{n,k}(1/4) = \max\{d_{n,k}, r_n(1/4)\}$ by Theorem~\ref{thm:sec5_joint_width}.}
+\label{tab:sec5_affine_table}
+\small
+\begin{tabularx}{\textwidth}{rrrrrY}
+\toprule
+Slots $n$ & Real $r_n(1/4)$ & $k=1$ ($d_{n,1}$) & $k=2$ ($d_{n,2}$) & $k=3$ ($d_{n,3}$) & Active constraint at $k=2$ \\
+\midrule
+$1$ & $7$ & $6$ & $9$ & $9$ & Modular ($9 > 7$) \\
+$2$ & $46$ & $36$ & $72$ & $81$ & Modular ($72 > 46$) \\
+$3$ & $298$ & $216$ & $540$ & $702$ & Modular ($540 > 298$) \\
+$4$ & $2{,}194$ & $1{,}296$ & $3{,}888$ & $5{,}832$ & Modular ($3{,}888 > 2{,}194$) \\
+$8$ & $8{,}016{,}706$ & $1{,}679{,}616$ & $8{,}398{,}080$ & $20{,}155{,}392$ & Modular ($8{,}398{,}080 > 8{,}016{,}706$; real overtakes at larger $n$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{example}[Canonical Instantiation on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ and Multi-Prime Register Calibration]\label{ex:sec5_canonical}
+Instantiate the repeated-interface theory on the canonical three-state group channel $K(t) = P_0 + t(I - P_0)$ over $G = \ZZ/3\ZZ$ with $P_0 = \frac{1}{3}\mathbf{1}\mathbf{1}^\top$ and coefficient ring $\Ztwo$. Because the vectors $\mathbf{1}, e_0 - e_2, e_1 - e_2$ form a $\Ztwo$-basis of $\Ztwo^3$ (determinant $\pm 3 \in \Ztwo^\times$), $K(t)$ diagonalizes integrally over $\Ztwo$ as $\operatorname{diag}(1, t, t)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Canonical parameter $z = 1/7$:} Here $\nu_2(1/7) = 0$, so the single-interface valuation polynomial is constant: $P(u) = 3$. By Definition~\ref{def:sec5_profile}, $n$ grouped copies of $K(1/7)^j$ require full modular width $D_n(k) = 3^n$ at every binary precision $k \ge 1$ and every iteration depth $j \ge 1$. Over $\RR$, however, the contrast eigenvalues decay as $7^{-j}$, so $\|K(1/7)^j - P_0\|_F^2 = 2 \cdot 7^{-2j}$ and the $n$-copy real Eckart--Young rank for any fixed relative tolerance $\tau > 0$ collapses to $r_n(\tau) = 1$ once $7^{-2j} < \tau / (2n)$. Thus the canonical benchmark realizes the maximal real-modular divergence: real rank $1$ coexists with mandatory modular width $3^n$.
+\item \emph{Attenuated contrast $t = 2/7$:} Shifting the odd-denominator attenuation to $t = 2/7$ raises $\nu_2(t)$ from $0$ to $1$, yielding $P(u) = 1 + 2u$ ($b = 0$, $r_0 = 1$, $\mu = 2/3$, $h = 1$). By Proposition~\ref{prop:sec5_gibbs}, solving $m(z) = 2z/(1+2z) = \alpha$ gives $z_\alpha = \alpha/(2(1-\alpha))$ on $0 < \alpha < 2/3$, producing the exact variational rate
+\[
+F_{K(2/7)}(\alpha) = \begin{cases}
+h_2(\alpha) + \alpha, & 0 \le \alpha < 2/3, \\
+\log_2 3, & \alpha \ge 2/3,
+\end{cases}
+\]
+where $h_2(\alpha) = -\alpha\log_2\alpha - (1-\alpha)\log_2(1-\alpha)$. The extra $+\alpha$ bits reflect the multiplicity two of the contrast exponent $1$: discarding Smith multiplicities and replacing $1 + 2u$ by $1 + u$ would underpredict the exponential coordinate rate at every positive $\alpha$.
+\item \emph{Two-prime register coupling vs.\ fixed labels:} Taking $n$ copies of the diagonal pairing $\operatorname{diag}(2, 3)$ audited simultaneously at $p = 2$ and $p = 3$ with precision $1 \le k \le (n+1)/2$, the active binary and ternary word sets $\mathcal{A} = \{w : j(w) < k\}$ and $\mathcal{B} = \{w : n - j(w) < k\}$ are disjoint, each of cardinality $d = \sum_{j < k} \binom{n}{j}$. Retaining fixed labelled coordinates forces $2d$ states, whereas a free interface over $\ZZ/(2^k 3^k)\ZZ$ attains exact width $d$ by pairing $\mathcal{A}$ with $\mathcal{B}$ through orthogonal Chinese remainder idempotents $e, f$ ($e \equiv (1,0)$, $f \equiv (0,1)$, $ef = 0$). At $n = 8, k = 3$, free register coupling compresses $74$ labelled coordinates into $37$ free coordinates, previewing the multi-prime factorization theory developed in Section~\ref{sec:polygons}.
+\end{enumerate}
+\end{example}

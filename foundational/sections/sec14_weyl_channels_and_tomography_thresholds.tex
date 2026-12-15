@@ -1,0 +1,196 @@
+\section{Coherent Weyl-Channel Extensions and Commuting Measurement Thresholds}\label{sec:weyl_channels}
+
+A classical stochastic transition $p$ on a finite gauge quotient determines only the evolution of diagonal populations in a fixed position basis. Extending $p$ to a quantum operation on a Hilbert space introduces coherent off-diagonal phases, environmental records, and ancilla-assisted discrimination protocols \citep{Korzekwa,QU01,Huang2026GFT}. When the lifted channel carries odd-denominator rational weights, each coherent lift induces its own $2$-adic subdivision return profile across arbitrary depths $m$, which can diverge sharply from the classical $4$-bit return law of Section~\ref{sec:subdivision}. This section formulates random Weyl-channel lifts and isometric environmental dilations over an arbitrary odd-prime discrete phase space $V = \FF_\ell^r \oplus \FF_\ell^r$, then derives the complete classification of arithmetic return profiles $(T, B, C)$, the exact diamond-distance separation of classically indistinguishable lifts, the sharp $10$-setting commuting stabilizer tomography threshold, and the diamond-norm density of every rational profile on the canonical nine-dimensional gauge-quotient space $\CC^{\FF_3^2}$.
+
+\subsection{Discrete Phase-Space Weyl Channels and Isometric Dilations}\label{subsec:weyl_general_setup}
+
+Let $\ell$ be an odd prime, let $H = \FF_\ell^r$ be an $r$-dimensional finite vector space of size $d = \ell^r$, and let $\omega = e^{2\pi i / \ell}$. Equip the Hilbert space $\CC^H$ with position basis $\{|x\rangle : x \in H\}$, shift operators $U_a |x\rangle = |x + a\rangle$, and phase operators $Z_b |x\rangle = \omega^{b \cdot x} |x\rangle$. On the discrete phase space $V = H \oplus H$ of cardinality $d^2 = \ell^{2r}$, define the Weyl displacement operators and standard symplectic pairing \citep{QU01,QU03}
+\begin{equation}\label{eq:weyl_operators}
+W_{(a, b)} = U_a Z_b, \qquad [w, z] = b \cdot u - a \cdot v \qquad \bigl(w = (a, b), \ z = (u, v) \in V\bigr),
+\end{equation}
+obeying the commutation law $W_w W_z W_w^\dagger = \omega^{[w, z]} W_z$ and trace orthogonality $\Tr(W_w^\dagger W_z) = d\,\ind_{w = z}$.
+
+A linear map $\Phi : \mathcal{L}(\CC^H) \to \mathcal{L}(\CC^H)$ is completely positive and trace preserving (CPTP) when it admits Kraus operators $(L_k)$ with $\sum_k L_k^\dagger L_k = I$ and $\Phi(\rho) = \sum_k L_k \rho L_k^\dagger$, equivalently realized by a Stinespring isometry $\mathcal{V}|\psi\rangle = \sum_k L_k |\psi\rangle \otimes |k\rangle_E$ followed by tracing out the environment $E$. The operational distinguishability between two CPTP maps $\Phi, \Psi$ is governed by the diamond norm
+\begin{equation}\label{eq:diamond_norm_def}
+\diam{\Phi - \Psi} = \max_{\sigma} \bigl\|\bigl((\Phi - \Psi) \otimes \mathrm{id}_{\CC^H}\bigr)(\sigma)\bigr\|_1 \in [0, 2],
+\end{equation}
+where $\|A\|_1 = \Tr\sqrt{A^\dagger A}$ and the maximum ranges over density matrices $\sigma$ on $\CC^H \otimes \CC^H$. Under equal prior probabilities, the optimal single-use Bayes discrimination probability equals $\frac{1}{2} + \frac{1}{4}\diam{\Phi - \Psi}$.
+
+\begin{proposition}[Random Weyl Channels, Diamond Norm, and Shift-Invariant Dilations]\label{prop:weyl_general_structure}
+Let $V = H \oplus H$ with $H = \FF_\ell^r$, $d = \ell^r$, and let $\Phi$ be a CPTP map on $\CC^H$.
+\begin{enumerate}
+\item $\Phi$ commutes with conjugation by every Weyl operator $W_w$ ($w \in V$) if and only if $\Phi = \Phi_\mu$ is a unique random Weyl channel
+\begin{equation}\label{eq:weyl_channel_expansion}
+\Phi_\mu(\rho) = \sum_{w \in V} \mu(w) W_w \rho W_w^\dagger, \qquad \Phi_\mu(W_z) = \lambda_z W_z, \qquad \lambda_z = \sum_{w \in V} \mu(w) \omega^{[w, z]},
+\end{equation}
+where $\mu$ is a probability distribution on $V$. Composition convolves laws ($\Phi_\mu \circ \Phi_{\mu'} = \Phi_{\mu * \mu'}$) and multiplies eigenvalues ($\lambda_z \mapsto \lambda_z \lambda'_z$).
+\item For any two random Weyl channels $\Phi_\mu, \Phi_{\mu'}$, the exact diamond distance is the $\ell_1$ label distance
+\begin{equation}\label{eq:weyl_diamond_l1}
+\diam{\Phi_\mu - \Phi_{\mu'}} = \|\mu - \mu'\|_1 = \sum_{w \in V} |\mu(w) - \mu'(w)|,
+\end{equation}
+attained by applying $\Phi_\mu \otimes \mathrm{id}$ to the maximally entangled state $|\Omega\rangle = d^{-1/2}\sum_{x \in H} |x, x\rangle$ and measuring in the orthonormal Bell basis $\{(W_w \otimes I)|\Omega\rangle : w \in V\}$.
+\item Consider a controlled-shift isometry $\mathcal{V}|x\rangle = \sum_{a \in H} \sqrt{p(a)} |x + a\rangle \otimes |e_{a, x}\rangle$ with unit environmental states $|e_{a, x}\rangle$ in mutually orthogonal shift sectors ($p(a) > 0$) and overlap matrices $g_a(x, y) = \langle e_{a, y} \mid e_{a, x} \rangle$. The reduced channel $\Phi(E_{xy}) = \sum_{a \in H} p(a) g_a(x, y) E_{x+a, y+a}$ lifts the classical transition $p$ and is Weyl covariant if and only if every $g_a(x, y) = \gamma_a(x - y)$ depends solely on $x - y$, in which case $\mu(a, b) = p(a) q_a(b)$ with $q_a(b) = d^{-1} \sum_{u \in H} \gamma_a(u)\omega^{-b \cdot u}$. The minimum pure environment dimension realizing $\Phi$ is $d_{\mathrm{env}} = \sum_{a \in H} \rank(g_a)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), nondegeneracy of the symplectic form $[w, z]$ assigns distinct characters $w \mapsto \omega^{[w, z]}$ to the $d^2$ linearly independent basis matrices $W_z$, so Weyl covariance diagonalizes $\Phi$ in $\{W_z\}$. Inverse symplectic Fourier transform expresses $\Phi(\rho) = \sum_{w \in V} \mu(w) W_w \rho W_w^\dagger$; applying $\Phi \otimes \mathrm{id}$ to $|\Omega\rangle\langle\Omega|$ yields $\sum_w \mu(w) (W_w \otimes I)|\Omega\rangle\langle\Omega|(W_w^\dagger \otimes I)$, which is positive semidefinite of trace $1$ iff $\mu(w) \ge 0$ and $\sum_w \mu(w) = 1$.
+
+For (2), triangle inequality applied to unitary conjugations gives $\diam{\Phi_\mu - \Phi_{\mu'}} \le \sum_w |\mu(w) - \mu'(w)|$, while the Bell output state has eigenvalues $\mu(w) - \mu'(w)$ in the orthonormal basis $(W_w \otimes I)|\Omega\rangle$, attaining equality~\eqref{eq:weyl_diamond_l1}.
+
+For (3), diagonal phase conjugations $Z_b$ multiply $E_{xy}$ and $E_{x+a, y+a}$ by equal phases $\omega^{b \cdot (x - y)}$ and therefore commute automatically with $\Phi$, whereas shift conjugations $U_c$ commute iff $g_a(x + c, y + c) = g_a(x, y)$ for all $a, c, x, y \in H$, i.e., $g_a(x, y) = \gamma_a(x - y)$. Character inversion recovers $q_a(b) \ge 0$ with $\sum_b q_a(b) = \gamma_a(0) = 1$. Finally, $(\Phi \otimes \mathrm{id})(|\Omega\rangle\langle\Omega|)$ decomposes into disjoint shift-$a$ blocks $d^{-1} p(a) g_a$, so its Choi rank equals $\sum_a \rank(g_a)$, which bounds every pure Stinespring environment dimension from below and is attained by minimal Gram factorizations of each $g_a$.
+\end{proof}
+
+\subsection{Gauge-Quotient Lifts and Arithmetic Return Profiles}\label{subsec:weyl_return_profiles}
+
+Specialize now to the canonical ternary gauge quotient $H = \FF_3^2$ ($d = 9$, $|V| = 81$, $\omega = e^{2\pi i / 3}$) of Section~\ref{sec:gft_model}. On $\CC^H$, the bare covariance $C = P K^{\otimes 3}$ ($z = 1/7$) acts by convolution with the strictly positive position transition $p(a) = 3 C[(a_1, a_2, 0), 000]$:
+\begin{equation}\label{eq:weyl_position_law}
+p(a) = \frac{1}{343}
+\begin{cases}
+43, & a = (0, 0), \\
+38, & \text{exactly two of } a_1, a_2, 0 \text{ coincide (6 shifts)}, \\
+36, & a \in \{(1, 2), (2, 1)\},
+\end{cases}
+\end{equation}
+whose Fourier coefficients $\lambda_{(0, v)} = \sum_{a \in H} p(a) \omega^{-a \cdot v}$ equal $1$ ($v = 0$), $7^{-2}$ ($6$ modes), and $7^{-3}$ ($2$ modes).
+
+We require rational odd-denominator Weyl weights $\mu(w) \in R = \Ztwo$ with position marginal $\sum_{b \in H} \mu(a, b) = p(a)$, and measure entrywise superoperator congruences in the cyclotomic local ring $S = R[\omega] = \Ztwo[\omega]$. Because $S / 2 S \cong \FF_4$ is a field, the valuation $\nu(x + y \omega) = \min(\nu_2(x), \nu_2(y))$ ($\nu(0) = +\infty$) is additive on products ($\nu(\alpha \beta) = \nu(\alpha) + \nu(\beta)$), and because $3, 9, 81 \in R^\times$, the superoperator matrix in $\{E_{xy}\}$, the weights $\mu$, and the Fourier eigenvalues $\lambda$ determine one another by $S$-invertible linear maps preserving exact $2$-adic valuations \citep{Huang2026GFT}.
+
+Even three elementary coherent lifts of $p$ exhibit dramatic operational and arithmetic divergence. Let $D$ denote position dephasing ($D(E_{xy}) = \ind_{x=y} E_{xx}$), let $Z |x\rangle = \omega^{x_1 + x_2} |x\rangle$, and define
+\begin{equation}\label{eq:weyl_three_devices}
+Q(\rho) = \sum_{h \in H} p(h) U_h \rho U_h^\dagger, \qquad M = Q \circ D, \qquad \Psi(\rho) = Z Q(\rho) Z^\dagger.
+\end{equation}
+All three channels generate identical classical position histories $p^{*m}$ across every depth $m$, yet Proposition~\ref{prop:weyl_general_structure} yields $\diam{Q^m - M^m} = 16/9$ for all $m \ge 1$ (comparing a point phase mass against uniform phase mass on $9$ phases, attained without ancilla on $|+\rangle = \frac{1}{3}\sum_x |x\rangle$) and $\diam{\Psi^m - Q^m} = 0$ if $3 \mid m$ versus $2$ if $3 \nmid m$. Arithmetically, $Q^m \equiv Q$ and $M^m \equiv M \pmod{2^k S}$ hold iff $7^{m-1} \equiv 1 \pmod{2^k}$, whereas $\Psi^m \equiv \Psi \pmod{2^k S}$ holds iff $7^{m-1} \equiv 1 \pmod{2^k}$ and $3 \mid (m - 1)$ (detected at parity by input $|+\rangle\langle +|$ and effect $Z|+\rangle\langle +|Z^\dagger$). Thus tripling ($m = 3$) passes the classical $4$-bit test while failing the coherent $1$-bit parity test for $\Psi$, whereas $m = 13$ passes both through $5$ bits ($\nu_2(7^{12} - 1) = 5$).
+
+For the entire family of rational Weyl lifts $\Phi = \Phi_\mu$ of~\eqref{eq:weyl_position_law}, define the return precision $h_\Phi(m) = \max\{k \ge 0 : \Phi^m \equiv \Phi \pmod{2^k S}\}$ ($m > 1$) and associate three arithmetic invariants to the spectrum $\{\lambda_z : z \in V\}$:
+\begin{equation}\label{eq:weyl_TBC_invariants}
+T = \lcm_{\nu(\lambda_z) = 0} \ord_{\FF_4^\times}(\lambda_z \bmod 2), \qquad
+C = \min_{0 < \nu(\lambda_z) < \infty} \nu(\lambda_z), \qquad
+B = \min_{\nu(\lambda_z) = 0} \bigl(\nu(\lambda_z^6 - 1) - 1\bigr),
+\end{equation}
+with empty minima taken to be $+\infty$. Since $\FF_4^\times$ has order $3$ and the fixed visible mode $\lambda_{(0, (1, 1))} = 7^{-3}$ contributes $\nu_2(7^{18} - 1) - 1 = 3$, the parameters always lie in $T \in \{1, 3\}$, $B \in \{1, 2, 3\}$, and $C \in \{1, 2, \dots, \infty\}$.
+
+\begin{theorem}[Arithmetic Return Profile Classification and Three-Query Recovery]\label{thm:weyl_return_profile}
+Let $\Phi = \Phi_\mu$ be a rational Weyl lift ($\mu \in \Ztwo^{81}$) of the canonical position law~\eqref{eq:weyl_position_law}, with invariants $(T, B, C)$ defined in~\eqref{eq:weyl_TBC_invariants}.
+\begin{enumerate}
+\item For every integer $m > 1$ with $n = m - 1$,
+\begin{equation}\label{eq:weyl_return_formula}
+h_\Phi(m) =
+\begin{cases}
+0, & T \nmid n, \\
+1, & T \mid n \text{ and } n \text{ odd}, \\
+\min\!\bigl(C,\, B + \nu_2(n)\bigr), & T \mid n \text{ and } n \text{ even}.
+\end{cases}
+\end{equation}
+Every triple $(T, B, C) \in \{1, 3\} \times \{1, 2, 3\} \times (\NN_{\ge 1} \cup \{\infty\})$ is realized by a strictly positive rational Weyl lift of $p$.
+\item For $k \ge 2$, the set of passing multiplicities $\{m > 1 : h_\Phi(m) \ge k\}$ is empty when $k > C$, and equals $\{m > 1 : m \equiv 1 \pmod{T 2^{\max(1, k - B)}}\}$ when $k \le C$. Unbounded direct $2$-adic return along nested depths (e.g., $m_j = 7^{2^j}$, for which $3 \mid (m_j - 1)$ and $\nu_2(m_j - 1) = j + 3$) occurs if and only if $C = \infty$.
+\item Put $g = h_\Phi(7) = \min(C, B + 1)$. If the weights $\mu(w)$ share a known common odd denominator at most $D$, setting $J = \max(1, \lfloor \log_2 D \rfloor)$ determines the entire function $h_\Phi : \ZZ_{>1} \to \NN_0$ from exactly three depth queries: $h_\Phi(2)$ (fixes $T$), $h_\Phi(7)$ (fixes $g$), and $h_\Phi(1 + 3 \cdot 2^J)$ (fixes every finite $C \le \lfloor \log_2 D \rfloor$ and exceeds $\lfloor \log_2 D \rfloor$ iff $C = \infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\Phi \mapsto \lambda$ is $S$-invertible, $h_\Phi(m) = \min_{z \in V} \nu(\lambda_z^m - \lambda_z) = \min_{\lambda_z \ne 0} \bigl(\nu(\lambda_z) + \nu(\lambda_z^n - 1)\bigr)$. Any eigenvalue with $0 < \nu(\lambda_z) < \infty$ makes $\lambda_z^n - 1$ a unit in $S$, contributing $\nu(\lambda_z)$ identically for all $m > 1$, whose minimum is $C$.
+
+For a $2$-adic unit $\lambda_z$ ($\nu(\lambda_z) = 0$), let $t = \ord_{\FF_4^\times}(\lambda_z \bmod 2) \in \{1, 3\}$. If $t \nmid n$, then $\lambda_z^n \not\equiv 1 \pmod{2 S}$ so $\nu(\lambda_z^n - 1) = 0$. When $t \mid n$, set $y = \lambda_z^t \equiv 1 \pmod{2 S}$ and write $n = t s$. If $n$ is odd, then $s$ is odd, so geometric factorization preserves $\nu(y^s - 1) = \nu(y - 1) \ge 1$; the fixed visible eigenvalue $7^{-3}$ attains valuation $1$ for every odd $n$, fixing the odd branch at $1$. If $n$ is even, then $y^2 \equiv 1 \pmod{4 S}$: every further squaring lifts $\nu(y^{2^r} - 1)$ by exactly $1$ (as $y^{2^r} + 1 \equiv 2 \pmod{4 S}$ has exact valuation $1$ in the unramified quadratic extension \citep{QU02}), and odd powers preserve valuation. Since $3 / t \in \{1, 3\}$ is odd, $\nu(y^2 - 1) = \nu(\lambda_z^6 - 1)$, giving $\nu(\lambda_z^n - 1) = \nu(\lambda_z^6 - 1) - 1 + \nu_2(n)$. Minimizing over all unit eigenvalues yields $B + \nu_2(n)$, and minimizing with the nonunit floor $C$ proves~\eqref{eq:weyl_return_formula}. Realizability of every $(T, B, C)$ follows from the explicit perturbation~\eqref{eq:weyl_uncovered_pert} in Theorem~\ref{thm:weyl_tomography_threshold}.
+
+Item (2) solves $\min(C, B + \nu_2(m - 1)) \ge k$ directly. For (3), the canonical form $h_\Phi(m) = \min(C, g + \nu_2(m - 1) - 1)$ on even multiples of $T$ follows from $g = \min(C, B + 1)$. Since each $D \lambda_z = x + y \omega$ has integer coordinates bounded in magnitude by $D$, any nonzero nonunit $\lambda_z$ has $2^{\nu(\lambda_z)} \le D$, forcing every finite ceiling $C \le \lfloor \log_2 D \rfloor \le J$. At $m = 1 + 3 \cdot 2^J$, $g + J - 1 \ge J + 1 > \lfloor \log_2 D \rfloor$ whenever $g \ge 2$ (and if $g = 1$ then $C = 1$ already holds or $B = 1$ with $h_\Phi(1 + 3 \cdot 2^J) = \min(C, J + 1)$), uniquely resolving $C$ from three queries.
+\end{proof}
+
+\subsection{Ten-Setting Commuting Stabilizer Threshold and Operational Separation}\label{subsec:weyl_tomography}
+
+A commuting stabilizer (or mutually unbiased basis, MUB) measurement setting selects a maximal isotropic plane $L \le V$ for the symplectic form $[w, z]$ ($|L| = 9$, $L^\perp = L$), prepares a joint eigenstate of $\{W_z : z \in L\}$, applies $\Phi^m$, and measures in the same joint eigenbasis \citep{QU03,QU04,QU05}. Because the $9$ commuting Weyl operators in $L$ diagonalize simultaneously with $1$-dimensional eigenspaces, an error $W_w$ permutes eigenlines by the character $\omega^{-[w, z]}$ ($z \in L$), so the measurement outcome probabilities equal the coset masses $\mu^{*m}(w + L)$. Symplectic Fourier inversion over $L$ (with unit divisor $9 \in R^\times$) recovers $\lambda_z^m$ for all $z \in L$, and nothing outside $L$. The position basis corresponds to the vertical isotropic plane $L_\infty = \{(0, v) : v \in H\}$.
+
+\begin{theorem}[Ten-Setting Commuting Tomography Threshold and Classically Indistinguishable Diamond Witness]\label{thm:weyl_tomography_threshold}
+Consider commuting maximal-isotropic measurement settings on the canonical nine-dimensional phase space $V = \FF_3^2 \oplus \FF_3^2$ (counting the position basis $L_\infty$ as one setting).
+\begin{enumerate}
+\item \emph{Sharp $10$-setting threshold.} Ten explicit isotropic planes, namely $L_\infty = \{(0, v)\}$ together with the nine graphs $L_{s, t} = \{(u, M_{s, t} u) : u \in H\}$ defined by
+\begin{equation}\label{eq:weyl_spread_matrices}
+M_{s, t} = \begin{pmatrix} s & t \\ t & -s \end{pmatrix}, \qquad s, t \in \FF_3,
+\end{equation}
+partition the $80$ nonzero vectors of $V$ into ten disjoint subsets of size $8$ and determine $\Phi_\mu$ uniquely at one step (both over $\RR$ and modulo every $2^k$). Conversely, for any collection of at most $9$ isotropic settings containing $L_\infty$, there exists a single exact multi-depth probability transcript compatible simultaneously with every arithmetic return triple $(T, B, C) \in \{1, 3\} \times \{1, 2, 3\} \times (\NN_{\ge 1} \cup \{\infty\})$.
+\item \emph{Randomized setting obstruction.} Any randomized adaptive protocol selecting at most $9$ isotropic settings (including $L_\infty$) achieves worst-case profile-identification probability at most $8/9$.
+\item \emph{Exact $4/99$ diamond-distance witness.} Omitting the horizontal plane $L_{0, 0} = \{(u, 0)\}$ and setting $q = 33$, the two strictly positive odd-denominator Weyl lifts
+\begin{equation}\label{eq:weyl_4_99_witness}
+\mu_0(a, b) = \frac{p(a)}{9}, \qquad \mu_1(a, b) = \mu_0(a, b) + \frac{3 \ind_{b_1 = 1} - 1}{81 q}
+\end{equation}
+produce identical exact probabilities on all $9$ retained settings at every depth $m \ge 1$, have opposing tripling precisions $h_{\Phi_0}(3) = 4$ versus $h_{\Phi_1}(3) = 0$, and are operationally separated by exact diamond distance
+\begin{equation}\label{eq:weyl_diamond_4_99}
+\diam{\Phi_1 - \Phi_0} = \|\mu_1 - \mu_0\|_1 = \frac{4}{99},
+\end{equation}
+giving optimal single-use Bayes success $101/198$. Over $N$ independent (even adaptive, ancilla-assisted) channel calls, Pearson divergence $\chi^2(\mu_1, \mu_0) = 1{,}193{,}983 / 648{,}600{,}777$ rules out $75\%$ discrimination success through $N = 376$ calls, while $8{,}192$ unentangled Fourier trials separate $\Phi_0$ and $\Phi_1$ with false-positive rate $0.02631881$ and false-negative rate $0.02784567$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), each $M_{s, t}$ in~\eqref{eq:weyl_spread_matrices} is symmetric, so $[(u, M_{s,t} u), (u', M_{s,t} u')] = u^\top(M_{s,t} - M_{s,t}^\top)u' = 0$, making $L_{s, t}$ isotropic. For $(s, t) \ne (s', t')$, $\det(M_{s, t} - M_{s', t'}) = -(\Delta s)^2 - (\Delta t)^2 \ne 0$ in $\FF_3$ (as $-1$ is a non-square in $\FF_3$), so distinct planes meet solely at $0$, covering $10 \cdot 8 = 80$ nonzero vectors and determining all $81$ eigenvalues $\lambda_z$ at $m = 1$.
+
+Conversely, any $\le 9$ planes cover at most $9 \cdot 8 = 72$ nonzero vectors, leaving at least $8$ uncovered nonzero vectors forming at least $4$ conjugate pairs $\{z, -z\}$. Pick two distinct uncovered pairs $\{z, -z\}$ and $\{y, -y\}$. Starting from the baseline strictly positive law $\mu_0(a, b) = p(a)/9$ (whose eigenvalues vanish outside $L_\infty$), retain all covered eigenvalues and set
+\begin{equation}\label{eq:weyl_uncovered_pert}
+\lambda_z = \frac{\omega^{\ind_{T = 3}} c_B}{q}, \qquad (c_1, c_2, c_3) = (1 + 2\omega, 5, 1), \qquad
+\lambda_y = \begin{cases} 2^C / q, & C < \infty, \\ 0, & C = \infty, \end{cases}
+\end{equation}
+with conjugate values at $-z, -y$ and $0$ on remaining uncovered modes, choosing $q \equiv 1 \pmod{32}$ large enough that $2(|c_B| + 2^C)/(81 q) < \min_w \mu_0(w)$ (omitting $2^C$ when $C = \infty$). Symplectic Fourier inversion produces strictly positive weights in $\Ztwo$ with unchanged position marginal $p$ and identical probabilities on every covered plane at every depth $m$. Since $(1 + 2\omega)^2 = -3$ gives $\nu((1 + 2\omega)^6 - 1) = 2$, $5^6 - 1 = 15{,}624$ gives $\nu(5^6 - 1) = 3$, and $q \equiv 1 \pmod{32}$ preserves these valuations while keeping $1/q$ at offset $\ge 4$ (above the visible mode floor $B \le 3$),~\eqref{eq:weyl_uncovered_pert} realizes every $(T, B, C)$ simultaneously with identical transcripts across the $\le 9$ settings.
+
+For (2), there are $36$ conjugate pairs outside $L_\infty$, and $8$ additional planes reach at most $32$, so on the baseline transcript at least one pair is omitted with probability at least $4/36 = 1/9$. Perturbing that omitted pair by $2^C / q$ across $J$ distinct ceilings gives identical replies on the omission event, bounding uniform-prior success by $8/9 + 1/(9 J) \to 8/9$.
+
+For (3), character orthogonality shows that $\mu_1$ in~\eqref{eq:weyl_4_99_witness} shifts solely $\lambda_{((1, 0), 0)} = \omega/33$ and its conjugate (both in the omitted plane $L_{0, 0}$), changing $T$ from $1$ to $3$ (so $h_{\Phi_1}(3) = 0$) while preserving all $9$ retained planes at every depth. Direct summation over $9$ shifts $a$ and $9$ phases $b$ (three with $b_1 = 1$ contributing $+2/(81 \cdot 33)$ and six with $b_1 \ne 1$ contributing $-1/(81 \cdot 33)$) gives $\|\mu_1 - \mu_0\|_1 = 9 \cdot (3 \cdot 2 + 6 \cdot 1) / (81 \cdot 33) = 108 / 2{,}673 = 4/99$, attaining $\diam{\Phi_1 - \Phi_0} = 4/99$ by Proposition~\ref{prop:weyl_general_structure} \citep{QU08}. By joint telecovariance of Weyl channels \citep{QU09}, any $N$-use adaptive strategy reduces to testing $\mu_1^{\otimes N}$ against $\mu_0^{\otimes N}$, whose total variation is bounded by $\frac{1}{2}\sqrt{(1 + \chi^2(\mu_1, \mu_0))^N - 1}$; exact evaluation gives $\chi^2(\mu_1, \mu_0) = 1{,}193{,}983 / 648{,}600{,}777$, keeping optimal Bayes success $\frac{1}{2} + \frac{1}{2}\TV < 0.75$ through $N = 376$ (and below $0.613$ at $N = 100$). On the uniform Fourier input $|+\rangle$, measuring $b_1 = 1$ has probabilities $1/3$ (under $\Phi_0$) and $35/99$ (under $\Phi_1$), yielding exact binomial tail errors $0.02631881$ and $0.02784567$ at threshold $2{,}814$ over $8{,}192$ trials.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Arithmetic return precisions $h_\Phi(m)$ and operational parameters for three rational Weyl lifts agreeing identically on all $9$ retained isotropic planes ($L_{0,0}$ omitted, common denominator $916{,}839$, $q = 33$, \citet{Huang2026GFT}).}\label{tab:weyl_three_lifts}
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Channel Lift & Profile $(T, B, C)$ & $h_\Phi(2)$ & $h_\Phi(3)$ & $h_\Phi(7)$ & $h_\Phi(1{,}572{,}865)$ & $\diam{\Phi - \Phi_0}$ \\
+\midrule
+Baseline $\Phi_0$ ($\mu_0 = p/9$) & $(1, 3, \infty)$ & $1$ & $4$ & $4$ & $22$ & $0$ \\
+Phase perturbation $\Phi_1$ & $(3, 3, \infty)$ & $0$ & $0$ & $4$ & $22$ & $4/99$ \\
+Real perturbation $\Phi_2$ ($4(3\ind_{b_1=0}-1)/(81q)$) & $(1, 3, 2)$ & $1$ & $2$ & $2$ & $2$ & $16/99$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:weyl_three_lifts} displays all three benchmark lifts sharing identical statistics on the $9$ retained planes. Relaxing the projective eigenbasis restriction to an $81$-outcome displaced-parity affine POVM collapses $10$ settings to $1$ unentangled setting at the expense of real signal attenuation \citep{QU06,QU07}: defining parity $A|x\rangle = |-x\rangle$, $A_w = W_w A W_w^\dagger$, $t = 1/11$, $\rho = (1 - t)I/9 + t A$ (least eigenvalue $1/99 > 0$), and $E_w = W_w \rho W_w^\dagger / 9$ yields outcome probabilities $r_w = \Tr(E_w \Phi_\mu(\rho)) = (1 - t^2)/81 + t^2 \mu(w)$. Because $t^2 = 1/121$ is a $2$-adic unit, the single affine POVM preserves every binary digit without precision loss while attenuating real contrasts by a factor of $121$.
+
+\subsection{Diamond-Norm Density of Rational Lifts and Environmental Dualities}\label{subsec:weyl_density_and_env}
+
+The coexistence of arbitrarily small real perturbations and finite jumps in the $2$-adic return profile $(T, B, C)$ culminates in a universal topological density theorem.
+
+\begin{theorem}[Diamond-Norm Density of Rational Weyl Lifts]\label{thm:weyl_rational_density}
+Fix the canonical position law $p$ of~\eqref{eq:weyl_position_law} and any target arithmetic return triple $(T, B, C) \in \{1, 3\} \times \{1, 2, 3\} \times (\NN_{\ge 1} \cup \{\infty\})$. The set of strictly positive odd-denominator rational Weyl lifts $\Phi_\mu$ with marginal $p$ and exact return profile $(T, B, C)$ is dense in diamond norm among all real Weyl lifts of $p$. Consequently, for any finite budget of $N$ uses (allowing arbitrary ancillas and adaptive coherent controls), no protocol can distinguish two distinct return profiles with uniform worst-case success strictly above $1/2$ without an auxiliary height bound.
+\end{theorem}
+
+\begin{proof}
+First construct a reference rational lift $\Phi_{\mu_{\mathrm{ref}}}$ with profile $(T, B, C)$ and no vanishing Fourier eigenvalues $\lambda_z$: start from~\eqref{eq:weyl_uncovered_pert} (with only $L_\infty$ fixed) and assign $1/q$ to every remaining conjugate pair (including $\{y, -y\}$ when $C = \infty$) with $q \equiv 1 \pmod{32}$ sufficiently large for positivity. Each auxiliary mode has trivial residue order and offset at least $4$, leaving $(T, B, C)$ untouched while eliminating every zero eigenvalue so small $2$-adic perturbations cannot create a new finite ceiling.
+
+Pick an integer $L \ge 5$ satisfying $L > C$ whenever $C < \infty$. Any rational lift $\mu \in \Ztwo^{81}$ satisfying $\mu(w) \equiv \mu_{\mathrm{ref}}(w) \pmod{2^L \Ztwo}$ preserves every nonunit valuation $\le C$, every unit residue order in $\FF_4^\times$, and the minimum unit offset $B \le 3$, hence preserves $(T, B, C)$ identically. Given an arbitrary real Weyl lift $\nu$ of $p$ and tolerance $\varepsilon > 0$, mix $\nu$ slightly with $\mu_0$ to obtain a strictly positive real lift $\tilde{\nu}$ with $\|\tilde{\nu} - \nu\|_1 < \varepsilon/2$. By weak approximation \citep{QU10} applied row by row for each shift $a \in H$, choose a sufficiently large common odd denominator $D$ and approximate the first eight entries $\tilde{\nu}(a, b)$ by $j_{a,b} / D$ selecting $j_{a,b}$ nearest to $D \tilde{\nu}(a, b)$ in the residue class $D \mu_{\mathrm{ref}}(a, b) \bmod 2^L$, incurring error at most $2^{L-1}/D$ per entry. Setting the ninth weight in row $a$ to $p(a) - \sum_{b \ne b_9} j_{a,b}/D$ preserves the exact marginal $p(a)$, automatically lies in the required residue class modulo $2^L \Ztwo$ (since $\sum_b \mu_{\mathrm{ref}}(a, b) = p(a)$), stays strictly positive for large $D$, and incurs error at most $8 \cdot 2^{L-1}/D$. Summing over all $9$ rows gives $\diam{\Phi_\mu - \Phi_\nu} = \|\mu - \nu\|_1 < \varepsilon$ for large $D$.
+
+For any $N$-use adaptive protocol distinguishing two profiles, selecting lifts $\Phi, \Psi$ from the two profiles with $\diam{\Phi - \Psi} < \delta$ yields final output trace-norm distance at most $N \delta$ by contractivity and telescoping, bounding equal-prior discrimination success by $\frac{1}{2} + \frac{1}{4} N \delta \to \frac{1}{2}$ as $\delta \downarrow 0$. Conversely, when all weights share a known common odd denominator $D$, rounding Bell frequencies over $N$ trials recovers $\mu$ exactly with error probability at most $81 D^2 / N$ by Chebyshev's inequality and a union bound.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Operational and environmental resource dualities across the $22$ subgroup-coset partial-dephasing channels $\Phi_{K, b}$ on $H = \FF_3^2$ (common position law $p$, product invariant $9|K^\perp| \cdot 9|K| = 729$, \citet{Huang2026GFT}).}\label{tab:weyl_coset_duality}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Subgroup $K \le \FF_3^2$ & Cosets & Retained Units & Min.\ Env.\ $d_{\mathrm{env}}$ & Env.\ $p_{\mathrm{guess}}$ & Sys.\ $p_{\mathrm{guess}}$ & $\diam{\Phi_{\mathrm{ret}}(3) - \Phi_{\mathrm{fr}}(3)}$ \\
+\midrule
+Zero ($\{0\}$) & $9$ & $81$ & $9$ & $1/9$ & $43/343$ & $0$ \\
+Line ($|K| = 3$, $4$ lines) & $12$ & $27$ & $27$ & $1/3$ & $43/343$ & $4/3$ \\
+Full space ($\FF_3^2$) & $1$ & $9$ & $81$ & $1$ & $43/343$ & $16/9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We conclude by recording three environmental and symmetry boundaries governing coherent realizations of~\eqref{eq:weyl_position_law}, summarized in Table~\ref{tab:weyl_coset_duality} \citep{Huang2026GFT}:
+\begin{enumerate}
+\item \emph{Twenty-two partial-dephasing coset channels and finite ceilings.} For any subgroup $K \le H$ and phase shift $b \in H$, taking $q_a$ uniform on $b + K$ yields $\Phi_{K, b}(E_{xy}) = \ind_{x-y \in K^\perp} \omega^{b \cdot (x - y)} \sum_a p(a) E_{x+a, y+a}$ ($9 + 4 \cdot 3 + 1 = 22$ distinct channels). Retained matrix units ($9 |K^\perp|$) and minimal pure environment dimension ($d_{\mathrm{env}} = 9 |K|$) obey the exact conservation product $9|K^\perp| \cdot 9|K| = 729$. At common depth $m$ with $C_1 = m b + K$ and $C_2 = m c + L$, $\diam{\Phi_{K, b}^m - \Phi_{L, c}^m} = 2(1 - |C_1 \cap C_2|/\max(|K|, |L|))$, attained without ancilla on $|+\rangle$, while arithmetic return obeys $\Phi_{K, b}^m \equiv \Phi_{K, b} \pmod{2^k S} \iff 7^{m-1} \equiv 1 \pmod{2^k}$ and $(m - 1)b \in K$. For $K \ne H$, partial transposition of $(\Phi_{K, b}^m \otimes \mathrm{id})(|\Omega\rangle\langle\Omega|)$ retains a negative eigenvalue at every finite $m$ (exact negativity $\mathcal{N}_m = 3 \cdot 7^{-2m} + 7^{-3m}$ for deterministic phases $K = \{0\}$). Mixing a deterministic phase with uniform dephasing via $q_{\alpha, b} = \alpha \delta_b + (1 - \alpha) u_H$ ($\alpha \in \Ztwo \cap (0, 1)$, $c = \nu_2(\alpha) > 0$) yields exact return profile $h_{\Phi_{\alpha, b}}(m) = \min(\nu_2(7^{m-1} - 1), c)$ and diamond distance $\diam{\Phi_{\alpha, b}^m - M^m} = \frac{16}{9}\alpha^m$.
+\item \emph{Environment retention versus reset and optimal environmental guessing.} Retaining a single phase draw $B \sim \mathrm{Unif}(b + K)$ across $m$ uses produces total phase $m B$, which collapses to $0$ when $3 \mid m$ while matching fresh draws when $3 \nmid m$: $\diam{\Phi_{\mathrm{ret}}(m) - \Phi_{\mathrm{fr}}(m)} = 2(1 - 1/|K|)\ind_{3 \mid m}$. At $K = H$, an entanglement-breaking single-use channel thus revives entanglement at $m = 3$ under retained phase noise. Conversely, an observer holding the full pure environment of $\Phi_{p \otimes q}$ guesses a uniform input position $X \in H$ with optimal single-trial probability $p_{\mathrm{guess}}(q) = \frac{1}{9}(\sum_{b \in H} \sqrt{q(b)})^2$ (attained by Fourier environmental projectors, yielding $|K|/9$ across the coset family while system-only optimal guessing stays frozen at $43/343$).
+\item \emph{Scope boundary outside Weyl covariance.} Setting the quadratic diagonal unitary $U|x\rangle = \omega^{x_1^2}|x\rangle$ and comparing $\Gamma = Q \circ \mathrm{Ad}_U$ against $\Gamma' = Q \circ D_1$ (first-coordinate dephasing) produces identical position transitions and identical single-use Bell probabilities (as $U$ expands over $(j, 0)$ with squared amplitudes $1/3$), yet $\Gamma$ breaks Weyl covariance and satisfies $\Gamma^3 \equiv I \not\equiv \Gamma \pmod{2 S}$ while $\Gamma'$ passes tripling through $4$ bits.
+\end{enumerate}
+
+Sections~\ref{sec:gft_model}--\ref{sec:weyl_channels} have analyzed forward dynamics, refinement consistency, and coherent lifts of arithmetic tensor fields. Section~\ref{sec:distance_and_probes} now turns to the inverse problem: recovering latent geometric distances and hidden linear relation spaces from combined real and modular boundary measurements.

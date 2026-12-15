@@ -1,0 +1,250 @@
+\section{Shared Randomness and Odd-Denominator Calibration Complexity}\label{sec:shared_randomness}
+
+Part~II characterized how open-interval compositions and closed-loop traces over localized rational rings induce dual-place tradeoffs between archimedean proximity and modular congruence preservation (Sections~\ref{sec:repeated_interfaces} and~\ref{sec:loop_intervals}). Part~III lifts that framework to stochastic dynamics, multipartite correlation synthesis, and multi-scale Markov refinement. Here we establish a sharp separation between two operational costs attached to a single multipartite probability table: the combinatorial cost of synthesizing exact modular residues through a shared classical alphabet, and the statistical cost of discriminating or calibrating that table from independent empirical draws \citep{Huang2026SharedRand,Huang2026ATFBook}.
+
+Under our three-register discipline, detector frequencies occupy empirical record register~$\RegM$, hardware sources occupy ontic register~$\RegO$, and localized-ring tensor factorizations, determinant obstructions, and minimax sample bounds reside strictly inside relational register~$\RegR$. Synthesizing multipartite correlations from a single common cause sits within multipartite correlation complexity \citep{JainComplexity} and nonnegative latent-class rank \citep{LatentRank}, whereas charging alphabet cardinality yields a distinct accounting from minimizing shared Shannon entropy in exact common information \citep{CommonInfo} and reflects the basis sensitivity of integral lattices in topological quantum field theory \citep{GilmerMasbaum}. We establish general bounds over arbitrary commutative rings, moduli $M \ge 2$, and odd-denominator calibration promises before instantiating every theorem on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$.
+
+\subsection{Shared-Randomness Factorization over Localized Rings}\label{subsec:sr_general_factorization}
+
+Fix a prime $p$ and write $\Zp = \{a/b \in \QQ : p \nmid b\}$ for the local ring of rationals with $p$-coprime denominators. A probability vector over $\Zp$ has nonnegative entries in $\Zp$ summing to~$1$. For any modulus $M \ge 2$ coprime to every denominator appearing in an array (in particular $M = p^k$), entrywise reduction $\rho_M : \Zp \to \ZZ/M\ZZ$ is a unital ring homomorphism preserving sums and products.
+
+\begin{definition}[Shared-Randomness Realization over $\Zp$]\label{def:sr_realization}
+Let $N \ge 1$ be a per-detector word alphabet size and let $r \ge 2$ be the number of separated detectors. A \emph{shared-randomness realization} of shared alphabet size $d \ge 1$ over $\Zp$ consists of a mixing probability vector $\pi = (\pi_1, \dots, \pi_d)$ over $\Zp$ and, for each $j \in \{1, \dots, d\}$ and $s \in \{1, \dots, r\}$, a private conditional probability vector $p_j^{(s)}$ on $\{1, \dots, N\}$ over $\Zp$. The induced joint tensor $A \in \Zp^{N^{\times r}}$ is
+\begin{equation}\label{eq:sr_general_mixture}
+A(x_1, \dots, x_r) = \sum_{j=1}^{d} \pi_j \prod_{s=1}^{r} p_j^{(s)}(x_s).
+\end{equation}
+For $r = 3$, we write $A(x,y,z) = \sum_{j=1}^d \pi_j p_j(x) q_j(y) r_j(z)$. Conditional on the shared label~$j$, detectors randomize independently with zero inter-detector communication, absorbing every common cause into~$j$.
+\end{definition}
+
+Flattening detector~$1$ against detectors $2, 3$ and restricting to matched pairs $(y, y)$ yields the $N \times N$ reduced matrix $\widehat{A}_{x,y} = \rho_M(N A(x, y, y)) = (L B)_{x,y}$ over $\ZZ/M\ZZ$, with $L_{x,j} = \rho_M(N \pi_j p_j(x))$ and $B_{j,y} = \rho_M(q_j(y) r_j(y))$. Even when $\ZZ/M\ZZ$ has zero divisors, rectangular factorizations annihilate every minor of order exceeding~$d$.
+
+\begin{lemma}[Zero-Padding Determinant Annihilation]\label{lem:det_mul_rect_zero}
+Let $R$ be any commutative ring with unity, $d \ge 0$, $L \in R^{(d+1)\times d}$, and $B \in R^{d \times (d+1)}$. Then $\det(L B) = 0$ in $R$.
+\end{lemma}
+
+\begin{proof}
+Pad $L$ with a trailing zero column and $B$ with a trailing zero row to form $(d+1)\times(d+1)$ matrices $L_{\mathrm{pad}}, B_{\mathrm{pad}}$ over $R$. Direct multiplication gives $(L_{\mathrm{pad}} B_{\mathrm{pad}})_{i,j} = \sum_{k=1}^d L_{i,k} B_{k,j} + 0 = (L B)_{i,j}$. Since the last column of $L_{\mathrm{pad}}$ vanishes, $\det(L_{\mathrm{pad}}) = 0$, and multiplicativity of $\det$ over $R$ yields $\det(L B) = \det(L_{\mathrm{pad}})\det(B_{\mathrm{pad}}) = 0$.
+\end{proof}
+
+Lemma~\ref{lem:det_mul_rect_zero} is verified in Lean~4 in module \texttt{Noetarium.\allowbreak Field.\allowbreak ATF.\allowbreak Refinement} as \texttt{det\_\allowbreak mul\_\allowbreak rect\_\allowbreak eq\_\allowbreak zero} (Appendix~\ref{app:lean_audit}). It drives the general shared-alphabet lower bound over any modulus $M \ge 2$.
+
+\begin{theorem}[General Shared-Alphabet Lower Bound over $\ZZ/M\ZZ$]\label{thm:shared_alphabet_lower_bound}
+Let $M \ge 2$, $N \ge 1$, $d \ge 0$, and $0 \le h \le N$. Suppose $A \in (\ZZ/M\ZZ)^{N \times N}$ factors as $A = L B$ with $L \in (\ZZ/M\ZZ)^{N \times d}$ and $B \in (\ZZ/M\ZZ)^{d \times N}$, agrees with $I_N$ outside a discrepant cell set $E_{\mathrm{bad}} = \{(i,j) : A_{i,j} \neq \delta_{i,j}\}$ of size $|E_{\mathrm{bad}}| \le h$, and preserves total scaled mass
+\begin{equation}\label{eq:sr_mass_congruence}
+\sum_{i=1}^{N} \sum_{j=1}^{N} A_{i,j} \equiv N \pmod{M}.
+\end{equation}
+Then: (i) $d \ge N - h$; (ii) if $h < N$ and $M \nmid h$, then $d \ge N - h + 1$; and (iii) if $h = N$ and $M \nmid N$, then $d \ge 1$. Consequently, whenever $\gcd(N, M) = 1$ (or whenever $h < N$),
+\begin{equation}\label{eq:sr_general_floor}
+d \ge N - h + \ind_{M \nmid h}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $M \ge 2$, $1 \neq 0$ in $\ZZ/M\ZZ$. Set $R_{\mathrm{bad}} = \{i : \exists j,\, (i,j) \in E_{\mathrm{bad}}\}$ and $R_{\mathrm{good}} = \{1, \dots, N\} \setminus R_{\mathrm{bad}}$. Then $|R_{\mathrm{bad}}| \le |E_{\mathrm{bad}}| \le h$ and $|R_{\mathrm{good}}| \ge N - h$, with $A_{i,j} = \delta_{i,j}$ for all $i \in R_{\mathrm{good}}$ and all~$j$.
+
+\emph{Part~(i).} If $|R_{\mathrm{good}}| \ge d + 1$, pick $S \subseteq R_{\mathrm{good}}$ with $|S| = d + 1$. The principal submatrix $A_{S,S} = I_{d+1}$ has $\det(A_{S,S}) = 1 \neq 0$, whereas $A_{S,S} = L_{S,\cdot} B_{\cdot,S}$ forces $\det(A_{S,S}) = 0$ by Lemma~\ref{lem:det_mul_rect_zero}, a contradiction. Hence $N - h \le |R_{\mathrm{good}}| \le d$.
+
+\emph{Part~(ii).} Assume $h < N$, $M \nmid h$, and suppose for contradiction that $d = N - h$. Then $|R_{\mathrm{good}}| = d = N - h$, $|R_{\mathrm{bad}}| = h$, and $|E_{\mathrm{bad}}| = h$. For any $i_0 \in R_{\mathrm{bad}}$, order $R_{\mathrm{good}} = \{i_1, \dots, i_d\}$ and form the $(d+1)\times(d+1)$ principal submatrix $C = A_{\tau,\tau}$ on $\tau = (i_1, \dots, i_d, i_0)$. Factoring $C = L_{\tau,\cdot} B_{\cdot,\tau}$ yields $\det(C) = 0$ by Lemma~\ref{lem:det_mul_rect_zero}. For every $1 \le a < b \le d + 1$, we have $\tau_a \in R_{\mathrm{good}}$ and $\tau_a \neq \tau_b$, so $C_{a,b} = \delta_{\tau_a,\tau_b} = 0$. Thus $C$ is lower triangular with diagonal entries $(1, \dots, 1, A_{i_0,i_0})$, giving $0 = \det(C) = A_{i_0,i_0}$ in $\ZZ/M\ZZ$.
+
+Because $0 \neq 1$ in $\ZZ/M\ZZ$, every $i_0 \in R_{\mathrm{bad}}$ produces a discrepant diagonal cell $(i_0, i_0) \in E_{\mathrm{bad}}$. These $h$ diagonal cells exhaust $E_{\mathrm{bad}}$ ($|E_{\mathrm{bad}}| = h$), forcing every off-diagonal entry of $A$ to vanish and $A_{i,i} = \ind_{i \in R_{\mathrm{good}}}$. Summing all entries gives $\sum_{i,j} A_{i,j} = |R_{\mathrm{good}}| = N - h \pmod{M}$. Equating with~\eqref{eq:sr_mass_congruence} yields $h \equiv 0 \pmod{M}$, contradicting $M \nmid h$. Thus $d \ge N - h + 1$.
+
+\emph{Part~(iii).} When $h = N$ and $M \nmid N$, \eqref{eq:sr_mass_congruence} gives $\sum_{i,j} A_{i,j} \equiv N \not\equiv 0 \pmod{M}$, so $A \neq 0$ and $d \ge 1$.
+\end{proof}
+
+Theorem~\ref{thm:shared_alphabet_lower_bound} is formally verified in Lean~4 in module \texttt{Noetarium.\allowbreak Field.\allowbreak ATF.\allowbreak Refinement} as \texttt{shared\_\allowbreak alphabet\_\allowbreak lower\_\allowbreak bound} (Appendix~\ref{app:lean_audit}). Its determinant mechanism extends immediately to real internal mixtures whose observable output table lies in $\Zp$.
+
+\begin{corollary}[Final-Table Extension to Real Internal Factors]\label{cor:sr_real_factors}
+Suppose $A \in \Zp^{N^{\times 3}}$ admits a classical factorization $A(x,y,z) = \sum_{j=1}^d \pi_j p_j(x) q_j(y) r_j(z)$ with arbitrary real probability vectors $\pi, p_j, q_j, r_j$ (possibly outside $\Zp$). Let $M = p^k$ ($k \ge 1$) with $p \nmid N$, and suppose $N A \bmod M$ differs from $\ind_{x=y=z}$ on at most $h \le N$ cells. Then $d \ge N - h + \ind_{M \nmid h}$.
+\end{corollary}
+
+\begin{proof}
+Consider the flattening $\Phi(A)_{x,(y,z)} = N A(x,y,z)$ over $\Zp$. Over $\RR$, $\Phi(A)$ factors through dimension~$d$, so every $(d+1)\times(d+1)$ minor of $\Phi(A)$ vanishes in $\RR$, hence in $\Zp$ (by injectivity of $\Zp \hookrightarrow \RR$), and therefore in $\ZZ/M\ZZ$ after reduction $\rho_M$. Every determinant step in Theorem~\ref{thm:shared_alphabet_lower_bound} relies solely on vanishing $(d+1)$-minors of the diagonal-pair restriction $\widehat{A}_{x,y} = \rho_M(N A(x,y,y))$: at $d = N - h$ ($h < N$), each damaged row $i_0$ vanishes at $(i_0, i_0, i_0) \bmod M$, consuming all $h$ discrepancies across the full $N^3$-cell table, so every remaining cell vanishes modulo~$M$ and $\sum_{x,y,z} N A(x,y,z) = N$ forces $N - h \equiv N \pmod{M}$.
+\end{proof}
+
+\begin{remark}[Detector-Basis Lattice Sensitivity and Quantum Comparisons]\label{rem:sr_basis_quantum}
+Cell discrepancies and modular ranks depend strictly on the prescribed $\Zp$-lattice in the detector basis \citep{GilmerMasbaum}. Symbol relabelings preserve the error count, whereas real orthogonal rotations outside $\GL(\Zp)$ can collapse reduced ranks. As formally certified in Lean~4 (\texttt{hadamard4\_orthog}, \texttt{id4\_zmod2\_rank}, \texttt{hadamard4\_zmod2\_rank}, Appendix~\ref{app:lean_audit}), the maximally entangled bipartite amplitude matrix $I_4/2$ and its Walsh--Hadamard local unitary image $(H_4/2)(I_4/2) = H_4/4$ ($H_4 H_4^\top = 4 I_4$) clear to primitive integer matrices $I_4$ and $H_4$ with $\rank_{\FF_2}(I_4) = 4$ and $\rank_{\FF_2}(H_4) = 1$. Theorem~\ref{thm:shared_alphabet_lower_bound} governs classical conditionally independent mixtures on the fixed detector lattice in register~$\RegR$; entanglement-assisted protocols require specifying resource states, instruments, and lattice normalizations separately.
+\end{remark}
+
+\subsection{Canonical Ternary Realization and Off-Period Jumps}\label{subsec:sr_canonical}
+
+We instantiate the theory on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ over $R = \Ztwo$. Let $P = \frac{1}{3}\mathbf{1}\mathbf{1}^\top$ on $\FF_3 = \{0, 1, 2\}$ and define the equal-input depolarizing channel
+\begin{equation}\label{eq:sr_equal_input}
+K(t) = P + t(I - P), \qquad K(s) K(t) = K(st).
+\end{equation}
+At $t = 1/7$, each column of $K(1/7)$ preserves the input with probability $3/7$ and applies each nonzero shift in $\FF_3$ with probability $2/7$. Drawing independent uniform trits $(x, y) \in \FF_3^2$, rejecting $(0,1)$ and $(0,2)$, and adding $xy \bmod 3$ realizes $K(1/7)$ with acceptance probability $7/9 \in \Ztwo^\times$ and expected trit usage $18/7$ (product counts drop from $(5,2,2)$ to $(3,2,2)$; omitting rejection produces $K(1/3)$).
+
+Fix arm length $L \ge 1$ and $t = 7^{-L}$. Passing a uniform center trit $u \in \FF_3$ through three independent arms applying $K(1/7)^L = K(t)$ produces the law $T$ on $\FF_3^3$:
+\begin{equation}\label{eq:sr_single_center_law}
+T(x, y, z) = \frac{1}{81} \sum_{u \in \FF_3} \bigl(1 + t h_x(u)\bigr)\bigl(1 + t h_y(u)\bigr)\bigl(1 + t h_z(u)\bigr), \qquad h_x(u) = 3\ind_{x=u} - 1.
+\end{equation}
+Against the uniform law $U$ on $\FF_3^3$, the $27$ ordered triples partition into three equality classes:
+\begin{itemize}
+\item \emph{All distinct} ($D$, $6$ cells, $U$-mass $2/9$): $T/U = 1 - 3t^2 + 2t^3$ ($T$-mass $72/343$ at $L = 1$);
+\item \emph{Exactly two equal} ($B$, $18$ cells, $U$-mass $2/3$): $T/U = 1 - t^3$ ($T$-mass $228/343$ at $L = 1$);
+\item \emph{All equal} ($E$, $3$ cells, $U$-mass $1/9$): $T/U = 1 + 6t^2 + 2t^3$ ($T$-mass $43/343$ at $L = 1$).
+\end{itemize}
+Single-detector marginals are identically uniform, two-detector agreement $(1 + 2t^2)/3$ exposes only $t^2$, and three-detector triples introduce the cubic term $t^3$ separating $K(t)$ from $K(-t)$ for $0 < |t| \le 1/2$.
+
+For $n \ge 1$ independent copies, set $N = 3^n$, $T_n = T^{\otimes n}$, $U_n = U^{\otimes n}$, and group outputs into detector words $X, Y, Z \in \FF_3^n$. Fix $M = 2^k$ ($k \ge 1$) and choose $L$ satisfying the return period $7^L \equiv 1 \pmod{M}$, so $K(t) \equiv I_3 \pmod{M}$ and $N T_n \equiv \ind_{X=Y=Z} \pmod{M}$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_03_shared_randomness_tradeoff.pdf}
+\caption{Shared-randomness alphabet floor and exact one-step Bayes calibration threshold \citep{Huang2026SharedRand}. \textbf{(a)} Exact minimum shared alphabet $d_{\min} = 9 - h + \ind_{M \nmid h}$ for $N = 9$ ($n = 2, L = 2$) at $M = 2$ and $M = 4$ against the naive rank floor $9 - h$, marking the off-period jump $d_{\min} = 7$ at $(M = 4, h = 3)$ and the modulus split $7$ versus $8$ at $h = 2$. \textbf{(b)} Exact optimal Bayes success probability $S(m)$ discriminating $T$ ($L = 1$) from $U$ over $m$ draws, crossing $2/3$ between $m = 305$ ($0.66648730$) and $m = 306$ ($0.66674404$).}
+\label{fig:shared_randomness_tradeoff}
+\end{figure}
+
+\begin{theorem}[Exact Shared Alphabet and Strict Endpoint Attainment]\label{thm:sr_attainment}
+Let $n \ge 1$, $N = 3^n$, $M = 2^k$ ($k \ge 1$), and $7^L \equiv 1 \pmod{M}$. For every integer $0 \le h \le N$ and real tolerance $\varepsilon \ge \TV(T_n, U_n)$, the minimum shared alphabet size of a three-detector $\Ztwo$-realization $A$ obeying $\TV(A, T_n) \le \varepsilon$ and at most $h$ cell discrepancies modulo~$M$ is
+\begin{equation}\label{eq:sr_exact_dmin}
+d_{\min} = N - h + \ind_{M \nmid h}.
+\end{equation}
+At $h = 0$, $d_{\min} = N$ holds for every $\varepsilon \ge 0$. Omitting the residue constraint lowers the minimum at $\varepsilon \ge \TV(T_n, U_n)$ to $d = 1$ (via $U_n$), while at $\varepsilon = 0$ the real flattening rank of $T_n$ is~$N$.
+\end{theorem}
+
+\begin{proof}
+Because $N = 3^n$ is odd, $\gcd(N, M) = 1$, and Theorem~\ref{thm:shared_alphabet_lower_bound} (with Corollary~\ref{cor:sr_real_factors}) gives $d \ge N - h + \ind_{M \nmid h}$. At $\varepsilon = 0$, the diagonal center tensor has real flattening rank~$N$, preserved by the invertible arm operators $K(t)^{\otimes n}$.
+
+For attainment, delete $r = h$ center words if $M \mid h$ and $r = h - 1$ if $M \nmid h$. Since $M \nmid N$, we have $r \le N - 1$, leaving $N - r = N - h + \ind_{M \nmid h} \ge 1$ active words. Transfer the removed mass $r/N$ onto one designated survivor (weight $(1 + r)/N$; all other survivors keep $1/N$). Equip every coordinate of every detector with $K(s)$ where $s = (1 + M a)^{-1} \in \Ztwo$ ($a \in \ZZ_{\ge 1}$), defining $A_s$. Modulo~$M$, $K(s) \equiv I_3$, so off-diagonal cells vanish, the $r$ deleted words give $r$ diagonal discrepancies, and the receiver has scaled weight $1 + r$, adding $0$ errors when $M \mid h$ and at most $1$ when $M \nmid h$ (total $\le h$). Each output trit lies at distance $2s/3$ from uniform, so product coupling over $3n$ outputs gives $\TV(A_s, U_n) \le 2ns$, establishing attainment for every $\varepsilon > \TV(T_n, U_n)$ (and $A = T_n$ works for $h = 0, \varepsilon = 0$).
+
+To attain the exact endpoint $\varepsilon = \TV(T_n, U_n)$, put $D_0 = 27^n 7^{3nL}$. Ordering patterns $D < B < E$, the likelihood ratios $1 - 3t^2 + 2t^3 < 1 - t^3 < 1 + 6t^2 + 2t^3$ increase strictly. After clearing $7^{3L}$, their numerators reduce modulo~$7$ to $2, 6, 2$ (all nonzero), so no $n$-fold product equals $7^{3nL}$ and every cell of $T_n - U_n$ is a nonzero multiple of $1/D_0$. Choosing $a$ by the finite stopping rule
+\begin{equation}\label{eq:sr_stopping_rule}
+1 + M a > 2n D_0 \qquad \bigl(a = \lfloor 2n D_0 / M \rfloor + 1\bigr)
+\end{equation}
+ensures $|A_s(\omega) - U_n(\omega)| \le 2ns < 1/D_0$ everywhere, locking the pointwise signs of $T_n - A_s$ identically to those of $T_n - U_n$.
+
+Let $\mathcal{D} = \{T_n > U_n\}$, a nonempty proper increasing set in the product poset $\{D, B, E\}^n$. Conditional on any center word, translation invariance of $K(s)$ makes the pattern vector under $A_s$ product-distributed with identical coordinate marginals in which the $E$-mass rises from $1/9$ to $(1 + 6s^2 + 2s^3)/9$ and the $D$-mass falls from $2/9$ to $2(1 - 3s^2 + 2s^3)/9$. This strict stochastic dominance increases the probability of $\mathcal{D}$ weakly at each coordinate replacement and strictly at a nonconstant section of $\mathcal{D}$ (which exists since $\mathcal{D}$ is nonempty and proper). Thus $A_s(\mathcal{D}) > U_n(\mathcal{D})$ and
+\[
+\TV(T_n, A_s) = T_n(\mathcal{D}) - A_s(\mathcal{D}) < T_n(\mathcal{D}) - U_n(\mathcal{D}) = \TV(T_n, U_n),
+\]
+proving strict endpoint attainment.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Exact minimum shared alphabet size $d_{\min} = 9 - h + \ind_{M \nmid h}$ for the two-copy returning benchmark ($n = 2, L = 2, N = 9, 7^2 \equiv 1 \pmod{16}$) across cell-error budgets $h$ and moduli $M \in \{2, 4, 8\}$ (Appendix~\ref{app:reproducibility}).}
+\label{tab:sr_alphabet_floor}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Modulus / bound & $h=0$ & $h=1$ & $h=2$ & $h=3$ & $h=4$ & $h=5$ & $h=6$ & $h=7$ & $h=8$ \\
+\midrule
+Naive rank bound $9 - h$ & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 2 & 1 \\
+$M = 2$ ($9 - h + \ind_{2 \nmid h}$) & 9 & 9 & 7 & 7 & 5 & 5 & 3 & 3 & 1 \\
+$M = 4$ ($9 - h + \ind_{4 \nmid h}$) & 9 & 9 & 8 & 7 & 5 & 5 & 4 & 3 & 1 \\
+$M = 8$ ($9 - h + \ind_{8 \nmid h}$) & 9 & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sr_alphabet_floor} and Figure~\ref{fig:shared_randomness_tradeoff}(a) illustrate the two-copy instance $n = L = 2, N = 9$ ($7^2 = 49 \equiv 1 \pmod{16}$). At $(N = 9, M = 4, h = 3)$, normalization lifts $d_{\min}$ from the naive rank bound~$6$ to~$7$; at $h = 2$, increasing modular precision from $M = 2$ to $M = 4$ leaves the real target and tolerance unchanged while lifting $d_{\min}$ from $7$ to $8$ (deleting two words shifts a receiver's residue modulo~$4$ while preserving its parity). The stopping rule~\eqref{eq:sr_stopping_rule} yields $D_0 = 27^2 \cdot 7^{12} = 10{,}090{,}298{,}369{,}529$, giving $q = 40{,}361{,}193{,}478{,}119$ ($7$ centers at $M = 2$) and $q = 40{,}361{,}193{,}478{,}121$ ($8$ centers at $M = 4$). Across all $729$ cells, $27^2 - 24^2 = 153$ cells satisfy $T_2 > U_2$ (every cell with at least one coordinate in~$E$), yielding $\TV(T_2, U_2) = 557{,}098{,}048 / 1{,}121{,}144{,}263{,}281$ and strict endpoint gain $(1 - g(0))^2 - (1 - g(1/q))^2 = \Theta(q^{-2}) > 0$ with $g(s) = (1 + 6s^2 + 2s^3)/9$.
+
+Away from the return period $7^L \equiv 1 \pmod{M}$, off-diagonal target residues trigger strictly stronger obstructions.
+
+\begin{proposition}[Non-Returning Off-Period Obstruction]\label{prop:sr_nonreturning}
+At $n = L = 1, M = 4, h = 3$ (where $7 \equiv 3 \not\equiv 1 \pmod{4}$), the returning formula~\eqref{eq:sr_exact_dmin} evaluates to $3 - 3 + 1 = 1$, whereas every three-detector $\Ztwo$-realization of $T$ with at most $h = 3$ discrepancies modulo~$4$ requires $d_{\min} = 3$ at every real tolerance $\varepsilon \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Using $343^{-1} \equiv 3 \pmod{4}$, the unit-scaled target $3T \bmod 4$ takes exact values $0, 2, 1$ on classes $D, B, E$ respectively. Suppose a two-label $\Ztwo$-realization exists with scaled weights $a, 3 - a \pmod{4}$; relabel so $a \in \{1, 3\}$ is odd and $3 - a \in \{2, 0\}$ is even. Modulo~$2$, the support is the Cartesian box of the odd-weight term's three conditional parity vectors, each having odd Hamming weight ($1$ or $3$). Because $3T \bmod 2$ consists solely of the $3$ diagonal cells of class~$E$, any box with a side of length~$3$ incurs at least $4$ parity errors (or $24$ for the full cube), forcing a singleton parity box $(c, c, c)$ that already misses $2$ diagonal cells.
+
+On the $6$ type-$B$ cells avoiding $c$, the odd-weight term vanishes modulo~$4$ (every factor is even), so the even-weight term must equal $2 \pmod{4}$ on at least $5$ of them. This forces $3 - a \equiv 2 \pmod{4}$ and requires each coordinate's parity vector in the even-weight term to contain both symbols distinct from~$c$, hence (by odd Hamming weight) all three symbols. The even-weight term thus contributes $2 \pmod{4}$ everywhere, including all $6$ type-$D$ cells where the odd-weight term again vanishes modulo~$4$, violating $h = 3$. Exhaustive search over all $16^3 = 4{,}096$ normalized mod-$4$ product tables confirms at least $8$ errors for arbitrary two-label factorizations ($9$ under identical arms), whereas the $3$-center source is exact.
+\end{proof}
+
+\subsection{Alphabet-Entropy Separation under Odd-Denominator Caps}\label{subsec:sr_entropy_separation}
+
+Comparing shared-randomness cost measured by support cardinality~$d$ against Shannon entropy $H(\pi) = -\sum_{j : \pi_j > 0} \pi_j \ln \pi_j$ \citep{CommonInfo} reveals a sharp denominator-controlled phase transition.
+
+\begin{theorem}[Alphabet-Entropy Separation and Odd-Denominator Entropy Floor]\label{thm:sr_entropy_separation}
+In the returning setting ($N = 3^n, M = 2^k, 7^L \equiv 1 \pmod{M}$) at $h = 0$ and $\varepsilon = \TV(T_n, U_n)$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Unrestricted denominators in $\Ztwo$:} The infimum of the shared Shannon entropy vanishes,
+\begin{equation}\label{eq:sr_inf_entropy_zero}
+\inf_{\text{admissible } (\pi, p, q, r)} H(\pi) = 0,
+\end{equation}
+while $H(\pi) = 0$ is unattainable since every admissible realization has $|\operatorname{supp}(\pi)| \ge N \ge 3$.
+\item \emph{Odd-denominator cap $H$ on mixing weights:} If every positive mixing weight $\pi_j$ is a reduced rational with denominator at most $H \ge 1$, then $H < N$ is infeasible. For every $H \ge N$, putting $a = 1 - (N - 1)/H$, every admissible realization satisfies the sharp lower bound
+\begin{equation}\label{eq:sr_capped_entropy_bound}
+H(\pi) \ge H_{\min}(N, H) \coloneqq -a \ln a + \frac{N - 1}{H} \ln H \quad \text{(nats)},
+\end{equation}
+or equivalently $H_2(\pi) \ge -a \log_2 a + \frac{N-1}{H}\log_2 H$ bits. Whenever $H \equiv N \pmod{M}$, $H$ is odd and~\eqref{eq:sr_capped_entropy_bound} is attained identically by an admissible $\Ztwo$-realization.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(i).} Fix $s$ by the stopping rule~\eqref{eq:sr_stopping_rule}. For any positive integer $q \equiv 1 \pmod{M}$, assign $N - 1$ center words weight $\pi_j = 1/(Nq)$ and the last word weight $\pi_N = 1 - (N - 1)/(Nq)$. Since $Nq \equiv N \pmod{M}$, every weight reduces to $1/N \pmod{M}$, preserving $h = 0$. Both the uniform coupling $\TV(A_s, U_n) \le 2ns$ and the center-independent pattern law are unaffected by $\pi$, so the strict endpoint inequality $\TV(T_n, A_s) < \TV(T_n, U_n)$ persists while $H(\pi) \to 0$ as $q \to \infty$. Conversely, $|\operatorname{supp}(\pi)| \ge N \ge 3$ precludes $H(\pi) = 0$.
+
+\emph{Part~(ii).} At least $N$ labels carry positive weight $\pi_j \ge 1/H$, so $1 \ge N/H$ excludes $H < N$. For $H \ge N$, merging any excess active label beyond $N$ into the heaviest label, and then shifting any excess $\pi_j - 1/H > 0$ from lighter labels onto the heaviest label, strictly decreases Shannon entropy by strict concavity of $x \mapsto -x \ln x$. The unique minimizer is $(a, 1/H, \dots, 1/H)$, proving~\eqref{eq:sr_capped_entropy_bound}. When $H \equiv N \pmod{M}$, $H$ is odd and $H - N + 1 \equiv 1 \pmod{M}$, so $a \equiv 1/H \equiv 1/N \pmod{M}$; pairing this $\pi$ with the stopping-rule channels $K(s)$ preserves $h = 0$ and $\TV(T_n, A_s) < \TV(T_n, U_n)$, attaining~\eqref{eq:sr_capped_entropy_bound}.
+\end{proof}
+
+At $N = 9, M = 4, H = 13$ ($13 \equiv 9 \pmod{4}$), the attaining vector $\pi^* = (5/13, 1/13, \dots, 1/13)$ yields exact sharp entropy $H_{\min}(9, 13) = \ln 13 - \frac{5}{13}\ln 5 \approx 1.945935$ nats ($\approx 2.807390$ bits), strictly exceeding both the min-entropy floor $\ln(13/5) \approx 0.955511$ nats and the conservative ratio benchmark $\ln(13/9) \approx 0.367725$ nats verified in Appendix~\ref{app:reproducibility}. Operationally, any unbatched sampler consuming fresh fair bits to realize a nonconstant $\pi$ must read at least $1$ bit per call even as $H(\pi) \to 0$, so complete complexity specifications must state both alphabet size and denominator bounds.
+
+\subsection{Statistical Calibration Complexity under Denominator Promises}\label{subsec:sr_calibration_complexity}
+
+While modular synthesis keeps $d_{\min} = 3^n$ even when $n 7^{-4L} \to 0$ drives $\TV(T_n, U_n) \to 0$, statistical certification from finite real samples obeys complementary inverse-gap scaling laws \citep{OddFarey,TwoPoint,Huang2026SharedRand}.
+
+\begin{theorem}[Single-Event Odd-Denominator Calibration Complexity]\label{thm:sr_calibration_D2_D4}
+Let $D = 2r + 1 \ge 3$ be odd and consider two odd-denominator promise sets for an unknown Bernoulli parameter $p \in [0, 1] \cap \Ztwo$:
+\begin{equation}\label{eq:sr_promise_sets}
+\mathcal{P}_{1}(D) = \left\{\frac{a}{D} : 0 \le a \le D\right\}, \qquad
+\mathcal{P}_{D-2}(D) = \left\{\frac{a}{b} : 0 \le a \le b \le D,\; b \text{ odd}\right\}.
+\end{equation}
+Set $H = 1$ for $\mathcal{P}_1(D)$ and $H = D - 2$ for $\mathcal{P}_{D-2}(D)$, with $\Delta = 1/(D H)$. For any $k \ge 1$, let $N_k(D, H)$ be the minimum fixed sample size $n$ permitting a (possibly randomized) estimator on $n$ independent $\mathrm{Bernoulli}(p)$ trials to recover $\rho_k(p) = a b^{-1} \bmod 2^k$ with error probability at most $1/3$ uniformly over $\mathcal{P}_H(D)$. Then for every $k \ge 1$,
+\begin{equation}\label{eq:sr_D2_D4_bounds}
+\frac{(D^2 - 1) H^2}{12} \le N_k(D, H) \le 3 D^2 H^2.
+\end{equation}
+Hence single-event residue calibration scales as $\Theta(D^2)$ on a known odd-denominator grid and as $\Theta(D^4)$ under an upper bound~$D$ on an unknown odd denominator, with constants independent of~$k$. Identical bounds govern exact recovery of~$p$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Distinct fractions in $\mathcal{P}_1(D)$ differ by at least $1/D$. In $\mathcal{P}_{D-2}(D)$, distinct fractions $a/b \neq c/d$ with odd $b, d \le D$ differ by at least $1/(bd) \ge 1/(D(D - 2))$ (and at least $1/b \ge 1/D$ if $b = d$) \citep{OddFarey}. Thus $\Delta = 1/(D H)$ separates all points of $\mathcal{P}_H(D)$. Returning the residue of the admissible fraction nearest the empirical frequency $\widehat{p}_n$ fails only if $|\widehat{p}_n - p| \ge \Delta/2$. Chebyshev's inequality bounds this error probability by $4 p(1-p)/(n \Delta^2) \le D^2 H^2 / n \le 1/3$ once $n \ge 3 D^2 H^2$.
+
+\emph{Lower bound.} Apply Le~Cam's two-point method \citep{TwoPoint} at $p = r/D$ against $q = (r + 1)/D$ (for $H = 1$) or $q = (r - 1)/(D - 2)$ (for $H = D - 2$, where $r(D - 2) - (r - 1)D = 1$). In both pairs $|q - p| = \Delta$, denominators are odd, and numerators have opposite parity, forcing $\rho_k(p) \neq \rho_k(q)$ for every $k \ge 1$. Let $f : \{0, 1\}^n \to [0, 1]$ be the conditional probability of outputting $\rho_k(q)$; then $\Eexp_p[f] \le 1/3$ and $\Eexp_q[f] \ge 2/3$. Put $g = 1 + 3f \in [1, 4]$, so $\Eexp_q[g] \ge 3$ and $\Eexp_p[g^2] = \Eexp_p[1 + 6f + 9f^2] \le \Eexp_p[1 + 15f] \le 6$.
+
+For any $u, v \in \RR$ and $0 < p < 1$, Cauchy--Schwarz yields
+\[
+\bigl(q u + (1 - q) v\bigr)^2 \le \left(\frac{q^2}{p} + \frac{(1-q)^2}{1-p}\right)\bigl(p u^2 + (1-p) v^2\bigr) = (1 + x)\bigl(p u^2 + (1-p) v^2\bigr),
+\]
+where $x = (q - p)^2 / (p(1 - p))$. Induction over $n$ independent trials gives $9 \le (\Eexp_q[g])^2 \le (1 + x)^n \Eexp_p[g^2] \le 6(1 + x)^n$, so $(1 + x)^n \ge 3/2$. Since $\phi(x) = (1 - nx)(1 + x)^n$ obeys $\phi(0) = 1$ and $\phi'(x) = -n(n+1) x (1 + x)^{n-1} \le 0$ for $x \ge 0$, we get $(1 - nx)(1 + x)^n \le 1$, which implies $nx \ge 1/3$. Substituting $p(1 - p) = (D^2 - 1)/(4 D^2)$ and $(q - p)^2 = 1/(D^2 H^2)$ yields $n \ge (D^2 - 1) H^2 / 12$.
+\end{proof}
+
+At $D = 9$, Theorem~\ref{thm:sr_calibration_D2_D4} separates the two promises directly: $243$ trials suffice on $\mathcal{P}_1(9)$ ($4/9$ versus $5/9$), whereas at least $327$ trials are necessary under $\mathcal{P}_7(9)$ ($4/9$ versus $3/7$) even for one parity bit. Without any denominator bound, $K(1/(2a+1))$ and $K(2/(2a+1))$ reduce modulo~$2$ to $I$ and $P$ at distance $2/(3(2a+1)) \to 0$, forbidding uniform finite-sample residue recovery. Multi-arm calibrated star identifiability extends these bounds in Part~IV \citep{Huang2026Distance}.
+
+\begin{proposition}[Three-Detector Sample Complexity and Exact One-Step Bayes Threshold]\label{prop:sr_one_step_sampling}
+Consider discriminating $m$ independent draws from $T$ ($t = 7^{-L}$) against $U$ under equal priors~$1/2$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{General $L \ge 1$:} Bayes success at least $2/3$ obeys the $\Theta(7^{4L})$ bounds
+\begin{equation}\label{eq:sr_general_sampling_scaling}
+m \ge \frac{\ln(13/9)}{8 t^4} \quad \text{(necessary)}, \qquad m \ge \frac{27}{4 t^4} \quad \text{(sufficient)}.
+\end{equation}
+\item \emph{Exact one-step threshold ($L = 1$):} The pattern counts $(i, j, l)$ for $(D, B, E)$ form a sufficient statistic, and the optimal Bayes success probability is
+\begin{equation}\label{eq:sr_exact_bayes_formula}
+S(m) = \frac{1}{2 \cdot 3087^m} \sum_{i+j+l=m} \binom{m}{i, j, l} \max\bigl\{9^m 72^i 228^j 43^l,\; 343^m 2^i 6^j\bigr\}.
+\end{equation}
+Exact integer evaluation gives $S(305) \approx 0.66648730 < 2/3 < S(306) \approx 0.66674404$, certifying $m = 306$ as the exact minimum sample size for Bayes success at least~$2/3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(i).} Direct evaluation from the pattern table yields $\Eexp_U[(T/U)^2] = 1 + 6t^4 + 2t^6$. By independence and Cauchy--Schwarz, $4 \TV(T^{\otimes m}, U^{\otimes m})^2 \le (1 + 6t^4 + 2t^6)^m - 1 \le e^{8 m t^4} - 1$. Optimal success $(1 + \TV)/2 \ge 2/3$ forces $\TV \ge 1/3$, hence $e^{8 m t^4} \ge 13/9$ and $m \ge \ln(13/9)/(8 t^4)$. Conversely, testing agreement of detectors~$1$ and~$2$ compares $(1 + 2t^2)/3$ against $1/3$ with midpoint margin $t^2/3$ and variance at most $1/(4m)$; Chebyshev bounds each error by $9/(4 m t^4) \le 1/3$ for $m \ge 27/(4 t^4)$.
+
+\emph{Part~(ii).} Conditional on the equality pattern, ordered triples are uniform within each class under both $T$ and $U$, so $(i, j, l)$ is sufficient with likelihood ratio $\Lambda(i, j, l) = (324/343)^i (342/343)^j (387/343)^l$. Clearing $343 \cdot 9 = 3087$ yields~\eqref{eq:sr_exact_bayes_formula}. Exact integer summation over $46{,}971$ count vectors at $m = 305$ and $47{,}278$ vectors at $m = 306$ verifies $S(305) \in (0.66648730, 0.66648731)$ and $S(306) \in (0.66674403, 0.66674404)$ (Appendix~\ref{app:reproducibility}). Monotonicity of $S(m)$ (discarding extra samples) certifies $m = 306$ as exact.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Exact optimal Bayes discrimination trajectory $S(m)$ at $L = 1$ ($T$ versus $U$ under equal priors; exact rational evaluation from Appendix~\ref{app:reproducibility}).}
+\label{tab:sr_bayes_threshold}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Draws $m$ & 1 & 10 & 50 & 100 & 200 & 305 & 306 & 350 & 420 \\
+\midrule
+$S(m)$ & 0.50713 & 0.53109 & 0.56913 & 0.59730 & 0.63623 & 0.66649 & 0.66674 & 0.67756 & 0.69317 \\
+Count vectors & 3 & 66 & 1{,}326 & 5{,}151 & 20{,}301 & 46{,}971 & 47{,}278 & 61{,}776 & 88{,}831 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sr_bayes_threshold} and Figure~\ref{fig:shared_randomness_tradeoff}(b) trace $S(m)$ across $m \in [1, 420]$. Retaining all three equality patterns strictly improves discrimination over counting all-equal events alone ($387 \cdot 324^3 < 343^4 < 387 \cdot 342^3$ splits $EDDD$ toward $U$ and $EBBB$ toward $T$ at $m = 4$), while the two-detector agreement midpoint rule ($50/147$ cutoff) requires $m = 2{,}401$ draws to achieve success $\approx 0.7591$. Collectively, Sections~\ref{subsec:sr_general_factorization}--\ref{subsec:sr_calibration_complexity} cleanly separate modular synthesis cost ($d_{\min} = N - h + \ind_{M \nmid h}$ and capped entropy) from statistical calibration cost ($\Theta(7^{4L})$, $\Theta(D^2)$, and $\Theta(D^4)$). We turn next in Section~\ref{sec:hidden_state} from spatial correlation synthesis to temporal subdivision of Markov steps.

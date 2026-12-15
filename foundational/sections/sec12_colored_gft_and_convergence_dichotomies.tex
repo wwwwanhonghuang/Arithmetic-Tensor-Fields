@@ -1,0 +1,312 @@
+\section{Colored Tetrahedral Group Field Theory and Perturbative Convergence Dichotomies}\label{sec:gft_model}
+
+In finite group field theory (GFT), each tetrahedral interaction couples four fields indexed by tuples from a finite group, generating Feynman diagrams dual to triangulated three-dimensional pseudomanifolds \citep{GR01,OritiRyanThurigen,GR04,GR02}. Over a localized ring $R = \Ztwo$, every perturbative order induces both a real transition operator and exact congruences modulo $2^k$. We construct the colored tetrahedral GFT over an arbitrary odd-order finite abelian group $G$ and unit $\zeta \in R^\times$, then instantiate every algebraic invariant, finite-order spectrum, selection test, convergence dichotomy, and Markov embeddability obstruction on the canonical ternary benchmark $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$ \citep{Huang2026GFT,Huang2026ATFBook}, keeping all formal tensors strictly within $\RegR$ distinct from $\RegO$ and $\RegM$.
+
+\subsection{General Abelian Colored Tetrahedral Setup and Gauge Quotient}\label{subsec:gft_general_setup}
+
+Let $G$ be a finite abelian group of odd order $g = |G| \ge 3$ (written additively), let $p$ be a prime coprime to $g$, and set $R = \Zp \subset \QQ$. On the raw configuration space $X = G^3$ with counting inner product $\langle f, h \rangle = \sum_{x \in X} \overline{f(x)} h(x)$, let $J_G \in \QQ^{G \times G}$ be the all-ones matrix, $U_G = g^{-1} J_G$ the single-slot averaging projector, and $W_G = I_G - U_G$ its orthogonal complement. Since $p \nmid g$, both $U_G$ and $W_G$ lie in $R^{G \times G}$.
+
+\begin{definition}[Parametrized Bare Covariance and Gauge Quotient]\label{def:gft_bare_covariance}
+For any unit $\zeta \in R^\times$, define the single-slot kernel $K_G(\zeta) = U_G + \zeta W_G \in R^{G \times G}$ and the simultaneous translation projector $P_G \in R^{X \times X}$ by
+\begin{equation}\label{eq:gft_proj_and_cov}
+P_G[y, x] = \frac{1}{g} \sum_{h \in G} \prod_{j=1}^{3} \ind_{y_j = x_j + h}, \qquad C_G(\zeta) = P_G\, K_G(\zeta)^{\otimes 3}.
+\end{equation}
+The \emph{gauge quotient} is $H_G = X / \Delta(G) \cong G^2$ of size $g^2$, where $\Delta(G) = \{(h, h, h) : h \in G\}$ and $\pi(x_1, x_2, x_3) = (x_1 - x_3, x_2 - x_3)$. The gauge-invariant subspace is $\mathcal{H}_G = P_G \CC^X \cong \CC^{H_G}$.
+\end{definition}
+
+Translation invariance gives $P_G K_G(\zeta)^{\otimes 3} = K_G(\zeta)^{\otimes 3} P_G$. On $\widehat{X} = \widehat{G}^3$, averaging over $\Delta(G)$ retains the $g^2$ conserved triples $\mathcal{P}_G = \{(\chi_1, \chi_2, \chi_3) \in \widehat{G}^3 : \chi_1 \chi_2 \chi_3 = 1_G\}$, whose active-slot counts $s(k) = \#\{j : \chi_j \ne 1_G\}$ take values $0, 2, 3$ with multiplicities $1$, $3(g-1)$, and $(g-1)(g-2)$. On the orthonormal basis $e_k(x) = g^{-3/2}\prod_{j=1}^3 \chi_j(x_j)$ ($k \in \mathcal{P}_G$), $C_G(\zeta)$ acts diagonally with eigenvalues $\lambda_k(\zeta) = \zeta^{s(k)}$ and vanishes on $\mathcal{H}_G^\perp$. For $0 < \zeta \le 1$, $C_G(\zeta)$ is symmetric, doubly stochastic, positive definite on $\mathcal{H}_G$ with $\det(C_G(\zeta)|_{\mathcal{H}_G}) = \zeta^{3g(g-1)}$, and equals the heat semigroup $P_G(U_G + e^{-\tau} W_G)^{\otimes 3}$ at $\tau = -\ln \zeta$. Four independent centered circular complex Gaussian fields $\phi_0, \dots, \phi_3$ on $\mathcal{H}_G$ with mode coordinates $\xi_{ik} = \langle e_k, \phi_i \rangle$ and measure $d\mu_0(\phi) = \prod_{i,k} (\pi \lambda_k(\zeta))^{-1} \exp(-|\xi_{ik}|^2 / \lambda_k(\zeta))\, d\Re\xi_{ik}\, d\Im\xi_{ik}$ satisfy $\Eexp_0[\xi_{ik}^a \overline{\xi_{ik}}^b] = \ind_{a=b} a! \lambda_k(\zeta)^a$ and $\Eexp_0[\phi_i(y)\overline{\phi_j(x)}] = \ind_{i=j} C_G(\zeta)[y, x]$.
+
+\begin{definition}[Tetrahedral Interaction and Marked Two-Point Series]\label{def:gft_interaction}
+Set $g_{ji} = g_{ij} \in G$ for $0 \le i < j \le 3$, ordering $(g_{ij})_{j \ne i} \in X$ by increasing $j$. The holomorphic tetrahedral interaction and formal connected two-point coefficients $A_n(\zeta) \in \QQ^{X \times X}$ ($t = u v$) are defined by
+\begin{equation}\label{eq:gft_vertex_and_quotient}
+V(\phi) = \sum_{(g_{ij})_{i < j} \in G^6} \prod_{i=0}^{3} \phi_i\!\left((g_{ij})_{j \ne i}\right), \qquad
+\frac{\Eexp_0\!\left[\phi_0(y)\overline{\phi_0(x)} \exp(u V + v \overline{V})\right]}{\Eexp_0\!\left[\exp(u V + v \overline{V})\right]} = \sum_{n \ge 0} t^n A_n(\zeta)[y, x].
+\end{equation}
+\end{definition}
+
+Color balance forces equal powers of $u$ and $v$. Setting $D_n = \Eexp_0[|V|^{2n}]/(n!)^2$ ($D_0 = 1$) and $N_n[y, x] = \Eexp_0[\phi_0(y)\overline{\phi_0(x)} |V|^{2n}]/(n!)^2$ yields the characteristic-zero formal division recurrence
+\begin{equation}\label{eq:gft_formal_recurrence}
+A_0(\zeta) = C_G(\zeta), \qquad A_n(\zeta) = N_n(\zeta) - \sum_{j=1}^{n} D_j(\zeta) A_{n-j}(\zeta) \qquad (n \ge 1).
+\end{equation}
+We retain the external propagators so that zero-mode normalization produces bona fide stochastic transfer matrices; amputating them via $C_G(\zeta)|_{\mathcal{H}_G}^{-1} \in R^{X \times X}$ preserves $p$-adic precision while potentially breaking entrywise positivity \citep{Huang2026GFT}.
+
+\subsection{Conserved Vertex Flows and Binary Rank Obstruction}\label{subsec:gft_vertex_flows}
+
+Projecting the raw interaction tensor $T_G = \sum_{g \in G^6} \bigotimes_{i=0}^3 |(g_{ij})_{j \ne i}\rangle$ onto $\mathcal{H}_G^{\otimes 4}$ gives $S_G = P_G^{\otimes 4} T_G$. In the character basis, each shared-edge sum $\frac{1}{g}\sum_{g_{ij}} \chi_{ij}(g_{ij})\chi_{ji}(g_{ij}) = \ind_{\chi_{ji} = \chi_{ij}^{-1}}$ enforces opposite momenta across paired slots \citep{ForneyGraphs}. Letting $a, b, c \in \widehat{G}$ label edges $01, 02, 12$ oriented from smaller to larger color, vertex conservation determines all four rows $Q_0, Q_1, Q_2, Q_3 \in \mathcal{P}_G$ via
+\begin{equation}\label{eq:gft_flow_matrix}
+Q(a, b, c) = \begin{pmatrix}
+a & b & -a - b \\
+-a & c & a - c \\
+-b & -c & b + c \\
+a + b & c - a & -b - c
+\end{pmatrix}, \qquad a, b, c \in \widehat{G},
+\end{equation}
+producing $D = g^3$ conserved flow tuples. On the canonical benchmark $G = \ZZ/3\ZZ = \FF_3$, the gauge quotient $H = \FF_3^2$ has size $9$, equation~\eqref{eq:gft_flow_matrix} yields exactly $27$ conserved flow tuples $(Q_0, Q_1, Q_2, Q_3)$, and $C = P K^{\otimes 3}$ with $K = (I + 2J)/7$ has eigenvalues $1$ (multiplicity $1$), $z^2 = 1/49$ (multiplicity $6$, permutations of $012$), and $z^3 = 1/343$ (multiplicity $2$, modes $111, 222$).
+
+\begin{proposition}[Splitting-Field Rank and Binary Descent Obstruction]\label{prop:gft_vertex_rank}
+Let $S = P^{\otimes 4} T$ over $G = \ZZ/3\ZZ$, and let $R_A(S^{\otimes n})$ denote the four-site product rank over a ring $A$ with copies grouped by color.
+\begin{enumerate}
+\item Over $K \in \{\CC, \FF_4\}$, $R_K(S^{\otimes n}) = 27^n$ for all $n \ge 1$, and every $1 \mid 3$ flattening has rank $9^n$.
+\item Over $A \in \{\FF_2, \ZZ/2^k\ZZ \ (k \ge 1), \Ztwo\}$, putting $g_n = 3^n$ and $D_n = 27^n$,
+\begin{equation}\label{eq:gft_binary_rank_bounds}
+D_n + (g_n - 1)(2 g_n - 1) + 2 \le R_A(S^{\otimes n}) \le 3 D_n - 2 - 6(g_n - 1).
+\end{equation}
+Thus $39 \le R_A(S) \le 67$ at $n = 1$, $867 \le R_A(S^{\otimes 2}) \le 2{,}137$ at $n = 2$, and $\lim_{n \to \infty} R_A(S^{\otimes n})^{1/n} = 27$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), since any two rows of $Q(a, b, c)$ determine $(a, b, c)$, the character expansion $S = \sum_{a,b,c \in \FF_3} \bigotimes_{i=0}^3 |Q_i(a,b,c)\rangle$ holds over $\CC$ and (clearing odd powers of $3$) over $\FF_4$, where every $2 \mid 2$ flattening has rank $27^n$ and every $1 \mid 3$ flattening has rank $9^n$.
+
+For (2), reduction to $\FF_2$ controls all three rings from below. For a length-$r$ decomposition over $\FF_2$ at $n = 1$, form column matrices $X_1, X_2$ across $01 \mid 23$. Over $\FF_4$, $\rank(X_1 X_2^\top) = 27$, so $\delta_i = \rank(X_i) - 27$ gives $r \ge 27 + \delta_1 + \delta_2$. Grouping sites $0, 1$ by edge-$01$ momentum, the unmatched block $(+1, -1)$ annihilates the cut image and has span dimension $\le \delta_1$. Because vectors in $\FF_2^9$ relate opposite momenta by squaring in $\FF_4$, conjugating the second factor of $x_i \otimes y_i$ spans the $9$-dimensional matched block. Pick $9$ products independent after conjugation; any $3$ original products stay independent (a dependence of size $\le 3$ forces proportionality in one factor, transferring by Frobenius to the conjugated list). In $\mathrm{PG}(2, \FF_4)$, five lines pass through a fixed point \citep{RA07}, placing three first factors on one line; contracting by its annihilator kills $3$ independent products while leaving image dimension $3$, so $\delta_1 \ge 6$. Symmetry gives $\delta_2 \ge 6$ and $r \ge 39$ (extending to $D_n + (g_n - 1)(2 g_n - 1) + 2$ for $n$ copies). Descending conjugate pairs from $\Ztwo[\omega]$ to $\Ztwo$ costs $1$ (zero flow), $\le 3$ per pair of $4(g_n - 1)$ triangle flows, and $\le 6$ per remaining pair \citep{RA10}, giving $3 D_n - 2 - 6(g_n - 1)$ and asymptotic rate $27$ (versus unprojected rate $81$ of $T$ \citep{RA03}).
+\end{proof}
+
+\subsection{Marked Colored Complexes and Universal Congruence Persistence}\label{subsec:gft_universal_congruence}
+
+Wick pairings at order $n$ connect $n$ labeled positive vertices ($V$) to $n$ labeled negative vertices ($\overline{V}$) together with ordered external color-$0$ marks $x, y$. Alternating propagators of each unordered color pair $\{i, j\}$ form either closed even-length cycles (internal $2$-cells) or, for $\{0, 1\}, \{0, 2\}, \{0, 3\}$, open odd-length strands from $x$ to $y$ including both external color-$0$ legs. Attaching $2$-disks along closed cycles and closed-off open strands yields the \emph{marked colored complex} $\Gamma$ \citep{GR02,OritiRyanThurigen,Huang2026GFT}, dual to a colored tetrahedral triangulation.
+
+\begin{lemma}[Mark Rigidity and Cancellation Before Reduction]\label{lem:gft_cancellation}
+For every odd-order finite abelian group $G$ and every unit $\zeta \in R^\times$, the connected coefficient in~\eqref{eq:gft_vertex_and_quotient} is the unweighted sum over isomorphism classes of connected marked colored graphs of order $n$:
+\begin{equation}\label{eq:gft_connected_sum}
+A_n(\zeta) = \sum_{\Gamma \in \mathcal{G}_n^{\mathrm{conn}}} A_\Gamma(\zeta) \in R^{X \times X}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In every labeled pairing contributing to $N_n(\zeta)$, color-$1$ edges enforce equal numbers $j$ of positive and negative vertices in the component of mark $x$, and color-$0$ balance places mark $y$ in the same component. Choosing those $j$ pairs yields $\binom{n}{j}^2 / (n!)^2 = 1/((j!)^2((n-j)!)^2)$, factoring the numerator series as the product of the connected marked series and the vacuum series in characteristic zero. Moreover, any color-preserving automorphism fixing the ordered marks fixes the unique neighbor of $x$ and propagates uniquely across all colors by connectivity; thus every $\Gamma \in \mathcal{G}_n^{\mathrm{conn}}$ has trivial automorphism group and label orbit size $(n!)^2$, canceling $1/(n!)^2$ identically before modular reduction. Since each propagator lies in $R^{X \times X}$, finite contraction preserves $R$.
+\end{proof}
+
+Canceling $(n!)^2$ in characteristic zero prior to reduction is mandatory because $1/(2!)^2 = 1/4 \notin \Ztwo$. We now establish the universal congruence across all connected orders.
+
+\begin{theorem}[Universal Congruence Factor and Rank-$9$ Mod-$2$ Persistence]\label{thm:gft_universal_congruence}
+Let $G$ be a finite abelian group of odd order $g$, let $p \nmid g$, and let $\zeta \in R^\times$ ($R = \Zp$).
+\begin{enumerate}
+\item For each $\Gamma \in \mathcal{G}_n^{\mathrm{conn}}$ with $f(\Gamma)$ closed strands and closed-flow kernel cardinality $m(\Gamma)$ ($m(\Gamma) = \ell^{f(\Gamma) - r(\Gamma)}$ over $G = \FF_\ell$, where $r(\Gamma)$ is the $\FF_\ell$-incidence rank of the closed-strand map), whenever $G = \FF_\ell$ (or all boundary extension fibers share constant size $m(\Gamma)$),
+\begin{equation}\label{eq:gft_single_graph_cong}
+A_\Gamma(\zeta) - m(\Gamma)\, C_G(\zeta) \in (\zeta^2 - 1) R^{X \times X}.
+\end{equation}
+\item Setting $b_n = \sum_{\Gamma \in \mathcal{G}_n^{\mathrm{conn}}} m(\Gamma)$, the full order-$n$ connected coefficient satisfies
+\begin{equation}\label{eq:gft_universal_cong}
+A_n(\zeta) - b_n C_G(\zeta) \in (\zeta^2 - 1) R^{X \times X}.
+\end{equation}
+\item For $G = \ZZ/3\ZZ$ and $R = \Ztwo$ ($p = 2$), $b_n = \sum_\Gamma 3^{f(\Gamma) - r(\Gamma)}$ is odd for every $n \ge 0$, the zero-mode column sum $d_n(\zeta) = \lambda_n(000; \zeta)$ is a $2$-adic unit, the normalized operator $B_n(\zeta) = A_n(\zeta)/d_n(\zeta)$ obeys $B_n(\zeta) - C(\zeta) \in (\zeta^2 - 1) R^{X \times X}$, and the mod-$2$ reduction satisfies
+\begin{equation}\label{eq:gft_rank9_persistence}
+\rank_{\FF_2} \rho_1(A_n(\zeta)) = 9 \qquad \text{for every } n \ge 0.
+\end{equation}
+At $\zeta = z = 1/7$, $\nu_2(\zeta^2 - 1) = 4$, giving $A_n \equiv b_n C \pmod{16 R}$ and $B_n \equiv C \pmod{16 R}$. For every $\zeta \in \Ztwo^\times$ with $\zeta^2 \ne 1$, the factor $(\zeta^2 - 1)$ is sharp at $n = 1$ both before and after normalization.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the basis $e_k(x) = g^{-3/2}\prod_{j=1}^3 \chi_j(x_j)$, the six vertex sums cancel twelve factors $g^{-1/2}$ against six factors $g$ and impose opposite momenta at paired slots, while each propagator equates endpoint momenta and weights active slots by $\zeta$. Closed strands have even length; each open strand $\{0, j\}$ begins and ends at color $0$ with odd length and an even number of sign reversals, forcing $k_{\mathrm{in}} = k_{\mathrm{out}} = k$ and diagonalizing $A_\Gamma(\zeta)$.
+
+Every $k = (k_1, k_2, k_3) \in \mathcal{P}_G$ extends globally by assigning to every color-$i$ line row $i$ of the antisymmetric matrix
+\begin{equation}\label{eq:gft_universal_extension}
+q_{0j} = k_j \ (1 \le j \le 3), \qquad q_{12} = 0, \qquad q_{13} = k_1, \qquad q_{23} = k_2.
+\end{equation}
+All row sums vanish and vertex constraints hold, making the extension fiber $\mathcal{A}_{\Gamma, k}$ a nonempty coset of size $m(\Gamma)$. Strand parities force the total active-slot count $L(a)$ of each $a \in \mathcal{A}_{\Gamma, k}$ to satisfy $L(a) = s(k) + 2 j(a)$ ($j(a) \in \NN_0$), giving
+\begin{equation}\label{eq:gft_mode_eigenvalue}
+\lambda_\Gamma(k; \zeta) = \zeta^{s(k)} F_{\Gamma, k}(\zeta^2), \qquad F_{\Gamma, k}(T) = \sum_{a \in \mathcal{A}_{\Gamma, k}} T^{j(a)} \in \ZZ_{\ge 0}[T], \quad F_{\Gamma, k}(1) = m(\Gamma).
+\end{equation}
+Thus $\lambda_\Gamma(k; \zeta) - m(\Gamma)\zeta^{s(k)} \in (\zeta^2 - 1)R$. Pairing Galois orbits in the inverse Fourier transform (divisor $g^3 \in R^\times$) proves~\eqref{eq:gft_single_graph_cong}, and Lemma~\ref{lem:gft_cancellation} yields~\eqref{eq:gft_universal_cong}.
+
+For (3), let $a_n = |\mathcal{G}_n^{\mathrm{conn}}|$ ($a_0 = 1$). Unit-weight pairings number $(n!)^4$ (vacuum) and $(n+1)!(n!)^3$ (marked); dividing by $(n!)^2$ gives
+\begin{equation}\label{eq:gft_parity_series}
+\left(\sum_{n \ge 0} a_n t^n\right)\left(\sum_{n \ge 0} (n!)^2 t^n\right) = \sum_{n \ge 0} (n + 1)(n!)^2 t^n.
+\end{equation}
+Modulo $2$, terms with $n \ge 2$ drop, leaving $(\sum a_n t^n)(1 + t) \equiv 1 \pmod 2$, so every $a_n$ and $b_n = \sum_\Gamma 3^{f-r}$ is odd. Any $\zeta \in \Ztwo^\times$ obeys $\zeta^2 \equiv 1 \pmod 8$, making $d_n(\zeta) \equiv b_n \equiv 1 \pmod 8$ a unit and $B_n(\zeta) - C(\zeta) \in (\zeta^2 - 1)R^{X \times X}$. Modulo $2$, $\rho_1(A_n(\zeta)) = \rho_1(P)$ decomposes into nine $3 \times 3$ all-ones blocks of rank $1$, giving~\eqref{eq:gft_rank9_persistence}. At $n = 1$ over $\ZZ/3\ZZ$, $q_{12} = c \in \FF_3$ gives $\lambda_1(000; \zeta) = 1 + 2\zeta^6$, $\lambda_1(012; \zeta) = \zeta^8 + \zeta^{10} + \zeta^{12}$, and $\lambda_1(111; \zeta) = 3\zeta^{13}$. On mode $111$, both $3\zeta^3(\zeta^{10} - 1)$ and the normalized numerator
+\begin{equation}\label{eq:gft_order1_sharp}
+\lambda_1(111; \zeta) - \lambda_1(000; \zeta)\zeta^3 = \zeta^3(\zeta^2 - 1)(3\zeta^8 + 3\zeta^6 + \zeta^4 + \zeta^2 + 1)
+\end{equation}
+multiply $(\zeta^2 - 1)$ by an odd unit; evaluating on $\psi(x) = \chi_{111}(x) + \chi_{222}(x) = 3\ind_{x_1+x_2+x_3=0} - 1$ (entries $2, -1$) proves sharpness at $\nu_2(\zeta^2 - 1)$.
+\end{proof}
+
+Theorem~\ref{thm:gft_universal_congruence} decouples incidence topology from local spectral tuning \citep{GR03,Huang2026GFT}: strand parities fix the universal congruence factor $\zeta^2 - 1$, while $\zeta = 1/7$ elevates its $2$-adic valuation from $3$ to $4$.
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.96\linewidth}{!}{\input{figures/tikz_03_gft_and_refinement_squares}}
+\caption{Geometric modes of the colored $\ZZ/3\ZZ$ GFT expansion and branching refinement obstructions. Panel~(a) contrasts the order-$2$ melonic dipole ($4$ types; precision drops $7 \to 3$ bits) against the order-$3$ singular three-cycle $\mathcal{T}_3$ ($6$ types with $\chi_{\mathrm{link}} = 0$; omitting them leaves $91$ types and shifts bit $7$). Panel~(b) depicts the branching Markov refinement obstruction of Part~III, motivating Section~\ref{sec:subdivision}.}\label{fig:gft_modes_and_squares}
+\end{figure}
+
+\subsection{Exact Finite-Order Enumeration Through Order Four}\label{subsec:gft_order_enumeration}
+
+We compute $F_{n, k}(T) = \sum_{\Gamma \in \mathcal{G}_n^{\mathrm{conn}}} F_{\Gamma, k}(T)$ for $G = \ZZ/3\ZZ$ at orders $n = 1, 2, 3, 4$ via two independent exact-rational routes: (i) enumerating transitive rooted triples $(\sigma_1, \sigma_2, \sigma_3) \in S_n^3$ modulo $S_{n-1}$ relabelings and solving the $\FF_3$ incidence equations; and (ii) graph-free Gaussian occupation-vector enumeration in the $36$-mode basis $\xi_{i, k}$.
+
+In the occupation-vector route, each of the $27$ flows $f$ defines an exponent vector $\alpha(f) \in \{0, 1\}^{36}$. Letting $c_n(a)$ count ordered $n$-tuples of flows summing to $a \in \NN_0^{36}$ via $c_{n+1}(a) = \sum_f c_n(a - \alpha(f))$, setting $e(a) = \frac{1}{2}\sum_{i,k} a_{i,k} s(k)$ and $w_n(a) = c_n(a)^2 (n!)^{-2} \prod_{i,k} a_{i,k}!$ yields
+\begin{equation}\label{eq:gft_occupation_polys}
+W_n(T) = \sum_a w_n(a) T^{e(a)}, \quad N_{n, k}(T) = \sum_a (1 + a_{0, k}) w_n(a) T^{e(a)}, \quad F_{n, k} = N_{n, k} - \sum_{j=0}^{n-1} F_{j, k} W_{n-j}.
+\end{equation}
+At order $n = 4$, the $27^4 = 531{,}441$ ordered sequences collapse to $27{,}405$ nonzero occupation vectors and match every coefficient ($0 \le j \le 20$) of the sum over $2{,}143$ connected marked types \citep{Huang2026GFT}.
+
+\begin{table}[!t]
+\centering
+\caption{Exact connected marked-graph types $a_n$, flow assignments $b_n$, zero-mode sums, normalized eigenvalues at $z = 1/7$, and $2$-adic precision relative to $C$ for $G = \ZZ/3\ZZ$ at orders $n = 1, 2, 3, 4$ (dual-verified via graph incidence and Gaussian occupation vectors, Appendix~\ref{app:reproducibility}).}\label{tab:gft_orders_1_to_4}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & Types $a_n$ & Flows $b_n$ & $F_{n,000}(1/49)$ & $\dfrac{d_n}{(n+1)(n!)^2}$ & $\beta_n(012)$ & $\beta_n(111)$ & Prec.\ $(012, 111)$ \\
+\midrule
+$1$ & $1$ & $3$ & $1.00001700$ & $0.50000850$ & $1.7708 \times 10^{-7}$ & $3.0963 \times 10^{-11}$ & $(5, 4)$ bits \\
+$2$ & $7$ & $45$ & $7.00008500$ & $0.58334042$ & $2.4782 \times 10^{-8}$ & $7.6901 \times 10^{-17}$ & $(9, 7)$ bits \\
+$3$ & $97$ & $1{,}035$ & $97.00107099$ & $0.67361855$ & $1.2518 \times 10^{-8}$ & $5.4268 \times 10^{-18}$ & $(5, 4)$ bits \\
+$4$ & $2{,}143$ & $30{,}741$ & $2{,}143.02143682$ & $0.74410467$ & $7.8518 \times 10^{-9}$ & $1.7194 \times 10^{-18}$ & $(5, 4)$ bits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:gft_orders_1_to_4} and Figure~\ref{fig:gft_order_spectra} record these spectra. Every count $a_n \in \{1, 7, 97, 2{,}143\}$ is odd and matches $[T^0]F_{n,000}$, while $F_{n,k}(1) = b_n \in \{3, 45, 1{,}035, 30{,}741\}$ across modes. At $n = 4$, the $456$ types with $f = 9$ split evenly into nullity $b = 1$ ($228$ types) and $b = 2$ ($228$ types), confirming that face count alone leaves $\FF_3$ flow multiplicity undetermined; summing $b = 1, 2, 3, 4$ ($869, 768, 366, 140$ types) gives $30{,}741$. Orders $1$ and $2$ carry spectra
+\begin{align}
+\lambda_1(000) &= 1 + 2 z^6, \qquad \lambda_1(012) = z^8 + z^{10} + z^{12}, \qquad \lambda_1(111) = 3 z^{13}, \label{eq:gft_lam1}\\
+\lambda_2(000) &= 7 + 10 z^6 + 16 z^{12} + 6 z^{14} + 6 z^{16}, \quad \lambda_2(111) = 6 z^{19} + 6 z^{21} + 33 z^{23}, \label{eq:gft_lam2_a}\\
+\lambda_2(012) &= z^8 + 8 z^{14} + 7 z^{16} + 12 z^{18} + 6 z^{20} + 11 z^{22}. \label{eq:gft_lam2_b}
+\end{align}
+Normalized precision against $C$ is $(5, 4)$ bits at $n = 1, 3, 4$ and $(9, 7)$ bits at $n = 2$ ($B_2 \equiv C \pmod{128 R}$), while $\beta_1(111)/z^3 = 3/(7^{10} + 2 \cdot 7^4) \approx 1.062 \times 10^{-8} \equiv 1 \pmod{16}$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_05_gft_order_spectra.pdf}
+\caption{Combinatorial counts and spectra of the colored $\ZZ/3\ZZ$ GFT expansion ($n \le 4$). Panel~(a): connected types $a_n$ and flow assignments $b_n$. Panel~(b): exact normalized eigenvalues $\beta_n(012)$, $\beta_n(111)$ at $z = 1/7$ alongside the quarantined curve $7^{-8}/n^2$ (Conjecture~5.A.5, Section~\ref{sec:conjectures}).}\label{fig:gft_order_spectra}
+\end{figure}
+
+\subsection{Melonic Four-Bit Precision Drop and Singular Three-Cycle Selection}\label{subsec:gft_selections}
+
+Restricting perturbative sums to melonic graphs \citep{BonzomCritical,GR02} or regular-link complexes \citep{OritiRyanThurigen,GR04} alters zero-mode divisors whenever an even number of types survives or drops, directly triggering the quotient precision loss of Part~I.
+
+\begin{proposition}[Order-$2$ Melonic Four-Bit Drop and All-Order Melonic Parity]\label{prop:gft_melonic_drop}
+At $n = 2$ over $(G = \ZZ/3\ZZ, z = 1/7)$, the $7$ types split into $4$ melonic types ($1$ or $3$ swaps, $9$ flows each, $b_{\mathrm{mel}} = 36$) and $3$ non-melonic types ($2$ swaps, $3$ flows each).
+\begin{enumerate}
+\item On $L_O(A) = \sum_{y \in \{000,111,222\}} A[y, 000]$, $L_O(C) = 43/343 \equiv 13$, $L_O(A_2) \equiv 9$, and $L_O(A_{2,\mathrm{mel}}) \equiv 4 \pmod{16}$.
+\item The melonic eigenvalues
+\begin{align}
+\mu_0 &= 4 + 10 z^6 + 10 z^{12} + 6 z^{14} + 6 z^{16}, \nonumber\\
+\mu_{012} &= z^8 + 5 z^{14} + 7 z^{16} + 9 z^{18} + 6 z^{20} + 8 z^{22}, \qquad \mu_{111} = 6 z^{19} + 6 z^{21} + 24 z^{23} \label{eq:gft_melonic_spec}
+\end{align}
+obey $\nu_2(\mu_0) = 2$, $\nu_2(\mu_{012} - z^2 \mu_0) = 6$, and $\nu_2(\mu_{111} - z^3 \mu_0) = 5$, so $B_{2,\mathrm{mel}} = A_{2,\mathrm{mel}}/\mu_0 \in \Ztwo^{27 \times 27}$ drops $4$ bits relative to $C$: from $7$ bits ($B_2$) to $3$ bits.
+\item The rooted recursive melonic series $F(t) = \sum_{n \ge 0} m_n t^n$ obeys $F(t) = 1 + t F(t)^4$; hence $m_n$ is odd iff $n = (4^j - 1)/3$ ($j \ge 0$), and unnormalized melonic sums vanish modulo $2$ at every other order.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The four odd-swap graphs carry $3$-line dipoles with $(f, b) = (6, 2)$ ($9$ flows each), summing to~\eqref{eq:gft_melonic_spec}. Clearing odd denominators at $z = 1/7$ gives $\nu_2(\mu_0) = 2$, $\nu_2(\mu_{012} - z^2\mu_0) = 6$, and $\nu_2(\mu_{111} - z^3\mu_0) = 5$; dividing by $\mu_0$ leaves valuations $4$ and $3$ (attained on $\psi = \chi_{111} + \chi_{222}$), versus $7$ for full $B_2$. Deleting the initial vertex of a rooted melonic diagram exposes three interior branches meeting at the paired vertex before the color-$0$ continuation, giving $F = 1 + t F^4$ \citep{BonzomCritical}, which over $\FF_2[[t]]$ solves to $F(t) = \sum_{j \ge 0} t^{(4^j - 1)/3}$.
+\end{proof}
+
+Filtering instead by color-$0$ vertex-link topology, each connected component of colors $\{1, 2, 3\}$ on $2r$ vertices with $c$ two-color cycles triangulates a closed link surface of Euler characteristic $\chi_{\mathrm{link}} = c - r$ \citep{Huang2026GFT}. Orders $1$ and $2$ have spherical links ($\chi_{\mathrm{link}} = 2$); singular links first arise at $n = 3$ via $\mathcal{T}_n$ (Figure~\ref{fig:gft_modes_and_squares}(a)).
+
+\begin{proposition}[Singular Three-Cycle Class $\mathcal{T}_n$ and Order-$3$ Seventh-Bit Shift]\label{prop:gft_singular_T3}
+Identify positive and negative vertices with $\{0, \dots, n-1\}$ so that color $0$ (closing the marks at index $0$) is the identity, and let $\pi_1, \pi_2, \pi_3 \in S_n$ be the matchings of colors $1, 2, 3$. Let $\mathcal{T}_n$ consist of all marked types for which every relative permutation $\pi_i^{-1}\pi_j$ ($1 \le i < j \le 3$) is a single $n$-cycle.
+\begin{enumerate}
+\item $\mathcal{T}_n$ is empty for even $n$; for odd $n$, every $\Gamma \in \mathcal{T}_n$ has connected color-$0$ link with $\chi_{\mathrm{link}} = 3 - n$ (genus $(n-1)/2$). For every odd prime $n$, $|\mathcal{T}_n| \ge n!(n - 2)$, with equality at $n = 3$.
+\item Every $\Gamma \in \mathcal{T}_n$ has exact mode spectrum
+\begin{equation}\label{eq:gft_T_n_spectrum}
+d_{\mathcal{T}_n} = 1 + 2 z^{6n}, \qquad \lambda_{\mathcal{T}_n}(012) = z^2(z^{6n} + z^{8n} + z^{10n}), \qquad \lambda_{\mathcal{T}_n}(111) = 3 z^3 z^{10n}.
+\end{equation}
+\item At $n = 3$, removing the $6$ singular toroidal-link types ($\chi_{\mathrm{link}} = 0$) leaves $91$ nonsingular types whose normalized transfer $B_3'$ preserves $4$-bit agreement with $C$, agrees with full $B_3$ through exactly $6$ bits, and shifts the $7$th bit modulo $256$: $(F_{012}/F_0, F_{111}/F_0) \equiv (161, 113)$ versus $(F'_{012}/F'_0, F'_{111}/F'_0) \equiv (33, 177) \pmod{256}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Even $n$-cycles are odd permutations whose product is even, excluding even $n$. For odd $n$, $c = 3$ and $r = n$ give $\chi_{\mathrm{link}} = 3 - n$. For odd prime $n$, choosing $\pi_1$, an $n$-cycle $\gamma$, and $\pi_2 = \pi_1\gamma$, $\pi_3 = \pi_1\gamma^j$ ($2 \le j \le n - 1$) yields $n!(n-1)!(n-2)$ labeled triples; dividing by $(n-1)!$ relabelings gives at least $n!(n - 2)$ types, exact at $n = 3$ ($6$ singular types removed, $91$ retained). Single-cycle transport equates $q_{ij}$ across all positive vertices, forcing identical copies of~\eqref{eq:gft_flow_matrix} with one free parameter $c \in \FF_3$; summing $n$-fold one-vertex half-weights $\{0,3,3\}$, $\{3,4,5\}$, and $\{5,5,5\}$ yields~\eqref{eq:gft_T_n_spectrum}. At $n = 3$, evaluating $F'_k = F_k - 6 H_k$ at $T = 1/49 \equiv 209 \pmod{256}$ gives $(F_0, F_{012}, F_{111}) \equiv (107, 75, 59)$, $(H_0, H_{012}, H_{111}) \equiv (163, 67, 147)$, and $(F'_0, F'_{012}, F'_{111}) \equiv (153, 185, 201) \pmod{256}$; dividing by the odd zero modes leaves $161 - 33 = 128$ (valuation $7$) on $012$ and $113 - 177 = -64$ (valuation $6$) on $111$, certifying $6$-bit agreement and a $7$th-bit shift.
+\end{proof}
+
+\subsection{Perturbative Convergence Dichotomy}\label{subsec:gft_convergence_dichotomy}
+
+Despite having only $36$ complex Gaussian modes, the unmodified tetrahedral exponential diverges in $\RR$, whereas the formal perturbation series displays a complete convergence dichotomy between the archimedean and $2$-adic places \citep{GR10,GR11,Huang2026GFT}.
+
+\begin{theorem}[Interaction Instability, Stabilization Cost, and Dual-Place Dichotomy]\label{thm:gft_convergence_dichotomy}
+For the colored tetrahedral model over $(G = \ZZ/3\ZZ, z = 1/7)$ with $t = u v$ and $d_n = \lambda_n(000)$:
+\begin{enumerate}
+\item For every $u \in \CC^\times$, $\int_{\mathcal{H}^4} \exp(u V(\phi) + \overline{u}\overline{V(\phi)})\,d\mu_0(\phi) = +\infty$.
+\item Writing $r^2 = \sum_{i=0}^3 \|\phi_i\|_2^2$, one has the sharp bound $|V(\phi)| \le \prod_{i=0}^3 \|\phi_i\|_2 \le r^4 / 16$. Adding $-\alpha r^4$ stabilizes the integral if and only if $\alpha \ge |u|/8$; at $u = 0$, $\left.\frac{d}{d\alpha}\Eexp_\alpha[|\xi_{ik}|^2]\right|_{\alpha=0^+} = -4 \lambda_k^3 - 2 \lambda_k^2 \Eexp_0[r^2 - |\xi_{ik}|^2] < 0$, shifting normalized correlations across modes.
+\item The real series $\sum_{n \ge 0} t^n d_n$ has radius of convergence $0$ (with $d_n \ge a_n \ge (n!)^2$). Conversely, for every nonzero $t \in 2 R$ with $m = \nu_2(t) \ge 1$, the resummed quotient
+\begin{equation}\label{eq:gft_2adic_series}
+\mathcal{B}(t) = \frac{\sum_{n \ge 0} t^n A_n}{\sum_{n \ge 0} t^n d_n}
+\end{equation}
+converges entrywise in $\ZZ_2^{27 \times 27}$ with exact $2$-adic distance
+\begin{equation}\label{eq:gft_2adic_valuation}
+\min_{x, y \in X} \nu_2\!\left((\mathcal{B}(t) - C)[y, x]\right) = m + 4.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), set $\xi_* \in \mathcal{H}^4$ by scaling $e_{000}$ by $1/2$ in each color with phases cancelling $\arg u$, giving $\Re(u V(\xi_*)) = |u|/16$. On a positive-measure patch $A \subset S^{71}$ with $\Re(u V(\xi)) \ge |u|/32$, the cone $\phi = r\xi$ ($r \ge 1$) obeys $2\Re(u V(r\xi)) \ge |u|r^4/16$ and $S_0(r\xi) \le 343 r^2$, bounding the positive integral below by a positive multiple of $\int_1^\infty r^{71}\exp(|u|r^4/16 - 343 r^2)\,dr = +\infty$.
+
+For (2), Cauchy--Schwarz on contractions $(0,1)$, $(2,3)$, and the four crossing indices gives $|V(\phi)| \le \prod_{i=0}^3 \|\phi_i\|_2 \le r^4/16$ (attained by $\xi_*$), making $2\Re(u V) - \alpha r^4 \le 0$ hold everywhere iff $\alpha \ge |u|/8$. At $u = 0$, dominated convergence yields $-\operatorname{Cov}_0(X, (X+Y)^2) = -4\lambda_k^3 - 2\lambda_k^2\Eexp_0[Y]$ for $X = |\xi_{ik}|^2$, $Y = r^2 - X$.
+
+For (3), pick a color-$1$ matching ($n!$ ways), order the $n$ pairs along a color-$0$ Hamiltonian path from $x$ to $y$ ($n!$ ways), and pair colors $2, 3$ arbitrarily ($(n!)^2$ ways). Dividing these $(n!)^4$ connected labeled pairings by $(n!)^2$ (Lemma~\ref{lem:gft_cancellation}) yields $d_n \ge a_n \ge (n!)^2$, giving real radius $0$. In $\ZZ_2$, $t \in 2R$ with $\nu_2(t) = m \ge 1$ ensures termwise convergence with unit denominator ($\equiv d_0 = 1 \pmod 2$). In $\mathcal{B}(t) - C = (\sum_{n \ge 1} t^n (A_n - d_n C))/(\sum_{n \ge 0} t^n d_n)$, Theorem~\ref{thm:gft_universal_congruence} gives $t^n(A_n - d_n C) \in 2^{mn + 4} R^{X \times X}$, killing all $n \ge 2$ terms modulo $2^{m+5}$. On $\psi = \chi_{111} + \chi_{222}$, the $n = 1$ term acts by
+\begin{equation}\label{eq:gft_order1_2adic_witness}
+3 z^{13} - (1 + 2 z^6) z^3 = \frac{3 - 7^{10} - 2 \cdot 7^4}{7^{13}} = \frac{-16 \cdot 17{,}655{,}003}{7^{13}},
+\end{equation}
+of exact valuation $4$ (Lean: \texttt{gft\_uniform\_four\_bit\_ceiling}, Appendix~\ref{app:lean_audit}). Multiplying by $t$ and dividing by the odd denominator yields valuation $m + 4$.
+\end{proof}
+
+\begin{remark}[Quarantine of Candidate Large-Order Asymptotics]\label{rem:gft_conjecture_quarantine}
+All results above hold unconditionally. Two candidate asymptotic proposals from \citet{Huang2026GFT} remain unproved analytically and are quarantined as open conjectures in Section~\ref{sec:conjectures}: Proposition~5.A.5 ($d_n / ((n+1)(n!)^2) = 1 + (8z^6 - 1)/n + O_z(n^{-2})$, $\beta_n(012) = z^8/n^2 + O_z(n^{-3})$, $\beta_n(111) = O_z(n^{-4})$, dotted reference in Figure~\ref{fig:gft_order_spectra}(b)) and Proposition~5.A.7 (cutoff limit $\lim_{\epsilon \downarrow 0} \epsilon \mathcal{G}_{\epsilon,\rho}(\phi_0(y)\overline{\phi_0(x)}) = \rho^2/108$ for $\rho \ge 8$). No theorem in this monograph relies on either conjecture.
+\end{remark}
+
+\subsection{Reflection Positivity and Continuous Markov Interpolation Exclusion}\label{subsec:gft_reflection_markov}
+
+Normalizing order $n$ gives a symmetric doubly-stochastic operator $B_n = A_n / d_n$. Comparing Euclidean reflection positivity \citep{JaffeRitter,Ambjorn} against continuous-time Markov embeddability \citep{Embedding,FiniteMoments} reveals a sharp dynamical obstruction on the nine-orbit quotient $H = \FF_3^2$.
+
+\begin{proposition}[Reflection Positivity and Order-Index Obstruction]\label{prop:gft_reflection}
+For any reversible stationary Markov chain on $\{-N, \dots, N\}$ with symmetric stochastic kernel $B$:
+\begin{enumerate}
+\item Site reflection $\Theta$ across $t = 0$ satisfies $\Eexp[(\Theta F) F] = d^{-1} \sum_x |\Eexp[F \mid X_0 = x]|^2 \ge 0$ automatically.
+\item Link reflection $\Theta_{1/2}$ across $(0, 1)$ satisfies $\Eexp[(\Theta_{1/2} F) F] = d^{-1} \sum_{x,y} \overline{g(x)} B[y,x] g(y)$ ($g(x) = \Eexp[F \mid X_1 = x]$), holding if and only if $B \succeq 0$.
+\item Every $B_n$ ($n \ge 0$) is symmetric and positive definite on $\mathcal{H}$ with spectrum in $(0, 1]$, passing both reflection tests and yielding a nonnegative self-adjoint generator $H_n = -a^{-1}\ln(B_n|_{\mathcal{H}})$. Conversely, treating perturbative order $j$ itself as elapsed time fails semigroup propagation on $012$ ($b_2 b_0 > z^{10}/8 > 9 z^{16} \ge b_1^2$ at $z = 1/7$), and $d_n \ge (n!)^2$ rules out any bounded self-adjoint representation $d_n = \langle w, T^n w \rangle$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items (1)--(2) follow by conditioning on $X_0$ and $(X_0, X_1)$ via reversibility. Momentum negation in~\eqref{eq:gft_mode_eigenvalue} makes $B_n$ real symmetric with positive eigenvalues $\lambda_n(k)/d_n \in (0, 1]$ on $\mathcal{P}$, giving $B_n \succeq 0$. On mode $012$,~\eqref{eq:gft_lam1}--\eqref{eq:gft_lam2_b} give $b_0 = z^2$, $b_1 = (z^8 + z^{10} + z^{12})/(1 + 2z^6)$, and $b_2 = \lambda_2(012)/\lambda_2(000)$, so $b_2 b_0 > z^{10}/8 > 9 z^{16} \ge b_1^2$ (since $7^6 > 72$), while $d_n \ge (n!)^2$ contradicts $d_n \le \|w\|^2\|T\|^n$ for every bounded $T$.
+\end{proof}
+
+Identify orbits $x = (x_1 - x_3, x_2 - x_3) \in H = \FF_3^2$ with $\ell(x) = x_1 + x_2 \in \FF_3$, and define orthogonal projectors $\Pi_0[y,x] = 1/9$ (rank $1$), $\Pi_3[y,x] = (3\ind_{\ell(y)=\ell(x)} - 1)/9$ (rank $2$), and $\Pi_2 = I - \Pi_0 - \Pi_3$ (rank $6$). Every normalized GFT transfer has the form $B = \Pi_0 + r_2 \Pi_2 + r_3 \Pi_3$ ($0 < r_2, r_3 < 1$).
+
+\begin{theorem}[Continuous Homogeneous Markov Interpolation Exclusion]\label{thm:gft_markov_exclusion}
+Let $B = \Pi_0 + r_2 \Pi_2 + r_3 \Pi_3$ ($0 < r_2, r_3 < 1$) on $H = \FF_3^2$.
+\begin{enumerate}
+\item A real homogeneous Markov generator $L \in \RR^{9 \times 9}$ (nonnegative off-diagonal entries, zero column sums, permitting nonreversible generators) with $e^L = B$ exists if and only if
+\begin{equation}\label{eq:gft_markov_boundary}
+r_2^3 \le r_3^2,
+\end{equation}
+attained by the symmetric translation-invariant generator $L = -\alpha \Pi_2 - \beta \Pi_3$ ($\alpha = -\ln r_2$, $\beta = -\ln r_3$).
+\item Bare $B_0 = C_H$ satisfies $r_2^3 / r_3^2 = 1$, whereas first-order interacting $B_1$ obeys
+\begin{equation}\label{eq:gft_B1_markov_ratio}
+\frac{r_2^3}{r_3^2} = \frac{(1 + z^2 + z^4)^3}{9 z^2 (1 + 2 z^6)},
+\end{equation}
+which at $z = 1/7$ equals $545{,}338{,}513 / 94{,}160{,}017 \approx 5.791614 > 1$, excluding every homogeneous continuous Markov interpolation of $B_1$ on $H$.
+\item For any fixed precision $k \ge 1$, the mixture $B[c] = c B_1 + (1 - c)\Pi_0$ is embeddable iff $c \le c_* = r_3^2 / r_2^3 \approx 0.172663$; taking $c = (1 + 2^k j)^{-1} \le c_*$ matches $B_1$ modulo $2^k R$ in every finite integral contraction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $\alpha = -\ln r_2 > 0$ and $\beta = -\ln r_3 > 0$. For sufficiency, $L = -\alpha \Pi_2 - \beta \Pi_3$ obeys $e^L = B$, zero column sums, and off-diagonal rates $(3\alpha - 2\beta)/9$ (for $y \ne x$, $\ell(y) = \ell(x)$) and $\beta/9 > 0$ (for $\ell(y) \ne \ell(x)$), nonnegative iff $2\beta \le 3\alpha$, i.e., $r_2^3 \le r_3^2$. For necessity ($r_2 \ne r_3$), commutation with $e^L = B$ makes $L$ preserve the $1$-, $6$-, and $2$-dimensional real eigenspaces of $B$; on each $d$-dimensional invariant subspace where $e^A = r I$, $\det(e^A) = e^{\Tr A}$ fixes $\Tr A = d \ln r$, giving $-\Tr(L) = 6\alpha + 2\beta$ and $-\Tr(\Pi_3 L) = 2\beta$. Zero column sums yield $-\Tr(L) = \sum_{x \ne y} L[y, x]$ and cancel the $-1/9$ term of $\Pi_3$, so nonnegativity of off-diagonal entries gives
+\begin{equation}\label{eq:gft_trace_ineq}
+2\beta = -\Tr(\Pi_3 L) = \frac{1}{3} \sum_{\ell(x) \ne \ell(y)} L[y, x] \le \frac{1}{3} \sum_{x \ne y} L[y, x] = -\frac{1}{3}\Tr(L) = \frac{6\alpha + 2\beta}{3},
+\end{equation}
+forcing $2\beta \le 3\alpha$, i.e., $r_2^3 \le r_3^2$. Substituting~\eqref{eq:gft_lam1} gives~\eqref{eq:gft_B1_markov_ratio} and $545{,}338{,}513/94{,}160{,}017 \approx 5.791614$ at $z = 1/7$ (plotted in Figure~\ref{fig:subdivision_and_markov}(b)). Finally, $B[c]$ scales $(r_2, r_3)$ by $c$, so $(c r_2)^3 \le (c r_3)^2 \iff c \le r_3^2/r_2^3$, and $c = (1 + 2^k j)^{-1} \equiv 1 \pmod{2^k R}$ matches $B_1$ modulo $2^k R$.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Core invariants and obstructions of the colored $\ZZ/3\ZZ$ tetrahedral GFT benchmark ($z = 1/7$, $p = 2$).}\label{tab:gft_structural_summary}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}P{4.4cm}Y@{}}
+\toprule
+Phenomenon & Exact Algebraic Witness & Dual-Place Consequence \\
+\midrule
+Vertex rank & $R_{\CC}(S) = 27$; $39 \le R_{\Ztwo}(S) \le 67$ & Binary descent raises single-copy cost, keeps rate $27$ \\
+Universal cong. & $A_n(\zeta) - b_n C(\zeta) \in (\zeta^2 - 1)R^{X \times X}$ & Rank-$9$ mod-$2$ persistence; $4$ bits at $\zeta = 1/7$ \\
+Order-$2$ melons & $\nu_2(\mu_0) = 2$; $b_{\mathrm{mel}} = 36$ vs $b_2 = 45$ & Precision drops $7 \to 3$ bits ($\nu_2$ loss $= 4$) \\
+Order-$3$ $\mathcal{T}_3$ cut & $6$ toroidal types ($\chi_{\mathrm{link}} = 0$) removed & $91$ types left; agrees $6$ bits, shifts $7$th bit \\
+Dichotomy & $\sum t^n d_n$ radius $0$; $\nu_2(\mathcal{B}(t) - C) = m + 4$ & Real divergence with $2$-adic convergence \\
+Markov bound & $r_2^3 / r_3^2 = 545{,}338{,}513/94{,}160{,}017 \approx 5.792$ & $B_1$ reflection-positive yet non-embeddable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:gft_structural_summary} consolidates these invariants alongside discrete cylindrical consistency criteria \citep{GR05,GR06,GR07,GR08,GR09,GR12}. Section~\ref{sec:subdivision} now examines discrete scale consistency directly through subdivision tests and rational stochastic roots.

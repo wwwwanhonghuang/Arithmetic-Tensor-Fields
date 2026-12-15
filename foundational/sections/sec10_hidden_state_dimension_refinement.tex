@@ -1,0 +1,249 @@
+\section{Hidden-State Dimension under Repeated Stochastic Refinement}\label{sec:hidden_state}
+
+Section~\ref{sec:shared_randomness} quantified the spatial alphabet cost of synthesizing a multipartite probability table with prescribed modular residues. We now examine the temporal dual: replacing a single coarse Markov transition $K$ by $n$ autonomous repetitions of a finer transition $T$ over a localized ring $\Zp$ \citep{Huang2026HiddenState,Huang2026ATFBook}. Classical stochastic root problems study real $n$th roots on the fixed state space \citep{HighamLin}, with equal-input kernels providing a canonical solvable family \citep{BaakeSumner}. When the state space expands to $D$ hidden states accessed through a fixed encoder $E$ and decoder $L$, the minimum memory $D$ depends sharply on the ring $\Zp$, the subdivision count $n$, and the observation horizon $H$ testing successive coarse intervals without intermediate state resets.
+
+Finite-horizon tests of autonomous evolutions parallel matrix $N$-dilations in operator theory \citep{Dilation} and quantum channel divisibility \citep{WolfCirac}, yet the classical $\Zp$-lattice imposes strictly stronger obstructions inside formal register~$\RegR$. We first develop the general theory over $\Zp$ covering defect propagation, Eisenstein rational degree floors, $2$-adic modular obstructions, and finite-horizon polynomial interpolation. We then instantiate the canonical benchmark $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$, constructing explicit minimal witnesses at $n = 8$ and $n = 12$, proving the universal second-reading obstruction $D_2(156{,}240) > 7$ (and unboundedness of $D_2(n)$), and contrasting these bounds against unrestricted nonnegative and quantum dilations.
+
+\subsection{Autonomous Refinement Protocols and Defect Accumulation}\label{subsec:hs_protocols}
+
+Fix a prime $p$ and work over $\Zp = \{a/b \in \QQ : p \nmid b\}$, equipped with both the ordinary real order and reduction modulo $p^k$ ($k \ge 1$). A column-stochastic matrix over $\Zp$ has nonnegative entries in $\Zp$ with unit column sums. Denote by $\|\cdot\|_1$ the induced $\ell^1$ operator norm (maximum absolute column sum).
+
+\begin{definition}[Autonomous $n$-Step Refinement Protocols over $\Zp$]\label{def:hs_protocols}
+Let $K \in \Zp^{d_0 \times d_0}$ be a column-stochastic coarse kernel on $d_0 \ge 2$ observable states, and let $n \ge 1$. An \emph{autonomous refinement} of hidden-state dimension $D \ge d_0$ over $\Zp$ consists of column-stochastic matrices $E \in \Zp^{D \times d_0}$ (encoder), $L \in \Zp^{d_0 \times D}$ (decoder), and $T \in \Zp^{D \times D}$ (fine step) obeying the split identity $L E = I_{d_0}$. We study two exact protocols:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Horizon-$H$ decoded protocol ($H \ge 1$):} Separately prepared runs reproduce the first $H$ coarse powers without intermediate feedback,
+\begin{equation}\label{eq:hs_horizon_protocol}
+L T^{n j} E = K^j \qquad (1 \le j \le H).
+\end{equation}
+Write $D_H(n)$ for the minimal hidden-state dimension $D$ of an autonomous $\Zp$-refinement satisfying~\eqref{eq:hs_horizon_protocol} (with $L E = I_{d_0}$ covering $j = 0$).
+\item \emph{Full encoded return protocol:} Each $n$-step fine block restores the encoded subspace identically,
+\begin{equation}\label{eq:hs_full_return_protocol}
+T^n E = E K.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+Full encoded return~\eqref{eq:hs_full_return_protocol} implies~\eqref{eq:hs_horizon_protocol} for all $H \ge 1$. Its finite-precision stability obeys an exact telescoping law.
+
+\begin{proposition}[Telescoping Defect Propagation]\label{prop:hs_telescoping}
+For any column-stochastic refinement $(E, L, T)$ over $\Zp$ with $L E = I_{d_0}$ and return defect $B = T^n E - E K$, every integer $j \ge 1$ satisfies
+\begin{equation}\label{eq:hs_telescoping}
+T^{n j} E - E K^j = \sum_{i=0}^{j-1} T^{n(j-1-i)} B K^i.
+\end{equation}
+Hence $\|T^{nj} E - E K^j\|_1 \le j \|B\|_1$ and $\|L T^{nj} E - K^j\|_1 \le j \|B\|_1$. Entrywise congruence $B \equiv 0 \pmod{p^k}$ persists identically to $T^{nj} E \equiv E K^j \pmod{p^k}$ and $L T^{nj} E \equiv K^j \pmod{p^k}$ for every $j \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Expanding $B = T^n E - E K$ cancels adjacent products in~\eqref{eq:hs_telescoping}. Because column-stochastic matrices are $\ell^1$-contractions ($\|T\|_1 = \|K\|_1 = \|L\|_1 = 1$), submultiplicativity yields $\|T^{nj} E - E K^j\|_1 \le j \|B\|_1$ and $\|L T^{nj} E - K^j\|_1 \le j \|B\|_1$. Congruence modulo $p^k$ follows directly since $T, K, L$ have entries in $\Zp$.
+\end{proof}
+
+\begin{example}[Repeated-Use Failure, Sharp Linear Growth, and Signed Control]\label{ex:hs_defect_controls}
+Three finite checks calibrate Proposition~\ref{prop:hs_telescoping}. First, encoding two symbols at positions $0, 2$ of a $4$-cycle and decoding $\{0, 1\}, \{2, 3\}$ preserves $I_2$ after one shift while swapping both symbols after two shifts. Second, on a $2m$-cycle ($m$ odd in $\Ztwo$) with uniform block preparations of size~$m$, $0 \le j \le m$ shifts transfer mass $j/m$ across each boundary in both directions, giving exact full and decoded error $2j/m$ and attaining the linear bound $j \|B\|_1$. Third, nonnegativity is essential: the unit-column-sum signed matrix $S = \begin{pmatrix} 2 & 0 \\ -1 & 1 \end{pmatrix}$ yields $S^j e_1 = (2^j, 1 - 2^j)^\top$ with $\|S^2 e_1 - e_1\|_1 = 6 > 4 = 2\|S e_1 - e_1\|_1$.
+\end{example}
+
+\subsection{Full-Return Dimension Bounds over Local Rings}\label{subsec:hs_full_return}
+
+For coarse dimension $d_0 \ge 2$ with $p \nmid d_0$, let $U = \ker(\mathbf{1}_{d_0}^\top) \subseteq \Zp^{d_0}$ and $V = \ker(\mathbf{1}_D^\top) \subseteq \Zp^D$ be the free contrast modules of dimensions $r_0 = d_0 - 1$ and $D - 1$, with basis $f_i = e_i - e_0$ ($1 \le i < D$). Dropping entry~$0$ identifies $V$ with $\Zp^{D-1}$ compatibly with reduction modulo~$p^k$. Every column-stochastic map restricts to contrast modules, and $L E = I_{d_0}$ makes $E(e_1 - e_2) \in V$ primitive modulo~$p$. Consider the equal-input kernel $K(c) = P + c(I_{d_0} - P)$ ($P = d_0^{-1}\mathbf{1}\mathbf{1}^\top$, $c = 1/q$ with $q \neq p$ prime), which acts on $U$ by scalar multiplication by~$c$.
+
+\begin{theorem}[Exact and Mixed-Precision Full-Return Dimension]\label{thm:hs_full_return}
+Let $K = K(1/q)$ on $d_0 \ge 2$ states over $\Zp$ ($p \nmid d_0$, $q \neq p$ prime) and let $n \ge 1$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Exact rational return:} Every refinement over $\QQ$ (in particular over $\Zp$) obeying $T^n E = E K$ satisfies $D \ge \max(d_0, n + 1)$.
+\item \emph{Mixed-precision obstruction ($p = 2$, $q \equiv 3 \pmod{4}$):} Write $n = m s$ with $m = 2^{\nu_2(n)}$ and $s$ odd. For any $\varepsilon > 0$ and modular precision $k \ge 2$, every $\Ztwo$-refinement obeying $\|B\|_1 \le \varepsilon$ and $B \equiv 0 \pmod{2^k}$ satisfies $D \ge \max(d_0, 1 + 2^{\nu_2(n)})$.
+\item \emph{Sharp attainment on $(d_0 = 3, q = 7, p = 2)$:} For every $n \ge 1$ and $\varepsilon > 0$, strictly positive $\Ztwo$-transitions with deterministic block decoders attain: $D = \max(3, n + 1)$ for $B = 0$; $D = 3$ for $\|B\|_1 \le \varepsilon$ with or without parity ($k \le 1$); and $D = \max(3, 1 + 2^{\nu_2(n)})$ for $\|B\|_1 \le \varepsilon$ and $B \equiv 0 \pmod{2^k}$ ($k \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The split $L E = I_{d_0}$ forces $D \ge d_0$. Put $v = E(e_1 - e_2) \in V$; then $L v = e_1 - e_2$ guarantees $v \neq 0$ and $v \not\equiv 0 \pmod{p}$.
+
+\emph{Part~(i).} Exact return gives $(T|_V)^n v = q^{-1} v$, so $T|_V$ admits an eigenvalue $\lambda \in \overline{\QQ}$ with $\lambda^n = 1/q$. Its reciprocal $\lambda^{-1}$ is a root of $X^n - q$, irreducible over $\QQ$ by Eisenstein's criterion at~$q$. Hence $[\QQ(\lambda) : \QQ] = n$, forcing $D - 1 = \dim V \ge n$.
+
+\emph{Part~(ii).} At $p = 2$, $c = 1/q \equiv -1 \pmod{4}$, and $k \ge 2$, the condition $B \equiv 0 \pmod{4}$ yields $(T|_V)^n v \equiv -v \pmod{4}$. Put $A = (T|_V)^s - I$ so $(T|_V)^n = (I + A)^m$. Because $m = 2^{\nu_2(n)}$, the polynomial $u(X) = \bigl((1 + X)^m + 1 - X^m\bigr)/2$ lies in $\ZZ[X]$ with $u(0) = 1$, and $(I + A)^m v + v \equiv 0 \pmod{4}$ reads
+\begin{equation}\label{eq:hs_mod4_annihilator}
+\bigl(A^m + 2 u(A)\bigr) v \equiv 0 \pmod{4}.
+\end{equation}
+Reducing modulo~$2$ yields $A^m v \equiv 0 \pmod{2}$. Assume for contradiction that $D - 1 < m$. Factor the characteristic polynomial $\chi_A(X) \in \Ztwo[X]$ modulo~$2$ as $\chi_A(X) = X^a h(X) + 2 g(X)$ with $0 \le a \le D - 1 < m$ and $h(0) \equiv 1 \pmod{2}$. Applying $A^{m-a} \chi_A(A) = 0$ to $v$ and substituting~\eqref{eq:hs_mod4_annihilator} gives $2\bigl[u(A) h(A) - A^{m-a} g(A)\bigr] v \equiv 0 \pmod{4}$, hence $P(A) v \equiv 0 \pmod{2}$ where $P(X) = u(X) h(X) - X^{m-a} g(X)$ has constant term $P(0) = u(0) h(0) \equiv 1 \pmod{2}$. On the cyclic $\FF_2[A]$-module generated by $\bar{v} = v \bmod 2$, nilpotence $A^m \bar{v} = 0$ makes $P(A)$ invertible via finite geometric series, forcing $\bar{v} = 0$ and contradicting primitivity of~$v$. Thus $D - 1 \ge m$.
+
+\emph{Part~(iii).} For any $b \ge 2$ and rational unit $0 < t < 1$ in $\Ztwo^\times$, index states $0, 1, \dots, b$ (positive indices modulo~$b$). Choose a positive probability vector $w \in \Ztwo^{b+1}$ partitioned into three blocks of mass~$1/3$ and positive units $p_1, \dots, p_b \in \Ztwo^\times$ with $\prod_{i=1}^b p_i = t$, and define
+\begin{equation}\label{eq:hs_cyclic_realization}
+z = w - \sum_{i=1}^{b} w_i p_i f_{i+1}, \qquad T e_0 = z, \qquad T e_i = z + p_i f_{i+1} \quad (1 \le i \le b).
+\end{equation}
+Then $\mathbf{1}^\top T = \mathbf{1}^\top$, $T w = w$, and $T f_i = p_i f_{i+1}$, so $T^b = t I + (1 - t) w \mathbf{1}^\top$. Encoding each coarse label as $3$ times the restriction of $w$ to its block and decoding by block membership yields $L E = I_3$, $T^b E = E K(t)$, and $L T^b = K(t) L$. Strict positivity reduces to $w_{i+1} > w_i p_i$ and $z_0 = w_0 + \sum_i w_i p_i > \max_i p_i$. For even $b \ge 2$, initialize $w_0 = 1/3$ and $w_i = 2/(3b)$ ($i > 0$); for odd $b \ge 5$, set $w_i = 2/(3(b - 1))$ on the cycle and $w_0 = 1/3 - w_b$ (pairing $\{0, b\}$). At $p_i = t^{1/b} = \alpha$, every cycle entry of $z$ equals $(1 - \alpha) w_i > 0$ and $z_0 = \alpha + (1 - \alpha) w_0 > \alpha$; perturbing into dense $\Ztwo$ and $\Ztwo^\times$ preserves strict positivity. For $b = 3, t = 1/7$, the witness $w = (2/15, 1/3, 1/3, 1/5)^\top$ on $\{0, 3\}, \{1\}, \{2\}$ with $p = (5/9, 81/175, 5/9)$ has product $1/7$, cycling margin $8/175 > 0$, and $z_0 = 32/45 > 5/9$.
+
+Taking $b = n, t = 1/7$ ($T = K(1/7)$ for $n = 1$) gives exact return on $\max(3, n + 1)$ states; at $n = 2$ with uniform $w$ and $p = (1/3, 3/7)$, this yields the $3$-state rational square root
+\[
+T = \frac{1}{63}\begin{pmatrix} 37 & 16 & 10 \\ 12 & 12 & 39 \\ 14 & 35 & 14 \end{pmatrix}, \qquad T^2 = \frac{1}{7}\begin{pmatrix} 3 & 2 & 2 \\ 2 & 3 & 2 \\ 2 & 2 & 3 \end{pmatrix} = K(1/7),
+\]
+whose contrast eigenvalues $\pm 1/\sqrt{7}$ pair rationally. For mixed precision ($k \ge 2$), $x \mapsto x^s$ permutes $(\ZZ/2^k\ZZ)^\times$ (since $s$ is odd); pick $t \in \Ztwo^\times$ in the root class $t^s \equiv 1/7 \pmod{2^k}$ arbitrarily near $(1/7)^{1/s}$ and set $b = m$ (or $T = K(t)$ if $m = 1$), yielding $B = (t^s - 1/7) E(I - P) \equiv 0 \pmod{2^k}$ and $\|B\|_1 = \frac{4}{3}|t^s - 1/7| \le \varepsilon$. For $k \le 1$, take $T = K(t)$ on $3$ states with odd-over-odd $t$ near $(1/7)^{1/n}$.
+\end{proof}
+
+\subsection{Finite-Horizon Bounds and Binary-Polynomial Interpolation}\label{subsec:hs_horizon}
+
+Prescribing only $H$ decoded readings allows hidden contrast components to drift inside $\ker L$, replacing the linear $n + 1$ floor by a horizon-dependent cap governed by $r_0 = d_0 - 1$.
+
+\begin{theorem}[Finite-Horizon Dimension Floor and Polynomial Interpolation Criterion]\label{thm:hs_horizon}
+Let $K = K(1/q)$ on $d_0 \ge 2$ states ($r_0 = d_0 - 1$) over $\Zp$ ($p \nmid d_0$, $q \neq p$ prime), and fix $n, H \ge 1$ with $d = H + 1$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Universal lower bound:} Every autonomous refinement over $\QQ$ obeying $L T^{nj} E = K^j$ ($0 \le j \le H$) satisfies
+\begin{equation}\label{eq:hs_horizon_lb}
+D_H(n) \ge \min\bigl\{\max(d_0, n + 1),\; r_0(H + 1) + 1\bigr\}.
+\end{equation}
+On the canonical benchmark ($d_0 = 3, r_0 = 2$), $D_H(n) \ge \min\{\max(3, n + 1),\; 2H + 3\}$.
+\item \emph{Binary-polynomial criterion ($d_0 = 3, q = 7, p = 2$):} Equality
+\begin{equation}\label{eq:hs_horizon_eq}
+D_H(n) = \min\bigl\{\max(3, n + 1),\; 2H + 3\bigr\}
+\end{equation}
+holds whenever there exists a monic polynomial $g \in \FF_2[X]$ of degree $d = H + 1$ such that
+\begin{equation}\label{eq:hs_poly_basis}
+1,\; X^n,\; X^{2n},\; \dots,\; X^{(d-1)n} \quad \text{form an } \FF_2\text{-basis of } \FF_2[X]/(g).
+\end{equation}
+In particular, \eqref{eq:hs_poly_basis} holds whenever $\gcd(n, d) = 1$ ($g = X^d - 1$) or $\gcd(n, d - 1) = 1$ ($g = X^d - X$), establishing~\eqref{eq:hs_horizon_eq} for every $n = 2^m$ at all $H \ge 1$ and for every $n \ge 1$ at $H = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(i).} Write $c = 1/q$ and $A = (T|_V)^n$ on $V = \ker(\mathbf{1}_D^\top)$. If $c$ is an eigenvalue of $A$, Eisenstein irreducibility of $X^n - q$ forces $D - 1 \ge n$, giving $D \ge \max(d_0, n + 1)$. Otherwise $A - c I$ is invertible on $V$. Suppose $\sum_{i=0}^s A^i E u_i = 0$ is a nontrivial relation with $u_i \in U$, $u_s \neq 0$, and minimal degree $s \le H$. Injectivity of $E$ excludes $s = 0$. Applying $L$ yields $\sum_{i=0}^s c^i u_i = 0$, so $\sum_{i=0}^s X^i u_i = (X - c) \sum_{i=0}^{s-1} X^i v_i$ coordinatewise with $v_{s-1} = u_s \neq 0$. Evaluating at $A$ yields $(A - c I)\sum_{i=0}^{s-1} A^i E v_i = 0$; cancelling $A - c I$ produces a shorter nonzero relation, a contradiction. Hence $\bigoplus_{i=0}^H A^i E U \subseteq V$, forcing $D - 1 \ge r_0(H + 1)$.
+
+\emph{Part~(ii).} When $\max(3, n + 1) \le 2H + 3$, Theorem~\ref{thm:hs_full_return}(iii) suffices. Assume $g \in \FF_2[X]$ of degree $d$ obeys~\eqref{eq:hs_poly_basis}. Lift multiplication by $X$ on $\FF_2[X]/(g)$ in basis $1, X, \dots, X^{d-1}$ to $C \in \{0, 1\}^{d \times d}$ ($C e_i = e_{i+1}$ for $i < d$). Put $v = e_1$, $t = (1/7)^{1/n}$, and for large odd $q$ set $\delta = 1/q$ and $b = 2a/q \in 2\Ztwo$ with $|b - t| \le 2/q$. Define
+\begin{equation}\label{eq:hs_interp_matrices}
+B_0 = b I + \delta C, \qquad A_0 = B_0^n, \qquad M = \bigl[v, A_0 v, \dots, A_0^{d-1} v\bigr], \qquad \ell = (1, c, \dots, c^{d-1}) M^{-1}.
+\end{equation}
+Modulo~$2$, $B_0 \equiv C$, so~\eqref{eq:hs_poly_basis} implies $\det M \equiv 1 \pmod{2}$, ensuring $M \in \GL_d(\Ztwo)$ and $\ell \in \Ztwo^{1 \times d}$ with $\ell_1 = 1$. To verify uniform real boundedness of $\ell$ as $q \to \infty$, put $G = (A_0 - b^n I)/\delta \to n t^{n-1} C$. Then $[v, G v, \dots, G^{d-1} v]$ converges to $\operatorname{diag}(1, n t^{n-1}, \dots, (n t^{n-1})^{d-1})$, while $\ell G^j v = \bigl((c - b^n)/\delta\bigr)^j$ remains uniformly bounded since $|c - b^n|/\delta \le 2n$ by the mean value theorem; inverting the limiting diagonal matrix bounds $\ell$.
+
+Put $\alpha = (2d - 1)^{-1}(1, 2, \dots, 2)^\top \in \Ztwo^d$ and form $S = [\alpha,\; e_2 - e_1 + \ell_2 \alpha,\; \dots,\; e_d - e_1 + \ell_d \alpha]$. Subtracting $\ell_i$ multiples of column~$1$ gives $\det S = \mathbf{1}^\top \alpha = 1$, so $S, S^{-1}$ remain in $\Ztwo$ and uniformly bounded as $q \to \infty$, with $\mathbf{1}^\top S = \ell$ and $S v = \alpha$. Setting $F = S B_0 S^{-1} \in \Ztwo^{d \times d}$ gives $F \to t I$ and exact block-sum moments $\mathbf{1}^\top F^{nj} \alpha = \ell B_0^{nj} v = c^j$ ($0 \le j \le H$). Assemble $2d + 1$ states from singleton~$0$ and two blocks of size~$d$; let $E$ map $0 \mapsto e_0$ and labels $1, 2$ to $\alpha$ on their blocks, let $L$ sum blocks, set $w = E \mathbf{1}_3/3$, $J z = (-\mathbf{1}^\top z, z)^\top$, $V_0 = F \oplus F$, and define
+\begin{equation}\label{eq:hs_block_transition}
+T e_0 = w - J V_0 w_{\mathrm{tail}}, \qquad T e_i = T e_0 + J V_0 e_i^{\mathrm{tail}} \quad (1 \le i \le 2d).
+\end{equation}
+Then $T w = w$, $T J = J V_0$, $L T^{nj} E = K(c)^j$ ($0 \le j \le H$), and $T \to t I + (1 - t) w \mathbf{1}^\top > 0$ as $q \to \infty$, certifying strict positivity for large odd~$q$. Coprimality $\gcd(n, d) = 1$ makes $X^n$ permute the cycle basis of $\FF_2[X]/(X^d - 1)$; $\gcd(n, d - 1) = 1$ makes $1$ transient while permuting $X, \dots, X^{d-1}$ in $\FF_2[X]/(X^d - X)$. Over unrestricted $\QQ$, the nilpotent shift $g = X^d$ already guarantees $\det M \neq 0$ over $\QQ$ for large~$q$ via $G \to n t^{n-1} C$, eliminating~\eqref{eq:hs_poly_basis}.
+\end{proof}
+
+\subsection{Constructive Witnesses at Eight and Twelve Subdivisions}\label{subsec:hs_witnesses}
+
+We now evaluate Theorems~\ref{thm:hs_full_return} and~\ref{thm:hs_horizon} at $n = 8$ and $n = 12$ on the canonical benchmark $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$.
+
+\begin{table}[!t]
+\centering
+\caption{Minimal hidden-state dimensions across subdivisions and observation horizons for $K(1/7)$ over $\Ztwo$, together with step-by-step witness checks at $n = 8$ \citep{Huang2026HiddenState} (Appendix~\ref{app:reproducibility}).}
+\label{tab:hs_dimensions_witnesses}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{(a) Minimum hidden-state dimension by subdivision $n$}} \\
+\midrule
+Protocol / horizon & $n=3$ & $n=4$ & $n=6$ & $n=8$ & $n=12$ & $n=16$ \\
+\midrule
+$D_1(n)$ (one reading, $H = 1$) & 4 & 5 & 5 & 5 & 5 & 5 \\
+$D_2(n)$ (two readings, $H = 2$) & 4 & 5 & 7 & 7 & 7 & 7 \\
+Exact full return ($T^n E = E K$) & 4 & 5 & 7 & 9 & 13 & 17 \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{(b) Step-by-step verification of minimal witnesses at $n = 8$}} \\
+\midrule
+Witness $D$ & \multicolumn{2}{l}{Construction type} & Step 8 & Step 16 & Step 24 & Full return (8) \\
+\midrule
+$D = 5$ & \multicolumn{2}{l}{Transient shift ($g = X^2 - X$)} & Pass & Fail & Fail & Fail \\
+$D = 7$ & \multicolumn{2}{l}{$3$-cycle ($g = X^3 - 1$)} & Pass & Pass & Fail & Fail \\
+$D = 9$ & \multicolumn{2}{l}{Cyclic full return ($b = 8$)} & Pass & Pass & Pass & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $n = 8$, coprimality covers both $H = 1$ ($D_1(8) = 5$, transient shift) and $H = 2$ ($D_2(8) = 7$, $3$-cycle), while exact full return requires $9$ states (Table~\ref{tab:hs_dimensions_witnesses}). At $n = 12$ and $H = 2$ ($d = 3$), both coprimality tests fail ($\gcd(12, 3) = 3$, $\gcd(12, 2) = 2$), yet an irreducible binary cubic closes the gap from $13$ down to $7$.
+
+\begin{proposition}[Twelve-Step Seven-State Witness and Cubic Criterion Boundary]\label{prop:hs_twelve_witness}
+For $K(1/7)$ over $\Ztwo$ at observation horizon $H = 2$ ($d = 3$):
+\begin{enumerate}[label=(\roman*)]
+\item Whenever $42 \nmid n$, $D_2(n) = \min\{\max(3, n + 1), 7\}$ is attained via~\eqref{eq:hs_poly_basis} (using $g = X^3 + X + 1$ whenever $7 \nmid n$). Whenever $42 \mid n$, no monic cubic $g \in \FF_2[X]$ satisfies~\eqref{eq:hs_poly_basis}.
+\item At $n = 12$, equations~\eqref{eq:hs_interp_matrices}--\eqref{eq:hs_block_transition} with
+\begin{equation}\label{eq:hs_n12_witness}
+C = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+b = \frac{44}{53}, \qquad \delta = \frac{1}{53}, \qquad
+\alpha = \frac{1}{5}\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}, \qquad
+M \bmod 2 = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 1 & 0 \end{pmatrix}
+\end{equation}
+produce a strictly positive $7$-state $\Ztwo$-transition $T$ obeying $L E = I_3$, $L T^{12} E = K(1/7)$, and $L T^{24} E = K(1/7)^2$, certifying $D_2(12) = 7$ versus $13$ states for full return. Encoded return already fails at Step~$12$ ($F^{12}\alpha - c\alpha \equiv (0, 1, 1)^\top \pmod{2}$), and the third decoded reading fails at Step~$36$ with scalar error $\tau_3 - c^3 \in \Ztwo^\times$ (output-zero real excess $\approx 2.1401592 \times 10^{-5}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~(i).} The cubic $g(X) = X^3 + X + 1 \in \FF_2[X]$ has no binary root and is irreducible, so $X$ has order~$7$ in $\FF_8^\times$. Whenever $7 \nmid n$, $X^n$ also has order~$7$ and degree~$3$ over $\FF_2$, fulfilling~\eqref{eq:hs_poly_basis}; combining with $3 \nmid n$ and $2 \nmid n$ covers all $42 \nmid n$. Conversely, if $42 \mid n$, every nonzero root of any monic binary cubic $g$ lies in $\FF_2^\times, \FF_4^\times,$ or $\FF_8^\times$, with order dividing $1, 3,$ or $7$ (all dividing $n/2$). For $g \neq (X + 1)^3$, nonzero roots have multiplicity at most~$2$ and $X^n - 1 = (X^{n/2} - 1)^2$ vanishes to multiplicity at least~$2$ there while $X^n$ covers any zero root, forcing $X^{2n} = X^n$ in $\FF_2[X]/(g)$. For $g = (X + 1)^3$, $4 \mid 2n$ forces $(X + 1)^4 \mid X^{2n} - 1$, giving $X^{2n} = 1$. Both cases violate~\eqref{eq:hs_poly_basis}.
+
+\emph{Part~(ii).} At $n = 12$, $B_0 = (44 I + C)/53 \equiv C \pmod{2}$. In $\FF_2[X]/(X^3 + X + 1)$, $X^{12} = X^5 = 1 + X + X^2$ and $X^{24} = X^3 = 1 + X$, yielding the displayed invertible $M \bmod 2$ ($\det = 1$) and $\ell \equiv (1, 0, 0) \pmod{2}$. Putting $z = (I - F)\alpha/3$ and $H_0 = F + z \mathbf{1}^\top$, the six bottom rows of $T$ assume the $2 \times 2$ block form
+\[
+\begin{pmatrix} z & H_0 & z \mathbf{1}^\top \\ z & z \mathbf{1}^\top & H_0 \end{pmatrix},
+\]
+with row~$0$ completing each column to~$1$. Writing $T = N/q$, $E = A/a$, and $L = B/b$ in cleared positive integer denominators, the horizon-$j$ decoded condition $L T^{12j} E = K(1/7)^j$ and the full-return condition $T^{12} E = E K(1/7)$ take the exact integer forms
+\begin{equation}\label{eq:hs_cleared_integer_check}
+3 \cdot 7^j B N^{12j} A e_i = b a q^{12j}\bigl((7^j - 1)\mathbf{1} + 3 e_i\bigr), \qquad
+21 N^{12} A e_i = q^{12} A(6\mathbf{1} + 3 e_i).
+\end{equation}
+Exact rational evaluation verifies odd denominators, strict positivity across all $49$ entries (in rounded millionths, the singleton column reads $900{,}486$ on the singleton and $16{,}241$, $13{,}613$, $19{,}903$ inside each block; the three block columns transition to the singleton with probabilities $55{,}982$, $61{,}589$, and $34{,}813$, carry within-block diagonals $830{,}601$, $852{,}984$, and $856{,}738$, and attain a global minimum of $964/10^6 > 0$ at block transition $2 \to 1$), and exact satisfaction of the first equation in~\eqref{eq:hs_cleared_integer_check} for $j = 0, 1, 2$ alongside failure of the second equation. At Step~$12$, $B_0^{12} v \equiv (1, 1, 1)^\top \pmod{2}$ gives $F^{12}\alpha - c\alpha \equiv (0, 1, 1)^\top \pmod{2}$ (zero block sum, nonzero encoded error). At Step~$36$, $X^{36} = X$ gives $\tau_3 = \ell B_0^{36} v \equiv 0 \not\equiv 1 \equiv c^3 \pmod{2}$, producing decoded discrepancy $(\tau_3 - c^3)(I - P)$ with odd-numerator scalar $\tau_3 - c^3 \in \Ztwo^\times$ (valuation $0$ off-diagonal, valuation $1$ diagonal, output-zero excess $\approx 2.1401592 \times 10^{-5}$, so a parity test on the diagonal misses an error resolved at precision $k = 2$).
+\end{proof}
+
+\subsection{Universal Second-Reading Obstruction and Dilation Contrast}\label{subsec:hs_universal_obstruction}
+
+Although $D_2(12) = 7$, no fixed dimension ceiling bounds $D_2(n)$ uniformly across all subdivisions~$n$.
+
+\begin{theorem}[Universal Second-Reading Obstruction and Unbounded Horizon Dimension]\label{thm:hs_universal_obstruction}
+Let $K = K(c)$ on $d_0 \ge 2$ states over $\Ztwo$ with $c \equiv 3 \pmod{4}$ (in particular $d_0 = 3, c = 1/7$). For any dimension ceiling $D_{\max} \ge d_0$, set $d_c = D_{\max} - 1$, $e = \lceil \log_2 d_c \rceil$ ($2^e \ge d_c$), and
+\begin{equation}\label{eq:hs_universal_exponent}
+r(d_c) = 2^e \lcm_{1 \le i \le d_c}(2^i - 1), \qquad N(d_c) = 2 r(d_c) = 2^{e+1} \lcm_{1 \le i \le d_c}(2^i - 1).
+\end{equation}
+Then $D_2\bigl(N(d_c)\bigr) > D_{\max}$. In particular, $D_2(n)$ is unbounded over $n \in \ZZ_{\ge 1}$.
+\end{theorem}
+
+\begin{proof}
+Let $(E, L, T)$ be any autonomous $\Ztwo$-refinement of dimension $D \le D_{\max}$, and let $A = T|_V \in \Ztwo^{m_V \times m_V}$ ($m_V = D - 1 \le d_c$). Factor its mod-$2$ characteristic polynomial as $\bar{\chi}_A(X) = X^{a_0} \prod_\ell f_\ell(X)^{a_\ell}$ into distinct monic irreducibles $f_\ell \neq X$ over $\FF_2$. Since $\deg \bar{\chi}_A \le d_c$, we have $a_0 \le d_c \le r(d_c)$, each $\deg f_\ell = i_\ell \le d_c$, and each multiplicity $a_\ell \le d_c \le 2^e$. Setting $L_0 = \lcm_{1 \le i \le d_c}(2^i - 1)$, every $f_\ell$ divides $X^{2^{i_\ell} - 1} - 1 \mid X^{L_0} - 1$, so in characteristic~$2$,
+\[
+f_\ell(X)^{a_\ell} \;\big|\; f_\ell(X)^{2^e} \;\big|\; (X^{L_0} - 1)^{2^e} = X^{r(d_c)} - 1.
+\]
+Hence $\bar{\chi}_A(X) \mid X^{r(d_c)}(X^{r(d_c)} - 1) = X^{2 r(d_c)} - X^{r(d_c)}$ in $\FF_2[X]$. By Cayley--Hamilton over $\Ztwo$, $B = A^{r(d_c)}$ satisfies $C = B^2 - B \equiv 0 \pmod{2}$. Since $2 \mid C$ implies $4 \mid C^2$ and $4 \mid 2 B C$, expanding in $\Ztwo^{m_V \times m_V}$ yields
+\begin{equation}\label{eq:hs_universal_mod4}
+A^{2 N(d_c)} - A^{N(d_c)} = B^4 - B^2 = (B^2 - B)(B^2 + B) = C^2 + 2 B C \equiv 0 \pmod{4}.
+\end{equation}
+If $L T^{N(d_c)} E = K(c)$ and $L T^{2 N(d_c)} E = K(c)^2$, applying both to $u_0 = e_1 - e_2$ and reading coordinate~$1$ forces $c \equiv c^2 \pmod{4}$, contradicting $c \equiv 3 \pmod{4}$ ($c^2 \equiv 1 \pmod{4}$). Thus $D_2(N(d_c)) > D_{\max}$.
+\end{proof}
+
+\begin{corollary}[Exact Universal Seven-State Obstruction and Minimality Certificate]\label{cor:hs_156240}
+At $D_{\max} = 7$ ($d_c = 6, e = 3$) on $(G = \ZZ/3\ZZ, z = 1/7, p = 2)$,
+\begin{equation}\label{eq:hs_156240}
+\lcm_{1 \le i \le 6}(2^i - 1) = 9{,}765, \qquad N(6) = 16 \cdot 9{,}765 = 156{,}240,
+\end{equation}
+yielding $D_2(156{,}240) > 7$. Moreover, $156{,}240 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 31$ is the exact least positive exponent $N$ satisfying $A^{2N} \equiv A^N \pmod{4}$ for every matrix $A$ over $\ZZ/4\ZZ$ of dimension at most~$6$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:hs_universal_obstruction} implies $D_2(156{,}240) > 7$ immediately because $\lcm(1, 3, 7, 15, 31, 63) = 9{,}765$ and $2^4 \cdot 9{,}765 = 156{,}240$. Universality of $A^{2N} \equiv A^N \pmod{4}$ for dimension $\le 6$ is equivalent via Cayley--Hamilton and companion matrices to $X^{2N} \equiv X^N \pmod{f}$ for all $(4^7 - 4)/3 = 5{,}460$ monic polynomials $f \in (\ZZ/4\ZZ)[X]$ of degrees $1 \le d \le 6$, independently confirmed by finite exhaustion \citep{Huang2026HiddenState}. For minimality, any universal exponent $\ell$ makes $A^\ell \equiv I \pmod{4}$ for every invertible companion matrix of degree $\le 6$. The five invertible companions in Table~\ref{tab:hs_universal_primes} satisfy $X^N \equiv 1 \pmod{f}$ and $X^{N/q} \not\equiv 1 \pmod{f}$ for every prime divisor $q \in \{2, 3, 5, 7, 31\}$ of $156{,}240$, proving $156{,}240 \mid \ell$.
+\end{proof}
+
+\begin{table}[!t]
+\centering
+\caption{Invertible companion witnesses over $\ZZ/4\ZZ$ certifying exact minimality of $N = 156{,}240 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 31$ for contrast dimension $\le 6$ \citep{Huang2026HiddenState} (coefficients in ascending degree order).}
+\label{tab:hs_universal_primes}
+\small
+\begin{tabular}{@{}rcll@{}}
+\toprule
+Prime $q \mid N$ & Degree $d$ & Trailing coefficients $(a_0, \dots, a_{d-1})$ of $f$ & Residue $X^{N/q} \bmod f$ \\
+\midrule
+$2$ & $5$ & $(1, 1, 0, 0, 3)$ & $(3, 2, 2, 2, 0)$ \\
+$3$ & $6$ & $(1, 0, 0, 0, 0, 1)$ & $(0, 0, 2, 1, 1, 1)$ \\
+$5$ & $4$ & $(1, 0, 0, 1)$ & $(0, 0, 2, 3)$ \\
+$7$ & $3$ & $(1, 0, 1)$ & $(1, 3, 1)$ \\
+$31$ & $5$ & $(1, 0, 0, 1, 0)$ & $(1, 2, 0, 1, 1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stochastic positivity alone places zero constraint on $A \bmod 4$: lifting any residue matrix $\bar{A} \in (\ZZ/4\ZZ)^{(D-1)\times(D-1)}$ to entries $|a_{ij}| \le 2/q$ over a large odd denominator~$q$ keeps $T e_0 = w$ and $T e_j = w + \sum_i a_{ij}(e_i - e_0)$ strictly positive. Determining the exact smallest $n \le 156{,}240$ with $D_2(n) > 7$ therefore remains open.
+
+\begin{remark}[Contrast with Unrestricted Nonnegative Matrices, Resets, and Quantum Dilations]\label{rem:hs_dilation_contrast}
+The unbounded growth of $D_2(n)$ is strictly tied to autonomous $\Ztwo$-evolution in register~$\RegR$ and contrasts with three broader operation classes:
+\begin{itemize}
+\item \emph{Unrestricted real and rational roots:} Over $\RR$, $K(7^{-1/n})$ realizes full return on $3$ states for all~$n$ \citep{HighamLin,BaakeSumner}. Over unrestricted $\QQ$ (allowing even denominators), the nilpotent shift $g = X^d$ in Theorem~\ref{thm:hs_horizon} bounds $D_H(n) \le 2H + 3$ uniformly for all $n$.
+\item \emph{Resets and external clocks:} Intervening with $E L$ between blocks gives $(L T^n E)^j = K^j$ for all $j$ using $D_1(n) = 5$ states; an external clock applying $n - 1$ identity steps and then $K$ uses $3$ states.
+\item \emph{Quantum dilations:} Matrix $N$-dilations \citep{Dilation} and CPTP divisibility \citep{WolfCirac} enlarge state spaces via complex Hilbert-space ancillae over $\CC$ without a $\Zp$-lattice constraint, bypassing both the Eisenstein degree floor and the mod-$4$ idempotence collapse~\eqref{eq:hs_universal_mod4}.
+\end{itemize}
+\end{remark}
+
+Because this section optimizes dimension separately at each subdivision~$n$, encoders chosen at different scales need not commute. Imposing multi-scale compatibility across refinement diagrams yields the inductive semigroup and storage-cost laws established in Section~\ref{sec:markov_refinement}.

@@ -1,0 +1,53 @@
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  vtx/.style={circle, draw=black!85, fill=white, inner sep=1.5pt, minimum size=4.5pt},
+  bvtx/.style={circle, draw=black!85, fill=black!80, inner sep=1.5pt, minimum size=4.5pt},
+  box/.style={draw=black!75, rounded corners=2pt, align=center, inner sep=4pt, minimum height=7.5mm, fill=white},
+  arr/.style={->, line width=0.7pt, draw=black!80},
+  aarr/.style={->, line width=0.8pt, draw=atfaccent}
+]
+  % Left panel: Melonic vs Singular T3 GFT graphs
+  \node[font=\footnotesize\bfseries] at (-4.3, 2.50) {(a) Colored $\mathbb{Z}/3\mathbb{Z}$ GFT Modes};
+  % Melonic dipole
+  \node[vtx] (m1) at (-5.6, 1.45) {};
+  \node[bvtx] (m2) at (-3.1, 1.45) {};
+  \draw[line width=0.85pt, atfaccent] (m1) to[bend left=40] node[above, font=\scriptsize]{$c_1$} (m2);
+  \draw[line width=0.75pt, black!80] (m1) -- node[above, font=\scriptsize, yshift=-1pt]{$c_2$} (m2);
+  \draw[line width=0.75pt, black!55, densely dashed] (m1) to[bend right=40] node[below, font=\scriptsize]{$c_3$} (m2);
+  \draw[line width=0.75pt, black!80] (-6.35, 1.45) -- (m1);
+  \draw[line width=0.75pt, black!80] (m2) -- (-2.35, 1.45);
+  \node[font=\scriptsize, align=center] at (-4.35, 0.15)
+    {Order-2 melonic ($4$ types):\\[-1pt]drops $7 \to 3$ bits ($\nu_2$ loss $= 4$)};
+
+  % Singular 3-cycle T3
+  \node[vtx] (t1) at (-5.45, -0.90) {};
+  \node[bvtx] (t2) at (-4.35, -0.50) {};
+  \node[vtx] (t3) at (-3.25, -0.90) {};
+  \node[bvtx] (t4) at (-3.25, -1.70) {};
+  \node[vtx] (t5) at (-4.35, -2.10) {};
+  \node[bvtx] (t6) at (-5.45, -1.70) {};
+  \draw[line width=0.8pt, atfaccent] (t1)--(t2)--(t3)--(t4)--(t5)--(t6)--(t1);
+  \draw[line width=0.65pt, black!65, dashed] (t1)--(t4) (t2)--(t5) (t3)--(t6);
+  \node[font=\scriptsize, align=center] at (-4.35, -2.70)
+    {Order-3 singular $\mathcal{T}_3$ ($6$ types, $\chi_{\mathrm{link}}=0$):\\[-1pt]omitting shifts $7\text{th}$ bit ($97 \to 91$)};
+
+  % Vertical separator
+  \draw[black!25, dashed] (-1.35, 2.70) -- (-1.35, -3.00);
+
+  % Right panel: Branching Markov refinement diagram
+  \node[font=\footnotesize\bfseries] at (2.8, 2.50) {(b) Branching Markov Refinement Obstruction};
+  \node[box, minimum width=24mm] (n2) at (0.6, 1.45) {Coarse level $2$\\[-1pt]$T_2$ on $\mathbb{Z}_{(2)}$};
+  \node[box, minimum width=24mm] (n4) at (5.0, 1.45) {Split level $4$\\[-1pt]$(a, b)$, $a+b=1$};
+  \node[box, minimum width=24mm] (n2s) at (0.6, -0.60) {Odd scale $2s$\\[-1pt]$(s \ge 3$ odd$)$};
+  \node[box, minimum width=24mm] (n4s) at (5.0, -0.60) {Joint level $4s$\\[-1pt]$T_{4s}$ compatible};
+
+  \draw[aarr] (n2) -- node[above, font=\scriptsize]{$E_{2\to 4}$} (n4);
+  \draw[arr] (n2) -- node[left, font=\scriptsize]{$E_{2\to 2s}$} (n2s);
+  \draw[arr] (n4) -- node[right, font=\scriptsize]{$E_{4\to 4s}$} (n4s);
+  \draw[aarr] (n2s) -- node[below, font=\scriptsize]{$E_{2s\to 4s}$} (n4s);
+
+  \node[draw=atfaccent, rounded corners=2pt, fill=atfaccent!5, inner sep=4.5pt, align=center, font=\scriptsize] at (2.8, -2.25)
+    {Commutativity $\forall$ odd $s \ge 3$ forces $b/a = q_s^s \implies a = b = \tfrac{1}{2} \notin \mathbb{Z}_{(2)}$\\[-1pt]
+     \textbf{No parent-independent $\mathbb{Z}_{(2)}$-refinement across all odd branches}};
+\end{tikzpicture}

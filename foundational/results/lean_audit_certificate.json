@@ -1,0 +1,629 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "total_workspace_audited_declarations": 1127,
+  "atf_total_declarations": 69,
+  "atf_zero_axiom_count": 9,
+  "atf_standard_axiom_count": 60,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "per_module": {
+    "Noetarium.Field.ATF.Core": {
+      "total": 20,
+      "zero_axiom": 1,
+      "standard_axiom": 19
+    },
+    "Noetarium.Field.ATF.Realization": {
+      "total": 21,
+      "zero_axiom": 8,
+      "standard_axiom": 13
+    },
+    "Noetarium.Field.ATF.Refinement": {
+      "total": 17,
+      "zero_axiom": 0,
+      "standard_axiom": 17
+    },
+    "Noetarium.Field.ATF.LanguageAndProbes": {
+      "total": 11,
+      "zero_axiom": 0,
+      "standard_axiom": 11
+    }
+  },
+  "files": {
+    "Noetarium/Field/ATF/Core.lean": {
+      "sha256": "8238e2cd559144b690b61baa9477f894d5ec717c85415dbf52d6ba78cdbb6f5a",
+      "lines": 549,
+      "bytes": 26565
+    },
+    "Noetarium/Field/ATF/LanguageAndProbes.lean": {
+      "sha256": "bc210bbc7ca2d7d31b05c058fbe34225c5a3d546b4449e53f70175f46c440981",
+      "lines": 461,
+      "bytes": 22751
+    },
+    "Noetarium/Field/ATF/Realization.lean": {
+      "sha256": "72913bfbbd8dc43c81bbaca7926cbc0688022d5a401fe2750be55d521840cfaa",
+      "lines": 944,
+      "bytes": 46380
+    },
+    "Noetarium/Field/ATF/Refinement.lean": {
+      "sha256": "020047856f18288a060457ee8442ab119677ecd688afd2ba4bff85b88325d43c",
+      "lines": 955,
+      "bytes": 51904
+    },
+    "Noetarium/Field/ArithmeticTensorFields.lean": {
+      "sha256": "29a854a7f7b05420686de9a077d43d2d6c6f22aa703b9d1bf48d771f77311199",
+      "lines": 31,
+      "bytes": 1986
+    }
+  },
+  "declarations": [
+    {
+      "name": "Noetarium.Field.ATF.Core.isLocalAt_zero",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.isLocalAt_one",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.isLocalAt_neg",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.isLocalAt_add",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.isLocalAt_mul",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.archEval_injective",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.den_mul_modEvalFun",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.modEvalFun_eq_of_eq_div",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.modEval_tower_compat",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.transport_serial",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.transport_parallel",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.lattice_basis_change_mul",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.lattice_basis_change_trace",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.weightedClosure_comm_iff",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.normalization_precision_sufficient",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.normalization_precision_sharp",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.dual_place_arch_vanish_mod_one",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.hadamard4_orthog",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.id4_zmod2_rank",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Core.hadamard4_zmod2_rank",
+      "module": "Noetarium.Field.ATF.Core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_refl",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_symm",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_trans",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_respects_read",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_respects_unary",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_respects_bin",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.contextEquiv_maximal",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.quotientMachine_eval",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.quotientMachine_obs_sound",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.smithWidth_mono",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.two_copy_strict_compression",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": []
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.crt_composite_width_eq_max",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.strictComp_eval",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.strictComp_read",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.liftCyclic_strictComp_ref",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.liftCyclic_strictComp_scalar",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.refCyclic_binComb",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.binary_comb_forces_primitive_prep",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.cyclic_comparison_submodule_contains_p_univ",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.zmod_p2_surj_p_univ_le_dim",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Realization.pareto_low_width_obstruction",
+      "module": "Noetarium.Field.ATF.Realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.geom_sum_odd_of_odd",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.subdivision_val_even",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.lte_two_adic_pow_two",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.lte_two_adic_odd_mul",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.canonical_seven_lte",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.canonical_three_lte",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.archimedean_vs_twoadic_divergence",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.gft_uniform_four_bit_ceiling",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.det_mul_rect_eq_zero",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.shared_alphabet_lower_bound",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.renewal_vs_persistence_variance",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.renewal_vs_persistence_nonneg_and_eq",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.rat_eq_one_of_all_odd_roots",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.branch_consistency_obstruction",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.gft_rational_root_necessity",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.gft_translation_invariant_root_impossible",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.Refinement.gft_sixth_root_verified",
+      "module": "Noetarium.Field.ATF.Refinement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.denom_growth_min_bound",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.denom_growth_min_attained",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.tree_interpreter_width_separation",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.one_bit_compression_reversal",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.uniform_distance_recovery_sufficient",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.uniform_distance_recovery_necessary",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.pair_invisible_full_table_corruption",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.rank_response_card_and_nullity",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.detection_subspace_cover_lower_bound",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.recovery_information_lower_bound",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Noetarium.Field.ATF.LanguageAndProbes.interior_free_loop_boundary_blindness",
+      "module": "Noetarium.Field.ATF.LanguageAndProbes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

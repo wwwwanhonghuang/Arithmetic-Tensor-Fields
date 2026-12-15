@@ -1,0 +1,133 @@
+\section{Conjectured Asymptotic Regimes and Open Mathematical Problems}
+\label{sec:conjectures}
+
+A foundational mathematical treatise gains lasting reliability as much from the sharp demarcation of its unproved boundaries as from the rigor of its proved theorems. Throughout Parts~I through~V, every unconditional theorem holds by direct algebraic, combinatorial, or finite-dimensional analytic argument, and sixty-nine flagship theorems across all four structural modules are independently checked by the Lean~4.36.0 kernel with zero unproved placeholders and zero custom axioms (Appendix~\ref{app:lean_audit}). By contrast, two asymptotic claims originally presented as candidate derivations in Appendix~A.2 of \citet{Huang2026GFT} rely on large-order or small-coupling analytic bounds extending beyond our exact finite-order verifications ($n \le 4$) and outside the current Lean~4 formalization. To maintain airtight epistemic hygiene across registers $\RegR$ and $\RegM$, we explicitly quarantine both claims here as formal conjectures accompanied by exact finite-order numerical diagnostics, and then formulate a structured program of ten concrete open mathematical problems spanning the next phase of Arithmetic Tensor Field theory.
+
+\subsection{Quarantine of Candidate Asymptotic Regimes in Finite Group Field Theory}
+\label{subsec:quarantine_conjectures}
+
+Recall from Part~IV (Section~12) the colored tetrahedral group field model over $G = \ZZ/3\ZZ$ with four complex fields $\phi_0, \phi_1, \phi_2, \phi_3$ restricted to the nine-dimensional gauge-invariant subspace $H = \FF_3^2$ and bare covariance eigenvalues $z^{s(k)}$ ($0 < z < 1$, canonical value $z = 1/7$, where $s(000) = 0$, $s(012) = 2$ on six modes, and $s(111) = 3$ on two modes). At perturbative interaction order $n \ge 1$, the connected marked two-point coefficient matrix $A_n$ is diagonal in the character basis of $H$ with exact polynomial eigenvalues $F_{n,k}(z^2) z^{s(k)}$ when both external propagators are included, and normalized transfer matrix $B_n = A_n / d_n$ where $d_n = F_{n,000}(z^2)$.
+
+The first quarantined regime concerns the $n \to \infty$ real-norm asymptotics of the normalized connected spectrum $\beta_n(k) = z^{s(k)} F_{n,k}(z^2) / d_n$ (originally stated as Candidate Proposition~A.5 in \citet{Huang2026GFT}).
+
+\begin{conjecture}[Candidate Large-Order GFT Spectral Asymptotics (Quarantined Regime 5.A.5)]
+\label{conj:gft_large_order}
+Fix $0 < z < 1$ in the full connected colored tetrahedral group field ensemble over $G = \ZZ/3\ZZ$ with both external propagators included. Write $d_n = F_{n,000}(z^2)$ and $\beta_n(k)$ for the eigenvalue of $B_n = A_n / d_n$ on momentum sector $k \in \{000, 012, 111\}$. As $n \to \infty$,
+\begin{align}
+\frac{d_n}{(n + 1)(n!)^2} &\;=\; 1 \;+\; \frac{8 z^6 - 1}{n} \;+\; O_z(n^{-2}), \label{eq:conj_dn} \\
+\beta_n(012) &\;=\; \frac{z^8}{n^2} \;+\; O_z(n^{-3}), \label{eq:conj_beta012} \\
+\beta_n(111) &\;=\; O_z(n^{-4}). \label{eq:conj_beta111}
+\end{align}
+In particular, $B_n$ converges in real operator norm to the rank-$1$ orthogonal projector onto the constant mode with operator-norm discrepancy asymptotic to $z^8 / n^2$, while retaining exact $2$-adic congruence $B_n \equiv C \pmod{16 \Ztwo}$ (and unit $2$-adic distance $\lvert \beta_n(012) \rvert_2 = 1$ from zero at $z = 1/7$) at every order $n$.
+\end{conjecture}
+
+\begin{table}[!t]
+\centering
+\caption{Exact verified finite-order GFT spectral invariants for $G = \ZZ/3\ZZ$ at canonical parameter $z = 1/7$ ($T = 1/49$) across orders $n = 1, 2, 3, 4$, computed from first principles in exact rational arithmetic (\nolinkurl{results/atf_verified_results.json}) to benchmark Quarantined Conjecture~\ref{conj:gft_large_order}.}
+\label{tab:gft_finite_order_benchmark}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrrrr@{}}
+\toprule
+Order $n$ & Types & Assigns & $d_n = F_{n,000}(1/49)$ & $\dfrac{d_n}{(n+1)(n!)^2}$ & $\beta_n(012)$ & $\dfrac{n^2 \beta_n(012)}{z^8}$ & $\beta_n(111)$ \\
+\midrule
+$1$ & $1$ & $3$ & $1.00001700$ & $0.50000850$ & $1.770759 \times 10^{-7}$ & $1.020807$ & $3.096274 \times 10^{-11}$ \\
+$2$ & $7$ & $45$ & $7.00008500$ & $0.58334042$ & $2.478235 \times 10^{-8}$ & $0.571461$ & $7.690117 \times 10^{-17}$ \\
+$3$ & $97$ & $1{,}035$ & $97.00107099$ & $0.67361855$ & $1.251840 \times 10^{-8}$ & $0.649495$ & $5.426802 \times 10^{-18}$ \\
+$4$ & $2{,}143$ & $30{,}741$ & $2{,}143.02143682$ & $0.74410467$ & $7.851811 \times 10^{-9}$ & $0.724226$ & $1.719382 \times 10^{-18}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:gft_finite_order_benchmark} displays the exact finite-order numerical data computed from first principles by expanding all $27$ conserved tetrahedral flow monomials in arbitrary-precision integer and \texttt{Fraction} arithmetic (\texttt{experiments/verify\_atf\_all.py}, matching Table~A.6 of \citet{Huang2026GFT}). The candidate analytic derivation in \citet{Huang2026GFT} proceeds in four stages: (1)~establishing the tetrahedral Cauchy--Schwarz moment envelope $1 \le W_n(z^2)/(n!)^2 \le C(z)^4$ with $C(z) = (1 - z^2)^{-6}(1 - z^3)^{-2}$; (2)~truncating the nonconstant occupation total $R = \sum_{i, k \neq 0} a_{i,k}$ at logarithmic cutoff $L = \lceil A \log n \rceil$ via $(z/z')^{2L} C(z')^4 = O_z(n^{-5})$ and controlling intermediate occupations $10 \le R \le L$ by factorial-ratio decay $O_z((\log n)^{10} n^{-10/3})$; (3)~isolating small-occupation contributions ($R = 0$ giving $1$, eight triangular flows at $R = 3$ giving $8 z^6 / n$, single four-site flows at $R = 4$ giving $3 z^{10} / n^2$ on mode $111$); and (4)~canceling the leading $j = 1$ endpoint term $f_{1,111} w_{n-1}/n^2 = 3 z^{10}/n^2 + O_z(n^{-3})$ inside the exact connected-series convolution
+\[
+f_{n,k} \;=\; p_{n,k} - w_n - \sum_{j=1}^{n-1} \binom{n}{j}^{-2} f_{j,k} w_{n-j}.
+\]
+Under Conjecture~\ref{conj:gft_large_order}, the doubly factorial transform $\mathcal{D}(w) = \sum_{n \ge 0} \frac{d_n}{(n!)^2} w^n$ has exact convergence radius $1$ with singular expansion $\mathcal{D}(w) = (1 - w)^{-2} + (8z^6 - 1)(1 - w)^{-1} + O_z(1 + \log(1 - w)^{-1})$ as $w \uparrow 1$, while $\mathcal{D}_{012}(w) = z^8 \log(1-w)^{-1} + O_z(1)$ and $\mathcal{D}_{111}(1^-) < \infty$, exposing a double-Laplace divergence obstruction on $0 < txy < 1$.
+
+Our rationale for strict quarantine is transparent in Table~\ref{tab:gft_finite_order_benchmark}. Across orders $n = 1, 2, 3, 4$, both ratios $d_n / ((n+1)(n!)^2)$ ($0.5000 \to 0.5833 \to 0.6736 \to 0.7441$) and $n^2 \beta_n(012) / z^8$ ($0.5715 \to 0.6495 \to 0.7242$ for $n = 2, 3, 4$) move monotonically toward the conjectured limit $1$ while $\beta_n(111)$ drops sharply from $3.10 \times 10^{-11}$ down to $1.72 \times 10^{-18}$. Yet order $n = 4$ still stands roughly $26\%$ below the conjectured asymptotic envelope, and the intermediate-occupation tail estimate for $10 \le R \le L$ together with the uniform-in-$n$ convolution remainder have received neither independent peer refereeing nor Lean~4 kernel mechanization. Furthermore, exact finite-order arithmetic exposes strong pre-asymptotic irregularity: while the leading nonzero coefficients of the marked polynomials grow cleanly ($[T^3] F_{3,012} = 7$, $[T^8] F_{3,111} = 6$, $[T^3] F_{4,012} = 97$, $[T^8] F_{4,111} = 42$, and removing the $6$ singular color-$0$ three-cycle diagrams out of $97$ order-$3$ types shifts the normalized coefficient at its seventh binary digit), the separate $2$-adic precisions $\nu_2(F_{n,k}(1/49)/F_{n,000}(1/49) - 1)$ on the two nonconstant sectors equal $(5, 4)$ at orders $n = 1, 3, 4$ yet spike unexpectedly to $(9, 7)$ at order $n = 2$ \citep{Huang2026GFT}. Finite-order arithmetic thus confirms the universal lower bound of four binary digits while providing zero automatic criterion for predicting higher-order cancellations. Resolving Conjecture~\ref{conj:gft_large_order} requires an explicit, constant-tracked uniform-in-$n$ error bound valid for every $n \ge n_0(z)$, establishing both the leading $n^{-2}$ coefficient of $\beta_n(012)$ and the exact $n^{-4}$ suppression of $\beta_n(111)$ without invoking uncontrolled asymptotic approximations. Every unconditional theorem in Parts~I--V is completely independent of Conjecture~\ref{conj:gft_large_order}.
+
+The second quarantined regime concerns the radial cutoff stabilization of the positive conjugate-ray integral along $u = \epsilon e^{i\theta}, v = \epsilon e^{-i\theta}$ ($\epsilon > 0$) on the rescaled ball $D_\epsilon = \{R \le \rho / \sqrt{\epsilon}\}$, where $R^2 = \sum_{i=0}^3 \|\phi_i\|_2^2$ and $H_\theta = 2 \operatorname{Re}(e^{i\theta} V)$ (originally Candidate Proposition~A.7 in \citet{Huang2026GFT}). For $0 < \rho < \sqrt{8}$, strict Gaussian dominance $-\mathcal{Q}(\phi) + \epsilon \lvert H_\theta(\phi) \rvert \le -(1 - \rho^2/8) R^2$ guarantees that the cutoff expectation $\mathcal{G}_{\epsilon, \rho}(O) = \int_{D_\epsilon} O e^{\epsilon H_\theta}\,\mathrm{d}\gamma / \int_{D_\epsilon} e^{\epsilon H_\theta}\,\mathrm{d}\gamma$ reproduces the exact perturbative expansion $\sum_{n=0}^N \epsilon^{2n} A_n[y, x] + O_{N,\rho,z}(\epsilon^{2N+2})$ as $\epsilon \downarrow 0$, whereas for $\rho > \sqrt{8}$ the rescaled exponent $F_\theta(\psi) = -\mathcal{Q}(\psi) + H_\theta(\psi) \le g(r) = -r^2 + r^4/8$ ($r = \|\psi\|$) becomes strictly positive near the boundary wall, driving exponential mass escape. At the critical wall $\rho = \sqrt{8}$, both the origin $r = 0$ and the boundary phase torus
+\begin{equation}
+\label{eq:critical_phase_torus}
+\mathcal{T}_\rho \;=\; \Bigl\{\psi : \eta_i = 0,\; \lvert u_i \rvert = \frac{\rho}{2}\; (0 \le i \le 3),\; \theta + \sum_{i=0}^3 \arg u_i \equiv 0 \pmod{2\pi}\Bigr\}
+\end{equation}
+attain the global maximum $g(\sqrt{8}) = 0$.
+
+\begin{conjecture}[Candidate Critical-Wall Concentration at $\rho = \sqrt{8}$ (Quarantined Regime 5.A.7)]
+\label{conj:critical_wall}
+For fixed $0 < z < 1$ and radial cutoff $\rho \ge \sqrt{8}$ on the $72$-real-dimensional gauge-invariant field space of the $\ZZ/3\ZZ$ colored tetrahedral GFT, the normalized probability law of the rescaled field $\psi = \sqrt{\epsilon}\,\phi$ concentrates entirely on the three-dimensional maximizing phase torus $\mathcal{T}_\rho$ in \eqref{eq:critical_phase_torus} as $\epsilon \downarrow 0$. In particular, even at the critical radius $\rho = \sqrt{8}$, the scaled color-$0$ two-point expectation satisfies
+\begin{equation}
+\label{eq:conj_critical_wall_limit}
+\lim_{\epsilon \downarrow 0} \epsilon\, \mathcal{G}_{\epsilon, \rho}\bigl(\phi_0(y)\phi_0(x)\bigr) \;=\; \frac{\rho^2}{108},
+\end{equation}
+so the unscaled marked expectation diverges at the critical boundary.
+\end{conjecture}
+
+The heuristic mechanism behind Conjecture~\ref{conj:critical_wall} compares the $72$-dimensional Gaussian volume near the origin, which scales as $O(\epsilon^{36})$, against a local $68$-transverse-coordinate tubular patch around the $3$-dimensional phase torus $\mathcal{T}_{\sqrt{8}}$ inside the radial shell $\rho - \epsilon < r < \rho$, whose volume scales as $\Omega(\epsilon \cdot (\sqrt{\epsilon})^{68}) = \Omega(\epsilon^{35})$, overpowering the origin by one full power of $\epsilon^{-1}$. On $\mathcal{T}_\rho$, every raw coordinate satisfies $\psi_0(y)\overline{\psi_0(x)} = \lvert u_0 \rvert^2 / 27 = \rho^2 / 108$. Discharging Conjecture~\ref{conj:critical_wall} rigorously requires three elements: (i)~a certified global compact-domain maximum bound showing $F_\theta(\psi) < 0$ everywhere outside an explicit tubular neighborhood of $\{0\} \cup \mathcal{T}_{\sqrt{8}}$; (ii)~explicit uniform second-derivative upper bounds on the $68$ transverse chart directions (the $64$ nonconstant Fourier coordinates, three constant moduli, and the total phase sum $\theta + \sum_i \arg u_i$) across a fixed compact subpatch of $\mathcal{T}_{\sqrt{8}}$; and (iii)~control of how the critical radius depends on the chosen field norm $R$ when $z \uparrow 1$ removes the spectral gap between the constant mode and the eight modulated modes. Because certifying this $72$-dimensional stationary-phase geometry lies outside our discrete exact-rational and Lean~4 verification perimeter, Conjecture~\ref{conj:critical_wall} remains explicitly quarantined from the unconditional core of the treatise.
+
+\subsection{Open Problems in Algebraic Realization and Scale Refinement}
+\label{subsec:open_problems_algebra}
+
+Looking beyond the two quarantined regimes above, the unified architecture of Arithmetic Tensor Fields exposes ten well-posed open mathematical problems. We organize the first five around algebraic realization over richer rings, non-abelian finite groups, and continuous-to-discrete scale consistency.
+
+\paragraph{Open Problem 1 (Non-Abelian Finite Groups in Colored GFT and Rational Root Classification).}
+Part~IV established that the nine-orbit transfer operator $C_H$ of the abelian $\ZZ/3\ZZ$ colored tetrahedral GFT admits exact rational stochastic $m$-th roots if and only if $m \mid 6$, with mandatory translation-symmetry breaking over $\QQ(\omega)$ for every $m > 1$ (Section~12, Lean \texttt{gft\_rational\_root\_necessity} and \texttt{gft\_translation\_invariant\_root\_impossible}). For an arbitrary finite non-abelian group $G$ (beginning with the smallest non-abelian instances $G = S_3$, $D_4$, and $A_4$ studied in finite spin-foam models \citep{GR04}), determine the exact divisibility criterion governing rational stochastic $m$-th roots of the gauge-invariant orbit transfer $C_{H_G}$ over $\Zp$, classify the universal prime-power congruences generalizing $A_n \equiv b_n C \pmod{16 \Ztwo}$ when irreducible representations of dimension $d_\rho \ge 2$ enter the Peter--Weyl decomposition, and establish whether non-abelian conjugacy-class symmetry can ever be preserved by a nontrivial rational stochastic root \citep{Embedding}.
+
+\paragraph{Open Problem 2 (Higher-Rank Dedekind Domains and Ideal Class Obstructions).}
+Part~I (Sections~2 and~3) and Part~V (Section~\ref{sec:ordered_language}) rely fundamentally on $\Zp$ being a discrete valuation ring (hence a principal ideal domain), so every finitely generated torsion-free submodule of $\Zp^r$ is free and admits a canonical Smith normal form over $\ZZ/p^k\ZZ$ \citep{FA02,FA03}. When an ATF takes coefficients in the ring of integers $\mathcal{O}_K$ of a number field $K$ with nontrivial ideal class group $\mathrm{Cl}(\mathcal{O}_K)$ \citep{QU10} (for instance, $\mathcal{O}_{\QQ(\sqrt{-5})}$ of class number $2$), projective modules of rank $r$ need not be free, and Steinitz classes obstruct free basis lifting across prime ideals $\mathfrak{p} \subset \mathcal{O}_K$. Determine the exact minimal free versus projective realization widths of a finite compositional signature over a Dedekind domain $\mathcal{O}_K$, characterize when the Common Arithmetic Width Theorem (Theorem~\ref{thm:common_arithmetic_width}) incurs an additive Steinitz-class penalty of $+1$ coordinate, and classify the resulting multi-prime gluing obstructions when distinct primes $\mathfrak{p}_1, \mathfrak{p}_2$ generate nontrivial elements of $\mathrm{Cl}(\mathcal{O}_K)$.
+
+\paragraph{Open Problem 3 (General Cross-Precision Pareto Frontiers for Multi-Sort and Non-Cyclic Signatures).}
+Section~4 proved the Cross-Precision Strict Comparison Pareto Non-Simultaneity Theorem for a canonical one-sort cyclic signature, isolating the exact two-point Pareto frontier $\{(\ell, h)\} = \{(r, r), (1, r + 1)\}$ under strict linear conversion from precision $K \ge a + 2$ to $k = a + 1$ (\texttt{pareto\_low\_width\_obstruction}). For an arbitrary finite multi-sort compositional signature with prescribed Smith invariant-factor profiles $(e_{s,1}, \dots, e_{s,r_s})$ at every sort $s$, characterize the full set of incomparable Pareto-minimal width vectors $(\ell, h)$ under strict linear transfer (and under exact surjective transfer). In particular, determine whether the cardinality of the Pareto frontier can grow arbitrarily large with the number of distinct invariant-factor jumps between $k$ and $K$, and determine the computational complexity of deciding whether a candidate width vector $(\ell, h)$ is feasible.
+
+\paragraph{Open Problem 4 (Continuous-to-Discrete Renormalization Fixed Points and Compact Lie Group Limits).}
+Part~III (Section~11) and Part~IV (Sections~12 and~13) revealed two sharp obstructions to naive continuum interpolation: the inductive real Markov semigroup satisfies $\|U(t) - I\| = 2$ at every non-integer $t$ (with parent-independent branching blocked by $1/2 \notin \Ztwo$), while along $m_j = 1 + 2^j$ the subdivided GFT propagator converges simultaneously to the uniform reset $P_0$ in real norm and to the bare kernel $C$ in the $2$-adic metric. Construct a controlled projective family of finite-group GFT models $G_N$ approaching a compact Lie group (such as $\mathrm{U}(1)$ or $\mathrm{SU}(2)$ \citep{GR08,GR09,GR11,OritiRyanThurigen}) equipped with a compatible prime-tower renormalization flow that achieves non-trivial archimedean critical scaling (such as melonic phase transitions \citep{GR02,BonzomCritical} or nontrivial spectral dimension flow \citep{Ambjorn}) while simultaneously tracking which non-archimedean modular congruences survive the continuum limit $N \to \infty$.
+
+\paragraph{Open Problem 5 (Exact Minimal Subdivision Breaking a Finite-Horizon Hidden-State Ceiling).}
+Section~10 proved that observing a ternary Markov chain over finite horizons $H = 1$ or $H = 2$ yields strict hidden-state reductions at small subdivisions ($5, 7, 9$ states at $n = 8$; $7$ versus $13$ states at $n = 12$) yet admits no universal seven-state ceiling, failing explicitly at $N = 16 \cdot \lcm_{1 \le i \le 6}(2^i - 1) = 156{,}240$ where $D_2(156{,}240) > 7$ \citep{Huang2026HiddenState}. For general finite horizon $H \ge 1$, target dimension cap $d \ge 3$, and prime-power residue precision $p^k$, determine the exact asymptotic growth rate of the \emph{smallest} subdivision multiplicity $N_{\min}(d, H, p^k)$ at which $D_H(N_{\min}) > d$, and determine whether the binary polynomial coprimality criterion of Section~10 admits an exact decision algorithm for arbitrary $d$-state rational stochastic transitions \citep{HighamLin,BaakeSumner}.
+
+\subsection{Open Problems in Quantum Channels and Language Complexity}
+\label{subsec:open_problems_info}
+
+The remaining five problems target sharp quantitative thresholds in quantum information, adaptive inverse reconstruction, formal languages, and mechanized analytic verification.
+
+\paragraph{Open Problem 6 (Rational Approximation Density and Exact Tomography Thresholds for General Quantum Channels).}
+Section~14 classified coherent Weyl-channel lifts over $H = \FF_3^2$ with odd-denominator rational probabilities and proved that $10$ measurement settings determine the three-parameter modular profile completely \citep{Huang2026GFT,QU01,QU04,QU05}. Determine the exact density and minimal denominator growth of $\Zp$-valued completely positive trace-preserving (CPTP) maps inside the full convex body of $d$-dimensional quantum channels (for $d \ge 3$), including non-covariant channels and entanglement-breaking channels \citep{WolfCirac}. Characterize the exact minimum number of measurement settings (with and without entangled ancillae \citep{QU05,QU08,QU09}) needed to certify both real diamond-norm tolerance $\varepsilon$ and $p$-adic Kraus-overlap congruences modulo $p^k$ simultaneously.
+
+\paragraph{Open Problem 7 (Exact Adaptive Boundary Rank-Probe Complexity for $m \ge 4$ Coordinates).}
+Section~15 proved the exact subspace-cover detection floor $N_q(m, b) = \lceil (q^m - 1)/(q^b - 1) \rceil$, the general information lower bound $q^{\lfloor m^2/4 \rfloor} \le (b + 1)^T$, the Brouwer--Schrijver affine blocking bound $(m-1)(q-1) + 2$, and the exact three-coordinate adaptive recovery formula $T_q(3, 2) = T_q(3, 3) = 2q$ over every finite field $\FF_q$ \citep{Huang2026BoundaryProbes,Blocking,HegerSearch}. Determine the exact adaptive worst-case query complexity $T_q(m, b)$ for $m = 4$ and $b \in \{2, 3, 4\}$ over every prime power $q$ (and asymptotically for general $m \ge 4$ as a function of $q$ and $b$). Specifically, resolve whether the exact ratio between adaptive recovery $T_q(m, b)$ and the maximum of the covering, information, and affine-blocking lower bounds stays uniformly bounded by an absolute constant independent of $q$ and $m$, or diverges with $m$.
+
+\paragraph{Open Problem 8 (Tight Minimax Sample Complexity for Calibrated Latent-Tree Distance Recovery).}
+Section~15 separated the six-bit ($k = 6, D = 10$) sample complexity of full three-detector residue records from pairwise marginal records via the disjoint certified intervals $3{,}983 \le m_{\mathrm{full}} \le 8{,}400 < 11{,}601 \le m_{\mathrm{pairs}} \le 16{,}500$ \citep{Huang2026Distance}. Close both intervals to their exact integer minimax thresholds $m_{\mathrm{full}}^*$ and $m_{\mathrm{pairs}}^*$ (allowing randomized versus deterministic decoders), and extend Theorem~15's sharp uniform recovery criterion $D < p_k + 2 \lor 2\varepsilon < 7^{-(D - p_k)} - 7^{-D}$ to general $K$-leaf latent trees ($K \ge 4$) with unknown topology, heterogeneous edge attenuations $z_e \in \Zp$, and simultaneous adversarial marginal corruption generalizing the $1/101$ perturbation tensor \citep{ChoiLatent,Banos,TwoPoint}.
+
+\paragraph{Open Problem 9 (Dual-Place Widths and Denominator Slopes for Context-Free and Factor-Graph Grammars).}
+Section~\ref{sec:ordered_language} solved periodic-divisor state minimization on unary rays and shape-invariant binary trees (Theorem~\ref{thm:periodic_divisor}), while Section~\ref{sec:tree_interpreters} established exact width and denominator-slope separations ($d_C(k) = \max(2, T_k)$ versus $d_S(k) = T_k + 1$; $\log_2 B_{k-3}$ versus $\log_2 B_{k-1}$) on full binary trees with one leaf and one fork. Extend both the periodic-divisor minimization formula and the sublinear-height eventual-periodicity theorem \citep{LA10} to general multi-symbol ranked tree alphabets, multiple context-free grammars \citep{SekiMCFG}, and factor-graph grammars \citep{AX04}. In particular, determine whether deciding the exact minimal dual-place width under a uniform real tolerance $\varepsilon$ and residue precision $p^k$ remains decidable for arbitrary non-unary context-free tree languages.
+
+\paragraph{Open Problem 10 (Complete Lean~4 Formalization of Asymptotic Spectra and Elimination of External Firewalls).}
+Appendix~\ref{app:lean_audit} certifies $69$ foundational ATF theorems inside Lean~4.36.0 with zero custom axioms, while Section~7 explicitly firewalls conditional corollaries importing external asymptotic tensor-geometry estimates \citep{OAIeuclidean,OAIarithmetic,RA03}, and Section~\ref{subsec:quarantine_conjectures} quarantines Conjectures~\ref{conj:gft_large_order} and~\ref{conj:critical_wall}. Construct a self-contained Lean~4 formalization of (a)~the Strassen asymptotic spectrum lower bounds and dual-error planar slice theorem needed to internalize Section~7's conditional gauge-boundary corollaries, (b)~the uniform-in-$n$ occupation tail bounds resolving Conjecture~\ref{conj:gft_large_order}, and (c)~the $72$-dimensional stationary-phase torus concentration estimate resolving Conjecture~\ref{conj:critical_wall}, thereby bringing both finite algebraic realizations and asymptotic analytic regimes under a single kernel-checked proof certificate.
+
+\begin{table}[!t]
+\centering
+\caption{Structured roadmap of the ten open mathematical problems in Section~\ref{sec:conjectures}, mapping each problem to its treatise anchor, precise unresolved gap, and primary mathematical tools required.}
+\label{tab:open_problems_roadmap}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabularx}{\linewidth}{@{}cP{3.3cm}P{1.7cm}P{4.2cm}Y@{}}
+\toprule
+\# & Open problem theme & Anchor & Unresolved mathematical gap & Key technical tools \\
+\midrule
+1 & Non-abelian GFT rational roots & Sec.~12 & Root divisibility and symmetry breaking for $S_3, D_4, A_4$ & Peter--Weyl blocks, $\QQ$-cyclotomic norms \\
+2 & Dedekind-domain ATFs & Secs.~2, 16 & Projective vs.\ free width under nontrivial $\mathrm{Cl}(\mathcal{O}_K)$ & Steinitz classes, $\mathfrak{p}$-adic local-global gluing \\
+3 & General Pareto frontiers & Sec.~4 & Full width vector front $(\ell, h)$ for multi-sort signatures & PID invariant-factor lattices, module extensions \\
+4 & Continuum renormalization limits & Secs.~11--13 & $\mathrm{SU}(2)$ projective limits balancing real and $p$-adic flow & DTNR fixed points, $p$-adic scaling spectra \\
+5 & Minimal horizon-breaking $N_{\min}$ & Sec.~10 & Sharpest $N$ beating ceiling $d$ at horizon $H$ ($< 156{,}240$) & Binary polynomial coprimality, order bounds \\
+6 & General CPTP rational density & Sec.~14 & Minimal $\Zp$ denominators and tomography settings for $d \ge 3$ & Choi-cone geometry, Weyl/SIC frames \\
+7 & Adaptive rank probes ($m \ge 4$) & Sec.~15 & Exact $T_q(m, b)$ closing covering vs.\ information gap & Finite projective geometry, blocking sets \\
+8 & Sharp minimax distance trials & Sec.~15 & Exact $m_{\mathrm{full}}^*, m_{\mathrm{pairs}}^*$ and $K$-leaf trees ($K \ge 4$) & Exact multinomial Le~Cam/Chernoff bounds \\
+9 & Multi-symbol tree/MCFG widths & Secs.~16--17 & Decidability of periodic-divisor and height bounds on MCFGs & Mahler/Zannier height theory, rational series \\
+10 & Mechanized asymptotic spectra & Secs.~7, 19 & Lean~4 proof of Conjs.~\ref{conj:gft_large_order}--\ref{conj:critical_wall} and Sec.~7 firewall & Mathlib measure theory, asymptotic spectra \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Together, Table~\ref{tab:open_problems_roadmap} and the two quarantined regimes in Section~\ref{subsec:quarantine_conjectures} define a transparent boundary between what this treatise has proved unconditionally and what remains open for future investigation. In the three technical appendices that follow, we document the complete Lean~4.36.0 kernel verification architecture and declaration ledger (Appendix~\ref{app:lean_audit}), the exact-rational computational verification and reproducibility manifest (Appendix~\ref{app:reproducibility}), and the full crosswalk connecting all ten published companion manuscripts to this unified monograph (Appendix~\ref{app:companion_crosswalk}).
