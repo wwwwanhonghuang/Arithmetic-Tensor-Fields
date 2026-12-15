@@ -4,11 +4,11 @@
 **Date:** December 2026  
 **License:** Creative Commons Attribution-NonCommercial 4.0 International (`CC BY-NC 4.0`)  
 **Extent:** 161 dense A4 pages (6 parts, 19 sections, 3 appendices, 14 figures, 38 tables, 104 references)  
-**Final Sealed PDF:** `Arithmetic Tensor Fields.pdf` (synced byte-identically with `manuscript.pdf`, SHA-256 `307da4edad14a87b8c27c267218678150f0e621d750b0cb2ddea520b45760451`)
+**Final Sealed PDF:** `Arithmetic Tensor Fields.pdf` (synced byte-identically with `manuscript.pdf`, SHA-256 `72e47baf7b2ab50323d982eaddfb24f3a9f04add2bb7a7aa044b695bcf3f1d8d`)
 
 ## Overview
 
-This standalone foundational treatise formally proposes and develops **Arithmetic Tensor Fields** (ATFs) as a compositional dual-place realization theory over localized rings (`Z_(p)` and `Z[S^-1]`), integrating and generalizing all ten published 2026 companion manuscripts (DOIs `10.17613/xtj60-6np83` through `10.17613/g8s5p-npd88`) into a unified six-part architecture. Every theorem is stated first in general algebraic form (arbitrary prime `p`, local ring `Z_(p)`, finite group `G`, or finite field `F_q`) and instantiated systematically on the canonical benchmark `(G = Z/3Z, z = 1/7, p = 2)`.
+This standalone foundational treatise formally proposes and develops **Arithmetic Tensor Fields** (ATFs) as a compositional dual-place realization theory over localized rings (`Z_(p)` and `Z[S^-1]`), synthesizing and generalizing ten prior published 2026 studies by Wanhong Huang (DOIs `10.17613/xtj60-6np83` through `10.17613/g8s5p-npd88`) into a unified six-part architecture. Every theorem is stated first in general algebraic form (arbitrary prime `p`, local ring `Z_(p)`, finite group `G`, or finite field `F_q`) and instantiated systematically on the canonical benchmark `(G = Z/3Z, z = 1/7, p = 2)`. Public research record and proof archive: `https://github.com/wwwwanhonghuang/Arithmetic-Tensor-Fields`.
 
 ## Verification Artifacts
 
